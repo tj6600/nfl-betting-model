@@ -637,6 +637,7 @@ const REC_STATUS = { text: '', cls: '' };
 .fbtn.ghost { background: transparent; color: var(--turf); border: 1px solid var(--line); }
 .fbtn.danger { background: transparent; color: var(--neg); border: 1px solid var(--line); }
 .fbtn:disabled { opacity: .5; cursor: default; }
+.fbtn.small { font-size: 13px; padding: 5px 10px; white-space: nowrap; }
 .fbtn.google { background: var(--panel); color: var(--ink); border: 1px solid var(--line); font-size: 16px; padding: 12px 18px; }
 .fin { font: inherit; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); min-width: 0; }
 .me { display: flex; align-items: center; gap: 10px; }
@@ -888,6 +889,13 @@ async function clearPick(key) {
   await F.deleteDoc(F.doc(F.db, 'groups', S.gid, 'picks', `${key}_${S.user.uid}`)); say('Pick removed.');
 }
 
+// the group's owner takes away a member's pick (Thomas, 2026-11-21): it leaves the parlay and the leaderboard; before kickoff
+// the member can pick again. Tap twice to confirm.
+async function takeAway(key, uid) {
+  if (S.confirmTake !== uid) { S.confirmTake = uid; say(`Tap Take away again to remove ${nameOf(uid)}'s leg.`); setTimeout(() => { if (S.confirmTake === uid) S.confirmTake = null; }, 6000); return; }
+  S.confirmTake = null;
+  await F.deleteDoc(F.doc(F.db, 'groups', S.gid, 'picks', `${key}_${uid}`)); say(`${nameOf(uid)}'s leg was taken away.`);
+}
 async function refresh(btn, status) {
   const live = liveRes();
   const legs = [];
@@ -977,15 +985,17 @@ function weekView() {
   } else if (!S.pick.open) card.append(h('div', { class: 'frow' }, h('button', { class: 'fbtn', onclick: () => { S.pick.open = true; render(); } }, 'Pick your leg')));
   if (S.pick.open && !(mine.p && mine.L && Date.parse(mine.L.kick) <= Date.now())) card.append(picker(key, W, mine.p));
   // the group's parlay
-  const tb = h('tbody');
+  const tb = h('tbody'), owner = S.group.owner === S.user.uid;
   for (const r of rows) {
+    const take = owner && r.p && r.uid !== S.user.uid
+      ? h('button', { class: 'fbtn danger small', onclick: () => takeAway(key, r.uid).catch((e) => say(errText(e))) }, 'Take away') : null;
     tb.append(h('tr', { class: r.uid === S.user.uid ? 'hl' : null }, h('td', null, h('span', { class: 'fwho' }, avatar(r.uid, true), nameOf(r.uid))),
       h('td', null, r.L ? legCell(r.L) : r.p ? r.p.label : h('span', { class: 'wait' }, 'No pick yet')),
       h('td', { class: 'num' }, r.p ? am(r.p.price) : ''),
-      h('td', null, r.p ? mark(r.st) : '')));
+      h('td', null, r.p ? mark(r.st) : ''), owner ? h('td', { class: 'num' }, take || '') : null));
   }
   const tbl = h('div', { class: 'tablewrap' }, h('table', { class: 'res ftbl' }, h('thead', null, h('tr', null,
-    ['Friend', 'Leg', 'Odds', 'Result'].map((t, i) => h('th', { class: i === 2 ? 'num' : null }, t)))), tb));
+    ['Friend', 'Leg', 'Odds', 'Result'].concat(owner ? [''] : []).map((t, i) => h('th', { class: i === 2 ? 'num' : null }, t)))), tb));
   const status = h('p', { class: 'refstatus' });
   const btn = h('button', { class: 'refbtn', type: 'button' }, h('span', { class: 'ico' }, '↻'), h('span', null, 'Refresh results'));
   btn.onclick = () => refresh(btn, status);
@@ -1022,7 +1032,8 @@ function picker(key, W, cur) {
   return h('div', { class: 'fstack' },
     h('div', { class: 'chips' }, KIND.map(([k, t]) => h('button', { class: 'chip', 'aria-pressed': String(P.kind === k), onclick: () => { P.kind = k; render(); } }, t))),
     h('div', { class: 'frow' }, gs, search),
-    h('p', { class: 'note' }, 'Tap a leg to lock it in. DraftKings odds and the model\'s chance are from the latest board.'), box);
+    h('p', { class: 'note' }, 'Tap a leg to lock it in. DraftKings odds and the model\'s chance are from the latest board.'
+      + ((W.days || []).length ? ` This week only ${W.days.map((d) => ({ Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' }[d])).join(' and ')} games can be picked.` : '')), box);
 }
 
 function stats() {

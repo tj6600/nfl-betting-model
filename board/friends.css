@@ -9,6 +9,7 @@
 .fbtn.ghost { background: transparent; color: var(--turf); border: 1px solid var(--line); }
 .fbtn.danger { background: transparent; color: var(--neg); border: 1px solid var(--line); }
 .fbtn:disabled { opacity: .5; cursor: default; }
+.fbtn.small { font-size: 13px; padding: 5px 10px; white-space: nowrap; }
 .fbtn.google { background: var(--panel); color: var(--ink); border: 1px solid var(--line); font-size: 16px; padding: 12px 18px; }
 .fin { font: inherit; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); min-width: 0; }
 .me { display: flex; align-items: center; gap: 10px; }
