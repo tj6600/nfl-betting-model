@@ -1318,21 +1318,27 @@ function fam(L) {
   let k = L.kind.toLowerCase(); if (k.startsWith('alt ')) k = k.slice(4);
   return k === 'shots on goal' ? 'shots' : k;
 }
-// up to n slips: at most half of a slip from one market family when the pool allows; legs are used once across the
-// suggestions first, then (least-used first) a leg may appear in up to 3, so each size shows n different slips
-// whenever the pool allows. Same rule as parlays.py many(). pick(pool, size, allowed, cap) -> array of legs or null
-function many(pool, size, n, pick) {
-  const out = [], uses = {}, seen = new Set(), cap = size < 2 ? size : Math.ceil(size / 2);
+// Shuffle (Thomas, 2026-11-21): goes through every suggestion once, in random order, before any repeats
+let BAG = [];
+function shuffleIdx(cur, n) {
+  BAG = BAG.filter((i) => i < n && i !== cur);
+  if (!BAG.length) { BAG = [...Array(n).keys()].filter((i) => i !== cur); for (let i = BAG.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [BAG[i], BAG[j]] = [BAG[j], BAG[i]]; } }
+  return BAG.shift();
+}
+// up to n slips: at most half of a slip from one market family when the pool allows. Suggestions never share a leg, a player,
+// a market (two lines of one prop) or a game's winner (moneyline and spread of one game), so Shuffle flips between slips that don't
+// all hit or all lose together (Thomas, 2026-11-21). When the pool runs out, fewer slips are shown. Same rule as parlays.py many().
+// used: what earlier suggestions took (filled in as slips are added). pick(pool, size, allowed, cap) -> array of legs or null
+const WIN_MKT = /-(moneyline|spread)$/;
+const ties = (L) => [L.id, 'k:' + L.key, ...(L.kind !== 'Game' && L.who ? ['p:' + L.who] : []), ...(L.kind === 'Game' && WIN_MKT.test(L.key || '') ? ['w:' + L.game] : [])];
+function many(pool, size, n, pick, used = new Set()) {
+  const out = [], cap = size < 2 ? size : Math.ceil(size / 2);
+  const allowed = (L) => !ties(L).some((t) => used.has(t));
   for (let s = 0; s < n; s++) {
     let slip = null;
-    for (const [mx, c] of [[0, cap], [0, size], [1, cap], [1, size], [2, cap], [2, size]]) {
-      const cand = mx ? pool.map((L, i) => [L, i]).sort((a, b) => (uses[a[0].id] || 0) - (uses[b[0].id] || 0) || a[1] - b[1]).map((x) => x[0]) : pool;
-      const t = pick(cand, size, (L) => (uses[L.id] || 0) <= mx, c);
-      if (t && !seen.has(t.map((L) => L.id).sort().join('|'))) { slip = t; break; }
-    }
+    for (const c of [cap, size]) { slip = pick(pool, size, allowed, c); if (slip) break; }
     if (!slip) break;
-    seen.add(slip.map((L) => L.id).sort().join('|')); out.push(slip.map((L) => L.id));
-    slip.forEach((L) => { uses[L.id] = (uses[L.id] || 0) + 1; });
+    out.push(slip.map((L) => L.id)); slip.forEach((L) => ties(L).forEach((t) => used.add(t)));
   }
   return out;
 }
@@ -1360,7 +1366,7 @@ function fillPool() {
 }
 // relax: 0 = usual rules; 1 = next-best legs fill in after the usual ones; 2 = also any number of legs per game, team and market;
 // 3 = also more than one leg per player (still one per market); 4 = as many legs as the scope has (shorter than asked if it runs out)
-function buildSlips(size, n = 6, relax = 0) {
+function buildSlips(size, n = 6, relax = 0, used = new Set()) {
   let pool = sugPool(size);
   if (relax) pool = dedupe(pool.concat(fillPool()));
   const nG = new Set(pool.map((l) => l.game)).size, one = state.game !== 'all' || nG === 1;   // a window can hold just one game
@@ -1385,12 +1391,19 @@ function buildSlips(size, n = 6, relax = 0) {
       pick.push(l); g[l.game] = (g[l.game] || 0) + 1; fm[fam(l)] = (fm[fam(l)] || 0) + 1;
     }
     return pick.length >= size || (relax >= 4 && pick.length) ? pick : null;
-  });
+  }, used);
 }
 // the first relax level that builds at least one slip of k legs, and which level it was
+// Suggestions share no legs (many()), so when the usual legs run out before 6 slips, more slips are made from the next-best legs
+// (marked ⚠, like any filled slip) so Shuffle still has different slips to flip to. fills: each slip's relax level.
 function slipsFor(k) {
-  for (let r = 0; r <= 4; r++) { const s = buildSlips(k, 6, r); if (s.length) return { slips: s, fill: r }; }
-  return { slips: [], fill: 0 };
+  for (let r = 0; r <= 4; r++) {
+    const used = new Set(), s = buildSlips(k, 6, r, used); if (!s.length) continue;
+    const fills = s.map(() => r);
+    if (r === 0 && s.length < 6) { const more = buildSlips(k, 6 - s.length, 1, used); s.push(...more); more.forEach(() => fills.push(1)); }
+    return { slips: s, fill: r, fills };
+  }
+  return { slips: [], fill: 0, fills: [] };
 }
 // Kelly bankroll growth of a slip at DraftKings, each leg's chance cut 2 points for model error
 function growth(ids) {
@@ -1406,8 +1419,8 @@ function sugState() {
   const ps = sizes.filter((k) => k > 1 && top[k] > 0);
   const best = ps.length ? ps.reduce((a, k) => (top[k] > top[a] ? k : a), ps[0]) : sizes.includes(1) ? 1 : null;
   const size = SS.size >= 1 && SS.size <= MAX_PICK ? SS.size : best || 1;
-  const { slips, fill } = slipsFor(size);
-  return { sizes, best, size, slips, fill };
+  const { slips, fills } = slipsFor(size);
+  return { sizes, best, size, slips, fills, get fill() { return fills[Math.max(0, SS.idx)] || 0; } };   // fill: the shown slip's relax level
 }
 function renderWins() {
   const box = document.getElementById('cats'); box.replaceChildren();
@@ -1566,7 +1579,7 @@ function renderParlay() {
     SS.idx = (i + SG.slips.length) % SG.slips.length; slip = SG.slips[SS.idx].slice(); PS.price = '';
     PS.note = state.game !== 'all' ? 'Same-game legs: DraftKings prices same-game parlays itself and usually pays less than the math here. Enter its price to check.' : ''; saveSlip(); renderParlay(); };
   const sug = el('button', 'lnk sugb', SS.idx >= 0 && SG.slips.length > 1 ? 'Shuffle' : `Suggest for ${scopeName()}`); sug.type = 'button';
-  sug.onclick = () => { if (SS.idx < 0 || SG.slips.length < 2) return loadSug(0); let k = SS.idx; while (k === SS.idx) k = Math.floor(Math.random() * SG.slips.length); loadSug(k); };
+  sug.onclick = () => { if (SS.idx < 0 || SG.slips.length < 2) return loadSug(0); loadSug(shuffleIdx(SS.idx, SG.slips.length)); };
   const clr = el('button', 'lnk', 'Clear'); clr.type = 'button'; clr.onclick = () => { slip = []; SS.idx = -1; PS.price = ''; PS.note = ''; saveSlip(); renderParlay(); };
   acts.append(sug, clr); sh.append(acts); sl.append(sh);
   {
