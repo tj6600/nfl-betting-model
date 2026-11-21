@@ -24,6 +24,17 @@ SITE = os.path.join(ROOT, 'board', 'site')
 LOG = os.path.join(ROOT, 'odds_log', 'friends')
 OUT = os.path.join(SITE, 'group')
 GRADE_AFTER_H = 4      # a leg is graded once its game kicked off this long ago (and nflverse has the final)
+# Which days' games friends may pick, by week (Eastern kickoff day). Weeks not listed allow every game.
+# Thomas, 2026-11-21: week 12 Sunday and Monday games only (no Thanksgiving Thursday or Black Friday).
+PICK_DAYS = {'2026_wk12': {'Sun', 'Mon'}}
+
+
+def pick_ok(key, kick):
+    """May a leg kicking off at `kick` be picked in week `key` ('2026_wk12')?"""
+    days = PICK_DAYS.get(key)
+    if not days: return True
+    from zoneinfo import ZoneInfo
+    return _t(kick).astimezone(ZoneInfo('America/New_York')).strftime('%a') in days
 
 
 def _now(): return dt.datetime.now(dt.timezone.utc)
@@ -65,6 +76,7 @@ def snapshot(D=None, now=None):
         price = (L.get('offers') or {}).get('DraftKings', L.get('price'))
         kick = starts.get(L.get('game'))
         if price is None or not kick or _t(kick) <= now: continue
+        if not pick_ok(f'{season}_wk{week:02d}', kick): continue   # a day friends can't pick this week
         old = W['legs'].get(L['id'])
         if old:   # keep the leg; refresh its price and kickoff while it's still open
             old.update(price=int(price), kick=kick); continue
@@ -114,10 +126,12 @@ def build():
     weeks = []
     for f in sorted(glob.glob(os.path.join(LOG, '*.json'))):
         W = json.load(open(f)); key = f'{W["season"]}_wk{W["week"]:02d}'
+        W['legs'] = {i: L for i, L in W['legs'].items() if pick_ok(key, L['kick'])}
         weeks.append(dict(key=key, season=W['season'], week=W['week'], n=len(W['legs']),
                           first=min((L['kick'] for L in W['legs'].values()), default=None),
                           last=max((L['kick'] for L in W['legs'].values()), default=None)))
-        json.dump(dict(key=key, season=W['season'], week=W['week'], updated=W.get('updated'), legs=W['legs']),
+        days = sorted(PICK_DAYS.get(key, ()), key=['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].index)
+        json.dump(dict(key=key, season=W['season'], week=W['week'], updated=W.get('updated'), legs=W['legs'], days=days),
                   open(os.path.join(OUT, key + '.json'), 'w'), separators=(',', ':'))
     D = _board() or {}
     cur = f'{int(D["season"])}_wk{int(D["week"]):02d}' if D.get('season') else (weeks[-1]['key'] if weeks else None)
