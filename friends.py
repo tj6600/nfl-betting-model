@@ -25,8 +25,8 @@ LOG = os.path.join(ROOT, 'odds_log', 'friends')
 OUT = os.path.join(SITE, 'group')
 GRADE_AFTER_H = 4      # a leg is graded once its game kicked off this long ago (and nflverse has the final)
 # Which days' games friends may pick, by week (Eastern kickoff day). Weeks not listed allow every game.
-# Thomas, 2026-11-21: no Thursday (Thanksgiving) games in week 12.
-PICK_DAYS = {'2026_wk12': {'Sun'}}
+# Thomas, 2026-11-21: week 12 Sunday and Monday games only (no Thanksgiving Thursday or Black Friday).
+PICK_DAYS = {'2026_wk12': {'Sun', 'Mon'}}
 
 
 def pick_ok(key, kick):
