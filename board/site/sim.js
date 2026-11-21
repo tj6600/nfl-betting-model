@@ -230,7 +230,15 @@
 .simchip{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;white-space:nowrap}
 .simchip b{font-variant-numeric:tabular-nums}.simh{font-size:14px;margin:12px 14px 2px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
 .simcard .note{margin:0 14px 6px;font-size:13px;color:var(--muted)}td.simlegs{white-space:normal;min-width:180px;line-height:1.35}
-.simcard table.res td,.simcard table.res th{padding:7px 8px}.simpairs{margin:4px 14px 12px;padding-left:18px;font-size:14px;line-height:1.45}.simpairs b{margin-right:4px;font-variant-numeric:tabular-nums}`;
+.simcard table.res td,.simcard table.res th{padding:7px 8px}.simgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:6px;margin-bottom:16px}
+.simtile{display:flex;flex-direction:column;gap:4px;text-align:left;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);
+border-radius:10px;padding:7px 9px;cursor:pointer;min-height:44px;gap:2px;position:relative}.simtile:hover{border-color:var(--muted)}
+.simtile[aria-expanded=true]{border-color:var(--turf,#2e7d4f);box-shadow:0 0 0 1px var(--turf,#2e7d4f)}
+.st-top{display:flex;flex-direction:column}.st-top b{font-size:14px;white-space:nowrap;padding-right:12px}.st-when{font-size:11px;color:var(--muted)}
+.st-sub{display:flex;flex-direction:column;font-size:12px;line-height:1.3;color:var(--muted)}.st-sub b{color:var(--ink);font-variant-numeric:tabular-nums}
+.st-open{position:absolute;top:7px;right:8px;font-size:11px;color:var(--turf,#2e7d4f)}.simtile[aria-expanded=true] .st-open{transform:rotate(180deg)}
+.simpanel{grid-column:1/-1;margin:0}.simhint{margin:0 0 8px;font-size:13px;color:var(--muted)}.simclose{margin-left:auto;padding:4px 8px}
+.simpairs{margin:4px 14px 12px;padding-left:18px;font-size:14px;line-height:1.45}.simpairs b{margin-right:4px;font-variant-numeric:tabular-nums}`;
   function renderTab(box, cfg) {
     if (!document.getElementById('sim-css')) { const st = document.createElement('style'); st.id = 'sim-css'; st.textContent = SIM_CSS; document.head.append(st); }
     const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
@@ -242,7 +250,34 @@
     box.replaceChildren();
     if (!games.length) { box.append(el('div', 'empty', 'No upcoming games with DraftKings prices on this board.')); return; }
     const when = (g) => { const t = cfg.starts[g]; return t ? new Date(t).toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }) + ' ET' : ''; };
+    // compact grid (Thomas, 2026-11-21): every game as a small card on one screen; tapping one opens its full simulation
+    // right under it (one open at a time), built only when opened
+    box.append(el('p', 'note simhint', 'Tap a game to open its simulation. Each card shows the favorite\u2019s chance to win and the chance the game goes over its total.'));
+    const grid = el('div', 'simgrid'); box.append(grid);
+    let open = null;
+    const close = () => { if (!open) return; open.tile.setAttribute('aria-expanded', 'false'); open.panel.remove(); open = null; };
     for (const g of games) {
+      const ls = cfg.legs.filter((l) => l.game === g);
+      const win = ls.filter((l) => cfg.role(l) === 'win').sort((a, b) => b.p - a.p)[0];
+      const ov = ls.find((l) => cfg.role(l) === 'total' && cfg.main(l) && /^Over/.test(cfg.side(l)));
+      const t = el('button', 'simtile'); t.type = 'button'; t.setAttribute('aria-expanded', 'false');
+      const [aw, hm] = g.split(' @ ');
+      const top = el('span', 'st-top'); top.append(el('b', null, `${aw} @ ${hm}`), el('span', 'st-when', when(g).replace(/ ET$/, '').replace(':00', '')));
+      const sub = el('span', 'st-sub');
+      if (win) { const x = el('span'); x.append(el('b', null, pc(win.p)), document.createTextNode(` ${cfg.team(win)}`)); sub.append(x); }
+      if (ov) { const x = el('span'); x.append(el('b', null, pc(ov.p)), document.createTextNode(' ' + cfg.name(ov).replace(g + ' ', ''))); sub.append(x); }
+      t.append(top, sub, el('span', 'st-open', '\u25BE')); t.setAttribute('aria-label', `${g}: open simulation`);
+      t.onclick = () => {
+        const was = open && open.tile === t; close(); if (was) return;
+        const panel = detail(g); panel.classList.add('simpanel');
+        const x = el('button', 'lnk simclose', 'Close \u25B4'); x.type = 'button'; x.onclick = () => { close(); t.focus(); };
+        panel.querySelector('.colhead').append(x);
+        t.after(panel); t.setAttribute('aria-expanded', 'true'); open = { tile: t, panel };
+        t.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      };
+      grid.append(t);
+    }
+    function detail(g) {
       const V = gameView(cfg, g), c = el('section', 'col simcard');
       const h = el('div', 'colhead'); h.append(el('h2', null, g), el('span', null, when(g))); c.append(h);
       const chips = el('div', 'simlines');
@@ -287,7 +322,7 @@
         V.together.forEach((x) => li(x, true)); V.against.forEach((x) => li(x, false));
         c.append(ul);
       }
-      box.append(c);
+      return c;
     }
   }
   window.GameSim = { joint, parlay, ndtri, nfl: { parlay: nflParlay, rho: nflRho, v: nflVar, link: nflLink }, nhl: { parlay: nhlParlay, link: nhlLink }, ready: (s) => !!(T[s] && T[s].rho), gameView, renderTab, games: (s) => (T[s] || {}).games || 0 };
