@@ -6,15 +6,15 @@ same rule in Python so each day's suggestions can be saved and graded:
            'likely' = legs 55%+ to hit that still pay more than they risk (edge 1+ pt), no flags, by chance.
   * a slip takes the best remaining legs: one per player, up to perGame legs a game (1 unless the slate is too
     small to fill the slip), at most half the slip from one market family when the pool allows, and legs in no_sgp
-    markets never share a game. Legs are used once across the 6 suggestions; when that runs out a leg may appear in up
-    to 3, so each size shows 6 different slips whenever the pool allows (see many()).
+    markets never share a game. Up to 6 suggestions a size, and they never share a leg, a player, a market or a game's
+    winner (Thomas, 2026-11-21), so there are fewer when the pool runs out (see many()).
   * best = the leg count whose first suggestion has the highest Kelly growth with each chance cut 2 pts
     (1 = straight bet when no parlay grows a bankroll).
 
 Grading: a parlay loses if any leg loses; otherwise it wins at the product of its winning legs' DraftKings prices
 (push and void legs drop out, as books do). Units are per 1 unit staked.
 """
-import os, json, glob, math
+import os, re, json, glob, math
 
 SIZES = [1, 2, 3, 4, 5, 6, 11]
 # NBA/NHL (Thomas, 2026-11-16): live grading had 3+ leg NBA parlays 0 for ~200 and every leg's chance overrated, so
@@ -167,23 +167,40 @@ def fam(L):
     return 'shots' if k == 'shots on goal' else k
 
 
+_WIN_MKT = {'moneyline', 'spread', 'puckline'}
+
+
+def ties(L):
+    """What a suggestion 'uses up' for the others: the leg, its market (two lines of one prop), its player, and its game's
+    winner (moneyline and spread of one game). Same as ties() on the pages."""
+    if 'key' in L and 'market' not in L:   # NFL legs
+        t = [L['id'], 'k:' + L['key']]
+        if L['kind'] != 'Game' and L.get('who'): t.append('p:' + L['who'])
+        if L['kind'] == 'Game' and re.search(r'-(moneyline|spread)$', L['key'] or ''): t.append('w:' + L['game'])
+        return t
+    pid = L.get('pid'); side = pid if pid and L.get('kind') != 'Winner' else ''
+    t = [L['id'], f"k:{L['game']}|{L.get('market')}|{side}"]
+    if pid: t.append(f'p:{pid}')
+    if L.get('market') in _WIN_MKT and (not pid or L.get('kind') == 'Winner'): t.append('w:' + str(L['game']))
+    return t
+
+
 def many(pool, size, n, pick):
     """Up to n slips. Each slip mixes markets (at most half its legs from one market family) when the pool allows it.
-    Legs are used once across the n suggestions first; when that runs out, a leg may appear in up to 3 suggestions
-    (least-used legs first) so each size still shows n different slips when the pool allows (Thomas, 2026-11-14).
+    Suggestions never share a leg, a player, a market or a game's winner, so placing several of them doesn't mean they all hit
+    or all lose together (Thomas, 2026-11-21; before that a leg could appear in up to 3). Fewer slips when the pool runs out.
     pick(pool, size, allowed(L) -> bool, cap) returns a slip (list of legs) or None."""
-    out, uses, seen = [], {}, set()
+    out, used = [], set()
     cap = size if size < 2 else math.ceil(size / 2)
+    allowed = lambda L: not any(t in used for t in ties(L))
     for _ in range(n):
         slip = None
-        for mx, c in ((0, cap), (0, size), (1, cap), (1, size), (2, cap), (2, size)):
-            cand = sorted(pool, key=lambda L: uses.get(L['id'], 0)) if mx else pool
-            s = pick(cand, size, lambda L, mx=mx: uses.get(L['id'], 0) <= mx, c)
-            if s and frozenset(L['id'] for L in s) not in seen:
-                slip = s; break
+        for c in (cap, size):
+            slip = pick(pool, size, allowed, c)
+            if slip: break
         if not slip: break
-        seen.add(frozenset(L['id'] for L in slip)); out.append(slip)
-        for L in slip: uses[L['id']] = uses.get(L['id'], 0) + 1
+        out.append(slip)
+        for L in slip: used.update(ties(L))
     return out
 
 
