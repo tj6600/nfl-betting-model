@@ -70,9 +70,11 @@
     const url = URL.createObjectURL(blob);
     const ov = document.createElement('div');
     ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Share this slip');
-    ov.style.cssText = 'position:fixed;inset:0;z-index:1000;background:rgba(8,12,9,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;overflow:auto';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:1000;background:rgba(8,12,9,.95);display:flex;flex-direction:column;align-items:center;gap:12px;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain';
     const img = document.createElement('img'); img.src = url; img.alt = text(d);
-    img.style.cssText = `width:min(${W}px,92vw);height:auto;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.5);flex:none`;
+    // fits the screen (Thomas, 2026-11-21: a tall card was clipped at the top before saving): never taller than the space left
+    // for the buttons, and margin-top:auto centers it when there's room without pushing it above the top edge
+    img.style.cssText = `width:auto;height:auto;max-width:min(${W}px,92vw);max-height:calc(100dvh - 150px);margin-top:auto;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.5);flex:none`;
     const bar = document.createElement('div'); bar.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;justify-content:center;flex:none';
     const btn = (label, fn, main) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
       b.style.cssText = `font:600 15px ${BODY};padding:10px 16px;border-radius:999px;border:1px solid ${main ? C.turf : '#3a4a3e'};background:${main ? C.turf : C.panel};color:${main ? '#0f1511' : C.ink};cursor:pointer`;
@@ -87,6 +89,7 @@
     btn('Close', close);
     const tip = document.createElement('p'); tip.textContent = 'Screenshot the card, or press and hold it to save.';
     tip.style.cssText = `margin:0;color:${C.muted};font:13px ${BODY};text-align:center;flex:none`;
+    tip.style.marginBottom = 'auto';
     ov.append(img, bar, tip);
     ov.onclick = (e) => { if (e.target === ov) close(); };
     document.addEventListener('keydown', esc);
