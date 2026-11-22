@@ -318,7 +318,12 @@ def build(log_it=True, now=None):
     et = now.astimezone(ZoneInfo('America/New_York'))
     if log_it:
         g = gradable(pool)
-        log(slips(g), stamp, et.strftime('%Y-%m-%d'))
+        L = slips(g)
+        # the page also builds slips from one league when only that league's box is checked (Thomas, 2026-11-22: an NHL-only
+        # slip he took hit but wasn't on the record), so each league's own slips are logged and graded too
+        for sp in sorted({x['sport'] for x in g}):
+            for k, v in slips([x for x in g if x['sport'] == sp]).items(): L[k] = L[k] + v
+        log(L, stamp, et.strftime('%Y-%m-%d'))
     rec = grade()
     taken = {}
     for sport, page, tag, k in [('NFL', 'index.html', 'td-data', 'taken'), ('CFB', 'cfb.html', 'cfb-data', 'weekLabel'), ('NHL', 'nhl.html', 'nhl-data', 'dayLabel')]:
