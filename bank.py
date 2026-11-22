@@ -9,8 +9,8 @@ credits: whatever the scheduled runs last pulled is what it uses.
     below DraftKings' implied chance (implied includes the vig; "beats DK" = model chance above it), game starts in the
     next WINDOW_H hours and hasn't started.
   * a slip: 2 or 3 legs, one per game, whose total return on $10 is in RET: about $15 for 2 legs, about $20 for 3. Slips are
-    ranked by combined model hit chance (Thomas values hitting over edge), then by expected value. A leg appears in at
-    most 2 suggestions so the list varies; up to N_SLIPS per size.
+    ranked by combined model hit chance (Thomas values hitting over edge), then by expected value. No two suggestions
+    share a leg or a player, across both sizes (Thomas, 2026-11-22); up to N_SLIPS per size, fewer when the legs run out.
 Logging and grading (like parlays.py): each logged build writes odds_log/bank/<ET day>_<stamp>.json. NBA and NHL legs are
 logged only if they're in that sport's first pick log of the day (the one its grader grades); NFL ids carry their line,
 so nflmodel/record.py grades them directly. Graders write leg results to odds_log/{nba,nhl}/leg_results.json and
@@ -118,7 +118,8 @@ def _who(L):   # one leg per player: the label up to its number ("Kevin Durant 1
 def slips(pool):
     """{size: [slip, ...]}, each slip a list of legs; best first."""
     top = pool[:TOP]
-    out = {}
+    out, used = {}, set()   # legs and players earlier slips took, shared by both sizes
+    tie = lambda L: [L['id']] + ([_who(L)] if _who(L) else [])
     for k in SIZES:
         cands = []
         for c in itertools.combinations(top, k):
@@ -130,11 +131,11 @@ def slips(pool):
             p = math.prod(L['p'] for L in c)
             cands.append((-p, -(p * r - 1), c))
         cands.sort(key=lambda x: (x[0], x[1]))
-        uses, picked = {}, []
+        picked = []
         for _, _, c in cands:
-            if any(uses.get(L['id'], 0) >= MAX_USE for L in c): continue
+            if any(t in used for L in c for t in tie(L)): continue
             picked.append(list(c))
-            for L in c: uses[L['id']] = uses.get(L['id'], 0) + 1
+            for L in c: used.update(tie(L))
             if len(picked) >= N_SLIPS: break
         out[k] = picked
     return out
