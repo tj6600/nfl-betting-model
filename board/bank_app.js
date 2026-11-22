@@ -35,7 +35,7 @@ function leagueBox(root) {
   root.append(f);
 }
 // same rule as bank.py slips(): one leg per game and per player, payout in the size's window, likeliest combined chance first,
-// a leg in at most max_use slips
+// no two slips share a leg or a player, across the 2- and 3-leg lists (Thomas, 2026-11-22: not the same leg in every slip)
 const who = (l) => { const m = /^(.*?)\s(?:Over|Under|[\d.]+\+)/.exec(l.label); return m && !['Game', 'Moneyline', 'Spread', 'Total', 'Puck line'].includes(l.kind) ? l.sport + m[1] : null; };
 function combos(legs, k, cb) {
   const n = legs.length, idx = [];
@@ -43,7 +43,7 @@ function combos(legs, k, cb) {
   rec(0);
 }
 // last resort for a league with few games: same-game legs (different players) and a payout window $1 wider each way
-function makeSlips(legs, k, n, uses, skip, loose) {
+function makeSlips(legs, k, n, used, skip, loose) {
   let [lo, hi] = D.rules.ret[String(k)]; if (loose) { lo -= 0.1; hi += 0.1; }
   const cands = [];
   combos(legs.slice(0, D.top + 15), k, (c) => {
@@ -58,19 +58,21 @@ function makeSlips(legs, k, n, uses, skip, loose) {
   for (const [, , c] of cands) {
     if (out.length >= n) break;
     const key = c.map((l) => l.key).sort().join(',');
-    if (skip.has(key) || c.some((l) => (uses[l.key] || 0) >= D.max_use)) continue;
-    out.push(c); skip.add(key); c.forEach((l) => { uses[l.key] = (uses[l.key] || 0) + 1; });
+    if (skip.has(key) || c.some((l) => used.has(l.key) || (who(l) && used.has(who(l))))) continue;
+    out.push(c); skip.add(key); c.forEach((l) => { used.add(l.key); if (who(l)) used.add(who(l)); });
   }
   return out;
 }
-function slipsFor(k) {
+// used: legs and players earlier slips took (shared by the 2- and 3-leg lists). Next-best legs fill in only when the usual
+// legs make no slip of this size at all, so the list stays short rather than padded with weaker slips.
+function slipsFor(k, used = new Set()) {
   const ok = (l) => leagues.has(l.sport) && !started(l);
-  const uses = {}, skip = new Set();
-  const out = makeSlips(D.pool.filter(ok), k, D.n_slips, uses, skip);
-  if (out.length < D.n_slips) {
+  const skip = new Set();
+  const out = makeSlips(D.pool.filter(ok), k, D.n_slips, used, skip);
+  if (!out.length) {
     const more = D.pool.concat(EXTRA).filter(ok).sort((a, b) => b.p - a.p || b.edge - a.edge);
-    out.push(...makeSlips(more, k, D.n_slips - out.length, uses, skip));
-    if (out.length < D.n_slips) out.push(...makeSlips(more, k, D.n_slips - out.length, uses, skip, true));
+    out.push(...makeSlips(more, k, 1, used, skip));
+    if (!out.length) out.push(...makeSlips(more, k, 1, used, skip, true));
   }
   return out;
 }
@@ -116,8 +118,9 @@ function renderSlips(root) {
   leagueBox(root);
   const picked = [...leagues];
   let backupUsed = false;
+  const used = new Set();
   for (const k of [2, 3]) {
-    const ss = slipsFor(k);
+    const ss = slipsFor(k, used);
     const h = el('h2', 'colhead', k + ' legs'); h.style.margin = '6px 0 0'; root.append(h);
     if (!ss.length) { root.append(el('div', 'bk-empty', 'No ' + k + '-leg slip from ' + picked.join(', ') + ' right now: not enough favorites in games that haven\'t started. New ones come with the next board run.')); continue; }
     const g = el('div', 'bk-cards');
