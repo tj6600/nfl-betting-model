@@ -1,4 +1,4 @@
-"""NHL odds from The Odds API (sport key icehockey_nhl), DraftKings only. Needs ODDS_API_KEY.
+"""NHL odds from The Odds API (sport key icehockey_nhl), Fanatics and DraftKings are saved (the board prices DraftKings). Needs ODDS_API_KEY.
 
   python -m nhlmodel.odds games                  # moneyline, puck line, totals for upcoming games: 3 credits
   python -m nhlmodel.odds props [YYYY-MM-DD]     # shots on goal + goalie saves for one slate: 2 credits per game
@@ -37,7 +37,9 @@ def _call(path, **q):
     key = os.environ.get('ODDS_API_KEY')
     if not key:
         raise SystemExit('ODDS_API_KEY is not set.')
-    q = urllib.parse.urlencode({'apiKey': key, 'regions': 'us', 'bookmakers': 'draftkings', 'oddsFormat': 'american',
+    # Fanatics too (books.py, 2026-11-23): up to 10 books bill as one region, so it costs no extra credits. The NHL board still
+    # prices at DraftKings (its game lines come free from ESPN, DraftKings only); Fanatics props are saved for a later switch.
+    q = urllib.parse.urlencode({'apiKey': key, 'regions': 'us', 'bookmakers': 'fanatics,draftkings', 'oddsFormat': 'american',
                                 'dateFormat': 'iso', 'includeLinks': 'true', 'includeSids': 'true', **q})
     with urllib.request.urlopen(f'{BASE}/{path}?{q}', timeout=60) as r:
         return json.loads(r.read()), r.headers.get('x-requests-remaining')

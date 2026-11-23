@@ -73,7 +73,10 @@ imp = lambda o: np.where(o < 0, -o / (-o + 100), 100 / (o + 100))
 O['book_prob'] = imp(O.price)
 agg = O.groupby(['home_team', 'away_team', 'k']).agg(player=('player', 'first'), books=('book', 'nunique'),
                                                     median_price=('price', 'median'), book_prob=('book_prob', 'median')).reset_index()
-best = O.sort_values('price', ascending=False).drop_duplicates(['home_team', 'away_team', 'k'])[['home_team', 'away_team', 'k', 'price', 'book']]
+# priced at Fanatics when it lists the player, else DraftKings, else the best price elsewhere (books.py, 2026-11-23)
+import books as BK
+O['_rank'] = O.book.map({BK.KEY[b]: i for i, b in enumerate(BK.ORDER)}).fillna(len(BK.ORDER))
+best = O.sort_values(['_rank', 'price'], ascending=[True, False]).drop_duplicates(['home_team', 'away_team', 'k'])[['home_team', 'away_team', 'k', 'price', 'book']]
 agg = agg.merge(best.rename(columns={'price': 'best_price', 'book': 'best_book'}), on=['home_team', 'away_team', 'k'])
 P['k'] = T._key(P.full_name)
 M = P.merge(agg, on=['home_team', 'away_team', 'k'], how='left')

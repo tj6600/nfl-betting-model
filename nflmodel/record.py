@@ -1,4 +1,5 @@
-"""NFL model record: grade the board's logged picks and suggested parlays at DraftKings prices.
+"""NFL model record: grade the board's logged picks and suggested parlays at their book's prices (Fanatics first, else
+DraftKings, from 2026-11-23; DraftKings before).
 
 Free data only: final scores from the nflverse games file (nflmodel.model.G), rushing/receiving/TD stats from the
 play-by-play (touchdowns._player_games), passing yards from nflverse weekly stats (passing.load).
@@ -10,6 +11,7 @@ an anytime TD for a player with no touches counts as a loss, as in scripts/td_gr
 import os, re, glob, json
 import pandas as pd
 import parlays as PZ
+import books as BK
 
 ROOT = os.path.join(os.path.dirname(__file__), '..')
 LOG = os.path.join(ROOT, 'odds_log')
@@ -48,8 +50,9 @@ def log_legs(season, week, legs):
     d = os.path.join(LOG, 'nfl_legs'); os.makedirs(d, exist_ok=True)
     f = os.path.join(d, f'{season}_wk{week:02d}.json')
     if not os.path.exists(f):
-        keep = [dict(id=l['id'], kind=l['kind'], label=PZ._name(l), game=l['game'], cat=l['cat'], p=l['p'],
-                     price=int(l['offers']['DraftKings'])) for l in legs if l.get('cat') and 'DraftKings' in l['offers']]
+        # priced at Fanatics when it offers the bet, else DraftKings (books.py; DraftKings only before 2026-11-23)
+        keep = [dict(id=l['id'], kind=l['kind'], label=PZ._name(l), game=l['game'], cat=l['cat'], p=l['p'], book=BK.pick(l['offers']),
+                     price=int(l['offers'][BK.pick(l['offers'])])) for l in legs if l.get('cat') and BK.pick(l['offers'])]
         json.dump(keep, open(f, 'w'))
     return f
 
@@ -138,13 +141,14 @@ def moneylines():
     """Every game's moneyline pick, rebuilt from logged data only (no hindsight, no odds credits):
     the model's win chance from the week's picks file (odds_log/picks/<season>_wk<NN>.csv) blended 50/50 with the
     DraftKings/FanDuel no-vig chance as the board does, at the first saved odds snapshot taken after the picks were
-    logged and before kickoff. The pick is the side given 50%+, graded at that snapshot's DraftKings price."""
+    logged and before kickoff. The pick is the side given 50%+, graded at that snapshot's Fanatics price (DraftKings when
+    Fanatics has none, and for week 11 and earlier, as they were picked then)."""
     import calib as CAL
     from nflmodel.model import G
     snaps = sorted(glob.glob(os.path.join(LOG, 'snapshots', '*.csv')))
     if not snaps: return []
     SN = pd.concat([pd.read_csv(f) for f in snaps], ignore_index=True)
-    SN = SN[(SN.market == 'moneyline') & SN.book.isin(['draftkings', 'fanduel'])]
+    SN = SN[(SN.market == 'moneyline') & SN.book.isin(['draftkings', 'fanduel', 'fanatics'])]
     SN = SN[pd.to_datetime(SN.taken_at, format='%Y-%m-%dT%H%MZ', utc=True) < pd.to_datetime(SN.kickoff, utc=True)]
     g = G.set_index('game_id'); rows = []
     for f in sorted(glob.glob(os.path.join(LOG, 'picks', '*_wk[0-9][0-9].csv'))):
@@ -153,7 +157,8 @@ def moneylines():
             if gid not in g.index or g.loc[gid, 'result'] != g.loc[gid, 'result']: continue
             home, away = g.loc[gid, 'home_team'], g.loc[gid, 'away_team']
             q = SN[(SN.home_team == home) & (SN.away_team == away) & (SN.taken_at >= pg.logged_at.iloc[0])]
-            dk = q[q.book == 'draftkings']
+            hb = 'fanatics' if str(g.loc[gid, 'gameday'])[:10] >= BK.SINCE and (q.book == 'fanatics').any() else 'draftkings'
+            dk = q[q.book == hb]
             if dk.empty: continue
             first = dk.taken_at.min(); q = q[q.taken_at == q[q.taken_at >= first].groupby('book').taken_at.transform('min')]
             best = None
@@ -278,7 +283,7 @@ def record():
             grp(f'{name}: main-line legs', [r for r in every.values() if not r['alt']])
         f = lambda xs: [r for r in xs if keep(r)]
         cal = CAL.sections(
-            ('Moneyline picks', f(ml), 'The team the board gave the better chance to win, every game, at the first DraftKings price saved before kickoff.', True),
+            ('Moneyline picks', f(ml), 'The team the board gave the better chance to win, every game, at the first Fanatics price saved before kickoff (DraftKings through week 11, or when Fanatics has none).', True),
             ('Spreads and totals', f([r for r in cr if r['kind'] == 'Game' and '-ml-' not in r['id']]), "The board's categorized spread and total picks.", True),
             ('Yards and receptions', f([r for r in cr if r['kind'] in ('Rush', 'Rec', 'Recs', 'Pass')]), "The board's categorized over/under picks on main lines.", True),
             ('Anytime TDs', f([r for r in cr if r['kind'] == 'TD']), "The board's TD picks; a TD is one-sided, so chances run the full range.", False),

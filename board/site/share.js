@@ -96,3 +96,16 @@
     document.body.append(ov);
   };
 })();
+
+// Betslip link for a slip at one book (Thomas, 2026-11-23: Fanatics first, DraftKings as the fallback; books.py).
+// Fanatics: its share-bet link with every leg's eventId/marketId/selectionId (leg.fx = "e:m:s", from The Odds API's includeLinks).
+// DraftKings: ?outcomes=<sid>+<sid>. Returns { url, n } (n = legs with a link; url null when none has one).
+window.slipLink = function (book, legs) {
+  if (book === 'Fanatics') {
+    const xs = legs.filter((l) => l.fx);
+    const ls = xs.map((l) => { const [eventId, marketId, selectionId] = String(l.fx).split(':'); return { eventId, marketId, selectionId }; });
+    return { n: xs.length, url: xs.length ? 'https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=' + encodeURIComponent(JSON.stringify({ legs: ls })) : null };
+  }
+  const xs = legs.filter((l) => l.sid);
+  return { n: xs.length, url: xs.length ? 'https://sportsbook.draftkings.com/?outcomes=' + xs.map((l) => encodeURIComponent(l.sid)).join('+') : null };
+};

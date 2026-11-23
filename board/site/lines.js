@@ -94,11 +94,13 @@
   }
   function save() { try { if (Object.keys(EDITS).length) localStorage.setItem(KEY(), JSON.stringify({ stamp: C.stamp, edits: EDITS })); else localStorage.removeItem(KEY()); } catch (e) { /* storage unavailable: edits last this visit */ } }
   const F = () => C.fields || { pm: 'pm', pb: 'pb', pct: true };
+  // the book a leg is priced at (Fanatics first since 2026-11-23; legs without a book field are DraftKings')
+  const bookOf = (l) => l.book || 'DraftKings';
   const TXT = ['label', 'gt', 'sl'];
   function snap(l) {
     if (ORIG[l.id]) return ORIG[l.id];
     const f = F(), o = { p: l.p, pm: l[f.pm], pb: l[f.pb], price: l.price, edge: l.edge, ev: l.ev, line: C.lineOf(l), hasLine: 'line' in l,
-      dk: l.offers ? l.offers.DraftKings : undefined };
+      bk: l.offers ? bookOf(l) : undefined, dk: l.offers ? l.offers[bookOf(l)] : undefined };
     TXT.forEach((k) => { if (k in l) o[k] = l[k]; });
     return (ORIG[l.id] = o);
   }
@@ -118,7 +120,7 @@
   function restore(l) {
     const o = ORIG[l.id]; if (!o) return; const f = F();
     Object.assign(l, { p: o.p, price: o.price, edge: o.edge, ev: o.ev }); l[f.pm] = o.pm; l[f.pb] = o.pb;
-    if (o.dk !== undefined) l.offers.DraftKings = o.dk;
+    if (o.dk !== undefined) l.offers[o.bk] = o.dk;
     if (o.hasLine) l.line = o.line;
     TXT.forEach((k) => { if (k in o) l[k] = o[k]; });
     delete l.edited;
@@ -127,7 +129,7 @@
     restore(l); const e = EDITS[l.id]; if (!e) return;
     const o = snap(l), f = F(), r = price(l, e);
     l.p = Math.round(r.p * 1e4) / 1e4; l[f.pm] = Math.round(r.pm * 1e4) / 1e4; l[f.pb] = r.pb == null ? null : Math.round(r.pb * 1e4) / 1e4;
-    l.price = r.price; l.edge = r.edge; l.ev = r.ev; if (o.dk !== undefined) l.offers.DraftKings = r.price;
+    l.price = r.price; l.edge = r.edge; l.ev = r.ev; if (o.dk !== undefined) l.offers[o.bk] = r.price;
     if (r.line !== o.line) { if (o.hasLine) l.line = r.line; const sg = C.signed(l); TXT.forEach((k) => { if (k in o) l[k] = swapNum(o[k], o.line, r.line, sg); }); }
     l.edited = { line0: o.line, price0: o.price, p0: o.p, line: r.line, price: r.price, moved: r.line !== o.line, repriced: r.price !== o.price, est: e.price == null && e.est != null };
   }
@@ -181,7 +183,7 @@
     ov.onclick = (ev) => { if (ev.target === ov) ov.remove(); };
     const name = C.name ? C.name(l) : l.label;
     sh.append(mk('h3', null, canLine ? 'Line changed?' : 'Price changed?'), mk('p', 'le-who', name),
-      mk('p', 'dim', `Board has ${canLine ? fmtLine(o.line, sg) + ' at ' : ''}${fmtOdds(o.price)} (DraftKings). Enter what DraftKings shows now${canLine ? '' : '; this bet has a fixed number, so only the price can change'}.`));
+      mk('p', 'dim', `Board has ${canLine ? fmtLine(o.line, sg) + ' at ' : ''}${fmtOdds(o.price)} (${bookOf(l)}). Enter what ${bookOf(l)} shows now${canLine ? '' : '; this bet has a fixed number, so only the price can change'}.`));
     const num = (v) => { const x = Number(String(v).replace(/[^0-9.+-]/g, '')); return String(v).trim() === '' || !isFinite(x) ? null : x; };
     let li = null;
     if (canLine) {
@@ -261,7 +263,7 @@
     const ok = C.bar ? C.bar(r, l) : r.p >= 0.55 && r.ev > 0, bt = C.barText || '55%+ to hit with a fair price';
     if (sr && sr.ev > 0 && sr.ev > r.ev && (r.ev <= 0 || !ok)) {
       const so = snap(sib), nm = sibLine == null || so.line == null ? (C.name ? C.name(sib) : sib.label) : (C.name ? C.name({ ...sib, label: swapNum(so.label, so.line, sibLine, C.signed(sib)), gt: swapNum(so.gt, so.line, sibLine, C.signed(sib)) }) : sib.label);
-      return { cls: 'warn', flip: true, text: `↔ Take the other side instead: ${nm} at ${sr.est ? 'about ' : ''}${fmtOdds(sr.price)}${sr.est ? ' (estimated; check DraftKings)' : ''} is ${pc(sr.p)} with EV ${ev(sr)}${r.ev <= 0 ? `, while this side is now EV ${ev(r)}` : ''}.` };
+      return { cls: 'warn', flip: true, text: `↔ Take the other side instead: ${nm} at ${sr.est ? 'about ' : ''}${fmtOdds(sr.price)}${sr.est ? ' (estimated; check your book)' : ''} is ${pc(sr.p)} with EV ${ev(sr)}${r.ev <= 0 ? `, while this side is now EV ${ev(r)}` : ''}.` };
     }
     if (r.ev > 0 && ok) return { cls: 'good', text: `✓ Still worth taking: EV ${ev(r)} at ${pc(r.p)}, and it still clears the builder's bar (${bt}).` };
     if (r.ev > 0) return { cls: 'warn', text: `Thin: still EV ${ev(r)}, but it's below the builder's usual bar (${bt}), so suggestions would leave it out.` };
@@ -287,7 +289,7 @@
     btn(l, long) {
       css(); const on = !!l.edited, line = lineOk(l);
       const b = mk('button', 'le-btn' + (on ? ' on' : ''), on ? '✎ Edited' : long ? (line ? '✎ Line changed?' : '✎ Price changed?') : (line ? '✎ Line' : '✎ Price'));
-      b.type = 'button'; b.title = line ? 'DraftKings moved this line? Enter the new one' : 'DraftKings changed this price? Enter the new one';
+      b.type = 'button'; b.title = line ? `${bookOf(l)} moved this line? Enter the new one` : `${bookOf(l)} changed this price? Enter the new one`;
       b.setAttribute('aria-label', `${line ? 'Line' : 'Price'} changed? ${C.name ? C.name(l) : l.label}`);
       b.onclick = (ev) => { ev.stopPropagation(); ev.preventDefault(); open(l); };
       return b;
@@ -309,7 +311,7 @@
       const seen = new Set(), moved = C.legs.filter((l) => l.edited && l.edited.moved).length;
       for (const l of C.legs) if (l.edited) { const sb = C.sibling ? C.sibling(l) : null; seen.add(sb && sb.edited ? [l.id, sb.id].sort()[0] : l.id); }
       const n = seen.size; if (!n) return null; css();
-      const b = mk('div', 'le-ban'); b.append(mk('span', null, `✎ You changed ${n} bet${n === 1 ? '' : 's'} on this device. Chances, edges and parlays use your numbers until the next board update.${moved ? ' The DraftKings link may still load the old line: check it in the betslip.' : ''}`));
+      const b = mk('div', 'le-ban'); b.append(mk('span', null, `✎ You changed ${n} bet${n === 1 ? '' : 's'} on this device. Chances, edges and parlays use your numbers until the next board update.${moved ? ' The betslip link may still load the old line: check it in the betslip.' : ''}`));
       const u = mk('button', 'lnk', 'Undo all'); u.type = 'button'; u.onclick = () => { EDITS = {}; commit(); }; b.append(u); return b;
     },
     open, dist: D, anchored, _price: price,

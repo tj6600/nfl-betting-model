@@ -223,13 +223,13 @@ if gfile:
     gr = O.game_rows(json.load(open(gfile)))
     if 'sid' in gr:
         mk = {'h2h': 'moneyline', 'spreads': 'puckline', 'totals': 'total'}
-        for r in gr[gr.sid.notna()].itertuples():
+        for r in gr[gr.sid.notna() & (gr.book == 'draftkings')].itertuples():
             pt = None if r.market == 'h2h' or r.point != r.point else float(r.point)
             SID[('g', f'{r.away} @ {r.home}', mk.get(r.market), r.side, pt)] = r.sid
 if pfile:
     pr_ = O.prop_rows(json.load(open(pfile)))
     if 'sid' in pr_:
-        for r in pr_[pr_.sid.notna()].itertuples():
+        for r in pr_[pr_.sid.notna() & (pr_.book == 'draftkings')].itertuples():
             SID[('p', norm_name(r.player), r.stat, r.side, float(r.point))] = r.sid
 NAME = {**{x['id']: x['name'] for x in players}, **{x['id']: x['name'] for x in goalies}}
 for L in legs:

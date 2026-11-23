@@ -392,7 +392,7 @@ function renderRecord() {
     dayNote: 'A day shows the games played that day. A parlay counts on the day of its last game.',
     weekNote: 'NFL weeks run Thursday to Monday.' });
   const R = M.rep, wk = (d) => `week ${+d.split('_wk')[1]}`;
-  document.getElementById('lede').textContent = (M.period ? `Showing ${M.label}. ` : '') + `How the board's picks and suggested parlays have done, graded at DraftKings' own line and price once each game is final. ` +
+  document.getElementById('lede').textContent = (M.period ? `Showing ${M.label}. ` : '') + `How the board's picks and suggested parlays have done, graded at the book's own line and price once each game is final (Fanatics from week 12, else DraftKings; DraftKings through week 11). ` +
     (R.graded.length ? `Graded so far: ${R.graded.map(wk).join(', ')}.` : `Nothing is graded yet: the ${R.weeks.map(wk).join(', ')} picks and parlays are saved and grade after the games, when the board is rebuilt on Monday.`);
   for (const id of ['cats', 'games', 'legend']) document.getElementById(id).replaceChildren();
   document.querySelector('.bar').style.display = 'none';
@@ -424,9 +424,9 @@ function renderRecord() {
     board.append(tiles);
   }
   if ((R.cal || []).length && M.show('chance')) board.append(renderCalibration(R.cal));
-  if (R.picks.length && M.show('bets')) board.append(mk('Board picks', '1 unit each at DraftKings', R.picks));
+  if (R.picks.length && M.show('bets')) board.append(mk('Board picks', '1 unit each at the logged price', R.picks));
   if (R.parlays.groups.length && M.show('parlays')) board.append(mk('Suggested parlays', 'every suggestion at each size (up to 6 a week), 1 unit each', R.parlays.groups));
-  if ((R.legs || []).length && M.show('parlays')) board.append(mk('Legs in suggested parlays', 'each leg the suggestions chose, as a 1-unit straight bet at DraftKings', R.legs));
+  if ((R.legs || []).length && M.show('parlays')) board.append(mk('Legs in suggested parlays', 'each leg the suggestions chose, as a 1-unit straight bet at its logged price', R.legs));
   if (M.show('tests')) {
   const bt = el('section', 'col'); const bh = el('div', 'colhead'); bh.append(el('h2', null, 'Backtests'), el('span', null, 'before live tracking')); bt.append(bh);
   const ul = el('ul', 'notes');
@@ -437,11 +437,36 @@ function renderRecord() {
     D.blind ? `Props blind test on week ${D.blind.week}: see the Week ${D.blind.week} test tab.` : null].filter(Boolean).forEach((x) => ul.append(el('li', null, x)));
   bt.append(ul); board.append(bt);
   }
-  document.getElementById('foot').textContent = 'Picks are the board\'s categorized bets (Value, TD value, Optimal, Secure and the rest) on main over/under lines, game lines and TDs; alt lines aren\'t counted, since the main line already covers the player. They are saved the first time each week\'s board is built. Games that had already kicked off when the board was built are left out, so the record never counts a pick made after the fact. Suggested parlays are the Parlay builder\'s 6 suggestions at each leg count for the whole week and every market, in both Build for modes; ★ is the size it recommended. Legs in suggested parlays grades every leg those suggestions picked, alt lines included, as its own 1-unit straight bet; ★ legs are the ones in the recommended parlay. A parlay loses if any leg loses; push and void legs drop out, as at DraftKings. A player who doesn\'t play voids his yards bet; an anytime TD with no touches counts as a loss. Grading uses free nflverse scores and stats, so it costs no odds credits. These are tracking picks, not bets.';
+  document.getElementById('foot').textContent = 'Picks are the board\'s categorized bets (Value, TD value, Optimal, Secure and the rest) on main over/under lines, game lines and TDs; alt lines aren\'t counted, since the main line already covers the player. They are saved the first time each week\'s board is built. Games that had already kicked off when the board was built are left out, so the record never counts a pick made after the fact. Suggested parlays are the Parlay builder\'s 6 suggestions at each leg count for the whole week and every market, in both Build for modes; ★ is the size it recommended. Legs in suggested parlays grades every leg those suggestions picked, alt lines included, as its own 1-unit straight bet; ★ legs are the ones in the recommended parlay. A parlay loses if any leg loses; push and void legs drop out, as at the books. A player who doesn\'t play voids his yards bet; an anytime TD with no touches counts as a loss. Grading uses free nflverse scores and stats, so it costs no odds credits. These are tracking picks, not bets.';
 }
 // ---- parlay builder ----
 const LEGS = D.legs || []; const LEG = Object.fromEntries(LEGS.map((l) => [l.id, l]));
 const dec = (a) => (a > 0 ? 1 + a / 100 : 1 + 100 / -a);
+// Book (Thomas, 2026-11-23): Fanatics first, DraftKings as the fallback when Fanatics doesn't offer a bet (books.py). A parlay
+// sits at one book, so the builder works at one book at a time: Fanatics unless the "Book" switch says DraftKings. Every leg is
+// re-priced at that book here (its edge and EV too); a leg only the other book offers keeps that book's price and stays out of
+// suggestions and the betslip link.
+const PBOOKS = ['Fanatics', 'DraftKings'];
+const ABBR = { Fanatics: 'FAN', DraftKings: 'DK', FanDuel: 'FD' };
+let BOOK = 'Fanatics'; try { const b = localStorage.getItem('props-book'); if (PBOOKS.includes(b)) BOOK = b; } catch (e) {}
+const OTHER = PBOOKS.find((b) => b !== BOOK);
+for (const l of LEGS) {
+  const b = l.offers[BOOK] != null ? BOOK : l.offers[OTHER] != null ? OTHER : null; if (!b) continue;
+  const d = dec(l.offers[b]); l.book = b; l.price = l.offers[b]; l.ev = l.p * d - 1; l.edge = l.p - 1 / d;
+}
+const atBook = (l) => l.offers[BOOK] != null;
+const bookN = { Fanatics: LEGS.filter((l) => l.offers.Fanatics != null).length, DraftKings: LEGS.filter((l) => l.offers.DraftKings != null).length };
+// betslip link for a slip at the chosen book: Fanatics share-bet link (eventId:marketId:selectionId per leg, from The Odds API's
+// includeLinks) or DraftKings ?outcomes=<sid>+<sid>. Returns [url, legs with a link].
+function slipLink(ls) {
+  if (BOOK === 'Fanatics') {
+    const xs = ls.filter((l) => l.fx && atBook(l));
+    const legs = xs.map((l) => { const [eventId, marketId, selectionId] = l.fx.split(':'); return { eventId, marketId, selectionId }; });
+    return [xs.length ? 'https://fanatics.onelink.me/5kut?deep_link_value=consume-betslip&af_force_deeplink=true&pid=share_bet&deep_link_sub1=' + encodeURIComponent(JSON.stringify({ legs })) : null, xs];
+  }
+  const xs = ls.filter((l) => l.sid && atBook(l));
+  return [xs.length ? 'https://sportsbook.draftkings.com/?outcomes=' + xs.map((l) => encodeURIComponent(l.sid)).join('+') : null, xs];
+}
 const amer = (d) => (d >= 2 ? Math.round((d - 1) * 100) : -Math.round(100 / (d - 1)));
 // "Line changed?" (board/site/lines.js, Thomas 2026-11-19): the user enters DraftKings' new line or price on a leg and the
 // leg is re-priced here: yards/receptions from the yards model's outcome spread around the player's projection (log-normal
@@ -460,19 +485,19 @@ function nflModel(l, line) {
   return o == null ? null : l.sl === 'Under' ? 1 - o : o;
 }
 const GRP_LEGS = LEGS.reduce((a, l) => ((a[l.grp] = a[l.grp] || []).push(l), a), {});
-// the board's yards tables show DraftKings' side of each prop: follow the legs the user changed
+// the board's yards tables show the home book's side of each prop (Fanatics, else DraftKings): follow the legs the user changed
 function patchYD() {
   for (const p of YD) {
     if (!p._s0) p._s0 = { line: p.line, lean: p.lean, sides: JSON.stringify(p.sides) };
     p.sides = JSON.parse(p._s0.sides); p.line = p._s0.line; p.lean = p._s0.lean; p.edited = false;
     const K = p.market[0].toUpperCase() + p.market.slice(1);
     for (const [side, x] of Object.entries(p.sides)) {
-      const L = x.book === 'DraftKings' ? LEG[`y-${p.pid}-${K}-${side}-${x.line}`] : null;
+      const L = PBOOKS.includes(x.book) ? LEG[`y-${p.pid}-${K}-${side}-${x.line}`] : null;
       if (L) x.leg = L.id;
       if (!L || !L.edited) continue;
       Object.assign(x, { line: L.edited.line, price: L.price, p: L.p, model: L.model, mkt: L.book_p, ev: L.ev }); p.edited = true;
     }
-    if (p.edited) { const dk = Object.values(p.sides).find((x) => x.book === 'DraftKings'); if (dk) p.line = dk.line;
+    if (p.edited) { const dk = Object.values(p.sides).find((x) => PBOOKS.includes(x.book)); if (dk) p.line = dk.line;
       p.lean = Object.keys(p.sides).reduce((a, b) => (p.sides[b].ev > p.sides[a].ev ? b : a)); }
   }
 }
@@ -486,8 +511,6 @@ LineEdit.setup({ sport: 'nfl', stamp: [D.season, D.week, D.taken, D.yardsTaken, 
   onChange: () => { patchYD(); GROUPS.forEach((g) => { g.title = g.sides[0].gt; g.text = (g.title + ' ' + g.sides[0].game + ' ' + (g.sides[0].team || '')).toLowerCase(); }); render(); } });
 patchYD();
 const PK = 'props-parlay-v2';
-const PBOOKS = ['DraftKings'];
-const ABBR = { DraftKings: 'DK', FanDuel: 'FD' };
 const PS = { lim: 80, open: new Set(), glim: {}, kinds: new Set(), mode: 'value', q: '', plus: true, clean: true, price: '', sort: 'edge', minp: 0.25, note: '', sel: {} };
 try { PS.mode = localStorage.getItem('props-mode') === 'likely' ? 'likely' : 'value'; } catch (e) {}
 // market filter: pick any mix of markets (e.g. TDs + Receptions); none picked = every market
@@ -499,7 +522,7 @@ const listOk = (l) => !PS.kinds.size || PS.kinds.has(l.alt ? 'Alt' + mkt(l) : mk
 // safer alt lines for a player's market (55%+, no flag), likeliest first. The list hint shows ones priced within 2 pts of
 // fair (and says what the extra juice costs); "Most likely to hit" only takes fairly priced ones (edge 0+, see sugPool).
 const ALT_BY_KEY = {};
-for (const l of LEGS) if (l.alt && !l.flag && l.p >= 0.55 && l.edge >= -0.02 && l.offers.DraftKings != null) (ALT_BY_KEY[l.key] = ALT_BY_KEY[l.key] || []).push(l);
+for (const l of LEGS) if (l.alt && !l.flag && l.p >= 0.55 && l.edge >= -0.02 && atBook(l)) (ALT_BY_KEY[l.key] = ALT_BY_KEY[l.key] || []).push(l);
 Object.values(ALT_BY_KEY).forEach((xs) => xs.sort((a, b) => b.p - a.p));
 // "Secure" = 60%+ (on 2025 DraftKings lines, picks at 60%+ held up and 55-60% ones gave the profit back).
 // A suggested Over on a yards or receptions line that isn't secure is swapped for the same player's alternate line
@@ -539,7 +562,7 @@ const logCtx = (l) => {
   return { kind: /pass/.test(l.label) ? 'pass' : /rush/.test(l.label) ? 'rush' : /receptions/.test(l.label) ? 'recs' : 'rec', line: l.alt ? num - 0.5 : num, side: l.alt ? 'Over' : l.sl };
 };
 const legName = (l) => (l.kind === 'Game' ? (/^(Over|Under)/.test(l.label) ? `${l.game} ${l.label}` : l.label) : `${l.who} ${l.label}`);
-// a parlay sits at one book: price it at DraftKings and at FanDuel, keep the better payout (DraftKings on a tie)
+// a parlay sits at one book: the one picked in the builder (Fanatics unless switched), else the other one if it has every leg
 // Game simulation (board/site/sim.js, Thomas 2026-11-19): legs from the same game are drawn together with correlations
 // measured on 2021-25 games, so a QB over and his WR's over hit together more often than multiplying says, and an RB over
 // with his team losing big less often. Legs from different games multiply as before. null when sim.js didn't load.
@@ -563,7 +586,7 @@ function parlayMath(ids, priceOverride) {
   const ls = ids.map((i) => LEG[i]);
   const pInd = ls.reduce((a, l) => a * l.p, 1), sim = simOf(ls), p = sim ? sim.p : pInd;
   const at = PBOOKS.filter((b) => ls.every((l) => l.offers[b] != null)).map((b) => ({ b, d: ls.reduce((a, l) => a * dec(l.offers[b]), 1) }));
-  at.sort((x, y) => y.d - x.d || (x.b === 'DraftKings' ? -1 : 1));
+  at.sort((x, y) => (x.b === BOOK ? -1 : y.b === BOOK ? 1 : 0));
   const book = at.length ? at[0].b : null; const other = at[1] || null;
   const dBook = at.length ? at[0].d : ls.reduce((a, l) => a * dec(l.price), 1);
   const d = priceOverride ? dec(priceOverride) : dBook;
@@ -577,23 +600,23 @@ function warnings(ids) {
     const x = sgOf[g], r = x ? x.p / Math.max(1e-9, x.pInd) : 1;
     const how = !x ? 'Same-game legs move together, but the game simulation didn\'t load, so this chance treats them as independent.'
       : `The game simulation puts them at ${pct1(x.p)} to all hit, ${r >= 1.05 ? 'more than' : r <= 0.95 ? 'less than' : 'about the same as'} the ${pct1(x.pInd)} you get by multiplying them${r >= 1.05 ? ', because they tend to hit together' : r <= 0.95 ? ', because they work against each other' : ''}.`;
-    w.push(['warn', `${xs.length} legs from ${g}. ${how} DraftKings prices same-game parlays with its own correlation math, so its payout is usually different from the legs' prices multiplied: enter the price its slip shows in "Your book's parlay price" for a true EV.`]);
+    w.push(['warn', `${xs.length} legs from ${g}. ${how} ${BOOK} prices same-game parlays with its own correlation math, so its payout is usually different from the legs' prices multiplied: enter the price its slip shows in "Your book's parlay price" for a true EV.`]);
   }
   const byKey = {}; ls.forEach((l) => { (byKey[l.key] = byKey[l.key] || []).push(l); });
   for (const xs of Object.values(byKey)) if (xs.length > 1) w.push(['bad', `${xs.map(legName).join(' and ')} are the same bet market twice. Most books won't allow it, and the chances aren't independent.`]);
-  ls.filter((l) => started(l.game)).forEach((l) => w.push(['bad', `${l.game} has kicked off: DraftKings has pulled its pregame lines, so ${legName(l)} won't load. Swap it out.`]));
+  ls.filter((l) => started(l.game)).forEach((l) => w.push(['bad', `${l.game} has kicked off: the books have pulled their pregame lines, so ${legName(l)} won't load. Swap it out.`]));
   ls.filter((l) => l.ev < 0).forEach((l) => w.push(['bad', `${legName(l)} is negative EV on its own (${(l.ev * 100).toFixed(0)}%). It drags the whole parlay down.`]));
   ls.filter((l) => l.flag).forEach((l) => w.push(['warn', `${legName(l)}: ${l.flag === 'Check role' ? 'role flag (missed time, moved down the depth chart, or the model and books disagree a lot)' : l.flag === 'season disagrees' ? `this side has hit only ${l.season} games this season, so the model may be leaning on an old role` : 'small role, so the chance is less reliable'}.`]));
   ls.filter((l) => l.p < 0.25).forEach((l) => w.push(['warn', `${legName(l)} is a long shot (${pct1(l.p)}). Most of its EV rests on the model being right about a rare event, and it cuts the parlay's hit chance a lot.`]));
   if (!PBOOKS.some((b) => ls.every((l) => l.offers[b] != null))) {
     const only = ls.filter((l) => Object.keys(l.offers).length === 1).map((l) => `${legName(l)} (${Object.keys(l.offers)[0]} only)`);
-    w.push(['bad', `No single book offers every leg${only.length ? ': ' + only.join(', ') : ''}. Remove it or pick DraftKings' own number for that bet.`]);
+    w.push(['bad', `No single book offers every leg${only.length ? ': ' + only.join(', ') : ''}. Remove it or pick ${BOOK}' own number for that bet.`]);
   }
   return w;
 }
 function verdict(m, n, ws) {
   if (!n) return null;
-  if (!m.book) return ['bad', 'Can\'t place as one parlay', 'Not every leg is offered at DraftKings. See the notes below.'];
+  if (!m.book) return ['bad', 'Can\'t place as one parlay', 'No one book offers every leg. See the notes below.'];
   if (m.ev >= 0 && ws.some((w) => w[0] === 'bad')) return ['bad', 'Fix the legs first', 'Positive on paper, but at least one leg is negative EV or doubles up a market. See the notes below.'];
   if (m.ev >= 0.08 && ws.some((w) => w[0] === 'warn')) return ['warn', 'Positive, with caveats', `EV of ${(m.ev * 100).toFixed(0)}% on the model\'s numbers, but some legs are flagged or share a game, so trust it less. See the notes below.`];
   if (m.ev < 0) return ['bad', 'Skip it', `The legs together are worth less than the payout pays. You lose about ${Math.abs(m.ev * 100).toFixed(0)} cents per dollar on average.`];
@@ -633,9 +656,9 @@ const saveSaved = () => { try { localStorage.setItem('props-saved', JSON.stringi
 // Alt juice (Thomas, 2026-11-15): DraftKings prices 70%+ alt rungs with heavy margin, so almost none were fairly priced and
 // Most likely to hit fell back to main lines. A rung may now cost up to 3 pts of juice, but not shorter than -500, so it still pays.
 const ALT_FIRST_P = 0.7, ALT_FIRST_SIZE = 3, ALT_JUICE = 0.03, ALT_MIN_PRICE = -500;
-const altFirstOk = (l) => l.p >= ALT_FIRST_P && l.edge >= -ALT_JUICE && l.offers.DraftKings >= ALT_MIN_PRICE;
+const altFirstOk = (l) => l.p >= ALT_FIRST_P && l.edge >= -ALT_JUICE && l.offers[BOOK] >= ALT_MIN_PRICE;
 function sugPool(size = 1) {
-  const ok = (l) => inScope(l) && !l.flag && l.offers.DraftKings != null && kindOk(l) && !started(l.game);
+  const ok = (l) => inScope(l) && !l.flag && atBook(l) && kindOk(l) && !started(l.game);
   if (PS.mode === 'likely' && size >= ALT_FIRST_SIZE) {
     const first = LEGS.filter((l) => l.alt && ok(l) && altFirstOk(l)).sort((a, b) => b.p - a.p || b.edge - a.edge);
     return dedupe(first.concat(modePool(ok)));
@@ -699,9 +722,9 @@ function fillWords(ls) {
 const fillHow = () => (HAS_ALT ? 'likely alt lines first (60%+ to hit), then next-best legs' : 'the next-best legs');
 function fillPool() {
   const by = PS.mode === 'likely' ? (a, b) => b.p - a.p || b.edge - a.edge : (a, b) => b.edge - a.edge || b.p - a.p;
-  const ls = LEGS.filter((l) => inScope(l) && l.offers.DraftKings != null && kindOk(l) && !started(l.game));
-  const ok = (l) => !l.flag && l.offers.DraftKings >= ALT_MIN_PRICE && l.p >= 0.4;
-  const alt = ls.filter((l) => l.alt && !l.flag && l.p >= FILL_ALT_P && l.offers.DraftKings >= FILL_ALT_MIN).sort((a, b) => b.p - a.p || b.edge - a.edge);
+  const ls = LEGS.filter((l) => inScope(l) && atBook(l) && kindOk(l) && !started(l.game));
+  const ok = (l) => !l.flag && l.offers[BOOK] >= ALT_MIN_PRICE && l.p >= 0.4;
+  const alt = ls.filter((l) => l.alt && !l.flag && l.p >= FILL_ALT_P && l.offers[BOOK] >= FILL_ALT_MIN).sort((a, b) => b.p - a.p || b.edge - a.edge);
   const rest = ls.filter((l) => !alt.includes(l));
   return alt.concat(rest.filter(ok).sort(by), rest.filter((l) => !ok(l)).sort(by));
 }
@@ -746,10 +769,10 @@ function slipsFor(k) {
   }
   return { slips: [], fill: 0, fills: [] };
 }
-// Kelly bankroll growth of a slip at DraftKings, each leg's chance cut 2 points for model error
+// Kelly bankroll growth of a slip at the chosen book, each leg's chance cut 2 points for model error
 function growth(ids) {
   const sm = simOf(ids.map((id) => LEG[id]), 0.02);
-  const p = sm ? sm.p : ids.reduce((a, id) => a * Math.max(0.01, LEG[id].p - 0.02), 1), b = ids.reduce((a, id) => a * dec(LEG[id].offers.DraftKings), 1) - 1;
+  const p = sm ? sm.p : ids.reduce((a, id) => a * Math.max(0.01, LEG[id].p - 0.02), 1), b = ids.reduce((a, id) => a * dec(LEG[id].price), 1) - 1;
   const f = (b * p - (1 - p)) / b; if (f <= 0) return 0;
   return p * Math.log(1 + f * b) + (1 - p) * Math.log(1 - f);
 }
@@ -901,7 +924,7 @@ function renderParlay() {
     // safer alt line for this player's market, when one is fairly priced and likelier than the side shown
     const alt = !l0.alt && l0.kind !== 'Game' && cur.sl === 'Over' && (ALT_BY_KEY[l0.key] || []).find((a) => a.p > cur.p + 0.05);
     if (alt) {
-      const ab = el('button', 'lnk althint', `Safer alt: ${alt.label} ${fmtOdds(alt.offers.DraftKings)} · ${pct(alt.p)} · ${alt.edge >= 0 ? 'fair price' : `juice costs ${(-alt.edge * 100).toFixed(1)} pts`}${slip.includes(alt.id) ? ' (in slip)' : ''}`); ab.type = 'button';
+      const ab = el('button', 'lnk althint', `Safer alt: ${alt.label} ${fmtOdds(alt.offers[BOOK])} · ${pct(alt.p)} · ${alt.edge >= 0 ? 'fair price' : `juice costs ${(-alt.edge * 100).toFixed(1)} pts`}${slip.includes(alt.id) ? ' (in slip)' : ''}`); ab.type = 'button';
       ab.onclick = () => { slip = [...slip.filter((i) => LEG[i].key !== alt.key), alt.id]; SS.idx = -1; saveSlip(); renderParlay(); };
       box.append(ab);
     }
@@ -918,7 +941,7 @@ function renderParlay() {
   if (SS.idx >= 0 && (SS.idx >= SG.slips.length || SG.slips[SS.idx].join() !== slip.join())) SS.idx = -1;
   const loadSug = (i) => { if (!SG.slips.length) { PS.note = `Nothing in ${scopeName()} qualifies for a ${SG.size || ''}-leg suggestion. Skipping is the better bet here.`; renderParlay(); return; }
     SS.idx = (i + SG.slips.length) % SG.slips.length; slip = SG.slips[SS.idx].slice(); PS.price = '';
-    PS.note = state.game !== 'all' ? 'Same-game legs: DraftKings prices same-game parlays itself and usually pays less than the math here. Enter its price to check.' : ''; saveSlip(); renderParlay(); };
+    PS.note = state.game !== 'all' ? `Same-game legs: ${BOOK} prices same-game parlays itself and usually pays less than the math here. Enter its price to check.` : ''; saveSlip(); renderParlay(); };
   const sug = el('button', 'lnk sugb', SS.idx >= 0 && SG.slips.length > 1 ? 'Shuffle' : `Suggest for ${scopeName()}`); sug.type = 'button';
   sug.onclick = () => { if (SS.idx < 0 || SG.slips.length < 2) return loadSug(0); loadSug(shuffleIdx(SS.idx, SG.slips.length)); };
   const clr = el('button', 'lnk', 'Clear'); clr.type = 'button'; clr.onclick = () => { slip = []; SS.idx = -1; PS.price = ''; PS.note = ''; saveSlip(); renderParlay(); };
@@ -934,6 +957,18 @@ function renderParlay() {
     const mk = !PS.kinds.size ? '' : ` Only ${kindsName()} legs (market filter).`;
     md.append(seg, el('span', 'dim sugbest', (PS.mode === 'likely' ? 'Highest-chance legs that still pay more than they risk on average (edge 1+ pt, 55%+ chance, no flags). Slips of 3+ legs start with alternate lines that are 70%+ likely, cost at most 3 pts of juice and are priced -500 or longer.' : 'Biggest edge first (edge 3+ pts, 55%+ chance), then near-value legs.') + mk));
     sl.append(md);
+  }
+  {
+    // Book switch (Thomas, 2026-11-23): Fanatics by default; DraftKings for bets Fanatics doesn't offer. Reloads, since every leg is re-priced.
+    const bk = el('div', 'sugnav'); bk.append(el('b', null, 'Book'));
+    const seg = el('div', 'seg');
+    for (const b of PBOOKS) {
+      const x = el('button', null, `${b} (${bookN[b]})`); x.type = 'button'; x.setAttribute('aria-pressed', BOOK === b);
+      x.onclick = () => { if (b === BOOK) return; try { localStorage.setItem('props-book', b); } catch (e) {} location.reload(); };
+      seg.append(x);
+    }
+    bk.append(seg, el('span', 'dim sugbest', `Suggestions, prices and the betslip link use ${BOOK}. Numbers are how many bets each book offers on this board${BOOK === 'Fanatics' ? '; Fanatics lists fewer props and alt lines, so switch to DraftKings for the rest' : ''}.`));
+    sl.append(bk);
   }
   if (LEGS.length) {
     const lc = el('div', 'sugnav'); lc.append(el('b', null, 'Legs'));
@@ -963,7 +998,7 @@ function renderParlay() {
     sl.append(sv);
   }
   if (PS.note) { const n = el('p', 'note sugnote', PS.note); sl.append(n); }
-  if (!slip.length) sl.append(el('div', 'empty', 'Add legs from the list, or pick a game or game window above, choose how many legs, and press Suggest. Use the arrows or Shuffle to flip between suggestions, and Save to keep one. Suggested legs are 55%+ likely and 3+ points better than their DraftKings price first, then near-value legs, with no role flags. ★ marks the leg count whose top suggestion grows a bankroll fastest (Kelly growth, each leg\'s chance cut 2 points for model error).'));
+  if (!slip.length) sl.append(el('div', 'empty', 'Add legs from the list, or pick a game or game window above, choose how many legs, and press Suggest. Use the arrows or Shuffle to flip between suggestions, and Save to keep one. Suggested legs are 55%+ likely and 3+ points better than their ' + BOOK + ' price first, then near-value legs, with no role flags. ★ marks the leg count whose top suggestion grows a bankroll fastest (Kelly growth, each leg\'s chance cut 2 points for model error).'));
   else {
     const m = parlayMath(slip, PS.price && Number(PS.price) && Math.abs(Number(PS.price)) >= 100 ? Number(PS.price) : null);
     const lsx = el('div', 'books slipl');
@@ -983,25 +1018,25 @@ function renderParlay() {
     }
     sl.append(lsx);
     { const bn = LineEdit.banner(); if (bn) sl.append(bn); }
-    // DraftKings betslip link: every leg's DraftKings outcome id, so the slip opens in DraftKings ready to place (as on NBA/NHL)
-    const sids = m.ls.filter((l) => !started(l.game)).map((l) => l.sid).filter(Boolean);
+    // betslip link at the chosen book (slipLink): the slip opens in Fanatics or DraftKings with its legs loaded
+    const [href, linked] = slipLink(m.ls.filter((l) => !started(l.game)));
     const dk = el('div', 'dkrow');
-    if (sids.length) {
-      const a = el('a', 'lnk sugb dkbtn', sids.length === m.ls.length ? 'Open in DraftKings' : `Open ${sids.length} of ${m.ls.length} legs in DraftKings`);
-      a.href = 'https://sportsbook.draftkings.com/?outcomes=' + sids.map(encodeURIComponent).join('+'); a.target = '_blank'; a.rel = 'noopener';
-      dk.append(a, el('span', 'dim', sids.length === m.ls.length ? 'Loads these legs into your DraftKings betslip. Sign in, check the prices, and place it.' : 'The other legs have no DraftKings link (game started, old alt line, or none on this pull); add them by hand.'));
-    } else dk.append(el('span', 'dim', 'No DraftKings link for these legs yet: links come with the next odds pull.'));
+    if (href) {
+      const a = el('a', 'lnk sugb dkbtn', linked.length === m.ls.length ? `Open in ${BOOK}` : `Open ${linked.length} of ${m.ls.length} legs in ${BOOK}`);
+      a.href = href; a.target = '_blank'; a.rel = 'noopener';
+      dk.append(a, el('span', 'dim', linked.length === m.ls.length ? `Loads these legs into your ${BOOK} betslip. Sign in, check the prices, and place it.` : `The other legs have no ${BOOK} link (game started, old alt line, not offered there, or none on this pull); add them by hand.`));
+    } else dk.append(el('span', 'dim', `No ${BOOK} link for these legs yet: links come with the next odds pull.`));
     sl.append(dk);
     // Share (Thomas, 2026-11-19): a compact card of the slip for a screenshot or a text (board/site/share.js)
     const shr = el('div', 'dkrow'), shb = el('button', 'lnk sugb', 'Share slip'); shb.type = 'button';
     shb.onclick = () => window.shareSlip && window.shareSlip({ title: `NFL · ${m.ls.length === 1 ? 'straight bet' : m.ls.length + '-leg parlay'}`,
-      legs: m.ls.map((l) => ({ label: legName(l), sub: l.game, odds: fmtOdds(l.offers.DraftKings), tag: [FL.has(l.id) ? '⚠ ' + fillTag(l) : '', LineEdit.shareTag(l)].filter(Boolean).join(' · ') })),
+      legs: m.ls.map((l) => ({ label: legName(l), sub: l.game, odds: fmtOdds(l.price), tag: [FL.has(l.id) ? '⚠ ' + fillTag(l) : '', LineEdit.shareTag(l)].filter(Boolean).join(' · ') })),
       odds: fmtOdds(amer(m.d)), chance: pct1(m.p), pays: '$' + (10 * m.d).toFixed(2),
       warn: FL.size ? `⚠ ${fillWords(m.ls.filter((l) => FL.has(l.id)))} added to fill the slip` : '' });
     shr.append(shb, el('span', 'dim', 'A compact card of this slip to screenshot or send to a friend.')); sl.append(shr);
     if (m.book) {
       const pl = el('div', 'placeat'); pl.append(el('b', null, `Place at ${m.book}: ${fmtOdds(amer(m.dBook))}`),
-        el('span', null, 'Every leg priced at DraftKings\' current number. DraftKings may boost or trim the payout on its slip; if so, enter what it shows below.'));
+        el('span', null, `Every leg priced at ${m.book}' current number. ${m.book} may boost or trim the payout on its slip; if so, enter what it shows below.`));
       sl.append(pl);
     }
     const pin = el('label', 'pin'); pin.append(document.createTextNode("Your book's parlay price (optional) "));
@@ -1026,7 +1061,7 @@ function renderParlay() {
     for (const [k, t] of warnings(slip)) wl.append(el('li', k, t)); if (wl.children.length) sl.append(wl);
   }
   board.append(pick, sl);
-  document.getElementById('foot').textContent = 'Legs are ranked by edge: our chance minus the break-even chance the price implies. EV alone favors long shots, because a small overestimate of a 5% chance turns into a huge EV at +2500; edge in percentage points does not, so it rewards legs that are both likely and underpriced. Each leg\'s chance blends our model with the books\' own chance, 50/50 for normal prices and leaning more on the books for long shots (down to 20% model below about a 12% book chance), since the model is least reliable in the tails. Game lines are blended too, because on past closing lines the spread model showed no edge by itself. Only DraftKings is used: each leg is DraftKings\' own number and price, and the parlay is priced at DraftKings. The parlay chance comes from a game simulation: legs from the same game are drawn together 20,000 times with the correlations measured on 2021–25 games (a QB\'s yards and his receivers\' yards rise together, a team that wins big runs more, and so on), so same-game legs that tend to hit together get a higher chance than multiplying them, and legs that work against each other a lower one; each leg keeps its own chance. Legs from different games multiply. On 2024–25 games the simulated chances matched how often same-game parlays hit far better than multiplying (see Backtests). EV uses that book\'s price unless you enter the parlay price your app shows (books sometimes boost or trim parlay payouts). None of these leg types has been graded against real lines yet, so treat the EV as the model\'s opinion, not a promise. Tracking only, not betting advice.';
+  document.getElementById('foot').textContent = 'Legs are ranked by edge: our chance minus the break-even chance the price implies. EV alone favors long shots, because a small overestimate of a 5% chance turns into a huge EV at +2500; edge in percentage points does not, so it rewards legs that are both likely and underpriced. Each leg\'s chance blends our model with the books\' own chance, 50/50 for normal prices and leaning more on the books for long shots (down to 20% model below about a 12% book chance), since the model is least reliable in the tails. Game lines are blended too, because on past closing lines the spread model showed no edge by itself. Fanatics comes first: each leg is Fanatics\' own number and price, and the parlay is priced at Fanatics; switch the builder\'s Book to DraftKings for bets Fanatics doesn\'t offer (its prop and alt-line menus are thinner). The parlay chance comes from a game simulation: legs from the same game are drawn together 20,000 times with the correlations measured on 2021–25 games (a QB\'s yards and his receivers\' yards rise together, a team that wins big runs more, and so on), so same-game legs that tend to hit together get a higher chance than multiplying them, and legs that work against each other a lower one; each leg keeps its own chance. Legs from different games multiply. On 2024–25 games the simulated chances matched how often same-game parlays hit far better than multiplying (see Backtests). EV uses that book\'s price unless you enter the parlay price your app shows (books sometimes boost or trim parlay payouts). None of these leg types has been graded against real lines yet, so treat the EV as the model\'s opinion, not a promise. Tracking only, not betting advice.';
 }
 // ---- Simulation tab (Thomas, 2026-11-21): each game's simulation (board/site/sim.js renderTab), from the board's chances ----
 function renderSim() {
@@ -1035,7 +1070,7 @@ function renderSim() {
   document.querySelector('.bar').style.display = 'none';
   const board = document.getElementById('board'); board.replaceChildren(); board.className = 'cols';
   if (!(window.GameSim && GameSim.ready('nfl') && GameSim.renderTab)) { board.append(el('div', 'empty', 'The simulation tables did not load. Refresh the page.')); return; }
-  const dk = (l) => l.offers.DraftKings;
+  const dk = (l) => l.price;
   GameSim.renderTab(board, {
     sport: 'nfl', all: LEGS, posOf, starts: STARTS, legs: LEGS.filter((l) => dk(l) != null),
     name: legName, price: dk, side: (l) => String(l.sl || ''), team: (l) => String(l.sl).split(' ')[0],

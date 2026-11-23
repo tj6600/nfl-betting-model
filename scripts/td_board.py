@@ -137,10 +137,12 @@ if os.path.exists(mf):
         at = pd.Timestamp(os.path.basename(aprops[-1])[9:].split('.')[0].replace('Z', ''))
         D['altTaken'] = at.tz_localize('UTC').tz_convert('America/New_York').strftime('%A, %B %-d at %-I:%M %p ET')
 
-# every priced leg for the parlay builder, at the book Thomas uses (DraftKings only since 2026-11-11).
-# A leg is a market + side + number; it lists its price at each book that offers that exact number.
+# every priced leg for the parlay builder, at the books Thomas uses: Fanatics first, DraftKings as the fallback when Fanatics
+# doesn't offer that bet (2026-11-23; DraftKings only from 2026-11-11). A leg is a market + side + number; it lists its price at
+# each of those books that offers that exact number. See books.py.
 from nflmodel.stats import norm
-BOOKS = {'draftkings': 'DraftKings', 'fanduel': 'FanDuel', 'DraftKings': 'DraftKings', 'FanDuel': 'FanDuel'}
+import books as BK
+BOOKS = {'draftkings': 'DraftKings', 'fanduel': 'FanDuel', 'fanatics': 'Fanatics', 'DraftKings': 'DraftKings', 'FanDuel': 'FanDuel', 'Fanatics': 'Fanatics'}
 def _dec(a): return 1 + a / 100 if a > 0 else 1 + 100 / -a
 def _imp(a): return -a / (-a + 100.0) if a < 0 else 100.0 / (a + 100.0)
 def _cat(x): return x if isinstance(x, str) else ''
@@ -152,10 +154,11 @@ def _inv(q):   # standard normal quantile by bisection
         else: hi = mid
     return (lo + hi) / 2
 LEGS = {}
-PARLAY_BOOKS = ['DraftKings']
-# DraftKings outcome ids ("sid", pulled with includeSids, no extra credits) so a slip can open in the DraftKings betslip
-# with its legs loaded: https://sportsbook.draftkings.com/?outcomes=<sid>+<sid> (same link as the NBA and NHL pages)
-SID = {}
+PARLAY_BOOKS = BK.ORDER
+# betslip ids so a slip can open in the book's betslip with its legs loaded (no extra credits):
+# DraftKings outcome ids ("sid", includeSids): https://sportsbook.draftkings.com/?outcomes=<sid>+<sid>
+# Fanatics legs ("fx" = eventId:marketId:selectionId, from includeLinks' share-bet link; see books.py)
+SID, FX = {}, {}
 _PK = {'player_rush_yds': 'rush', 'player_reception_yds': 'rec', 'player_pass_yds': 'pass', 'player_receptions': 'recs'}
 _AK = {'player_rush_yds_alternate': 'rush', 'player_reception_yds_alternate': 'rec', 'player_receptions_alternate': 'recs', 'player_pass_yds_alternate': 'pass'}
 _pt = lambda v: None if v is None or v != v else round(float(v), 1)
@@ -165,14 +168,17 @@ for pre in ['anytime_td', 'yards', 'recs', 'altyards', 'altrecs', 'altpass']:
     for e in json.load(open(fs[-1])):
         h, a = TEAMS.get(e['home_team']), TEAMS.get(e['away_team'])
         for bk in e.get('bookmakers', []):
-            if bk.get('key') != 'draftkings': continue
+            if bk.get('key') not in ('draftkings', 'fanatics'): continue
+            fan = bk['key'] == 'fanatics'
             for m in bk['markets']:
                 for o in m['outcomes']:
-                    if not o.get('sid') or not o.get('description'): continue
+                    v = BK.fx(o.get('link')) if fan else o.get('sid')
+                    if not v or not o.get('description'): continue
+                    IDS = FX if fan else SID
                     k = T._key(pd.Series([o['description']])).iloc[0]
-                    if m['key'] == 'player_anytime_td' and o.get('name', 'Yes') == 'Yes': SID[('td', h, a, k)] = o['sid']
-                    elif m['key'] in _PK: SID[('y', h, a, _PK[m['key']], k, o['name'], _pt(o.get('point')))] = o['sid']
-                    elif m['key'] in _AK and o.get('name') == 'Over': SID[('m', h, a, _AK[m['key']], k, _pt(o.get('point')))] = o['sid']
+                    if m['key'] == 'player_anytime_td' and o.get('name', 'Yes') == 'Yes': IDS[('td', h, a, k)] = v
+                    elif m['key'] in _PK: IDS[('y', h, a, _PK[m['key']], k, o['name'], _pt(o.get('point')))] = v
+                    elif m['key'] in _AK and o.get('name') == 'Over': IDS[('m', h, a, _AK[m['key']], k, _pt(o.get('point')))] = v
 
 
 def add_leg(lid, book, price, sk=None, **kw):
@@ -181,15 +187,19 @@ def add_leg(lid, book, price, sk=None, **kw):
     if book in l['offers']: return
     l['offers'][book] = int(price)
     if book == 'DraftKings' and sk is not None and SID.get(sk): l['sid'] = SID[sk]
+    if book == 'Fanatics' and sk is not None and FX.get(sk): l['fx'] = FX[sk]
     if kw.get('bp') == kw.get('bp') and kw.get('bp') is not None: l['bps'].append(kw['bp'])
 
-# game lines: rebuild the model's margin and total from the picks file, then price every DraftKings/FanDuel number
+# game lines: rebuild the model's margin and total from the picks file, then price every Fanatics/DraftKings number
 gp = pd.read_csv(os.path.join(ROOT, 'odds_log', 'picks', f'{season}_wk{week:02d}.csv'))
 snapf = sorted(glob.glob(os.path.join(ROOT, 'odds_log', 'snapshots', '*.csv')))[-1]
-SN = pd.read_csv(snapf); SN = SN[SN.book.isin(['draftkings', 'fanduel'])]
+SN = pd.read_csv(snapf); SN = SN[SN.book.isin([BK.KEY[b] for b in PARLAY_BOOKS])]
+_gk = lambda x: ('g', x.home_team, x.away_team, x.market, x.side, None if x.market == 'moneyline' else _pt(x.point))
 if 'sid' in SN:
-    for x in SN[(SN.book == 'draftkings') & SN.sid.notna()].itertuples():
-        SID[('g', x.home_team, x.away_team, x.market, x.side, None if x.market == 'moneyline' else _pt(x.point))] = x.sid
+    for x in SN[(SN.book == 'draftkings') & SN.sid.notna()].itertuples(): SID[_gk(x)] = x.sid
+if 'link' in SN:   # snapshots from 2026-11-23 on keep Fanatics' betslip links
+    for x in SN[(SN.book == 'fanatics') & SN.link.notna()].itertuples():
+        if BK.fx(x.link): FX[_gk(x)] = BK.fx(x.link)
 sdm, sdt, GM = [], [], {}
 for game, gg in gp.groupby('game'):
     away, home = game.split(' @ ')
@@ -234,7 +244,7 @@ for (home, away, book, market), bg in SN.groupby(['home_team', 'away_team', 'boo
 for r in A.itertuples():
     away, home = r.game.split(' @ ')
     k = T._key(pd.Series([r.full_name])).iloc[0]
-    bks = O[(O.home == home) & (O.away == away) & (O.k == k) & O.book.isin(['DraftKings', 'FanDuel'])]
+    bks = O[(O.home == home) & (O.away == away) & (O.k == k) & O.book.isin(PARLAY_BOOKS)]
     flag = 'Check role' if r.category == 'Check role' else ('small role' if r.h_carries + r.h_targets < 3 else '')
     for b in bks.itertuples():
         add_leg(f't-{r.pid}', b.book, b.price, sk=('td', home, away, k), game=r.game, kind='TD', who=r.full_name, pid=r.pid, label='anytime TD', grp=f't-{r.pid}', gt=f'{r.full_name} anytime TD', sl='Yes', team=r.posteam, model=float(r.model_prob),
@@ -261,8 +271,8 @@ if os.path.exists(yb):
                 key=f'{r.pid}-{kind}', flag=flag)
 # milestones: one number, only the price differs by book
 mb = mf.replace('_milestones.csv', '_milestones_books.csv')
-# alt ladders from an older pull than the main props (weekly runs refresh only alt passing): DraftKings has moved or
-# pulled many of those rungs, so they're flagged (kept off suggestions and the DraftKings link) with the pull date
+# alt ladders from an older pull than the main props (weekly runs refresh only alt passing): the books have moved or
+# pulled many of those rungs, so they're flagged (kept off suggestions and the betslip link) with the pull date
 def _newest(prefix):
     fs = sorted(glob.glob(os.path.join(ROOT, 'odds_log', 'props', f'{prefix}_*.json')))
     return pd.Timestamp(re.search(r'_(\d{4}-\d\d-\d\dT\d{4})Z', fs[-1]).group(1)) if fs else None
@@ -290,7 +300,8 @@ if os.path.exists(mb):
                 key=f'{r.pid}-{kind}', flag=flag)
 # chance = model blended with the books' no-vig chance: 50/50 normally, leaning on the books for long shots
 # (model weight 0.5 at a 25%+ book chance, sliding to 0.2 below about 12%), since the model is least reliable in the tails.
-# Each leg's headline price is the better of DraftKings and FanDuel, DraftKings on a tie.
+# Each leg's headline price is Fanatics' when Fanatics offers it, else DraftKings' (books.py); the page re-prices legs at the
+# book picked in the Parlay builder.
 legs = []
 for l in LEGS.values():
     bps = l.pop('bps'); l.pop('bp', None)
@@ -298,7 +309,7 @@ for l in LEGS.values():
     bk = min(0.99, max(0.005, bk))
     w = 0.5 * min(1.0, max(0.4, (bk - 0.03) / 0.22))
     pp = w * l['model'] + (1 - w) * bk
-    book = max(l['offers'], key=lambda b: (_dec(l['offers'][b]), b == 'DraftKings'))
+    book = BK.pick(l['offers'])
     d = _dec(l['offers'][book])
     l.update(model=round(l['model'], 4), book_p=round(bk, 4), p=round(pp, 4), price=l['offers'][book], book=book,
              ev=round(pp * d - 1, 4), edge=round(pp - 1 / d, 4))
@@ -313,7 +324,8 @@ if os.path.exists(_ydf): D['ydist'] = json.load(open(_ydf))
 _wk = G[(G.season == season) & (G.week == week)]
 D['starts'] = {f'{g.away_team} @ {g.home_team}': pd.Timestamp(f'{g.gameday.date()} {g.gametime if isinstance(g.gametime, str) else "00:00"}').tz_localize('America/New_York').tz_convert('UTC').strftime('%Y-%m-%dT%H:%M:%SZ')
                for g in _wk.itertuples()}
-print(sum(1 for l in legs if l.get('sid')), 'of', len(legs), 'legs have a DraftKings betslip id')
+print(sum(1 for l in legs if l.get('fx')), 'of', sum(1 for l in legs if 'Fanatics' in l['offers']), 'Fanatics legs have a Fanatics betslip id;',
+      sum(1 for l in legs if l.get('sid')), 'of', sum(1 for l in legs if 'DraftKings' in l['offers']), 'DraftKings legs have a DraftKings one')
 # season game logs for every player on the board (play-by-play derived; weeks his team played without him show as DNP)
 H = T.history(); H = H[H.season == season]
 pids = {l['pid'] for l in legs if l.get('pid')} | {p['id'] for p in out} | {y['pid'] for y in D.get('yards', [])}
@@ -419,8 +431,8 @@ LG = pd.DataFrame(legs)
 ALL = LG.copy()
 LG = LG[(LG.cat.isin(['Value', 'Optimal', 'Secure', 'TD value', 'Likely hit'])) & (LG.flag == '') & (LG.p >= 0.55)]
 # an Over on a yards/receptions line under 60% ("not secure") is swapped for the same player's likeliest alternate line
-# that is 60%+ and fairly priced (edge 0+) at DraftKings; alt lines are overs only, so Unders stay (same rule as board/app.js)
-ALTS = ALL[(ALL.alt == True) & (ALL.flag == '') & (ALL.p >= 0.6) & (ALL.edge >= 0) & ALL.offers.map(lambda o: 'DraftKings' in o)] if 'alt' in ALL else ALL.iloc[:0]
+# that is 60%+ and fairly priced (edge 0+); alt lines are overs only, so Unders stay (same rule as board/app.js)
+ALTS = ALL[(ALL.alt == True) & (ALL.flag == '') & (ALL.p >= 0.6) & (ALL.edge >= 0)] if 'alt' in ALL else ALL.iloc[:0]
 def _safer(r):
     if r.get('alt') == True or r.kind not in ('Rush', 'Rec', 'Recs', 'Pass') or r.sl != 'Over' or r.p >= 0.6: return r
     c = ALTS[(ALTS.key == r.key) & (ALTS.p > r.p)].sort_values('p', ascending=False)
@@ -434,9 +446,9 @@ for b in PARLAY_BOOKS:
     X = LG[LG.offers.map(lambda o: b in o)].copy()
     X['d'] = X.offers.map(lambda o: _dec(o[b])); X['evb'] = X.p * X.d - 1; X['edgeb'] = X.p - 1 / X.d
     X = X[(X.evb > 0.03) | X.swapped].sort_values('edgeb', ascending=False).groupby('game').head(1).head(4)
-    sug.append((X.p.prod() * X.d.prod() - 1, b == 'DraftKings', b, list(X.id), X.p.prod(), X.d.prod()))
-    print(f'suggested at {b}: EV {sug[-1][0]:+.1%}, hit {sug[-1][4]:.1%}, decimal {sug[-1][5]:.2f}:', list(X.label + ' ' + X.who.where(X.kind != 'Game', '')))
-best = max(sug)
+    sug.append((len(X), b == BK.PRIMARY, b, list(X.id), X.p.prod(), X.d.prod()))
+    print(f'suggested at {b}: EV {X.p.prod() * X.d.prod() - 1:+.1%}, hit {sug[-1][4]:.1%}, decimal {sug[-1][5]:.2f}:', list(X.label + ' ' + X.who.where(X.kind != 'Game', '')))
+best = max(sug)   # Fanatics (Thomas's book) unless DraftKings can fill more legs
 D['suggested'] = dict(book=best[2], ids=best[3])
 
 # save this week's picks and suggested parlays (same rules as the Parlay builder), then grade every finished week for the

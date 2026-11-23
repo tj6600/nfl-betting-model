@@ -81,8 +81,10 @@ O = pd.DataFrame(rows); O['k'] = T._key(O.player)
 P['k'] = T._key(P.full_name)
 dec = lambda o: np.where(o < 0, 1 + 100 / -o, 1 + o / 100)
 out = []; per_book = []
-PARLAY_BOOKS = ['DraftKings', 'FanDuel']   # the books Thomas uses; per-book prices feed the parlay builder
-HOME_BOOK = 'DraftKings'                   # leans are priced at DraftKings' own line and price whenever DK has the prop
+import books as BK
+# per-book prices feed the parlay builder. FanDuel stays in the saved file for reference only (td_board.py ignores it).
+PARLAY_BOOKS = BK.ORDER + ['FanDuel']
+HOME_BOOKS = BK.ORDER   # leans are priced at Fanatics' own line and price when Fanatics has the prop, else DraftKings' (2026-11-23)
 
 
 def _imp(o):
@@ -92,12 +94,12 @@ def _imp(o):
 def side_quote(grp, side, mkt_over):
     """The quote a lean is priced at, and the books' no-vig chance at that same number.
 
-    DraftKings' own line and price when DK lists this side (else the best number elsewhere). The market chance comes
+    Fanatics' own line and price when Fanatics lists this side, else DraftKings' (else the best number elsewhere). The market chance comes
     from that book's two prices at that number; if it only lists one side, the median no-vig of the books that list
     both sides at that number; only then the consensus (which may sit at a different number)."""
     g2 = grp[grp.side == side]
-    dk = g2[g2.book == HOME_BOOK]
-    x = dk.iloc[0] if len(dk) else g2.sort_values(['point', 'price'], ascending=[side == 'Over', False]).iloc[0]
+    hb = next((g2[g2.book == b] for b in HOME_BOOKS if (g2.book == b).any()), g2.iloc[:0])
+    x = hb.iloc[0] if len(hb) else g2.sort_values(['point', 'price'], ascending=[side == 'Over', False]).iloc[0]
     nv = []
     for bk, bg in grp[grp.point == x.point].groupby('book'):
         o, u = bg[bg.side == 'Over'], bg[bg.side == 'Under']
@@ -116,7 +118,7 @@ if os.path.exists(ov_path):
 teams = list(lines.home_team) + list(lines.away_team)
 _pk = O[O.kind == 'pass'] if 'kind' in O else O.iloc[0:0]
 _listed = {}
-for _h, _a, _k in zip(_pk.home_team, _pk.away_team, _pk.k):   # a DK passing prop names the QB the book expects to start
+for _h, _a, _k in zip(_pk.home_team, _pk.away_team, _pk.k):   # a DK/Fanatics passing prop names the QB the book expects to start
     _listed.setdefault(_h, set()).add(_k); _listed.setdefault(_a, set()).add(_k)
 QB = PY.current(QS, season, week, teams, out_names, listed=_listed)
 ctx = T.implied_points(lines).merge(Y.team_margin(lines), on=['game_id', 'posteam'])
@@ -190,7 +192,7 @@ for (home, away, k, kind), grp in O.groupby(['home_team', 'away_team', 'k', 'kin
     for side in ['Over', 'Under']:
         g2 = grp[grp.side == side]
         if g2.empty: continue
-        x, mkt = side_quote(grp, side, mkt_over)     # DraftKings' number and price, market chance at that number
+        x, mkt = side_quote(grp, side, mkt_over)     # Fanatics' (else DraftKings') number and price, market chance at that number
         p_over = float(spread.p_over([mu], [x.point])[0])
         model_p = p_over if side == 'Over' else 1 - p_over
         mkt = mkt if mkt == mkt else model_p

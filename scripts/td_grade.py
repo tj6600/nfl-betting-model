@@ -46,10 +46,11 @@ for f in yf:
     season, wk = os.path.basename(f).split('_')[:2]
     y = pd.read_csv(f).assign(season=int(season), week=int(wk[2:]))
     y = y[y.category == 'Value'].copy()
-    # grade at DraftKings' own line and price (Thomas bets DraftKings only); best_line/best_price can be another book's
+    # grade at the book's own line and price. Week 12 of 2026 on: best_line/best_price already are Fanatics' (else
+    # DraftKings') number (scripts/yards_picks.py, books.py). Earlier weeks: DraftKings' own line, as Thomas bet then.
     bf = f.replace('_yards.csv', '_yards_books.csv')
     y['kind'] = y.market.map({'Rushing yards': 'rush', 'Receiving yards': 'rec', 'Receptions': 'recs', 'Passing yards': 'pass'})
-    if os.path.exists(bf):
+    if os.path.exists(bf) and (int(season), int(wk[2:])) < (2026, 12):
         dk = pd.read_csv(bf); dk = dk[dk.book == 'DraftKings'][['pid', 'kind', 'side', 'point', 'price']]
         dk = dk.sort_values('point').drop_duplicates(['pid', 'kind', 'side'])   # one DK line per side
         y = y.merge(dk.rename(columns={'point': 'dk_line', 'price': 'dk_price'}), on=['pid', 'kind', 'side'], how='left')
@@ -78,5 +79,5 @@ if Ys:
         Yp.to_csv(os.path.join(ROOT, 'odds_log', 'yards_graded.csv'), index=False)
         gy = Yp.groupby('market').agg(bets=('result', 'size'), won=('result', lambda r: (r == 'Won').sum()), units=('profit', 'sum'))
         gy['hit'] = gy.won / gy.bets
-        md = '\n# Yards, receptions and passing picks: graded at DraftKings lines\n\n```\n' + gy.round(3).to_string() + '\n```\n'
+        md = '\n# Yards, receptions and passing picks: graded at each pick\'s book (Fanatics, else DraftKings; DraftKings through 2026 week 11)\n\n```\n' + gy.round(3).to_string() + '\n```\n'
         open(os.path.join(ROOT, 'odds_log', 'td_report.md'), 'a').write(md); print(md)
