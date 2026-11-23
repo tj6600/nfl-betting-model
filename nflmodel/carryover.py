@@ -28,19 +28,23 @@ def previous(path=None):
 def carry(D, now, P=None):
     """Add P's (the previous board's) unplayed games from another week to D in place. Returns the games carried."""
     P = P if P is not None else previous()
-    if not P or (P.get('season'), P.get('week')) == (D.get('season'), D.get('week')): return []
+    if not P: return []
+    same = (P.get('season'), P.get('week')) == (D.get('season'), D.get('week'))
+    old = {g for g in (P.get('carried') or {}).get('games', [])}   # games P itself kept from the week before
+    if same and not old: return []
     now = pd.Timestamp(now)
     now = now.tz_localize('UTC') if now.tzinfo is None else now
     starts = D.setdefault('starts', {})
-    keep = [g for g, t in (P.get('starts') or {}).items() if g not in starts and t and pd.Timestamp(t) > now]
+    keep = [g for g, t in (P.get('starts') or {}).items() if g not in starts and t and pd.Timestamp(t) > now and (not same or g in old)]
     if not keep: return []
-    ks, wk = set(keep), int(P['week'])
+    ks, wk = set(keep), int((P.get('carried') or {}).get('week') or P['week']) if same else int(P['week'])
     for g in keep: starts[g] = P['starts'][g]
     for k in ('players', 'yards', 'milestones'):
         D[k] = (D.get(k) or []) + [x for x in (P.get(k) or []) if x.get('game') in ks]
     sfx = f'~{wk}'
     for L in (P.get('legs') or []):
         if L.get('game') not in ks: continue
+        if L.get('wk'): D.setdefault('legs', []).append(dict(L)); continue   # already carried once (a rebuild the same week)
         L = dict(L, oid=L['id'], wk=wk, id=L['id'] + sfx)
         for f in ('grp', 'key'):
             if L.get(f): L[f] = L[f] + sfx
