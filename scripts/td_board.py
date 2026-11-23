@@ -489,6 +489,11 @@ if bl:
                       yards=[dict(market=r.market, name=r.full_name, team=r.posteam, pos=r.position, line=r.line, proj=round(r.projection, 1),
                                   lean=r.lean, p=round(r.p_lean, 3), actual=r.actual, right=bool(r.right)) for r in ydb.sort_values('p_lean', ascending=False).itertuples()])
 
+# last week's unplayed games (Monday night when the opener run builds the new week) stay on the board until kickoff
+from nflmodel import carryover as CO
+_cg = CO.carry(D, pd.Timestamp.now(tz='UTC'))
+if _cg: print('kept from last week until kickoff:', ', '.join(_cg))
+
 B = os.path.join(ROOT, 'board')
 data = json.dumps(D, separators=(',', ':')).replace('</', '<\\/')
 html = (open(os.path.join(B, 'head.html')).read() + open(os.path.join(B, 'body.html')).read().replace('2026 · Week 10', f'{season} · Week {week}')

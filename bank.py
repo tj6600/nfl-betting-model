@@ -76,7 +76,8 @@ def legs(now=None, backup=False):
             if L.get('flag'): continue
             for bk in BK.ORDER:   # a leg at each book that offers it, so a slip can stay at one book (Fanatics first, 2026-11-23)
                 if bk not in of: continue
-                out.append(dict(sport='NFL', day=day, id=L['id'], label=PZ._name(L), kind=L['kind'], game=L['game'], book=bk,
+                # a game kept from last week (nflmodel/carryover.py) is logged and graded as last week's bet
+                out.append(dict(sport='NFL', day=f"{D['season']}_wk{int(L['wk']):02d}" if L.get('wk') else day, id=L.get('oid', L['id']), prev=bool(L.get('wk')), label=PZ._name(L), kind=L['kind'], game=L['game'], book=bk,
                                 start=(D.get('starts') or {}).get(L['game']), price=int(of[bk]), p=L['p'],
                                 sid=L.get('sid') if bk == 'DraftKings' else None, fx=L.get('fx') if bk == 'Fanatics' else None))
     D = _data('cfb.html', 'cfb-data')   # college football (added 2026-11-18): one board per football week, game lines only
@@ -97,7 +98,7 @@ def legs(now=None, backup=False):
     for L in out:
         s = _t(L['start'])
         if not s or s <= now or s > now + dt.timedelta(hours=BACKUP_H): continue
-        L['key'] = L['sport'] + '|' + L['id'] + ('' if L['book'] == 'DraftKings' else '|' + L['book']); L['dk'] = round(imp(L['price']), 4); L['edge'] = round((L['p'] - L['dk']) * 100, 1)
+        L['key'] = L['sport'] + '|' + L['id'] + ('' if L['book'] == 'DraftKings' else '|' + L['book']) + ('|prev' if L.pop('prev', False) else ''); L['dk'] = round(imp(L['price']), 4); L['edge'] = round((L['p'] - L['dk']) * 100, 1)
         k = (L['sport'], L['label'], L['price'], L['book'])   # the NBA board can list one alt rung twice
         if k in seen: continue
         seen.add(k)

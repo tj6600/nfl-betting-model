@@ -100,7 +100,8 @@
   // how head.html liveCheck finds a leg's result on ESPN: [event, market, stat, side, line, player, NFL week / NHL position]
   // (same as nflmodel/record.py grade_x and calib.py csv_x). null = ESPN can't grade it here; the user marks it on My record.
   function nflX(l, season, week) {
-    const id = String(l.id), [away, hm] = String(l.game).split(' @ '), wk = [season, week, away, hm];
+    const cw = /~(\d+)$/.exec(String(l.id)); if (cw) week = Number(cw[1]);   // a game kept from last week (nflmodel/carryover.py)
+    const id = String(l.oid || l.id).replace(/~\d+$/, ''), [away, hm] = String(l.game).split(' @ '), wk = [season, week, away, hm];
     let m = /^g-(\d{4}_\d{2}_[A-Z]+_[A-Z]+)-(ml|sp|tot)-([A-Za-z]+)(?:-(-?[\d.]+))?$/.exec(id);
     if (m) { const [, , mk, side, pt] = m; return [null, mk, null, mk === 'tot' ? side : side === hm ? 'home' : 'away', pt && mk !== 'ml' ? Number(pt) : null, null, wk]; }
     const who = l.who || null; if (!who) return null;
