@@ -1,4 +1,4 @@
-"""NHL odds from The Odds API (sport key icehockey_nhl), DraftKings only. Needs ODDS_API_KEY.
+"""NHL odds from The Odds API (sport key icehockey_nhl), Fanatics and DraftKings. Needs ODDS_API_KEY.
 
   python -m nhlmodel.odds games                  # moneyline, puck line, totals for upcoming games: 3 credits
   python -m nhlmodel.odds props [YYYY-MM-DD]     # shots on goal + goalie saves for one slate: 2 credits per game
@@ -37,7 +37,8 @@ def _call(path, **q):
     key = os.environ.get('ODDS_API_KEY')
     if not key:
         raise SystemExit('ODDS_API_KEY is not set.')
-    q = urllib.parse.urlencode({'apiKey': key, 'regions': 'us', 'bookmakers': 'draftkings', 'oddsFormat': 'american',
+    # Fanatics and DraftKings (books.py, 2026-11-23): up to 10 books bill as one region, so the second book costs no extra credits.
+    q = urllib.parse.urlencode({'apiKey': key, 'regions': 'us', 'bookmakers': 'fanatics,draftkings', 'oddsFormat': 'american',
                                 'dateFormat': 'iso', 'includeLinks': 'true', 'includeSids': 'true', **q})
     with urllib.request.urlopen(f'{BASE}/{path}?{q}', timeout=60) as r:
         return json.loads(r.read()), r.headers.get('x-requests-remaining')
@@ -67,6 +68,10 @@ def slate_events(day):
 
 def props(day=None):
     day = day or dt.datetime.now(ET).date()
+    # game lines first (moneyline, puck line, total: 3 credits), so the board can price games at Fanatics; ESPN's free lines are
+    # DraftKings only (Thomas approved ~3 credits a day for this, 2026-11-23)
+    try: games()
+    except Exception as ex: print('game lines pull failed:', ex)
     out, left = [], None
     for e in slate_events(day):
         d, left = _call(f"sports/{SPORT}/events/{e['id']}/odds", markets=','.join(PROP_MARKETS))
@@ -87,20 +92,20 @@ def alt(day=None):
     return out
 
 
-def alt_rows(events):
-    """DraftKings alternate lines, Over only ("3+ shots" = Over 2.5)."""
+def alt_rows(events, book='draftkings'):
+    """One book's alternate lines (DraftKings unless named), Over only ("3+ shots" = Over 2.5)."""
     rows = []
     for e in events:
         h, a = NAMES.get(e['home_team']), NAMES.get(e['away_team'])
         for b in e.get('bookmakers', []):
-            if b['key'] != 'draftkings': continue
+            if b['key'] != book: continue
             for m in b['markets']:
                 st = ALT_MARKETS.get(m['key'])
                 for o in m['outcomes'] if st else []:
                     if o.get('description') and o.get('point') is not None and o.get('name', 'Over') == 'Over':
                         rows.append(dict(event=e['id'], home=h, away=a, stat=st, player=o['description'], point=float(o['point']),
-                                         price=o['price'], sid=o.get('sid')))
-    return pd.DataFrame(rows, columns=['event', 'home', 'away', 'stat', 'player', 'point', 'price', 'sid'])
+                                         price=o['price'], sid=o.get('sid'), link=o.get('link')))
+    return pd.DataFrame(rows, columns=['event', 'home', 'away', 'stat', 'player', 'point', 'price', 'sid', 'link'])
 
 
 def latest(kind, day=None):

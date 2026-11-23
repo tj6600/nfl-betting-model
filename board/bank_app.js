@@ -50,6 +50,8 @@ function makeSlips(legs, k, n, used, skip, loose) {
     if (!loose && new Set(c.map((l) => l.sport + l.game)).size < k) return;
     if (loose && c.some((l) => ['Game', 'Moneyline', 'Spread', 'Total', 'Puck line'].includes(l.kind)) && new Set(c.map((l) => l.sport + l.game)).size < k) return;
     const w = c.map(who).filter(Boolean); if (new Set(w).size < w.length) return;
+    if (new Set(c.map((l) => l.book || 'DraftKings')).size > 1) return;   // one parlay, one book (Fanatics or DraftKings)
+    if (new Set(c.map((l) => l.sport + l.id)).size < k) return;
     const s = sum(c); if (s.r < lo || s.r > hi) return;
     cands.push([s.p, s.ev, c]);
   });
@@ -80,11 +82,14 @@ const sum = (legs) => {
   const r = legs.reduce((a, l) => a * dec(l.price), 1), p = legs.reduce((a, l) => a * l.p, 1), dk = legs.reduce((a, l) => a * l.dk, 1);
   return { r, p, dk, ev: p * r - 1 };
 };
+// betslip link at the slip's book (share.js slipLink): Fanatics or DraftKings, only when every leg has an id there
 function dkLink(legs) {
-  const sids = legs.map((l) => l.sid).filter(Boolean);
-  if (!legs.length || sids.length < legs.length) return null;
-  const a = el('a', 'btn dk', 'Open in DraftKings');
-  a.href = 'https://sportsbook.draftkings.com/?outcomes=' + sids.map(encodeURIComponent).join('+'); a.target = '_blank'; a.rel = 'noopener';
+  const book = (legs[0] && legs[0].book) || 'DraftKings';
+  if (!legs.length || legs.some((l) => (l.book || 'DraftKings') !== book) || !window.slipLink) return null;
+  const lk = window.slipLink(book, legs);
+  if (!lk.url || lk.n < legs.length) return null;
+  const a = el('a', 'btn dk', 'Open in ' + book);
+  a.href = lk.url; a.target = '_blank'; a.rel = 'noopener';
   return a;
 }
 // Share (Thomas, 2026-11-19): a compact card of the slip for a screenshot or a text (board/site/share.js)
@@ -99,10 +104,10 @@ function legRow(l) {
   const r = el('div', 'bk-leg');
   r.append(el('span', 'sp ' + l.sport, l.sport));
   const n = el('div', 'nm', l.label); if (l.backup) { n.append(' '); n.append(el('span', 'pill check', 'next-best')); }
-  n.append(el('small', null, l.game + ' · ' + when(l.start))); r.append(n);
+  n.append(el('small', null, l.game + ' · ' + when(l.start) + ' · ' + (l.book || 'DraftKings'))); r.append(n);
   const num = el('div', 'num'); num.append(el('b', null, fmt(l.price)));
-  const s = el('small', null, 'model ' + pct(l.p) + ' · DK ' + pct(l.dk));
-  if (l.edge >= 0) { s.append(' '); s.append(el('span', 'ok', '✓')); s.title = 'Model chance beats DraftKings\' implied chance'; }
+  const s = el('small', null, 'model ' + pct(l.p) + ' · book ' + pct(l.dk));
+  if (l.edge >= 0) { s.append(' '); s.append(el('span', 'ok', '✓')); s.title = 'Model chance beats the book\'s implied chance'; }
   num.append(s); r.append(num);
   return r;
 }
@@ -133,7 +138,7 @@ function renderSlips(root) {
       c.append(hd);
       const sg = new Set(s.map((l) => l.sport + l.game)).size < s.length, why = [];
       if (bk.length) why.push('⚠ Lower hit chance: ' + bk.length + ' next-best ' + (bk.length === 1 ? 'pick' : 'picks'));
-      if (sg) why.push('same game, so DraftKings prices it as a same-game parlay');
+      if (sg) why.push('same game, so the book prices it as a same-game parlay');
       if (why.length) c.append(el('p', 'bk-warn', why.join(' · ')));
       c.append(payTiles(s, stake));
       s.forEach((l) => c.append(legRow(l)));
@@ -160,9 +165,9 @@ function renderOwn(root) {
     const r = el('label', 'bk-row'); const cb = el('input'); cb.type = 'checkbox'; cb.checked = own.includes(l.key);
     cb.onchange = () => { own = cb.checked ? own.concat(l.key) : own.filter((k) => k !== l.key); saveOwn(); render(); };
     r.append(cb); r.append(el('span', 'sp ' + l.sport, l.sport));
-    const n = el('div', null); n.append(el('b', null, l.label)); if (l.backup) { n.append(' '); n.append(el('span', 'pill check', 'next-best')); } n.append(el('small', null, l.game + ' · ' + when(l.start))); r.append(n);
+    const n = el('div', null); n.append(el('b', null, l.label)); if (l.backup) { n.append(' '); n.append(el('span', 'pill check', 'next-best')); } n.append(el('small', null, l.game + ' · ' + when(l.start) + ' · ' + (l.book || 'DraftKings'))); r.append(n);
     const num = el('div', 'num'); num.append(el('b', null, fmt(l.price)));
-    const s = el('small', null, 'model ' + pct(l.p) + ' · DK ' + pct(l.dk)); if (l.edge >= 0) { s.append(' '); s.append(el('span', 'ok', '✓')); }
+    const s = el('small', null, 'model ' + pct(l.p) + ' · book ' + pct(l.dk)); if (l.edge >= 0) { s.append(' '); s.append(el('span', 'ok', '✓')); }
     num.append(s); r.append(num); list.append(r);
   }
   root.append(list);
@@ -175,7 +180,8 @@ function renderOwn(root) {
   if (sel.length) {
     box.append(payTiles(sel, stake));
     const games = sel.map((l) => l.sport + l.game);
-    if (new Set(games).size < games.length) box.append(el('p', 'note', 'Two legs share a game: DraftKings may treat that as a same-game parlay and price it differently.'));
+    if (new Set(games).size < games.length) box.append(el('p', 'note', 'Two legs share a game: the book may treat that as a same-game parlay and price it differently.'));
+    if (new Set(sel.map((l) => l.book || 'DraftKings')).size > 1) box.append(el('p', 'bk-warn', '⚠ These legs are at different books (Fanatics and DraftKings), so they can\'t go in one parlay. Pick legs from one book.'));
     const r = sum(sel).r;
     if (sel.some((l) => l.backup)) box.append(el('p', 'bk-warn', '⚠ Lower hit chance: this slip has next-best picks, not legs the Bank Builder rates as solid -400 favorites.'));
     const tg = D.rules.ret[String(sel.length)];
@@ -326,12 +332,12 @@ function render() {
   const tabs = $('tabs'); tabs.textContent = '';
   for (const [k, t] of TABS) { const b = el('button', 'tab', t); b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', k === tab); b.onclick = () => go(k); tabs.append(b); }
   const root = $('board'); root.textContent = ''; root.style.display = 'flex'; root.style.flexDirection = 'column'; root.style.gap = '12px';
-  $('foot').textContent = 'Legs: DraftKings ' + D.rules.hi + ' to ' + D.rules.lo + ', model chance ' + pct(D.rules.pmin) + '+, no more than ' + D.rules.juice
-    + ' pts under DraftKings\' implied chance, one per game. ✓ = the model\'s chance beats DraftKings\' implied chance. Lines are the boards\' latest pulls ('
-    + Object.entries(D.taken).map(([s, t]) => s + ': ' + t).join('; ') + '); check the price on DraftKings before betting.';
+  $('foot').textContent = 'Legs: Fanatics or DraftKings (one book per slip; college football is DraftKings only) ' + D.rules.hi + ' to ' + D.rules.lo + ', model chance ' + pct(D.rules.pmin) + '+, no more than ' + D.rules.juice
+    + ' pts under the book\'s implied chance, one per game. ✓ = the model\'s chance beats the book\'s implied chance. Lines are the boards\' latest pulls ('
+    + Object.entries(D.taken).map(([s, t]) => s + ': ' + t).join('; ') + '); check the price at your book before betting.';
   ({ slips: renderSlips, own: renderOwn, record: renderRecord })[tab](root);
 }
-$('lede').textContent = 'Two or three heavy favorites (about -400 at DraftKings) from the NFL, college football and NHL boards, so $10 comes back as about $15 to $20. '
+$('lede').textContent = 'Two or three heavy favorites (about -400 at Fanatics or DraftKings) from the NFL, college football and NHL boards, so $10 comes back as about $15 to $20. '
   + 'Ranked by the model\'s chance that every leg hits. Built ' + new Date(D.built.replace(/T(\d\d)(\d\d)Z/, 'T$1:$2:00Z')).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + '.';
 if (!TABS.some(([k]) => k === tab)) tab = 'slips';
 render();

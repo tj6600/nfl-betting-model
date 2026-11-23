@@ -62,22 +62,32 @@ def short(n):
     return (w[-1], w[0][:1]) if len(w) > 1 else (''.join(w), '')
 
 
-# ---------- DraftKings prices (newest snapshot, if fresh) ----------
+# ---------- prices (newest snapshot, if fresh) ----------
+# One book for the whole board, so every parlay can be placed at one book (Thomas, 2026-11-23): Fanatics when it prices
+# at least 80% of the matches DraftKings does, else DraftKings (books.py). Snapshots before 2026-11-23 are DraftKings only.
 SNAP = None if DEMO else O.latest()
+if SNAP is not None and 'book' in SNAP:
+    import books as BK
+    _n = {b: SNAP[SNAP.book == BK.KEY[b]].groupby('event').size().eq(2).sum() for b in BK.ORDER}
+    BOOK = BK.PRIMARY if _n[BK.PRIMARY] and _n[BK.PRIMARY] >= 0.8 * _n[BK.FALLBACK] else BK.FALLBACK
+    print('matches priced:', _n, '-> board book', BOOK)
+    SNAP = SNAP[SNAP.book == BK.KEY[BOOK]]
+    if not len(SNAP): SNAP = None
 PRICE = {}      # (tour, name key) -> list of (event, start, player, price, sid, opponent)
+_fx = lambda x: x.fx if isinstance(getattr(x, 'fx', None), str) else None
 if SNAP is not None:
     for ev, g in SNAP.groupby('event'):
         if len(g) != 2: continue
         a, b = g.iloc[0], g.iloc[1]
         for x, y in ((a, b), (b, a)):
-            PRICE.setdefault((x.tour, full(x.player)), []).append(dict(event=ev, start=x.start, price=int(x.price), sid=x.sid if isinstance(x.sid, str) else None,
+            PRICE.setdefault((x.tour, full(x.player)), []).append(dict(event=ev, start=x.start, price=int(x.price), sid=x.sid if isinstance(x.sid, str) else None, fx=_fx(x),
                                                                          opp=full(y.player), opp_short=short(y.player), tournament=x.tournament))
-            PRICE.setdefault((x.tour, short(x.player)), []).append(dict(event=ev, start=x.start, price=int(x.price), sid=x.sid if isinstance(x.sid, str) else None,
+            PRICE.setdefault((x.tour, short(x.player)), []).append(dict(event=ev, start=x.start, price=int(x.price), sid=x.sid if isinstance(x.sid, str) else None, fx=_fx(x),
                                                                           opp=full(y.player), opp_short=short(y.player), tournament=x.tournament))
 
 
 def dk_for(tour, name, opp, start):
-    """DraftKings (price, sid, event) for `name` against `opp` in a match starting near `start`, else None."""
+    """The board book's (price, sid, event) for `name` against `opp` in a match starting near `start`, else None."""
     for key in ((tour, full(name)), (tour, short(name))):
         for c in PRICE.get(key, []):
             if (c['opp'] == full(opp) or c['opp_short'] == short(opp)) and abs((pd.Timestamp(c['start']) - start).total_seconds()) < 36 * 3600:
@@ -122,7 +132,7 @@ for x in S.itertuples() if len(S) else []:
             L = dict(id=f'{x.mid}-{side}', gid=x.mid, game=gm, kind='Winner', market='moneyline', side=side, line=None, label=f'{nm} to win',
                      who=nm, pid=f'{x.tour}{pid}', tour=x.tour, event=x.event, price=int(c['price']), p=round(pp, 4), pm=round(pmx, 4), pb=round(pbx, 4),
                      edge=round((pp - imp(c['price'])) * 100, 1), ev=round((pp * dec(c['price']) - 1) * 100, 1), flags=list(flags),
-                     sid=c['sid'], start=row['start'])
+                     sid=c['sid'] if BOOK == 'DraftKings' else None, fx=c.get('fx'), book=BOOK, start=row['start'])
             legs.append(L); LEG[L['id']] = L; row['legs'].append(L['id'])
     else:
         p = pm

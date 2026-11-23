@@ -18,7 +18,6 @@ from nhlmodel.stats import p_over, nb_cdf
 
 ROOT = os.path.join(os.path.dirname(__file__), '..')
 ET = 'America/New_York'
-BOOK = 'DraftKings'
 # weights on the model vs DraftKings no-vig, from the 2025-26 and 2026-27 backtests (output/nhl_*_backtest*.json)
 W = {'Moneyline': 0.5,   # blend had the best log loss; model alone ~ DK
      'Puck line': 0.25,  # DK clearly better than the model
@@ -46,6 +45,33 @@ elif len(slate):   # past slate: the scoreboard drops odds after the game, so us
         cl = pd.read_csv(ef, dtype={'espn_id': str})
         cols = ['ml_home', 'ml_away', 'pl_home_pt', 'pl_home', 'pl_away', 'total', 'over', 'under']
         slate = slate.drop(columns=[c for c in cols if c in slate]).merge(cl[['espn_id'] + cols], on='espn_id', how='left')
+# ---------- book (Thomas, 2026-11-23): Fanatics when it prices the slate, else DraftKings ----------
+# ESPN's free game lines are DraftKings'. The daily props pull also saves The Odds API's game lines for Fanatics and DraftKings
+# (python -m nhlmodel.odds props, 3 credits). The whole board uses one book so every parlay can be placed there: Fanatics when it
+# has game lines for 80%+ of today's games and, once props are pulled, 80%+ as many shots/saves lines as DraftKings.
+import books as BK
+BOOK, FX = BK.FALLBACK, {}
+_gf, _pf = O.latest('games'), O.latest('props', day)
+_GR = O.game_rows(json.load(open(_gf))) if _gf and len(slate) and day >= pd.Timestamp.now(tz=ET).date() else pd.DataFrame()
+if len(_GR):
+    _GR = _GR[pd.to_datetime(_GR.start, utc=True).dt.tz_convert(ET).dt.date == day]
+    _fan = _GR[_GR.book == 'fanatics']
+    _have = set(zip(_fan[_fan.market == 'h2h'].home, _fan[_fan.market == 'h2h'].away))
+    _ng = sum((r.home, r.away) in _have for r in slate.itertuples())
+    _PR = O.prop_rows(json.load(open(_pf))) if _pf else pd.DataFrame(columns=['book'])
+    _np = {b: int((_PR.book == b).sum()) for b in ('fanatics', 'draftkings')}
+    if _ng >= 0.8 * len(slate) and (_np['draftkings'] == 0 or _np['fanatics'] >= 0.8 * _np['draftkings']):
+        BOOK = BK.PRIMARY
+        for i, r in slate.iterrows():   # Fanatics' own lines replace ESPN's DraftKings ones (missing ones stay empty, never DK)
+            q = _fan[(_fan.home == r.home) & (_fan.away == r.away)]
+            px = lambda mk, sd: q[(q.market == mk) & (q.side == sd)]
+            mh, ma, sh, sa, ov, un = px('h2h', r.home), px('h2h', r.away), px('spreads', r.home), px('spreads', r.away), px('totals', 'Over'), px('totals', 'Under')
+            slate.loc[i, ['ml_home', 'ml_away', 'pl_home_pt', 'pl_home', 'pl_away', 'total', 'over', 'under']] = [
+                mh.price.iloc[0] if len(mh) else np.nan, ma.price.iloc[0] if len(ma) else np.nan,
+                sh.point.iloc[0] if len(sh) and len(sa) else np.nan, sh.price.iloc[0] if len(sh) and len(sa) else np.nan, sa.price.iloc[0] if len(sh) and len(sa) else np.nan,
+                ov.point.iloc[0] if len(ov) and len(un) else np.nan, ov.price.iloc[0] if len(ov) and len(un) else np.nan, un.price.iloc[0] if len(ov) and len(un) else np.nan]
+    print(f'Fanatics game lines for {_ng} of {len(slate)} games, props Fanatics {_np["fanatics"]} vs DraftKings {_np["draftkings"]} -> board book {BOOK}')
+BKEY = BK.KEY[BOOK]
 INJ = LV.injuries()
 games2, sk2, go2, tg2, GID, NOTES = LV.augment(games, sk, go, tg, slate, day, INJ)
 seasons = sorted(games.season.unique())
@@ -128,24 +154,24 @@ gl = {g['id']: g for g in G}
 pfile = O.latest('props', day)
 PRW = O.prop_rows(json.load(open(pfile))) if pfile else pd.DataFrame(columns=['player', 'stat', 'side', 'point', 'price', 'book'])
 if len(PRW):
-    PRW = PRW[PRW.book == 'draftkings'].copy(); PRW['k'] = PRW.player.map(norm_name)
+    PRW = PRW[PRW.book == BKEY].copy(); PRW['k'] = PRW.player.map(norm_name)
 
 
 # alternate lines (Over only) for the parlays: python -m nhlmodel.odds alt
 afile = O.latest('alt', day)
-ALT = O.alt_rows(json.load(open(afile))) if afile else O.alt_rows([])
+ALT = O.alt_rows(json.load(open(afile)), BKEY) if afile else O.alt_rows([])
 if len(ALT): ALT['k'] = ALT.player.map(norm_name)
 
 
 def alt_legs(x, g, stat, mu, r, kind, unit, flags):
-    """One leg per DraftKings alt rung for this player (kept when the blended chance is 50-97%)."""
+    """One leg per alt rung at the board's book for this player (kept when the blended chance is 50-97%)."""
     if not len(ALT): return
     for a in ALT[(ALT.k == norm_name(x.full_name)) & (ALT.stat == stat)].itertuples():
         n = int(a.point + 0.5)
         L = mk_leg(f'{x.player_id}-{stat}-alt{n}', g['game'], kind, f'{x.full_name} {n}+ {unit}', f'{x.team} vs {x.opp} · proj {mu:.1f}',
                    int(a.price), float(p_over(a.point, mu, r)[0]), min(0.995, imp(a.price) / ALT_MARGIN), flags,
                    dict(pid=int(x.player_id), team=x.team, gid=int(x.game_id), market=stat, side='Over', line=float(a.point), alt=True,
-                        sid=a.sid if isinstance(a.sid, str) else None))
+                        sid=a.sid if isinstance(a.sid, str) and BOOK == 'DraftKings' else None, fx=BK.fx(a.link) if BOOK == 'Fanatics' else None))
         if not 0.5 <= L['p'] <= 0.97: legs.remove(L)
 
 
@@ -216,29 +242,32 @@ for x in st[st.game_id.isin(gl)].itertuples():
     alt_legs(x, g, 'saves', mu, vm.r, 'Alt saves', 'saves', flags)
     goalies.append(dict(id=int(x.player_id), name=x.full_name, team=x.team, opp=x.opp, game=g['game'], confirmed=conf, flags=flags, log=log, saves=e))
 
-# ---------- DraftKings betslip ids (The Odds API includeSids) so a slip can open in DraftKings ----------
+# ---------- betslip ids so a slip can open at the board's book: DraftKings outcome ids (includeSids) or Fanatics legs (includeLinks) ----------
 SID = {}
+_id = (lambda r: BK.fx(r.link)) if BOOK == 'Fanatics' else (lambda r: r.sid if isinstance(r.sid, str) else None)
 gfile = O.latest('games')
 if gfile:
     gr = O.game_rows(json.load(open(gfile)))
     if 'sid' in gr:
         mk = {'h2h': 'moneyline', 'spreads': 'puckline', 'totals': 'total'}
-        for r in gr[gr.sid.notna()].itertuples():
+        for r in gr[gr.book == BKEY].itertuples():
             pt = None if r.market == 'h2h' or r.point != r.point else float(r.point)
-            SID[('g', f'{r.away} @ {r.home}', mk.get(r.market), r.side, pt)] = r.sid
+            if _id(r): SID[('g', f'{r.away} @ {r.home}', mk.get(r.market), r.side, pt)] = _id(r)
 if pfile:
     pr_ = O.prop_rows(json.load(open(pfile)))
     if 'sid' in pr_:
-        for r in pr_[pr_.sid.notna()].itertuples():
-            SID[('p', norm_name(r.player), r.stat, r.side, float(r.point))] = r.sid
+        for r in pr_[pr_.book == BKEY].itertuples():
+            if _id(r): SID[('p', norm_name(r.player), r.stat, r.side, float(r.point))] = _id(r)
 NAME = {**{x['id']: x['name'] for x in players}, **{x['id']: x['name'] for x in goalies}}
+IDK = 'fx' if BOOK == 'Fanatics' else 'sid'
 for L in legs:
+    L['book'] = BOOK
     if L.get('alt'):
-        continue    # alt legs carry their own DraftKings id
+        continue    # alt legs carry their own betslip id
     if L.get('pid') is not None:
-        L['sid'] = SID.get(('p', norm_name(NAME.get(L['pid'], '')), L['market'], L['side'], float(L['line'])))
+        L[IDK] = SID.get(('p', norm_name(NAME.get(L['pid'], '')), L['market'], L['side'], float(L['line'])))
     else:
-        L['sid'] = SID.get(('g', L['game'], L['market'], L['side'], L.get('line')))
+        L[IDK] = SID.get(('g', L['game'], L['market'], L['side'], L.get('line')))
 
 # ---------- picks and suggested pool ----------
 import parlays as PZ

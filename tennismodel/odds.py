@@ -9,13 +9,16 @@ per year), not ATP/WTA 250s. One pull = 1 credit per active tournament (region u
 --budget is a hard cap: the pull stops before it would spend more. Thomas approves credit use (see the README of
 odds_log/tennis or ask first); nothing here is scheduled until he does.
 
-Snapshots: odds_log/tennis/snapshots/<stamp>.csv (one row per player per match with DraftKings' American price and betslip id).
+Snapshots: odds_log/tennis/snapshots/<stamp>.csv (one row per player per match per book, Fanatics and DraftKings, with the American price and betslip id;
+fx = Fanatics' leg id for its betslip link, books.py).
 """
 import os, sys, json, glob, argparse, datetime as dt, urllib.request, urllib.parse
 import pandas as pd
 
 BASE = 'https://api.the-odds-api.com/v4'
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+sys.path.insert(0, ROOT)
+import books as BK
 DIR = os.path.join(ROOT, 'odds_log', 'tennis')
 SNAP = os.path.join(DIR, 'snapshots')
 
@@ -26,7 +29,8 @@ def _call(path, credits=True, **q):
         raise SystemExit('ODDS_API_KEY is not set.')
     base = {'apiKey': key}
     if credits:
-        base.update(regions='us', bookmakers='draftkings', oddsFormat='american', dateFormat='iso', includeLinks='true', includeSids='true')
+        # Fanatics and DraftKings (books.py): up to 10 books bill as one region, so the second book costs no extra credits
+        base.update(regions='us', bookmakers=BK.API_BOOKS, oddsFormat='american', dateFormat='iso', includeLinks='true', includeSids='true')
     with urllib.request.urlopen(f'{BASE}/{path}?{urllib.parse.urlencode({**base, **q})}', timeout=60) as r:
         return json.loads(r.read()), r.headers.get('x-requests-remaining')
 
@@ -56,7 +60,7 @@ def pull(budget):
                     if m['key'] != 'h2h': continue
                     for o in m['outcomes']:
                         rows.append(dict(sport=s['key'], tournament=s['title'], tour=tour_of(s['key']), event=e['id'], start=e['commence_time'],
-                                         p1=e['home_team'], p2=e['away_team'], player=o['name'], price=o['price'], sid=o.get('sid'),
+                                         p1=e['home_team'], p2=e['away_team'], player=o['name'], price=o['price'], sid=o.get('sid'), fx=BK.fx(o.get('link')),
                                          book=b['key'], pulled=now.strftime('%Y-%m-%dT%H:%M:%SZ')))
     os.makedirs(SNAP, exist_ok=True)
     f = os.path.join(SNAP, f"{now.strftime('%Y-%m-%dT%H%MZ')}.csv")

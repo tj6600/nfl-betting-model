@@ -11,10 +11,12 @@ same rule in Python so each day's suggestions can be saved and graded:
   * best = the leg count whose first suggestion has the highest Kelly growth with each chance cut 2 pts
     (1 = straight bet when no parlay grows a bankroll).
 
-Grading: a parlay loses if any leg loses; otherwise it wins at the product of its winning legs' DraftKings prices
+Grading: a parlay loses if any leg loses; otherwise it wins at the product of its winning legs' logged prices (the book the
+slip was built at: NFL Fanatics from 2026-11-23, DraftKings before; NHL/tennis legs carry their own book)
 (push and void legs drop out, as books do). Units are per 1 unit staked.
 """
 import os, re, json, glob, math
+import books as BK
 
 SIZES = [1, 2, 3, 4, 5, 6, 11]
 # NBA/NHL (Thomas, 2026-11-16): live grading had 3+ leg NBA parlays 0 for ~200 and every leg's chance overrated, so
@@ -263,8 +265,16 @@ def suggest(legs, pool_ids, likely, no_sgp=(), sim=None):
 
 
 # ---- NFL: the same rules as board/app.js (sugPool, safer, buildSlips) for the whole week and every market ----
-def nfl_pools(legs):
-    legs = [dict(L, price=L['offers']['DraftKings']) for L in legs if 'DraftKings' in L['offers']]
+def _at(L, book):
+    """A leg re-priced at one book: price, ev and edge at that book's price (the board's headline is Fanatics', else DraftKings')."""
+    pr = L['offers'][book]; d = dec(pr)
+    return dict(L, price=pr, book=book, ev=round(L['p'] * d - 1, 4), edge=round(L['p'] - 1 / d, 4))
+
+
+def nfl_pools(legs, book=None):
+    """book: the one book every slip is placed at (default books.PRIMARY, Fanatics; the Parlay builder's default too)."""
+    book = book or BK.PRIMARY
+    legs = [_at(L, book) for L in legs if book in L['offers']]
     ok = lambda L: not L.get('flag')
     alts = {}
     for L in legs:
@@ -315,9 +325,9 @@ def nfl_build(pool, size, n=6, metric=lambda L: L['p'], sim=None):
     return many(pool, size, n, pick)
 
 
-def nfl_suggest(legs, pos=None):
-    pools = nfl_pools(legs); alt_first = pools.pop('_alt_first')
-    sim = Sim('nfl', [dict(L, price=L['offers'].get('DraftKings', 0)) for L in legs], pos)
+def nfl_suggest(legs, pos=None, book=None):
+    pools = nfl_pools(legs, book); alt_first = pools.pop('_alt_first')
+    sim = Sim('nfl', [dict(L, price=L['offers'].get(book or BK.PRIMARY, L['price'])) for L in legs], pos)
     def builder(pool, size, n=6):
         lk = pool is pools['likely']
         if lk and size >= ALT_FIRST_SIZE:   # Most likely to hit only; Best value is unchanged
