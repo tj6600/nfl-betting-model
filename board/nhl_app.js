@@ -1,5 +1,7 @@
 const D = JSON.parse(document.getElementById('nhl-data').textContent);
-// games that have started: DraftKings pulls pregame lines at the start, so their legs leave suggestions and the DraftKings link
+// the board's book (scripts/nhl_board.py): Fanatics when it prices the slate, else DraftKings (Thomas, 2026-11-23)
+const BK = D.book || 'DraftKings';
+// games that have started: the books pull pregame lines at the start, so their legs leave suggestions and the betslip link
 const STARTS = {}; (D.games || []).forEach((g) => { if (g.start) STARTS[g.game] = g.start; });
 const started = (game) => !!STARTS[game] && Date.parse(STARTS[game]) <= Date.now();
 const LEG = Object.fromEntries(D.legs.map((l) => [l.id, l]));
@@ -247,7 +249,7 @@ const fillers = (legs) => { if (sugIdx < 0 || !curFill()) return new Set(); cons
 
 function header() {
   $('eyebrow').textContent = `NHL · ${D.dayLabel}`;
-  $('lede').textContent = 'Tonight\'s winners, puck lines and totals, plus shots on goal and goalie saves, set against DraftKings. Chances blend the model with the book; pick a game, open a player for his game log, or build a parlay.';
+  $('lede').textContent = 'Tonight\'s winners, puck lines and totals, plus shots on goal and goalie saves, set against ' + BK + '. Chances blend the model with the book; pick a game, open a player for his game log, or build a parlay.';
   const t = $('tabs'); t.innerHTML = '';
   TABS.forEach(([k, label]) => { const b = el('button', 'tab', label); b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', state.tab === k); b.onclick = () => { state.tab = k; render(); }; t.append(b); });
 }
@@ -278,7 +280,7 @@ function bar() {
   const i1 = el('i'); i1.style.cssText = 'width:22px;height:8px;background:var(--bar);border-radius:3px';
   const i2 = el('i'); i2.style.cssText = 'width:3px;height:12px;background:var(--turf)';
   const i3 = el('i'); i3.style.cssText = 'width:2px;height:14px;background:var(--tick)';
-  [[i1, 'Likely range (10th to 90th percentile)'], [i2, 'Projection'], [i3, 'DraftKings line']].forEach(([i, t]) => { const s = el('span'); s.append(i, t); lg.append(s); });
+  [[i1, 'Likely range (10th to 90th percentile)'], [i2, 'Projection'], [i3, '' + BK + ' line']].forEach(([i, t]) => { const s = el('span'); s.append(i, t); lg.append(s); });
 }
 
 function bestSide(pr) {
@@ -315,7 +317,7 @@ function boardProps(k) {
   const rows = propRows(k);
   $('count').textContent = `${rows.length} ${k === 'saves' ? 'goalies' : 'players'}`;
   const col = el('div', 'col');
-  const h = el('div', 'colhead'); h.append(el('h2', null, SL[k]), el('span', null, hasLines(k) ? 'Lean side and DraftKings price' : 'DraftKings prop lines not pulled for this slate'));
+  const h = el('div', 'colhead'); h.append(el('h2', null, SL[k]), el('span', null, hasLines(k) ? 'Lean side and ' + BK + ' price' : '' + BK + ' prop lines not pulled for this slate'));
   col.append(h);
   if (!rows.length) col.append(el('div', 'empty', 'No players match.'));
   rows.forEach((p) => {
@@ -338,8 +340,8 @@ function boardProps(k) {
     row.append(who, meter(pr), price); col.append(row);
   });
   B.append(col);
-  $('foot').textContent = hasLines(k) ? `Props from DraftKings, pulled ${D.propsTaken || ''}. Chance = half model, half DraftKings no-vig. Edge = chance minus the price's break-even, in points. Value = edge 3+ and chance 55%+ with no flag. In testing, shots-on-goal edges came almost all from Unders.` :
-    'DraftKings prop lines have not been pulled for this slate, so this shows projections and the model\'s chances only. Pulling shots on goal and saves costs about 2 Odds API credits per game.';
+  $('foot').textContent = hasLines(k) ? `Props from ${BK}, pulled ${D.propsTaken || ''}. Chance = half model, half ${BK} no-vig. Edge = chance minus the price's break-even, in points. Value = edge 3+ and chance 55%+ with no flag. In testing, shots-on-goal edges came almost all from Unders.` :
+    BK + ' prop lines have not been pulled for this slate, so this shows projections and the model\'s chances only. Pulling shots on goal and saves costs about 2 Odds API credits per game.';
 }
 
 function boardGames() {
@@ -366,14 +368,14 @@ function boardGames() {
         const td = el('td', 'num lecell'); td.append(addBtn(L.id), LineEdit.btn(L)); tr.append(td); t.append(tr);
       });
       tw.append(t); c.append(tw);
-    } else c.append(el('div', 'outs', 'DraftKings lines not posted yet.'));
+    } else c.append(el('div', 'outs', '' + BK + ' lines not posted yet.'));
     const outs = [...g.out_away.map((o) => `${g.away}: ${o}`), ...g.out_home.map((o) => `${g.home}: ${o}`)];
     if (outs.length) c.append(el('div', 'outs', `Out (ESPN injury report): ${outs.join(', ')}.`));
     wrap.append(c);
   });
   B.append(wrap);
   const w = D.weights;
-  $('foot').textContent = `Pick to win = the side with the higher blended chance (moneyline ${w.Moneyline * 100}% model, ${100 - w.Moneyline * 100}% DraftKings no-vig). Puck lines and totals lean on DraftKings (${w['Puck line'] * 100}% model) because the model did not beat them in testing. Goalies are ESPN's probable starters; "projected" means not yet listed, so it uses the team's most-used goalie lately. Box scores through ${D.through}.`;
+  $('foot').textContent = `Pick to win = the side with the higher blended chance (moneyline ${w.Moneyline * 100}% model, ${100 - w.Moneyline * 100}% ${BK} no-vig). Puck lines and totals lean on ${BK} (${w['Puck line'] * 100}% model) because the model did not beat them in testing. Goalies are ESPN's probable starters; "projected" means not yet listed, so it uses the team's most-used goalie lately. Box scores through ${D.through}.`;
 }
 
 function addBtn(id) {
@@ -387,7 +389,7 @@ function boardParlay() {
   const B = $('board'); B.innerHTML = '';
   const cols = el('div', 'cols pl');
   const list = el('div', 'col');
-  const h = el('div', 'colhead'); h.append(el('h2', null, 'Legs'), el('span', null, mode === 'likely' ? 'Ranked by chance to hit, DraftKings prices' : 'Ranked by edge, DraftKings prices')); list.append(h);
+  const h = el('div', 'colhead'); h.append(el('h2', null, 'Legs'), el('span', null, mode === 'likely' ? 'Ranked by chance to hit, ' + BK + ' prices' : 'Ranked by edge, ' + BK + ' prices')); list.append(h);
   const ctl = el('div', 'plctl');
   const q = el('input'); q.type = 'search'; q.placeholder = 'Search legs'; q.value = state.pq; q.oninput = (e) => { state.pq = e.target.value.toLowerCase(); drawList(); };
   const kl = el('span', 'dim seglab', 'Markets: tap one or more');
@@ -445,7 +447,7 @@ function boardParlay() {
     const seg = el('div', 'seg');
     [['value', 'Best value'], ['likely', 'Most likely to hit']].forEach(([k, l]) => { const b = el('button', null, l); b.setAttribute('aria-pressed', mode === k); b.onclick = () => { setMode(k); setSize(legCount); if (SLIPS.length) loadSug(0); else { sugIdx = -1; render(); } }; seg.append(b); });
     md.append(seg);
-    md.append(el('span', 'dim sugbest', (mode === 'likely' ? 'Highest-chance legs: board winner picks plus legs 55%+ to hit at DraftKings\' usual juice or better, nothing shorter than -200, up to 3 legs. A shaky Over swaps to a safer alt line' : 'Value first: shots on goal with expected value 3%+, game lines with edge 3+ and 55%+ chance (saves don\'t count), nothing shorter than -200') + (KINDS.size ? `. Only ${[...KINDS].join(' + ')} legs (market filter).` : '')));
+    md.append(el('span', 'dim sugbest', (mode === 'likely' ? 'Highest-chance legs: board winner picks plus legs 55%+ to hit at ' + BK + '\' usual juice or better, nothing shorter than -200, up to 3 legs. A shaky Over swaps to a safer alt line' : 'Value first: shots on goal with expected value 3%+, game lines with edge 3+ and 55%+ chance (saves don\'t count), nothing shorter than -200') + (KINDS.size ? `. Only ${[...KINDS].join(' + ')} legs (market filter).` : '')));
     sl.append(md);
   }
   if (D.legs.length) {
@@ -495,14 +497,14 @@ function boardParlay() {
     const st = el('div', 'stats pad');
     [[pct(p), simd ? `Hit chance (simulated; ${pct(pInd)} if independent)` : 'Hit chance'], [fmt(toAm(d)), 'Payout'], [sgn(Math.round(ev * 100)) + '%', 'Expected value']].forEach(([v, k]) => { const s = el('div', 'stat'); s.append(el('b', null, v), el('span', null, k)); st.append(s); });
     sl.append(st);
-    // DraftKings betslip link: every leg's DraftKings outcome id, so the slip opens in DraftKings ready to place
-    const sids = legs.filter((l) => !started(l.game)).map((l) => l.sid).filter(Boolean);
+    // betslip link at the board's book (share.js slipLink), so the slip opens in Fanatics or DraftKings ready to place
+    const lk = window.slipLink ? window.slipLink(BK, legs.filter((l) => !started(l.game))) : { n: 0, url: null };
     const dk = el('div', 'dkrow');
-    if (sids.length) {
-      const a = el('a', 'lnk sugb dkbtn', sids.length === legs.length ? 'Open in DraftKings' : `Open ${sids.length} of ${legs.length} legs in DraftKings`);
-      a.href = 'https://sportsbook.draftkings.com/?outcomes=' + sids.map(encodeURIComponent).join('+'); a.target = '_blank'; a.rel = 'noopener';
-      dk.append(a, el('span', 'dim', sids.length === legs.length ? 'Loads these legs into your DraftKings betslip. Sign in, check the prices, and place it.' : 'The other legs have no DraftKings link (game started, or none on this pull); add them by hand.'));
-    } else dk.append(el('span', 'dim', 'No DraftKings link for these legs yet: links come with the next odds pull.'));
+    if (lk.url) {
+      const a = el('a', 'lnk sugb dkbtn', lk.n === legs.length ? `Open in ${BK}` : `Open ${lk.n} of ${legs.length} legs in ${BK}`);
+      a.href = lk.url; a.target = '_blank'; a.rel = 'noopener';
+      dk.append(a, el('span', 'dim', lk.n === legs.length ? `Loads these legs into your ${BK} betslip. Sign in, check the prices, and place it.` : `The other legs have no ${BK} link (game started, or none on this pull); add them by hand.`));
+    } else dk.append(el('span', 'dim', `No ${BK} link for these legs yet: links come with the next odds pull.`));
     sl.append(dk);
     // Share (Thomas, 2026-11-19): a compact card of the slip for a screenshot or a text (board/site/share.js)
     const shr = el('div', 'dkrow'), shb = el('button', 'lnk sugb', 'Share slip'); shb.type = 'button';
@@ -515,11 +517,11 @@ function boardParlay() {
     const warns = [];
     Object.entries(games).filter(([, n]) => n > 1).forEach(([g, n]) => {
       const bad = legs.filter((l) => l.game === g && NO_SGP.has(l.kind));
-      if (bad.length) warns.push(['bad', `DraftKings won't put goalie saves in a same-game parlay: ${bad.map((l) => l.label).join(', ')} can't be combined with the other ${g} leg${n > 2 ? 's' : ''}. Keep one leg from that game.`]);
+      if (bad.length) warns.push(['bad', `${BK === 'DraftKings' ? 'DraftKings won\'t' : 'Books often won\'t'} put goalie saves in a same-game parlay: ${bad.map((l) => l.label).join(', ')} can't be combined with the other ${g} leg${n > 2 ? 's' : ''}. Keep one leg from that game.`]);
       else { const x = sgOf[g], r = x ? x.p / Math.max(1e-9, x.pInd) : 1;
-        warns.push(['warn', `${n} legs from ${g}: ${x ? `the game simulation puts them at ${pct(x.p)} to all hit, ${r >= 1.05 ? 'more than' : r <= 0.95 ? 'less than' : 'about the same as'} the ${pct(x.pInd)} from multiplying them. ` : ''}DraftKings prices same-game legs together, so the real payout differs from the legs multiplied.`]); }
+        warns.push(['warn', `${n} legs from ${g}: ${x ? `the game simulation puts them at ${pct(x.p)} to all hit, ${r >= 1.05 ? 'more than' : r <= 0.95 ? 'less than' : 'about the same as'} the ${pct(x.pInd)} from multiplying them. ` : ''}${BK} prices same-game legs together, so the real payout differs from the legs multiplied.`]); }
     });
-    legs.filter((l) => started(l.game)).forEach((l) => warns.push(['bad', `${l.game} has started: DraftKings has pulled its pregame lines, so ${l.label} won't load. Swap it out.`]));
+    legs.filter((l) => started(l.game)).forEach((l) => warns.push(['bad', `${l.game} has started: the books have pulled their pregame lines, so ${l.label} won't load. Swap it out.`]));
     { const fa = legs.filter((l) => FL.has(l.id) && l.alt), fb = legs.filter((l) => FL.has(l.id) && !l.alt);
       if (fa.length) warns.push(['warn', `Alt lines, added to reach ${nLegs(legCount)}: ${fa.map((l) => l.label).join(', ')}. Likelier to hit, but they pay less and aren't the board's usual picks.`]);
       if (fb.length) warns.push(['warn', `Next-best legs, added to reach ${nLegs(legCount)}: ${fb.map((l) => l.label).join(', ')}. They miss the usual bar for ${mode === 'likely' ? 'Most likely to hit' : 'Best value'}.`]); }
@@ -548,13 +550,13 @@ function boardRecord() {
   const mk = (title, head, rows, note) => { const c = el('div', 'col'); c.style.marginTop = '16px'; const h = el('div', 'colhead'); h.append(el('h2', null, title)); c.append(h); const tw = el('div', 'tablewrap'); const t = el('table', 'res'); const hr = el('tr'); head.forEach((x, i) => hr.append(el('th', i ? 'num' : null, x))); t.append(hr); rows.forEach((r) => { const tr = el('tr'); r.forEach((x, i) => tr.append(el('td', i ? 'num' : null, String(x)))); t.append(tr); }); tw.append(t); c.append(tw); if (note) c.append(el('p', 'note logfoot', note)); B.append(c); };
   if (M.period && !(lv && lv.groups && lv.groups.length) && !(lv && lv.parlays && lv.parlays.groups.some((g) => g.bets))) B.append(el('div', 'empty', `Nothing graded for ${M.label} yet.`));
   if (lv && lv.groups && lv.groups.length && M.show('bets')) {
-    mk('Live record at DraftKings', ['Group', 'Bets', 'W-L', 'Hit', 'Units', 'ROI'], lv.groups.map((g) => [g.group, g.bets, `${g.won}-${g.lost}`, fmtp(g.hit), sgn(g.units), roi(g.roi)]),
-       `${lv.days.length} slate${lv.days.length > 1 ? 's' : ''} graded. Every priced leg is logged when the board is built and graded at that DraftKings price, 1 unit per leg.`);
+    mk('Live record', ['Group', 'Bets', 'W-L', 'Hit', 'Units', 'ROI'], lv.groups.map((g) => [g.group, g.bets, `${g.won}-${g.lost}`, fmtp(g.hit), sgn(g.units), roi(g.roi)]),
+       `${lv.days.length} slate${lv.days.length > 1 ? 's' : ''} graded. Every priced leg is logged when the board is built and graded at the price the board showed (DraftKings, or Fanatics from Nov 23 when it priced the slate), 1 unit per leg.`);
   }
   const pz = lv && lv.parlays && lv.parlays.groups.filter((g) => g.bets);
-  if (pz && pz.length && M.show('parlays')) mk('Suggested parlays at DraftKings', ['Parlays', 'Count', 'W-L', 'Hit', 'Expected', 'Units', 'ROI'], pz.map((g) => [g.group, g.bets, `${g.won}-${g.lost}`, fmtp(g.hit), fmtp(g.exp_hit), sgn(g.units), roi(g.roi)]),
-     'Each day\'s suggested parlays are saved when the board is built, for both Best value and Most likely to hit and every leg count (up to 6 suggestions each a day; fewer on a slate without enough qualifying legs, and from Nov 15 a leg can repeat in up to 3 suggestions so the 6 fill more often), and graded as whole parlays at DraftKings prices, 1 unit each. A parlay loses if any leg loses; pushed or voided legs drop out. Expected is the chance the board gave the parlays.');
-  if (!M.show('tests')) { $('foot').textContent = 'Every priced leg is graded at the DraftKings price the board showed, 1 unit per leg. Grading uses free box scores, so it costs no odds credits.'; return; }
+  if (pz && pz.length && M.show('parlays')) mk('Suggested parlays', ['Parlays', 'Count', 'W-L', 'Hit', 'Expected', 'Units', 'ROI'], pz.map((g) => [g.group, g.bets, `${g.won}-${g.lost}`, fmtp(g.hit), fmtp(g.exp_hit), sgn(g.units), roi(g.roi)]),
+     'Each day\'s suggested parlays are saved when the board is built, for both Best value and Most likely to hit and every leg count (up to 6 suggestions each a day; fewer on a slate without enough qualifying legs, and from Nov 15 a leg can repeat in up to 3 suggestions so the 6 fill more often), and graded as whole parlays at the board\'s prices, 1 unit each. A parlay loses if any leg loses; pushed or voided legs drop out. Expected is the chance the board gave the parlays.');
+  if (!M.show('tests')) { $('foot').textContent = 'Every priced leg is graded at the price the board showed, 1 unit per leg. Grading uses free box scores, so it costs no odds credits.'; return; }
   if (bt.winners) {
     const rows = []; Object.entries(bt.winners).forEach(([se, r]) => { [['model', 'Model'], ['blend', 'Board pick (blend)'], ['draftkings', 'DraftKings favorite']].forEach(([k, l]) => rows.push([`${se.slice(0, 4)}-${se.slice(6)}`, l, r.games, fmtp(r[k].all), r[k].conf60 ? `${fmtp(r[k].conf60[1])} (${r[k].conf60[0]})` : '—'])); });
     mk('Picking winners', ['Season', 'Picker', 'Games', 'Correct', 'When 60%+ sure (games)'], rows, 'Hockey is close to a coin flip: even DraftKings\' favorite wins only about 55-62% of the time. When the board is 60%+ sure, its pick wins about two times in three.');

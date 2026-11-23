@@ -1,4 +1,5 @@
-"""Bank Builder: small parlays of heavy favorites from the boards (NFL, college football, NHL; NBA removed), priced at DraftKings.
+"""Bank Builder: small parlays of heavy favorites from the boards (NFL, college football, NHL; NBA removed). Each slip sits at one book:
+Fanatics or DraftKings (Thomas, 2026-11-23: Fanatics first; college football is DraftKings only, from ESPN). DraftKings before then.
 
 Thomas, 2026-11-16: "takes a $10 bet and makes it into a $15 or $20 total win ... two or three -400 legs ... any of the
 three sports". Two -400 legs pay about 1.56x, three about 1.95x.
@@ -69,16 +70,20 @@ def legs(now=None, backup=False):
     if D:
         import parlays as PZ
         day = f"{D['season']}_wk{int(D['week']):02d}"
+        import books as BK
         for L in D['legs']:
-            pr = (L.get('offers') or {}).get('DraftKings')
-            if pr is None or L.get('flag'): continue
-            out.append(dict(sport='NFL', day=day, id=L['id'], label=PZ._name(L), kind=L['kind'], game=L['game'],
-                            start=(D.get('starts') or {}).get(L['game']), price=int(pr), p=L['p'], sid=L.get('sid')))
+            of = L.get('offers') or {}
+            if L.get('flag'): continue
+            for bk in BK.ORDER:   # a leg at each book that offers it, so a slip can stay at one book (Fanatics first, 2026-11-23)
+                if bk not in of: continue
+                out.append(dict(sport='NFL', day=day, id=L['id'], label=PZ._name(L), kind=L['kind'], game=L['game'], book=bk,
+                                start=(D.get('starts') or {}).get(L['game']), price=int(of[bk]), p=L['p'],
+                                sid=L.get('sid') if bk == 'DraftKings' else None, fx=L.get('fx') if bk == 'Fanatics' else None))
     D = _data('cfb.html', 'cfb-data')   # college football (added 2026-11-18): one board per football week, game lines only
     if D:
         for L in D['legs']:
             if L.get('flags') or L.get('price') is None: continue
-            out.append(dict(sport='CFB', day=D['week'], id=L['id'], label=L['label'], kind=L['kind'], game=L['game'],
+            out.append(dict(sport='CFB', day=D['week'], id=L['id'], label=L['label'], kind=L['kind'], game=L['game'], book='DraftKings',
                             start=L.get('start'), price=int(L['price']), p=L['p'], sid=L.get('sid')))
     for sport, page, tag in [('NHL', 'nhl.html', 'nhl-data')]:   # NBA removed 2026-11-18
         D = _data(page, tag)
@@ -86,14 +91,14 @@ def legs(now=None, backup=False):
         st = {g['game']: g.get('start') for g in D.get('games', [])}
         for L in D['legs']:
             if L.get('flags') or L.get('price') is None: continue
-            out.append(dict(sport=sport, day=D['day'], id=L['id'], label=L['label'], kind=L['kind'], game=L['game'],
-                            start=st.get(L['game']), price=int(L['price']), p=L['p'], sid=L.get('sid')))
+            out.append(dict(sport=sport, day=D['day'], id=L['id'], label=L['label'], kind=L['kind'], game=L['game'], book=L.get('book') or 'DraftKings',
+                            start=st.get(L['game']), price=int(L['price']), p=L['p'], sid=L.get('sid'), fx=L.get('fx')))
     pool, extra, seen = [], [], set()
     for L in out:
         s = _t(L['start'])
         if not s or s <= now or s > now + dt.timedelta(hours=BACKUP_H): continue
-        L['key'] = L['sport'] + '|' + L['id']; L['dk'] = round(imp(L['price']), 4); L['edge'] = round((L['p'] - L['dk']) * 100, 1)
-        k = (L['sport'], L['label'], L['price'])            # the NBA board can list one alt rung twice
+        L['key'] = L['sport'] + '|' + L['id'] + ('' if L['book'] == 'DraftKings' else '|' + L['book']); L['dk'] = round(imp(L['price']), 4); L['edge'] = round((L['p'] - L['dk']) * 100, 1)
+        k = (L['sport'], L['label'], L['price'], L['book'])   # the NBA board can list one alt rung twice
         if k in seen: continue
         seen.add(k)
         good = PRICE_LO <= L['price'] <= PRICE_HI and L['p'] >= P_MIN and L['edge'] >= -JUICE
@@ -119,11 +124,12 @@ def slips(pool):
     """{size: [slip, ...]}, each slip a list of legs; best first."""
     top = pool[:TOP]
     out, used = {}, set()   # legs and players earlier slips took, shared by both sizes
-    tie = lambda L: [L['id']] + ([_who(L)] if _who(L) else [])
+    tie = lambda L: [L['sport'] + L['id']] + ([_who(L)] if _who(L) else [])   # a leg is used once, whichever book
     for k in SIZES:
         cands = []
         for c in itertools.combinations(top, k):
             if len({L['game'] for L in c}) < k: continue
+            if len({L['book'] for L in c}) > 1: continue   # one parlay, one book
             w = [_who(L) for L in c if _who(L)]
             if len(set(w)) < len(w): continue
             r = math.prod(dec(L['price']) for L in c)
@@ -175,7 +181,7 @@ def gradable(pool):
 
 
 def _slim(s):
-    return dict(**summary(s), legs=[{k: L[k] for k in ('sport', 'day', 'id', 'label', 'game', 'start', 'price', 'p')} for L in s])
+    return dict(**summary(s), legs=[{k: L.get(k) for k in ('sport', 'day', 'id', 'label', 'game', 'start', 'price', 'p', 'book')} for L in s])
 
 
 def log(S, stamp, day):
