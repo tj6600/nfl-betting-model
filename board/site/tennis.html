@@ -699,7 +699,8 @@ table.log td.miss { color: var(--neg); font-weight: 600; }
 <script>
 const D = JSON.parse(document.getElementById('tennis-data').textContent);
 // the board's book (scripts/tennis_board.py): Fanatics when it prices the slate, else DraftKings (Thomas, 2026-11-23)
-const BK = D.book || 'DraftKings';
+// your favorite book (My settings) where it has the bet; else the board's book (board/site/settings.js rebook)
+const BK = (window.GGS && GGS.rebook ? GGS.rebook(D.legs, [D.matches]) : null) || D.book || 'DraftKings';
 // games that have started: the books pull pregame lines at the start, so their legs leave suggestions and the betslip link
 const STARTS = {}; (D.matches || []).forEach((g) => { if (g.start) STARTS[g.game] = g.start; });
 const started = (game) => !!STARTS[game] && Date.parse(STARTS[game]) <= Date.now();

@@ -453,7 +453,7 @@ const dec = (a) => (a > 0 ? 1 + a / 100 : 1 + 100 / -a);
 // Open in FanDuel uses its addToBetslip ids (l.fd, from The Odds API's includeLinks)
 const PBOOKS = ['Fanatics', 'DraftKings', 'FanDuel'];
 const ABBR = { Fanatics: 'FAN', DraftKings: 'DK', FanDuel: 'FD' };
-let BOOK = 'Fanatics'; try { const b = localStorage.getItem('props-book'); if (PBOOKS.includes(b)) BOOK = b; } catch (e) {}
+let BOOK = 'Fanatics'; try { const b = localStorage.getItem('props-book') || (window.GGS && GGS.get().at ? GGS.book() : null); if (PBOOKS.includes(b)) BOOK = b; } catch (e) {}
 const bookN = Object.fromEntries(PBOOKS.map((b) => [b, LEGS.filter((l) => l.offers[b] != null).length]));
 if (!bookN[BOOK]) BOOK = 'Fanatics';   // e.g. FanDuel picked before this board carried FanDuel prices
 const FALL = [BOOK].concat(PBOOKS.filter((b) => b !== BOOK));

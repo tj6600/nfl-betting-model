@@ -197,10 +197,46 @@
   document.head.append(st2);
   addEventListener('load', () => setTimeout(bgSync, 1500));
 
+  // Your book on the boards that are built at one book (NHL, tennis; Thomas 2026-11-23). Each leg carries every book's price and
+  // betslip id (l.offers, l.ids, from the board scripts); legs your book offers are re-priced there: its price, the market's chance
+  // from its two prices (margin removed; one-sided bets keep the board's margin), blended with the model at the leg's own weight,
+  // edge and EV in points. Legs your book doesn't offer keep the board's book and get a flag, so suggestions leave them out.
+  // Only once you've saved settings, so nobody's board changes by default. Returns the book used, or null (board's book).
+  function rebook(legs, roots) {
+    const UB = S.at ? S.book : null; if (!UB || !legs || !legs.some((l) => l.offers && l.offers[UB] != null && l.book !== UB)) return null;
+    const dec = (a) => (a > 0 ? 1 + a / 100 : 1 + 100 / -a), imp = (a) => 1 / dec(a), r4 = (v) => Math.round(v * 1e4) / 1e4;
+    const two = (l, x) => x !== l && !x.alt && !l.alt && x.gid === l.gid && x.market === l.market && x.side !== l.side && String(x.pid ?? '') === String(l.pid ?? '')
+      && (x.line == null || l.line == null || Math.abs(x.line) === Math.abs(l.line)) && x.offers && x.offers[UB] != null;
+    const BY = {};
+    for (const l of legs) {
+      if (!l.offers || l.book === UB) { BY[l.id] = l; continue; }
+      if (l.offers[UB] == null) { l.flags = (l.flags || []).concat([`no ${UB} price`]); BY[l.id] = l; continue; }
+      const px = l.offers[UB], sib = legs.find((x) => two(l, x));
+      if (l.pb != null && l.pm != null) {
+        let w = Math.abs(l.pm - l.pb) > 1e-6 ? (l.p - l.pb) / (l.pm - l.pb) : 0.5; w = Math.min(1, Math.max(0, w));
+        let pb;
+        if (sib) pb = imp(px) / (imp(px) + imp(sib.offers[UB]));
+        else { let m = imp(l.price) / l.pb; if (!(m >= 1 && m < 1.3)) m = 1.045; pb = Math.min(0.995, Math.max(0.005, imp(px) / m)); }
+        l.pb = r4(pb); l.p = r4(w * l.pm + (1 - w) * pb);
+      }
+      l.price = px; l.book = UB; l.edge = Math.round((l.p - imp(px)) * 1000) / 10; l.ev = Math.round((l.p * dec(px) - 1) * 1000) / 10;
+      const id = (l.ids || {})[UB] || null;
+      l.sid = UB === 'DraftKings' ? id : null; l.fx = UB === 'Fanatics' ? id : null; l.fd = UB === 'FanDuel' ? id : null;
+      BY[l.id] = l;
+    }
+    // the page's tables keep copies of leg prices ({ id, price, p, edge, ev }): bring them along
+    const walk = (o, d) => { if (!o || typeof o !== 'object' || d > 6) return;
+      if (Array.isArray(o)) { o.forEach((x) => walk(x, d + 1)); return; }
+      const L = o.id != null && 'price' in o && BY[o.id]; if (L && L !== o) ['price', 'p', 'edge', 'ev'].forEach((k) => { if (k in o) o[k] = L[k]; });
+      for (const k in o) if (o[k] && typeof o[k] === 'object') walk(o[k], d + 1); };
+    (roots || []).forEach((r) => walk(r, 0));
+    return UB;
+  }
+
   window.GGS = {
     get: () => Object.assign({}, S), set: (p) => save(p), reset: () => save(Object.assign({}, DEF)), DEF, PAGES, MKT_NAMES,
     ok, shown, pin, pinned, juiceOk, note: noteText, noteEl, unit: () => S.unit, bank: () => S.bank, mode: () => S.mode, book: () => S.book,
     track, slips: loadSlips, saveSlips, removeSlip: (id) => { wr('gg-my-gone', rd('gg-my-gone', []).concat([id]).slice(-500)); saveSlips(loadSlips().filter((s) => s.id !== id)); },
-    x: { nfl: nflX, line: lineX, bank: bankX }, etDay, firebase, sync, cloudOn: (on) => put(CLOUD, on ? '1' : null), cloud: () => !!rd(CLOUD, null),
+    x: { nfl: nflX, line: lineX, bank: bankX }, etDay, rebook, firebase, sync, cloudOn: (on) => put(CLOUD, on ? '1' : null), cloud: () => !!rd(CLOUD, null),
   };
 })();

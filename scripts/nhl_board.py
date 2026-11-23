@@ -268,6 +268,31 @@ for L in legs:
         L[IDK] = SID.get(('p', norm_name(NAME.get(L['pid'], '')), L['market'], L['side'], float(L['line'])))
     else:
         L[IDK] = SID.get(('g', L['game'], L['market'], L['side'], L.get('line')))
+# every book's price and betslip id per leg (Thomas, 2026-11-23: each user's favorite book in My settings; the page re-prices
+# a leg at that book where it has the same bet). The board's own book keeps the board's price. No extra credits.
+OFF = {}
+if gfile:
+    _mk = {'h2h': 'moneyline', 'spreads': 'puckline', 'totals': 'total'}
+    for r in gr[gr.book.isin(BK.ALL)].itertuples():
+        OFF[(r.book, 'g', f'{r.away} @ {r.home}', _mk.get(r.market), r.side, None if r.market == 'h2h' or r.point != r.point else float(r.point))] = (int(r.price), BK.bet_id(r.book, r.link, r.sid))
+if pfile:
+    for r in pr_[pr_.book.isin(BK.ALL)].itertuples():
+        OFF[(r.book, 'p', norm_name(r.player), r.stat, r.side, float(r.point))] = (int(r.price), BK.bet_id(r.book, r.link, r.sid))
+if afile:
+    _aev = json.load(open(afile))
+    for _b in BK.ALL:
+        for r in O.alt_rows(_aev, _b).itertuples():
+            OFF[(_b, 'a', norm_name(r.player), r.stat, float(r.point))] = (int(r.price), BK.bet_id(_b, r.link, r.sid))
+for L in legs:
+    if L.get('alt'): k = ('a', norm_name(NAME.get(L['pid'], '')), L['market'], float(L['line']))
+    elif L.get('pid') is not None: k = ('p', norm_name(NAME.get(L['pid'], '')), L['market'], L['side'], float(L['line']))
+    else: k = ('g', L['game'], L['market'], L['side'], L.get('line'))
+    off, ids = {}, {}
+    for _b, _t in BK.ALL.items():
+        v = OFF.get((_b,) + k)
+        if v: off[_t] = v[0]; ids[_t] = v[1]
+    off[BOOK] = L['price']; ids[BOOK] = L.get('fx') if BOOK == 'Fanatics' else L.get('sid')
+    L['offers'] = off; L['ids'] = {b: i for b, i in ids.items() if i}
 
 # ---------- picks and suggested pool ----------
 import parlays as PZ

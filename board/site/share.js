@@ -101,6 +101,10 @@
 // Fanatics: its share-bet link with every leg's eventId/marketId/selectionId (leg.fx = "e:m:s", from The Odds API's includeLinks).
 // DraftKings: ?outcomes=<sid>+<sid>. Returns { url, n } (n = legs with a link; url null when none has one).
 window.slipLink = function (book, legs) {
+  if (book === 'FanDuel') {   // addToBetslip?marketId[i]=..&selectionId[i]=.. (leg.fd = "marketId:selectionId")
+    const xs = legs.filter((l) => l.fd);
+    return { n: xs.length, url: xs.length ? 'https://sportsbook.fanduel.com/addToBetslip?' + xs.map((l, i) => { const [m, s] = String(l.fd).split(':'); return `marketId[${i}]=${encodeURIComponent(m)}&selectionId[${i}]=${encodeURIComponent(s)}`; }).join('&') : null };
+  }
   if (book === 'Fanatics') {
     const xs = legs.filter((l) => l.fx);
     const ls = xs.map((l) => { const [eventId, marketId, selectionId] = String(l.fx).split(':'); return { eventId, marketId, selectionId }; });

@@ -16,7 +16,8 @@ PRIMARY, FALLBACK = 'Fanatics', 'DraftKings'
 ORDER = [PRIMARY, FALLBACK]                       # preference order (titles, as The Odds API spells them)
 KEY = {'Fanatics': 'fanatics', 'DraftKings': 'draftkings'}
 TITLE = {v: k for k, v in KEY.items()}
-API_BOOKS = ','.join(KEY[b] for b in ORDER)       # bookmakers= for pulls that filter books (same credits as one book)
+API_BOOKS = ','.join(KEY[b] for b in ORDER) + ',fanduel'   # bookmakers= for pulls that filter books (up to 10 books bill as one: same credits)
+ALL = {'fanatics': 'Fanatics', 'draftkings': 'DraftKings', 'fanduel': 'FanDuel'}   # books a user can pick in My settings
 ABBR = {'Fanatics': 'FAN', 'DraftKings': 'DK'}
 SINCE = '2026-11-24'   # games before this (week 11 and earlier, picked at DraftKings) stay graded at DraftKings
 
@@ -55,6 +56,13 @@ def fanduel_url(fds):
     xs = [x.split(':', 1) for x in fds if x]
     q = '&'.join(f'marketId[{i}]={m}&selectionId[{i}]={s}' for i, (m, s) in enumerate(xs))
     return 'https://sportsbook.fanduel.com/addToBetslip?' + q
+
+
+def bet_id(book, link=None, sid=None):
+    """A leg's betslip id at a book key: Fanatics 'e:m:s', FanDuel 'm:s' (from links), DraftKings outcome sid."""
+    if book == 'fanatics': return fx(link)
+    if book == 'fanduel': return fd(link)
+    return sid if isinstance(sid, str) and sid else None
 
 
 def fanatics_url(fxs):
