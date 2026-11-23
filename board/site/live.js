@@ -7,6 +7,7 @@
   const KEY = (sport) => 'live-odds-' + sport;
   const read = (sport) => { try { return JSON.parse(localStorage.getItem(KEY(sport)) || '{}') || {}; } catch (e) { return {}; } };
   const write = (sport, v) => { try { localStorage.setItem(KEY(sport), JSON.stringify(v)); } catch (e) { /* storage full or blocked: this visit only */ } };
+  const ST = {};
   const base = () => String(window.GG_ODDS_WORKER || '').replace(/\/+$/, '');
   window.GGLive = {
     on: () => !!base(),
@@ -30,6 +31,16 @@
       } catch (e) {
         return { error: e && e.name === 'AbortError' ? 'The live odds service took too long. Try again in a minute.' : 'Couldn\'t reach the live odds service. Check your connection.' };
       } finally { if (t) clearTimeout(t); }
+    },
+    // the Worker's budget (0 credits): { spent, cap, remaining, floor, cacheMinutes, game: { at, free } }; kept 30 s per game
+    async status(sport, eventId) {
+      if (!base()) return null;
+      const k = sport + ':' + eventId, c = ST[k];
+      if (c && Date.now() - c.t < 30000) return c.v;
+      try {
+        const r = await fetch(`${base()}/status?${sport}=${encodeURIComponent(eventId)}`, { cache: 'no-store' });
+        const v = r.ok ? await r.json() : null; ST[k] = { t: Date.now(), v }; return v;
+      } catch (e) { return null; }
     },
     ago(at) {
       const m = Math.max(0, Math.round((Date.now() - at) / 60000));

@@ -5,7 +5,7 @@
 // (so the scheduled runs always have theirs).
 //
 // Routes:  GET /nfl/<event id>   one game's odds (The Odds API's event-odds JSON) plus { live: { at, cached, spent, cap } }
-//          GET /status           { spent, cap, remaining, cacheMinutes } (no pull)
+//          GET /status[?nfl=<event id>]   { spent, cap, remaining, floor, cacheMinutes[, game: { at, free }] } (no pull, 0 credits)
 // Bindings (worker/wrangler.toml, or the Cloudflare dashboard): KV namespace ODDS_KV; secret ODDS_API_KEY;
 // vars DAILY_CAP (200), CACHE_MINUTES (10), MIN_REMAINING (1500), ALLOWED_ORIGINS (comma-separated site origins).
 const SPORTS = {
@@ -47,7 +47,16 @@ export default {
     if (!headers['Access-Control-Allow-Origin']) return reply({ error: 'This site is not allowed to use the live odds.' }, 403, headers);
     const url = new URL(req.url), parts = url.pathname.split('/').filter(Boolean);
     const cacheMin = num(env.CACHE_MINUTES, 10);
-    if (parts[0] === 'status') return reply({ ...(await budget(env)), cacheMinutes: cacheMin }, 200, headers);
+    if (parts[0] === 'status') {   // what a tap would cost right now: shown under the board's button
+      const out = { ...(await budget(env)), cacheMinutes: cacheMin };
+      for (const sp of Object.keys(SPORTS)) {
+        const gid = url.searchParams.get(sp) || '';
+        if (!/^[0-9a-f]{32}$/.test(gid)) continue;
+        const s = await env.ODDS_KV.get(`odds:${sp}:${gid}`, 'json');
+        out.game = { at: s ? s.at : null, free: !!s && Date.now() - s.at < cacheMin * 60e3 };
+      }
+      return reply(out, 200, headers);
+    }
 
     const sport = SPORTS[parts[0]], id = parts[1] || '';
     if (!sport || !/^[0-9a-f]{32}$/.test(id)) return reply({ error: 'Unknown game.' }, 404, headers);
