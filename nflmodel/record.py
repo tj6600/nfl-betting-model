@@ -57,6 +57,31 @@ def log_legs(season, week, legs):
     return f
 
 
+def graded_logs():
+    """{day: parlay log} the Model record grades: for each slate ('2026_wk11', or '2026_wk11thu' for that week's Thursday
+    game alone), the LAST log saved before the slate's first kickoff, i.e. the board someone betting that day saw.
+    It used to be the earliest log, but the Monday opener often has no player props or injury news yet: week 11's
+    Monday "most likely" 3-leg suggestions were all spreads and totals at ~56-58% a leg (~19% a slip), while
+    Saturday's board offered ~50% slips (Thomas, 2026-11-23). Every log holds only games not yet kicked off
+    (td_board.py, started()), so no log knows a result. Falls back to the earliest log when none beats kickoff."""
+    from nflmodel.model import G
+    by = {}
+    for f in sorted(glob.glob(os.path.join(LOG, 'parlays', '*.json'))):
+        day, stamp = os.path.basename(f)[:-5].rsplit('_', 1)
+        by.setdefault(day, []).append((pd.Timestamp(stamp.replace('Z', ''), tz='UTC'), f))
+    out = {}
+    for day, fs in by.items():
+        s, w = _week(day); tag = day.split('_wk')[1][2:]
+        g = G[(G.season == s) & (G.week == w)]
+        wd = pd.to_datetime(g.gameday).dt.weekday
+        g = g[wd == {'thu': 3, 'fri': 4, 'sat': 5}[tag]] if tag else g[~wd.isin([3, 4, 5])]
+        ko = pd.to_datetime(g.gameday.astype(str) + ' ' + g.gametime.fillna('00:00')).dt.tz_localize('America/New_York')
+        first = ko.min().tz_convert('UTC') if len(ko) else None
+        before = [f for t, f in fs if first is not None and t < first]
+        out[day] = before[-1] if before else fs[0][1]
+    return out
+
+
 def _week(day):   # '2026_wk10', or '2026_wk10thu' (also fri/sat) for a log of one week's Thursday game alone
     s, w = day.split('_wk'); return int(s), int(w[:2])
 
@@ -185,9 +210,7 @@ def record():
     for f in sorted(glob.glob(os.path.join(LOG, 'nfl_legs', '*.json'))):
         day = os.path.basename(f)[:-5]; picks[day] = json.load(open(f))
         want.setdefault(_week(day), {}).update({l['id']: l['game'] for l in picks[day]})
-    plogs = {}
-    for f in sorted(glob.glob(os.path.join(LOG, 'parlays', '*.json'))):
-        plogs.setdefault(os.path.basename(f).rsplit('_', 1)[0], f)
+    plogs = graded_logs()
     for day, f in plogs.items():
         for m in json.load(open(f)).values():
             for slips in m['slips'].values():
@@ -290,7 +313,7 @@ def record():
             ('Alt lines', f([r for r in cr if r['kind'] == 'Milestone']), "The board's alt-line picks (Likely hit, Value).", False),
             ('Legs in suggested parlays', f(list(lg.values())), 'Every leg the Parlay builder suggested, alt lines included, as its own straight bet.', False))
         return dict(cal=cal, picks=pick_groups, legs=groups,
-                    parlays=PZ.grade(LOG, graded, dates=dates, when=slip_day if dates is not None else None))
+                    parlays=PZ.grade(LOG, graded, dates=dates, when=slip_day if dates is not None else None, logs=plogs))
 
     out = report()
     out.update(weeks=sorted(picks), graded=sorted({'%d_wk%02d' % _week(d) for (d, _), v in res.items() if v}))
@@ -346,7 +369,7 @@ def record():
                         g = [('legs', f'{name}: every suggested leg'), ('legs', f"{name}: {'alt' if L['id'].startswith('m-') else 'main'}-line legs")]
                         if str(m['best']) == k and i == 0: g.append(('legs', f'{name}: ★ suggestion legs'))
                         PD.add_leg(wkey(day, L['id']), d, x, L['price'], L['p'], g, ('cal', 'Legs in suggested parlays', False, LGN), week_of=week_of)
-    PZ.pending(LOG, graded, PD, leg_key=lambda day, L: wkey(day, L['id']), when=slip_day, since=since, week_of=week_of,
+    PZ.pending(LOG, graded, PD, leg_key=lambda day, L: wkey(day, L['id']), when=slip_day, since=since, week_of=week_of, logs=plogs,
                add_leg=lambda day, L: PD.add_leg(wkey(day, L['id']), day_of(day, L['game']), gx(day, L['id'], L['game'], L['label']), L['price'], L['p'], week_of=week_of)
                if gx(day, L['id'], L['game'], L['label']) else None)
     out['pending'] = PD.out()

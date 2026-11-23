@@ -384,14 +384,21 @@ def log(dirpath, day, stamp, legs, pool_ids=None, likely=None, no_sgp=(), nfl=Fa
     return f
 
 
-def grade(dirpath, results, dates=None, when=None):
-    """results: {(day, leg_id): 'win'|'loss'|'push'|'void'} for graded legs.
-    Uses the earliest parlay log of each day. Returns a report dict for the Model record tab.
-    dates: keep only parlays whose date is in this set (the Model record's day/week/month menus); the date is
-    when(day, slip) if given (NFL: the day of the slip's last game), else the log's day."""
+def earliest_logs(dirpath):
+    """{day: the earliest parlay log of that day}, the log each day's record grades (NBA, NHL, CFB, tennis)."""
     logs = {}
     for f in sorted(glob.glob(os.path.join(dirpath, 'parlays', '*.json'))):
         logs.setdefault(os.path.basename(f).rsplit('_', 1)[0], f)
+    return logs
+
+
+def grade(dirpath, results, dates=None, when=None, logs=None):
+    """results: {(day, leg_id): 'win'|'loss'|'push'|'void'} for graded legs.
+    Uses the earliest parlay log of each day, or logs ({day: file}; NFL: record.graded_logs). Returns a report dict
+    for the Model record tab.
+    dates: keep only parlays whose date is in this set (the Model record's day/week/month menus); the date is
+    when(day, slip) if given (NFL: the day of the slip's last game), else the log's day."""
+    logs = earliest_logs(dirpath) if logs is None else logs
     rows = []
     for day, f in logs.items():
         S = json.load(open(f))
@@ -422,13 +429,13 @@ def grade(dirpath, results, dates=None, when=None):
     return dict(days=sorted({r['day'] for r in rows}) if dates is not None else sorted(logs), groups=groups)
 
 
-def pending(dirpath, results, PD, leg_key=lambda day, L: f"{day}|{L['id']}", when=None, add_leg=None, week_of=None, since=None):
+def pending(dirpath, results, PD, leg_key=lambda day, L: f"{day}|{L['id']}", when=None, add_leg=None, week_of=None, since=None,
+            logs=None):
     """Add each suggested parlay that is still waiting on a leg to PD (calib.Pending), with the record groups grade() puts
-    it in. leg_key names a leg as the page's waiting legs do; add_leg(day, L) registers a waiting leg the page must grade."""
+    it in. leg_key names a leg as the page's waiting legs do; add_leg(day, L) registers a waiting leg the page must grade.
+    logs: {day: file} to grade (default: the earliest log of each day, as grade())."""
     import calib as CAL
-    logs = {}
-    for f in sorted(glob.glob(os.path.join(dirpath, 'parlays', '*.json'))):
-        logs.setdefault(os.path.basename(f).rsplit('_', 1)[0], f)
+    logs = earliest_logs(dirpath) if logs is None else logs
     for day, f in logs.items():
         S = json.load(open(f))
         for mode, m in S.items():
