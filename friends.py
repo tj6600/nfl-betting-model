@@ -73,6 +73,7 @@ def snapshot(D=None, now=None):
     starts = D.get('starts') or {}
     added = 0
     for L in D['legs']:
+        if L.get('wk'): continue   # a game kept from last week (nflmodel/carryover.py) isn't part of this week's group parlay
         price = (L.get('offers') or {}).get('DraftKings', L.get('price'))
         kick = starts.get(L.get('game'))
         if price is None or not kick or _t(kick) <= now: continue
