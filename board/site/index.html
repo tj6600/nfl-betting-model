@@ -1111,19 +1111,26 @@ const dec = (a) => (a > 0 ? 1 + a / 100 : 1 + 100 / -a);
 // sits at one book, so the builder works at one book at a time: Fanatics unless the "Book" switch says DraftKings. Every leg is
 // re-priced at that book here (its edge and EV too); a leg only the other book offers keeps that book's price and stays out of
 // suggestions and the betslip link.
-const PBOOKS = ['Fanatics', 'DraftKings'];
+// FanDuel (Thomas, 2026-11-23, My settings): its prices ride along on legs Fanatics or DraftKings offer (scripts/td_board.py);
+// Open in FanDuel uses its addToBetslip ids (l.fd, from The Odds API's includeLinks)
+const PBOOKS = ['Fanatics', 'DraftKings', 'FanDuel'];
 const ABBR = { Fanatics: 'FAN', DraftKings: 'DK', FanDuel: 'FD' };
 let BOOK = 'Fanatics'; try { const b = localStorage.getItem('props-book'); if (PBOOKS.includes(b)) BOOK = b; } catch (e) {}
-const OTHER = PBOOKS.find((b) => b !== BOOK);
+const bookN = Object.fromEntries(PBOOKS.map((b) => [b, LEGS.filter((l) => l.offers[b] != null).length]));
+if (!bookN[BOOK]) BOOK = 'Fanatics';   // e.g. FanDuel picked before this board carried FanDuel prices
+const FALL = [BOOK].concat(PBOOKS.filter((b) => b !== BOOK));
 for (const l of LEGS) {
-  const b = l.offers[BOOK] != null ? BOOK : l.offers[OTHER] != null ? OTHER : null; if (!b) continue;
+  const b = FALL.find((x) => l.offers[x] != null); if (!b) continue;
   const d = dec(l.offers[b]); l.book = b; l.price = l.offers[b]; l.ev = l.p * d - 1; l.edge = l.p - 1 / d;
 }
 const atBook = (l) => l.offers[BOOK] != null;
-const bookN = { Fanatics: LEGS.filter((l) => l.offers.Fanatics != null).length, DraftKings: LEGS.filter((l) => l.offers.DraftKings != null).length };
 // betslip link for a slip at the chosen book: Fanatics share-bet link (eventId:marketId:selectionId per leg, from The Odds API's
 // includeLinks) or DraftKings ?outcomes=<sid>+<sid>. Returns [url, legs with a link].
 function slipLink(ls) {
+  if (BOOK === 'FanDuel') {   // addToBetslip?marketId[0]=..&selectionId[0]=.. (books.fanduel_url)
+    const xs = ls.filter((l) => l.fd && atBook(l));
+    return [xs.length ? 'https://sportsbook.fanduel.com/addToBetslip?' + xs.map((l, i) => { const [m, s] = l.fd.split(':'); return `marketId[${i}]=${encodeURIComponent(m)}&selectionId[${i}]=${encodeURIComponent(s)}`; }).join('&') : null, xs];
+  }
   if (BOOK === 'Fanatics') {
     const xs = ls.filter((l) => l.fx && atBook(l));
     const legs = xs.map((l) => { const [eventId, marketId, selectionId] = l.fx.split(':'); return { eventId, marketId, selectionId }; });
@@ -1636,6 +1643,7 @@ function renderParlay() {
     const seg = el('div', 'seg');
     for (const b of PBOOKS) {
       const x = el('button', null, `${b} (${bookN[b]})`); x.type = 'button'; x.setAttribute('aria-pressed', BOOK === b);
+      if (!bookN[b]) { x.disabled = true; x.title = `${b} prices come with the next NFL board run`; }
       x.onclick = () => { if (b === BOOK) return; try { localStorage.setItem('props-book', b); } catch (e) {} location.reload(); };
       seg.append(x);
     }

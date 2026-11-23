@@ -19,7 +19,7 @@
     o.maxJuice = o.maxJuice == null || o.maxJuice === '' ? null : -Math.abs(Number(o.maxJuice)) || null;
     o.minP = o.minP == null || o.minP === '' ? null : Math.max(0, Math.min(0.95, Number(o.minP))) || null;
     o.legs = o.legs == null || o.legs === '' ? null : Math.max(1, Math.min(12, Math.round(Number(o.legs)))) || null;
-    if (!['Fanatics', 'DraftKings'].includes(o.book)) o.book = 'Fanatics';
+    if (!['Fanatics', 'DraftKings', 'FanDuel'].includes(o.book)) o.book = 'Fanatics';
     if (!['', 'value', 'likely'].includes(o.mode)) o.mode = '';
     o.track = o.track !== false;
     return o;
