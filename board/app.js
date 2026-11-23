@@ -494,6 +494,116 @@ function nflModel(l, line) {
   const dist = (D.ydist || {})[k], o = dist ? LineEdit.dist.emp(dist, y.projection, line) : LineEdit.dist.logn(y.median, y.q25, y.q75, line);
   return o == null ? null : l.sl === 'Under' ? 1 - o : o;
 }
+// ---- live odds (board/site/live.js, worker/odds-refresh.js; Thomas 2026-11-23) ----
+// A game refreshed with "↻ Live odds" gets its legs re-priced from the Worker's answer before anything else here reads them:
+// each book's price (and betslip id) where that book still offers the same number; for main lines a book moved (a spread,
+// total or yards line), the leg follows the new number at its book, with the model's chance moved along the player's or
+// game's spread (as "Line changed?" does); and a bet no book offers any more leaves the builder. The market's chance is
+// re-taken from the book's two sides when both are listed, then blended with the model as scripts/td_board.py does.
+const LIVE_STAMP = [D.season, D.week, D.taken, D.yardsTaken, D.altTaken].join('|');
+const LIVE_BK = { fanatics: 'Fanatics', draftkings: 'DraftKings', fanduel: 'FanDuel' };
+const NFL_TEAM = { ARI: 'Arizona Cardinals', ATL: 'Atlanta Falcons', BAL: 'Baltimore Ravens', BUF: 'Buffalo Bills', CAR: 'Carolina Panthers',
+  CHI: 'Chicago Bears', CIN: 'Cincinnati Bengals', CLE: 'Cleveland Browns', DAL: 'Dallas Cowboys', DEN: 'Denver Broncos', DET: 'Detroit Lions',
+  GB: 'Green Bay Packers', HOU: 'Houston Texans', IND: 'Indianapolis Colts', JAX: 'Jacksonville Jaguars', KC: 'Kansas City Chiefs',
+  LV: 'Las Vegas Raiders', LAC: 'Los Angeles Chargers', LA: 'Los Angeles Rams', MIA: 'Miami Dolphins', MIN: 'Minnesota Vikings',
+  NE: 'New England Patriots', NO: 'New Orleans Saints', NYG: 'New York Giants', NYJ: 'New York Jets', PHI: 'Philadelphia Eagles',
+  PIT: 'Pittsburgh Steelers', SF: 'San Francisco 49ers', SEA: 'Seattle Seahawks', TB: 'Tampa Bay Buccaneers', TEN: 'Tennessee Titans', WAS: 'Washington Commanders' };
+const nmKey = (s) => String(s || '').toLowerCase().replace(/[^a-z]/g, '').replace(/(jr|sr|ii|iii|iv)$/, '');
+const LIVE_MK = { Rush: 'player_rush_yds', Rec: 'player_reception_yds', Recs: 'player_receptions', Pass: 'player_pass_yds' };
+const fxOf = (link) => { try { const u = new URL(link), j = JSON.parse(u.searchParams.get('deep_link_sub1') || 'null'); const x = j && j.legs && j.legs[0]; return x ? [x.eventId, x.marketId, x.selectionId].join(':') : null; } catch (e) { return null; } };
+const fdOf = (link) => { try { const u = new URL(link), m = u.searchParams.get('marketId'), s = u.searchParams.get('selectionId'); return m && s ? `${m}:${s}` : null; } catch (e) { return null; } };
+// what a leg is in The Odds API's terms: { mk, who (normalized description or ''), name, pt (null = no number), main (its number can move), other }
+function liveSpec(l) {
+  const id = String(l.oid || l.id).replace(/~\d+$/, '');
+  if (l.kind === 'Game') {
+    if (/-moneyline$/.test(l.key)) return { mk: 'h2h', who: '', name: NFL_TEAM[l.sl], pt: null, other: (o) => o.name !== NFL_TEAM[l.sl] };
+    if (isSpread(l)) { const t = String(l.sl).split(' ')[0], pt = numIn(String(l.sl).slice(t.length)); return { mk: 'spreads', who: '', name: NFL_TEAM[t], pt, main: true, other: (o, p) => o.name !== NFL_TEAM[t] && o.point === -p }; }
+    if (isTotal(l)) return { mk: 'totals', who: '', name: l.sl, pt: numIn(l.label), main: true, other: (o, p) => o.name !== l.sl && o.point === p };
+    return null;
+  }
+  if (id.startsWith('t-')) return { mk: 'player_anytime_td', who: nmKey(l.who), name: 'Yes', pt: null, other: (o) => o.name === 'No' };
+  let y = /^y-.+-(Rush|Rec|Recs|Pass)-(Over|Under)-(-?[\d.]+)$/.exec(id);
+  if (y) return { mk: LIVE_MK[y[1]], who: nmKey(l.who), name: y[2], pt: Number(y[3]), main: true, other: (o, p) => o.name !== y[2] && o.point === p };
+  y = /^m-.+-(Rush|Rec|Recs|Pass)-(\d+)$/.exec(id);
+  if (y) return { mk: LIVE_MK[y[1]] + '_alternate', who: nmKey(l.who), name: 'Over', pt: Number(y[2]) - 0.5, other: (o, p) => o.name === 'Under' && o.point === p };
+  return null;
+}
+const LIVE_W = (pb) => 0.5 * Math.min(1, Math.max(0.4, (pb - 0.03) / 0.22));   // scripts/td_board.py's blend
+const imp1 = (a) => 1 / dec(a);
+const swapLine = (s, a, b, signed) => { if (typeof s !== 'string') return s; const f = (v) => (signed && v > 0 ? '+' : '') + String(Math.round(v * 100) / 100);
+  for (const [x, y] of signed ? [[f(a), f(b)], [String(Math.abs(a)), String(Math.abs(b))]] : [[String(a), String(b)]]) { const re = new RegExp('(^|[^\\d.+-])' + x.replace(/[.+]/g, '\\$&') + '(?![\\d])'); if (re.test(s)) return s.replace(re, (m, p) => p + y); }
+  return s; };
+const LIVE = {};   // game -> { at, cached, stopped, moved, gone, repriced }
+function applyLive(game, ev) {
+  const books = {};   // book -> market key -> outcomes
+  for (const b of ev.bookmakers || []) { const B = LIVE_BK[b.key]; if (!B) continue; books[B] = {}; for (const m of b.markets || []) books[B][m.key] = m.outcomes || []; }
+  const S = (LIVE[game] = { at: ev.live && ev.live.at, cached: ev.live && ev.live.cached, stopped: ev.live && ev.live.stopped, moved: 0, gone: 0, repriced: 0, books: Object.keys(books) });
+  if (!S.books.length) return;
+  const specKey = (sp, pt) => [sp.mk, sp.who, sp.name, pt].join('|');
+  const HAVE = new Set(LEGS.filter((l) => l.game === game).map((l) => { const sp = liveSpec(l); return sp ? specKey(sp, sp.pt) : ''; }));
+  for (let i = LEGS.length - 1; i >= 0; i--) {
+    const l = LEGS[i]; if (l.game !== game) continue;
+    const sp = liveSpec(l); if (!sp) continue;
+    const mine = (o) => o.name === sp.name && (!sp.who || nmKey(o.description) === sp.who);
+    const look = {};   // book -> { o, outs } exact match, or { moved: point, o, outs }
+    for (const B of S.books) {
+      const outs = books[B][sp.mk]; if (!outs) continue;   // the book has no such market for this game now
+      const ex = outs.find((o) => mine(o) && (sp.pt == null || o.point === sp.pt));
+      if (ex) { look[B] = { o: ex, outs }; continue; }
+      if (sp.main) { const mv = outs.find(mine); if (mv && mv.point != null) look[B] = { o: mv, outs, moved: mv.point }; }
+    }
+    const before = JSON.stringify(l.offers);
+    const exact = S.books.filter((B) => look[B] && look[B].moved == null);
+    let line = sp.pt, use = exact;
+    if (!exact.length) {   // no book has the board's number: follow the home book's new one (main lines only)
+      const mb = [l.book].concat(FALL).find((B) => look[B] && look[B].moved != null);   // the book the board priced it at first
+      if (mb) { line = look[mb].moved; use = S.books.filter((B) => look[B] && look[B].o.point === line); }
+    }
+    for (const B of S.books) {   // a book in the answer prices this leg only at the number the leg now has
+      if (!use.includes(B)) { delete l.offers[B]; continue; }
+      const o = look[B].o; l.offers[B] = Math.round(o.price);
+      if (B === 'DraftKings') { if (o.sid) l.sid = o.sid; else delete l.sid; }
+      if (B === 'Fanatics') { const v = fxOf(o.link); if (v) l.fx = v; else delete l.fx; }
+      if (B === 'FanDuel') { const v = fdOf(o.link); if (v) l.fd = v; else delete l.fd; }
+    }
+    if (!Object.keys(l.offers).length) { LEGS.splice(i, 1); delete LEG[l.id]; S.gone++; continue; }   // off the board everywhere
+    if (line !== sp.pt && HAVE.has(specKey(sp, line))) { LEGS.splice(i, 1); delete LEG[l.id]; continue; }   // the board already has a leg at the new number
+    if (line !== sp.pt) {   // moved number: the model's chance follows the game's or player's spread from the board's number
+      const v = LineEdit.anchored(nflModel(l, line), nflModel(l, sp.pt), l.model);
+      if (v == null) { LEGS.splice(i, 1); delete LEG[l.id]; S.gone++; continue; }
+      l.model = Math.round(v * 1e4) / 1e4; const sg = isSpread(l);
+      for (const k of ['label', 'gt', 'sl']) l[k] = swapLine(l[k], sp.pt, line, sg);
+      l.live = { line0: sp.pt, line }; S.moved++; HAVE.add(specKey(sp, line));
+    }
+    const b = FALL.find((x) => l.offers[x] != null), px = l.offers[b];
+    const lk = look[b], oth = lk ? lk.outs.find((o) => (!sp.who || nmKey(o.description) === sp.who) && sp.other(o, line)) : null;
+    let pb = l.book_p;
+    if (oth && px != null) pb = imp1(px) / (imp1(px) + imp1(oth.price));
+    else if (pb != null && l.price != null && px !== l.price) { let m = imp1(l.price) / pb; if (!(m >= 1 && m < 1.3)) m = 1.045; pb = Math.min(0.995, Math.max(0.005, imp1(px) / m)); }
+    if (pb != null) { const w = LIVE_W(pb); l.book_p = Math.round(pb * 1e4) / 1e4; l.p = Math.round((w * l.model + (1 - w) * pb) * 1e4) / 1e4; }
+    else l.p = l.model;
+    const d = dec(px); l.book = b; l.price = px; l.ev = Math.round((l.p * d - 1) * 1e4) / 1e4; l.edge = Math.round((l.p - 1 / d) * 1e4) / 1e4;
+    if (JSON.stringify(l.offers) !== before) S.repriced++;
+  }
+}
+if (window.GGLive) {
+  const sv = GGLive.saved('nfl', LIVE_STAMP), EV = D.events || {}, now = Date.now();
+  for (const [game, id] of Object.entries(EV)) {
+    const j = sv[id], ko = D.starts && D.starts[game] ? Date.parse(D.starts[game]) : 0;
+    if (j && (!ko || ko > now)) applyLive(game, j);
+  }
+  for (const b of PBOOKS) bookN[b] = LEGS.filter((l) => l.offers[b] != null).length;
+}
+async function liveRefresh(games, btn, out) {
+  const ids = games.map((g) => [g, (D.events || {})[g]]).filter((x) => x[1]);
+  if (!ids.length) { out.textContent = 'No live odds id for this game yet: it comes with the next NFL board run.'; return; }
+  btn.disabled = true; btn.textContent = '↻ Checking…'; out.textContent = '';
+  const errs = [];
+  for (const [g, id] of ids) { const r = await GGLive.pull('nfl', LIVE_STAMP, id); if (r.error) errs.push(`${g}: ${r.error}`); }
+  if (errs.length === ids.length) { btn.disabled = false; btn.textContent = '↻ Refresh odds'; out.textContent = errs.join(' '); return; }
+  try { sessionStorage.setItem('nfl-live-msg', errs.join(' ')); } catch (e) {}
+  location.reload();   // every leg, chance and suggestion is rebuilt from the new prices, as the Book switch does
+}
 const GRP_LEGS = LEGS.reduce((a, l) => ((a[l.grp] = a[l.grp] || []).push(l), a), {});
 // the board's yards tables show the home book's side of each prop (Fanatics, else DraftKings): follow the legs the user changed
 function patchYD() {
@@ -988,6 +1098,22 @@ function renderParlay() {
     bk.append(seg, el('span', 'dim sugbest', `Suggestions, prices and the betslip link use ${BOOK}. Numbers are how many bets each book offers on this board${BOOK === 'Fanatics' ? '; Fanatics lists fewer props and alt lines, so switch to DraftKings for the rest' : ''}.`));
     sl.append(bk);
   }
+  if (window.GGLive && GGLive.on() && D.events) {
+    // ↻ Live odds: the picked game, else the games in the slip (up to 3), else ask for a game
+    const lv = el('div', 'sugnav'); lv.append(el('b', null, 'Live odds'));
+    const now = Date.now(), open = (g) => !D.starts || !D.starts[g] || Date.parse(D.starts[g]) > now;
+    let gs = state.game !== 'all' ? [state.game] : [...new Set(slip.map((id) => LEG[id] && LEG[id].game).filter(Boolean))];
+    gs = gs.filter((g) => D.events[g] && open(g)).slice(0, 3);
+    const out = el('span', 'dim sugbest');
+    if (gs.length) {
+      const sg = el('div', 'seg'), b = el('button', null, '↻ Refresh odds'); b.type = 'button'; b.onclick = () => liveRefresh(gs, b, out); sg.append(b); lv.append(sg);
+      const seen = gs.filter((g) => LIVE[g] && LIVE[g].at);
+      const said = seen.map((g) => { const S = LIVE[g]; return `${g} live ${GGLive.ago(S.at)}${S.moved ? ` (${S.moved} line${S.moved === 1 ? '' : 's'} moved)` : ''}${S.gone ? ` (${S.gone} bet${S.gone === 1 ? '' : 's'} gone)` : ''}${S.stopped ? `. ${S.stopped}` : ''}`; });
+      out.textContent = (said.length ? said.join('; ') + '. ' : '') + `Gets ${gs.join(', ')}'s current Fanatics, DraftKings and FanDuel odds and re-prices its legs. Odds pulled by anyone in the last 10 minutes are shared, so most taps cost nothing.`;
+    } else out.textContent = 'Pick a game above, or add legs to the slip, to refresh its odds right now.';
+    try { const m = sessionStorage.getItem('nfl-live-msg'); if (m) { out.textContent = m + ' ' + out.textContent; sessionStorage.removeItem('nfl-live-msg'); } } catch (e) {}
+    lv.append(out); sl.append(lv);
+  }
   if (LEGS.length) {
     const lc = el('div', 'sugnav'); lc.append(el('b', null, 'Legs'));
     const sel = el('select', 'legsel'); sel.setAttribute('aria-label', 'Number of legs');
@@ -1026,7 +1152,7 @@ function renderParlay() {
       const r = el('div'); const left = el('span');
       const nm = l.pid && LOGS[l.pid] ? el('button', 'namebtn', legName(l)) : el('b', null, legName(l));
       if (nm.tagName === 'BUTTON') { nm.type = 'button'; nm.title = 'Season game log'; nm.onclick = () => showLog(l.pid, logCtx(l)); }
-      left.append(nm, el('small', null, `${l.game} · ${PBOOKS.filter((b) => l.offers[b] != null).map((b) => `${ABBR[b]} ${fmtOdds(l.offers[b])}`).join(' · ')}`));
+      left.append(nm, el('small', null, `${l.game} · ${PBOOKS.filter((b) => l.offers[b] != null).map((b) => `${ABBR[b]} ${fmtOdds(l.offers[b])}`).join(' · ')}${LIVE[l.game] && LIVE[l.game].at ? ` · live ${GGLive.ago(LIVE[l.game].at)}` : ''}${l.live ? ` · line moved from ${isSpread(l) && l.live.line0 > 0 ? '+' : ''}${l.live.line0}` : ''}`));
       if (FL.has(l.id)) { const fm = el('small', null, l.alt ? '⚠ Alt line, added to fill the slip' : '⚠ Next-best leg, below the usual bar'); fm.style.color = 'var(--gold)'; left.append(fm); }
       { const t = LineEdit.tag(l); if (t) left.append(t); }
       if (SWAP_OF[l.id]) left.append(el('small', 'dim', `Safer alt for ${SWAP_OF[l.id].label} (${pct(SWAP_OF[l.id].p)}, under 60%)`));

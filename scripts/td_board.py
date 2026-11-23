@@ -489,6 +489,12 @@ if bl:
                       yards=[dict(market=r.market, name=r.full_name, team=r.posteam, pos=r.position, line=r.line, proj=round(r.projection, 1),
                                   lean=r.lean, p=round(r.p_lean, 3), actual=r.actual, right=bool(r.right)) for r in ydb.sort_values('p_lean', ascending=False).itertuples()])
 
+# The Odds API event id per game (from the latest game-line snapshot, 0 credits): the board's "Live odds" button asks the
+# live-odds Worker (worker/odds-refresh.js) for one game by this id
+_ev = pd.read_csv(snapf)
+if 'event_id' in _ev:
+    D['events'] = {f'{x.away_team} @ {x.home_team}': x.event_id for x in _ev.drop_duplicates(['home_team', 'away_team']).itertuples()
+                   if f'{x.away_team} @ {x.home_team}' in D['starts']}
 # last week's unplayed games (Monday night when the opener run builds the new week) stay on the board until kickoff
 from nflmodel import carryover as CO
 _cg = CO.carry(D, pd.Timestamp.now(tz='UTC'))
