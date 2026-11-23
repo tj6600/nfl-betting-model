@@ -3,9 +3,9 @@
 ```
              bets  won  avg_model   units    hit    roi
 category                                               
-Check role     16    0      0.175 -16.000  0.000 -1.000
-Most likely    26   14      0.426   6.008  0.538  0.231
-TD value       23    8      0.318   0.893  0.348  0.039
+Check role     17    0      0.175 -17.000  0.000 -1.000
+Most likely    27   15      0.429   6.722  0.556  0.249
+TD value       25    8      0.313  -1.107  0.320 -0.044
 ```
 
 # Yards, receptions and passing picks: graded at DraftKings lines
@@ -13,7 +13,7 @@ TD value       23    8      0.318   0.893  0.348  0.039
 ```
                  bets  won  units    hit
 market                                  
-Receiving yards     3    3  2.624  1.000
-Receptions         12    9  3.629  0.750
-Rushing yards       6    2 -2.214  0.333
+Receiving yards     4    3  1.624  0.750
+Receptions         13    9  2.629  0.692
+Rushing yards       7    2 -3.214  0.286
 ```
