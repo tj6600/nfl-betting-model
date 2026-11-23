@@ -450,7 +450,7 @@ const dec = (a) => (a > 0 ? 1 + a / 100 : 1 + 100 / -a);
 // re-priced at that book here (its edge and EV too); a leg only the other book offers keeps that book's price and stays out of
 // suggestions and the betslip link.
 // FanDuel (Thomas, 2026-11-23, My settings): its prices ride along on legs Fanatics or DraftKings offer (scripts/td_board.py);
-// it has no betslip link yet, so its slips are added by hand
+// Open in FanDuel uses its addToBetslip ids (l.fd, from The Odds API's includeLinks)
 const PBOOKS = ['Fanatics', 'DraftKings', 'FanDuel'];
 const ABBR = { Fanatics: 'FAN', DraftKings: 'DK', FanDuel: 'FD' };
 let BOOK = 'Fanatics'; try { const b = localStorage.getItem('props-book'); if (PBOOKS.includes(b)) BOOK = b; } catch (e) {}
@@ -465,7 +465,10 @@ const atBook = (l) => l.offers[BOOK] != null;
 // betslip link for a slip at the chosen book: Fanatics share-bet link (eventId:marketId:selectionId per leg, from The Odds API's
 // includeLinks) or DraftKings ?outcomes=<sid>+<sid>. Returns [url, legs with a link].
 function slipLink(ls) {
-  if (BOOK === 'FanDuel') return [null, []];
+  if (BOOK === 'FanDuel') {   // addToBetslip?marketId[0]=..&selectionId[0]=.. (books.fanduel_url)
+    const xs = ls.filter((l) => l.fd && atBook(l));
+    return [xs.length ? 'https://sportsbook.fanduel.com/addToBetslip?' + xs.map((l, i) => { const [m, s] = l.fd.split(':'); return `marketId[${i}]=${encodeURIComponent(m)}&selectionId[${i}]=${encodeURIComponent(s)}`; }).join('&') : null, xs];
+  }
   if (BOOK === 'Fanatics') {
     const xs = ls.filter((l) => l.fx && atBook(l));
     const legs = xs.map((l) => { const [eventId, marketId, selectionId] = l.fx.split(':'); return { eventId, marketId, selectionId }; });
@@ -1041,7 +1044,7 @@ function renderParlay() {
       const a = el('a', 'lnk sugb dkbtn', linked.length === m.ls.length ? `Open in ${BOOK}` : `Open ${linked.length} of ${m.ls.length} legs in ${BOOK}`);
       a.href = href; a.target = '_blank'; a.rel = 'noopener';
       dk.append(a, el('span', 'dim', linked.length === m.ls.length ? `Loads these legs into your ${BOOK} betslip. Sign in, check the prices, and place it.` : `The other legs have no ${BOOK} link (game started, old alt line, not offered there, or none on this pull); add them by hand.`));
-    } else dk.append(el('span', 'dim', BOOK === 'FanDuel' ? 'FanDuel has no betslip link here yet: add these legs in the FanDuel app.' : `No ${BOOK} link for these legs yet: links come with the next odds pull.`));
+    } else dk.append(el('span', 'dim', `No ${BOOK} link for these legs yet: links come with the next odds pull.`));
     sl.append(dk);
     // Share (Thomas, 2026-11-19): a compact card of the slip for a screenshot or a text (board/site/share.js)
     const shr = el('div', 'dkrow'), shb = el('button', 'lnk sugb', 'Share slip'); shb.type = 'button';

@@ -48,7 +48,7 @@ def to_rows(events, taken_at):
                                  'home_team': home, 'away_team': away, 'book': bk['key'],
                                  'market': {'h2h': 'moneyline', 'spreads': 'spread', 'totals': 'total'}[mk['key']],
                                  'side': side, 'point': oc.get('point'), 'price': oc.get('price'), 'sid': oc.get('sid'),
-                                 'link': oc.get('link') if bk['key'] == 'fanatics' else None})
+                                 'link': oc.get('link') if bk['key'] in ('fanatics', 'fanduel') else None})
     df = pd.DataFrame(rows)
     if len(df):
         cons = (df.groupby(['taken_at', 'event_id', 'kickoff', 'home_team', 'away_team', 'market', 'side'], dropna=False)

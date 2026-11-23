@@ -42,6 +42,21 @@ def fx(link):
         return None
 
 
+def fd(link):
+    """FanDuel leg id 'marketId:selectionId' from an outcome's addToBetslip link (includeLinks), or None."""
+    if not link or 'fanduel' not in link: return None
+    q = urllib.parse.parse_qs(urllib.parse.urlparse(link).query)
+    m, s = (q.get('marketId') or [None])[0], (q.get('selectionId') or [None])[0]
+    return f'{m}:{s}' if m and s else None
+
+
+def fanduel_url(fds):
+    """One FanDuel betslip link holding every leg (fd ids): addToBetslip?marketId[0]=..&selectionId[0]=..&marketId[1]=.."""
+    xs = [x.split(':', 1) for x in fds if x]
+    q = '&'.join(f'marketId[{i}]={m}&selectionId[{i}]={s}' for i, (m, s) in enumerate(xs))
+    return 'https://sportsbook.fanduel.com/addToBetslip?' + q
+
+
 def fanatics_url(fxs):
     """One Fanatics betslip link holding every leg (fx ids)."""
     legs = [dict(zip(['eventId', 'marketId', 'selectionId'], x.split(':'))) for x in fxs if x]

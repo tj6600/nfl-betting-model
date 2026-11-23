@@ -163,7 +163,7 @@ BOOK_KEY = dict(BK.KEY, FanDuel='fanduel')
 # betslip ids so a slip can open in the book's betslip with its legs loaded (no extra credits):
 # DraftKings outcome ids ("sid", includeSids): https://sportsbook.draftkings.com/?outcomes=<sid>+<sid>
 # Fanatics legs ("fx" = eventId:marketId:selectionId, from includeLinks' share-bet link; see books.py)
-SID, FX = {}, {}
+SID, FX, FD = {}, {}, {}   # FD: FanDuel 'marketId:selectionId' from its addToBetslip links (books.fd)
 _PK = {'player_rush_yds': 'rush', 'player_reception_yds': 'rec', 'player_pass_yds': 'pass', 'player_receptions': 'recs'}
 _AK = {'player_rush_yds_alternate': 'rush', 'player_reception_yds_alternate': 'rec', 'player_receptions_alternate': 'recs', 'player_pass_yds_alternate': 'pass'}
 _pt = lambda v: None if v is None or v != v else round(float(v), 1)
@@ -173,13 +173,13 @@ for pre in ['anytime_td', 'yards', 'recs', 'altyards', 'altrecs', 'altpass']:
     for e in json.load(open(fs[-1])):
         h, a = TEAMS.get(e['home_team']), TEAMS.get(e['away_team'])
         for bk in e.get('bookmakers', []):
-            if bk.get('key') not in ('draftkings', 'fanatics'): continue
-            fan = bk['key'] == 'fanatics'
+            if bk.get('key') not in ('draftkings', 'fanatics', 'fanduel'): continue
+            fan, fdl = bk['key'] == 'fanatics', bk['key'] == 'fanduel'
             for m in bk['markets']:
                 for o in m['outcomes']:
-                    v = BK.fx(o.get('link')) if fan else o.get('sid')
+                    v = BK.fx(o.get('link')) if fan else BK.fd(o.get('link')) if fdl else o.get('sid')
                     if not v or not o.get('description'): continue
-                    IDS = FX if fan else SID
+                    IDS = FX if fan else FD if fdl else SID
                     k = T._key(pd.Series([o['description']])).iloc[0]
                     if m['key'] == 'player_anytime_td' and o.get('name', 'Yes') == 'Yes': IDS[('td', h, a, k)] = v
                     elif m['key'] in _PK: IDS[('y', h, a, _PK[m['key']], k, o['name'], _pt(o.get('point')))] = v
@@ -193,6 +193,7 @@ def add_leg(lid, book, price, sk=None, **kw):
     l['offers'][book] = int(price)
     if book == 'DraftKings' and sk is not None and SID.get(sk): l['sid'] = SID[sk]
     if book == 'Fanatics' and sk is not None and FX.get(sk): l['fx'] = FX[sk]
+    if book == 'FanDuel' and sk is not None and FD.get(sk): l['fd'] = FD[sk]
     if book in EXTRA_BOOKS: return   # price only
     if kw.get('bp') == kw.get('bp') and kw.get('bp') is not None: l['bps'].append(kw['bp'])
 
@@ -206,6 +207,8 @@ if 'sid' in SN:
 if 'link' in SN:   # snapshots from 2026-11-23 on keep Fanatics' betslip links
     for x in SN[(SN.book == 'fanatics') & SN.link.notna()].itertuples():
         if BK.fx(x.link): FX[_gk(x)] = BK.fx(x.link)
+    for x in SN[(SN.book == 'fanduel') & SN.link.notna()].itertuples():   # FanDuel links from the next pull on
+        if BK.fd(x.link): FD[_gk(x)] = BK.fd(x.link)
 sdm, sdt, GM = [], [], {}
 for game, gg in gp.groupby('game'):
     away, home = game.split(' @ ')

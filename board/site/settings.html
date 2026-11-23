@@ -776,7 +776,7 @@ function account() {
 function style(S) {
   const c = h('section', { class: 'st-card' }, h('h2', null, 'Betting style'));
   c.append(row('Favorite book', seg(S.book, [['Fanatics', 'Fanatics'], ['DraftKings', 'DraftKings'], ['FanDuel', 'FanDuel']], (v) => set({ book: v })),
-    'Prices, suggestions and betslip links on the NFL board use this book. FanDuel shows FanDuel\'s prices on bets Fanatics or DraftKings also offer, with no betslip link yet (add the legs in the FanDuel app). NHL and tennis use whichever book priced the slate; college football is DraftKings only.'));
+    'Prices, suggestions and betslip links on the NFL board use this book. FanDuel shows FanDuel\'s prices (and an Open in FanDuel button) on bets Fanatics or DraftKings also offer. NHL and tennis use whichever book priced the slate; college football is DraftKings only.'));
   c.append(row('Build parlays for', seg(S.mode, [['', 'Board default'], ['likely', 'Most likely to hit'], ['value', 'Best value']], (v) => set({ mode: v })),
     'Most likely to hit puts the highest-chance legs first; Best value puts the biggest edge first. Board default keeps each board\'s own pick (tennis: most likely, the others: best value).'));
   c.append(row('Max juice per leg', select(S.maxJuice, [['', 'No limit']].concat([-150, -200, -250, -300, -350, -400, -500, -700].map((v) => [v, `${v} or longer`])), (v) => set({ maxJuice: v === '' ? null : Number(v) }), 'Max juice per leg'),
