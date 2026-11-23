@@ -25,10 +25,10 @@ function corsHeaders(req, env) {
   const allowed = String(env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean);
   const origin = req.headers.get('Origin') || '';
   const h = { 'Vary': 'Origin', 'Cache-Control': 'no-store', 'Content-Type': 'application/json' };
-  if (allowed.includes(origin) || allowed.includes('*')) {
-    h['Access-Control-Allow-Origin'] = origin || '*';
-    h['Access-Control-Allow-Methods'] = 'GET, OPTIONS';
-  }
+  h.ok = allowed.includes(origin) || allowed.includes('*');
+  // every answer carries CORS headers, so a page can read why it was refused (refusals never pull odds or reveal anything)
+  h['Access-Control-Allow-Origin'] = origin || '*';
+  h['Access-Control-Allow-Methods'] = 'GET, OPTIONS';
   return h;
 }
 const reply = (body, status, headers) => new Response(JSON.stringify(body), { status, headers });
@@ -41,10 +41,18 @@ async function budget(env) {
 
 export default {
   async fetch(req, env) {
-    const headers = corsHeaders(req, env);
+    let headers = { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': req.headers.get('Origin') || '*', 'Cache-Control': 'no-store' };
+    try { headers = corsHeaders(req, env); const ok = headers.ok; delete headers.ok; return await handle(req, env, headers, ok); }
+    catch (e) { return reply({ error: `The live odds Worker hit an error: ${String(e && e.message || e).slice(0, 200)}` }, 500, headers); }
+  },
+};
+
+async function handle(req, env, headers, ok) {
+  {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers });
     if (req.method !== 'GET') return reply({ error: 'GET only' }, 405, headers);
-    if (!headers['Access-Control-Allow-Origin']) return reply({ error: 'This site is not allowed to use the live odds.' }, 403, headers);
+    if (!ok) return reply({ error: `This site (${req.headers.get('Origin') || 'no origin'}) is not in the Worker's ALLOWED_ORIGINS setting.` }, 403, headers);
+    if (!env.ODDS_KV) return reply({ error: 'The Worker has no ODDS_KV storage binding yet (Settings, Bindings, KV namespace named ODDS_KV).' }, 500, headers);
     const url = new URL(req.url), parts = url.pathname.split('/').filter(Boolean);
     const cacheMin = num(env.CACHE_MINUTES, 10);
     if (parts[0] === 'status') {   // what a tap would cost right now: shown under the board's button
@@ -88,5 +96,5 @@ export default {
     const data = await r.json(), at = Date.now();
     await env.ODDS_KV.put(ck, JSON.stringify({ at, data }), { expirationTtl: 2 * 86400 });
     return reply({ ...data, live: { at, cached: false, spent, cap: b.cap, cacheMinutes: cacheMin, credits: used } }, 200, headers);
-  },
-};
+  }
+}

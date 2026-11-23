@@ -1117,6 +1117,7 @@ function renderParlay() {
       const cr = el('span', 'dim sugbest livecr'); lv.append(cr);
       GGLive.status('nfl', D.events[gs[0]]).then((s) => {
         if (!s || !cr.isConnected) return;
+        if (s.error) { cr.textContent = s.error; cr.style.display = 'block'; cr.style.marginTop = '4px'; return; }
         const left = Math.max(0, s.cap - s.spent), pulls = Math.floor(left / 12), low = s.remaining != null && s.remaining < s.floor;
         const g = s.game || {}, fresh = gs.length === 1 && g.free;
         const head = low ? 'Live odds are paused: the odds account is saving its credits for the scheduled pulls.'
