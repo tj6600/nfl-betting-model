@@ -562,9 +562,11 @@ function applyLive(game, ev) {
     for (const B of S.books) {   // a book in the answer prices this leg only at the number the leg now has
       if (!use.includes(B)) { delete l.offers[B]; continue; }
       const o = look[B].o; l.offers[B] = Math.round(o.price);
-      if (B === 'DraftKings') { if (o.sid) l.sid = o.sid; else delete l.sid; }
-      if (B === 'Fanatics') { const v = fxOf(o.link); if (v) l.fx = v; else delete l.fx; }
-      if (B === 'FanDuel') { const v = fdOf(o.link); if (v) l.fd = v; else delete l.fd; }
+      // betslip ids: the new one when the answer has it; the board's own stays when the number didn't move (same bet)
+      const keep = line === sp.pt;
+      if (B === 'DraftKings') { if (o.sid) l.sid = o.sid; else if (!keep) delete l.sid; }
+      if (B === 'Fanatics') { const v = fxOf(o.link); if (v) l.fx = v; else if (!keep) delete l.fx; }
+      if (B === 'FanDuel') { const v = fdOf(o.link); if (v) l.fd = v; else if (!keep) delete l.fd; }
     }
     if (!Object.keys(l.offers).length) { LEGS.splice(i, 1); delete LEG[l.id]; S.gone++; continue; }   // off the board everywhere
     if (line !== sp.pt && HAVE.has(specKey(sp, line))) { LEGS.splice(i, 1); delete LEG[l.id]; continue; }   // the board already has a leg at the new number
