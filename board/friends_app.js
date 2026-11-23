@@ -74,7 +74,7 @@ async function boot() {
     return;
   }
   const [A, Au, Fs] = await Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-auth.js'), import(SDK + 'firebase-firestore.js')]);
-  const app = A.initializeApp(cfg);
+  const app = A.getApps().length ? A.getApp() : A.initializeApp(cfg);   // settings.js may have started it already
   F = { ...Au, ...Fs, auth: Au.getAuth(app), db: cfg.databaseId ? Fs.getFirestore(app, cfg.databaseId) : Fs.getFirestore(app) };
   F.getRedirectResult(F.auth).catch(() => {});
   F.onAuthStateChanged(F.auth, async (u) => {

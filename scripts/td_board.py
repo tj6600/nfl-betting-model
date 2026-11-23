@@ -490,6 +490,8 @@ SPORT_CSS = """<style>
 .sportnav a { font: 700 15px var(--display, sans-serif); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px; background: var(--panel); }
 .sportnav a[aria-current="page"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .sportnav a.bell { margin-left: auto; padding: 6px 12px; }
+.sportnav a.gear { margin-left: auto; padding: 6px 12px; }
+.sportnav a.gear + a.bell { margin-left: 0; }
 </style>"""
 def sport_nav(cur):   # NFL, NBA, NHL and Bank Builder (bank.py)
     import bank as BANK

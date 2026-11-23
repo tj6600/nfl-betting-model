@@ -54,7 +54,10 @@ const SECURE = 0.6, ALT_FIRST_P = 0.7, ALT_FIRST_SIZE = 3, ALT_JUICE = 3, ALT_MI
 const ALT_BY = {};
 for (const l of D.legs) if (l.alt && !l.flags.length && l.p >= SECURE && l.edge >= -3 && l.price >= ALT_MIN_PRICE) (ALT_BY[l.pid + '|' + l.market] = ALT_BY[l.pid + '|' + l.market] || []).push(l);
 Object.values(ALT_BY).forEach((xs) => xs.sort((a, b) => b.p - a.p));
-const safer = (l) => (l.alt || l.side !== 'Over' || l.p >= SECURE) ? l : ((ALT_BY[l.pid + '|' + l.market] || []).find((a) => a.p > l.p) || l);
+// My settings (board/site/settings.js, Thomas 2026-11-23): the user's max juice, minimum chance, hidden markets/teams/players
+// and pinned favorites shape the suggestions here; with no settings every leg passes, as before
+const GG = window.GGS || { ok: () => true, shown: () => true, pin: (x) => x, unit: () => 10, track: () => null, noteEl: () => null, x: {} };
+const safer = (l) => (l.alt || l.side !== 'Over' || l.p >= SECURE) ? l : ((ALT_BY[l.pid + '|' + l.market] || []).find((a) => a.p > l.p && GG.ok(a)) || l);
 const dedupe = (xs) => { const s = new Set(); return xs.filter((l) => !s.has(l.id) && s.add(l.id)); };
 const ALT_FIRST = D.legs.filter((l) => l.alt && !l.flags.length && l.p >= ALT_FIRST_P && l.edge >= -ALT_JUICE && l.price >= ALT_MIN_PRICE).sort((a, b) => b.p - a.p || b.edge - a.edge);
 const capped = (xs) => xs.filter((l) => l.price >= ALT_MIN_PRICE);
@@ -106,7 +109,7 @@ function many(pool, size, n, pick, used = new Set()) {
 // one market of one game (of one player for props): a slip never holds two of them, e.g. both teams to win
 const sideKey = (L) => `${L.game}|${L.market}|${L.pid && L.kind !== 'Winner' ? L.pid : ''}`;
 // the usual pool for a slip of this size (relax 0 in buildSlips)
-const usualPool = (size) => (mode === 'likely' && size >= ALT_FIRST_SIZE ? dedupe(ALT_FIRST.concat(POOL)) : POOL).filter((L) => kindOk(L) && !started(L.game));
+const usualPool = (size) => (mode === 'likely' && size >= ALT_FIRST_SIZE ? dedupe(ALT_FIRST.concat(POOL)) : POOL).filter((L) => kindOk(L) && !started(L.game) && GG.ok(L));
 // next-best legs (Thomas, 2026-11-19): every other leg not yet started, ranked like the mode (chance for Most likely to hit, edge for
 // Best value), with legs that carry no flags, are priced no shorter than ALT_MIN_PRICE and are 40%+ to hit ahead of the rest
 // fill order (Thomas, 2026-11-19): alt-line rungs that are 60%+ to hit and priced -500 or longer go first (likeliest first, since
@@ -123,7 +126,7 @@ function fillWords(ls) {
 const fillHow = () => (HAS_ALT ? 'likely alt lines first (60%+ to hit), then next-best legs' : 'the next-best legs');
 function fillPool() {
   const by = mode === 'likely' ? (a, b) => b.p - a.p || b.edge - a.edge : (a, b) => b.edge - a.edge || b.p - a.p;
-  const ls = D.legs.filter((L) => kindOk(L) && !started(L.game));
+  const ls = D.legs.filter((L) => kindOk(L) && !started(L.game) && GG.ok(L));
   const ok = (L) => !L.flags.length && L.price >= ALT_MIN_PRICE && L.p >= 0.4;
   const alt = ls.filter((L) => L.alt && !L.flags.length && L.p >= FILL_ALT_P && L.price >= FILL_ALT_MIN).sort((a, b) => b.p - a.p || b.edge - a.edge);
   const rest = ls.filter((L) => !alt.includes(L));
@@ -134,6 +137,7 @@ function fillPool() {
 function buildSlips(size, n = 6, relax = 0, used = new Set()) {
   let pool = usualPool(size);
   if (relax) pool = dedupe(pool.concat(fillPool()));
+  pool = GG.pin(pool);   // pinned teams and players first (My settings)
   const nG = new Set(pool.map((L) => L.game)).size;
   const perGame = relax >= 2 ? size : Math.min(3, Math.max(size > 6 ? 3 : 1, Math.ceil(size / Math.max(1, nG))));   // more per game only when the slate is too small
   return many(pool, size, n, (pool, size, allowed, cap) => {
@@ -225,7 +229,7 @@ function boardParlay() {
   const pl = el('div', 'pllist'); list.append(pl);
   function drawList() {
     pl.innerHTML = '';
-    let ls = D.legs.filter((l) => l.p >= state.pmin);
+    let ls = D.legs.filter((l) => l.p >= state.pmin && GG.shown(l));
     ls = ls.filter(kindOk);
     if (state.pq) ls = ls.filter((l) => (l.label + ' ' + l.game).toLowerCase().includes(state.pq));
     ls.sort(mode === 'likely' ? (a, b) => (b.edge >= 1) - (a.edge >= 1) || b.p - a.p : (a, b) => b.edge - a.edge);
@@ -277,6 +281,7 @@ function boardParlay() {
     lc.append(el('span', 'dim sugbest', (BEST == null ? 'No leg meets the usual bar this week' : BEST === 1 ? '★ No parlay is worth it this week: take a straight bet' : `★ ${BEST} legs is best this week`) + '. ⚠ = needs alt lines or next-best legs.'));
     sl.append(lc);
     const fw = fillWarn(); if (fw) sl.append(fw);
+    const gn = GG.noteEl('cfb'); if (gn) sl.append(gn);
   }
   if (SLIPS.length) {
     const nav = el('div', 'sugnav');
@@ -291,7 +296,7 @@ function boardParlay() {
     const sv = el('div', 'savedrow');
     if (slip.length) {
       const sb = el('button', 'lnk', 'Save this slip');
-      sb.onclick = () => { const key = slip.slice().sort().join('|'); if (!saved.some((s) => s.legs.slice().sort().join('|') === key)) { saved.push({ name: sugIdx >= 0 ? `Suggestion ${sugIdx + 1}` : `My slip ${saved.length + 1}`, legs: slip.slice() }); saveSaved(); } render(); };
+      sb.onclick = () => { const key = slip.slice().sort().join('|'); if (!saved.some((s) => s.legs.slice().sort().join('|') === key)) { saved.push({ name: sugIdx >= 0 ? `Suggestion ${sugIdx + 1}` : `My slip ${saved.length + 1}`, legs: slip.slice() }); saveSaved(); trackSlip(saved[saved.length - 1].name); } render(); };
       sv.append(sb);
     }
     saved.forEach((s, i) => {
@@ -326,7 +331,7 @@ function boardParlay() {
     const shr = el('div', 'dkrow'), shb = el('button', 'lnk sugb', 'Share slip'); shb.type = 'button';
     shb.onclick = () => window.shareSlip && window.shareSlip({ title: `College football · ${legs.length === 1 ? 'straight bet' : legs.length + '-leg parlay'}`,
       legs: legs.map((l) => ({ label: l.label, sub: l.game, odds: fmt(l.price), tag: [FL.has(l.id) ? '⚠ ' + fillTag(l) : '', LineEdit.shareTag(l)].filter(Boolean).join(' · ') })),
-      odds: fmt(toAm(d)), chance: pct(p), pays: '$' + (10 * d).toFixed(2),
+      odds: fmt(toAm(d)), chance: pct(p), pays: '$' + (GG.unit() * d).toFixed(2),
       warn: FL.size ? `⚠ ${fillWords(legs.filter((l) => FL.has(l.id)))} added to fill the slip` : '' });
     shr.append(shb, el('span', 'dim', 'A compact card of this slip to screenshot or send to a friend.')); sl.append(shr);
     const games = {}; legs.forEach((l) => { games[l.game] = (games[l.game] || 0) + 1; });
@@ -509,3 +514,10 @@ function render() {
   else boardRecord();
 }
 render();
+// My record (settings.html): a saved slip is also kept there, graded from ESPN where it can be (else marked by hand there)
+function trackSlip(title) {
+  const ls = slip.map((i) => LEG[i]).filter(Boolean); if (!ls.length) return;
+  const sm = typeof simOf === 'function' ? simOf(ls) : null, p = sm ? sm.p : ls.reduce((a, l) => a * l.p, 1);
+  GG.track('cfb', ls, { title: 'College · ' + title, price: toAm(ls.reduce((a, l) => a * dec(l.price), 1)), p, book: typeof BK !== 'undefined' ? BK : 'DraftKings',
+    name: (l) => l.label, start: (l) => STARTS[l.game], x: (l) => (GG.x.line ? GG.x.line(l) : null) });
+}

@@ -12,6 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="GoonerGamble">
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
+<script src="settings.js"></script>
 <style>
 :root { --bg:#f5f7f4; --panel:#fff; --ink:#18211b; --muted:#5d6b61; --line:#dde3dd; --turf:#1f6b3a; }
 @media (prefers-color-scheme: dark) { :root { --bg:#0f1511; --panel:#161e18; --ink:#e6ece7; --muted:#95a399; --line:#27322a; --turf:#5fc27f; color-scheme: dark } }
@@ -72,6 +73,8 @@ const say = (t, bad) => { $('#status').textContent = t; $('#status').className =
 const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
 const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 if (ios && !standalone) $('#ios').hidden = false;
+// My settings (settings.html): the sports ticked here start from the user's alert sports, and turning alerts on saves them back
+if (window.GGS) { const al = GGS.get().alerts; document.querySelectorAll('.chk input').forEach(i => { i.checked = al.includes(i.value); }); }
 function show(code) { $('#code').value = code; $('#codebox').hidden = false; $('#test').disabled = false; }
 try { const c = localStorage.getItem('gg-alert-code'); if (c) { show(c); say('Alerts are on for this phone.'); } } catch (e) {}
 
@@ -81,6 +84,7 @@ $('#on').onclick = async () => {
       return say(ios ? 'Add GoonerGamble to your Home Screen first, then open this page from the icon.' : 'This browser cannot get alerts. Use Chrome, or the installed app.', true);
     const sports = [...document.querySelectorAll('.chk input:checked')].map(i => i.value);
     if (!sports.length) return say('Pick at least one sport.', true);
+    if (window.GGS) GGS.set({alerts: sports});
     $('#on').disabled = true; say('Asking for permission...');
     if (await Notification.requestPermission() !== 'granted') { $('#on').disabled = false; return say('Notifications are blocked. Allow them for this app in your phone settings, then try again.', true); }
     const reg = await navigator.serviceWorker.ready;

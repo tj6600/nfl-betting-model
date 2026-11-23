@@ -2,6 +2,9 @@ const D = JSON.parse(document.getElementById('bank-data').textContent);
 // Bank Builder (bank.py builds the data): 2-3 heavy favorites (about -400 at DraftKings) from any of the three boards, so a
 // $10 stake comes back as about $15 to $20. Legs whose game has started drop out of suggestions and the DraftKings link.
 const EXTRA = D.backup || [];
+// My settings (board/site/settings.js, Thomas 2026-11-23): hidden markets, teams and players stay out of these slips and pinned ones
+// go first. The max-juice and minimum-chance settings don't apply here: Bank Builder is built from heavy favorites on purpose.
+const GG = window.GGS || { shown: () => true, pin: (x) => x, track: () => null, noteEl: () => null, x: {} };
 const LEG = Object.fromEntries(D.pool.concat(EXTRA).map((l) => [l.key, l]));
 const SPORTS = ['NFL', 'CFB', 'NHL'];   // NBA removed 2026-11-18; college football added 2026-11-18
 const started = (l) => !l.start || Date.parse(l.start) <= Date.now();
@@ -68,9 +71,9 @@ function makeSlips(legs, k, n, used, skip, loose) {
 // used: legs and players earlier slips took (shared by the 2- and 3-leg lists). Next-best legs fill in only when the usual
 // legs make no slip of this size at all, so the list stays short rather than padded with weaker slips.
 function slipsFor(k, used = new Set()) {
-  const ok = (l) => leagues.has(l.sport) && !started(l);
+  const ok = (l) => leagues.has(l.sport) && !started(l) && GG.shown(l);
   const skip = new Set();
-  const out = makeSlips(D.pool.filter(ok), k, D.n_slips, used, skip);
+  const out = makeSlips(GG.pin(D.pool.filter(ok)), k, D.n_slips, used, skip);
   if (!out.length) {
     const more = D.pool.concat(EXTRA).filter(ok).sort((a, b) => b.p - a.p || b.edge - a.edge);
     out.push(...makeSlips(more, k, 1, used, skip));
@@ -97,7 +100,19 @@ function shareBtn(legs, title) {
   const b = el('button', 'btn', 'Share slip'); b.type = 'button';
   b.onclick = () => { const s = sum(legs), bk = legs.filter((l) => l.backup).length;
     if (window.shareSlip) window.shareSlip({ title, legs: legs.map((l) => ({ label: l.label, sub: l.sport + ' · ' + l.game + ' · ' + when(l.start), odds: fmt(l.price), tag: l.backup ? '⚠ next-best' : '' })),
-      odds: fmt(toAm(s.r)), chance: pct(s.p), pays: money(10 * s.r), warn: bk ? `⚠ ${bk} next-best pick${bk === 1 ? '' : 's'}: lower hit chance` : '' }); };
+      odds: fmt(toAm(s.r)), chance: pct(s.p), pays: money(stake * s.r), warn: bk ? `⚠ ${bk} next-best pick${bk === 1 ? '' : 's'}: lower hit chance` : '' }); };
+  return b;
+}
+// My record (settings.html): keep this slip there, graded from ESPN once its games finish
+function trackBtn(legs, title) {
+  const b = el('button', 'btn', 'Save to My record'); b.type = 'button';
+  const key = 'bank|' + legs.map((l) => l.id).sort().join(',');
+  const had = () => (window.GGS ? GGS.slips().some((x) => x.key === key) : false);
+  if (had()) { b.textContent = '✓ In My record'; b.disabled = true; }
+  b.onclick = () => { if (had()) return; const t = sum(legs);
+    const r = GG.track('bank', legs, { title, price: toAm(t.r), p: t.p, book: legs[0].book || 'DraftKings', name: (l) => l.label, start: (l) => l.start,
+      league: (l) => l.sport.toLowerCase(), x: (l) => (GG.x.bank ? GG.x.bank(l) : null) });
+    b.textContent = r ? '✓ In My record' : 'Turn on My record in settings'; b.disabled = !!r; };
   return b;
 }
 function legRow(l) {
@@ -121,6 +136,7 @@ function payTiles(legs, st) {
 
 function renderSlips(root) {
   leagueBox(root);
+  const gn = GG.noteEl('bank'); if (gn) root.append(gn);
   const picked = [...leagues];
   let backupUsed = false;
   const used = new Set();
@@ -144,7 +160,7 @@ function renderSlips(root) {
       s.forEach((l) => c.append(legRow(l)));
       const act = el('div', 'bk-actions'); const a = dkLink(s); if (a) act.append(a);
       const e = el('button', 'btn', 'Edit this slip'); e.onclick = () => { own = s.map((l) => l.key); saveOwn(); go('own'); }; act.append(e);
-      act.append(shareBtn(s, 'Bank Builder · ' + k + '-leg slip'));
+      act.append(shareBtn(s, 'Bank Builder · ' + k + '-leg slip'), trackBtn(s, 'Bank Builder · ' + k + '-leg slip'));
       c.append(act); g.append(c);
     });
     root.append(g);
@@ -157,7 +173,7 @@ function renderSlips(root) {
 function saveOwn() { store('bank-own-' + D.built.slice(0, 10), JSON.stringify(own)); }
 function renderOwn(root) {
   leagueBox(root);
-  const legs = D.pool.concat(EXTRA).filter((l) => !started(l) && leagues.has(l.sport));
+  const legs = D.pool.concat(EXTRA).filter((l) => !started(l) && leagues.has(l.sport) && GG.shown(l));
   own = own.filter((k) => LEG[k] && !started(LEG[k]));
   const list = el('div', 'bk-list');
   if (!legs.length) list.append(el('div', 'bk-empty', 'No heavy favorites in games that haven\'t started.'));
@@ -187,7 +203,7 @@ function renderOwn(root) {
     const tg = D.rules.ret[String(sel.length)];
     if (!tg || r < tg[0] || r > tg[1]) box.append(el('p', 'note', 'Outside the Bank Builder target (about $15 on $10 for 2 legs, $20 for 3): this slip returns ' + money(10 * r) + ' on $10.'));
     const act = el('div', 'bk-actions'); const a = dkLink(sel); if (a) act.append(a);
-    act.append(shareBtn(sel, 'Bank Builder · ' + sel.length + '-leg slip'));
+    act.append(shareBtn(sel, 'Bank Builder · ' + sel.length + '-leg slip'), trackBtn(sel, 'Bank Builder · my ' + sel.length + '-leg slip'));
     const c = el('button', 'btn', 'Clear'); c.onclick = () => { own = []; saveOwn(); render(); }; act.append(c); box.append(act);
   } else box.append(el('p', 'note', 'Tick 2 or 3 legs above to see the payout and hit chance.'));
   root.append(box);

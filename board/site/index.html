@@ -614,6 +614,7 @@ function refreshButton(o, bar) {
 })();
 const REC_STATUS = { text: '', cls: '' };
 </script>
+<script src="settings.js"></script>
 <script src="share.js"></script>
 <script src="sim_tables.js"></script>
 <script src="sim.js"></script>
@@ -624,10 +625,12 @@ const REC_STATUS = { text: '', cls: '' };
 .sportnav a { font: 700 15px var(--display, sans-serif); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px; background: var(--panel); }
 .sportnav a[aria-current="page"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .sportnav a.bell { margin-left: auto; padding: 6px 12px; }
+.sportnav a.gear { margin-left: auto; padding: 6px 12px; }
+.sportnav a.gear + a.bell { margin-left: 0; }
 </style>
 </head>
 <body>
-<nav class="sportnav" aria-label="Sport"><a href="index.html" aria-current="page">NFL</a><a href="cfb.html">College</a><a href="nhl.html">NHL</a><a href="tennis.html">Tennis</a><a href="bank.html">Bank Builder</a><a href="friends.html">Friends</a><a class="bell" href="alerts.html" aria-label="Alerts" title="Alerts">&#128276;</a></nav>
+<nav class="sportnav" aria-label="Sport"><a href="index.html" aria-current="page">NFL</a><a href="cfb.html">College</a><a href="nhl.html">NHL</a><a href="tennis.html">Tennis</a><a href="bank.html">Bank Builder</a><a href="friends.html">Friends</a><a class="gear" href="settings.html" aria-label="My settings" title="My settings">&#9881;&#65039;</a><a class="bell" href="alerts.html" aria-label="Alerts" title="Alerts">&#128276;</a></nav>
 <div class="wrap">
   <header>
     <span class="eyebrow" id="eyebrow">2026 · Week 11 · Player props</span>
@@ -1099,6 +1102,9 @@ function renderRecord() {
   document.getElementById('foot').textContent = 'Picks are the board\'s categorized bets (Value, TD value, Optimal, Secure and the rest) on main over/under lines, game lines and TDs; alt lines aren\'t counted, since the main line already covers the player. They are saved the first time each week\'s board is built. Games that had already kicked off when the board was built are left out, so the record never counts a pick made after the fact. Suggested parlays are the Parlay builder\'s 6 suggestions at each leg count for the whole week and every market, in both Build for modes; ★ is the size it recommended. Legs in suggested parlays grades every leg those suggestions picked, alt lines included, as its own 1-unit straight bet; ★ legs are the ones in the recommended parlay. A parlay loses if any leg loses; push and void legs drop out, as at the books. A player who doesn\'t play voids his yards bet; an anytime TD with no touches counts as a loss. Grading uses free nflverse scores and stats, so it costs no odds credits. These are tracking picks, not bets.';
 }
 // ---- parlay builder ----
+// My settings (board/site/settings.js, Thomas 2026-11-23): the user's max juice, minimum chance, hidden markets/teams/players
+// and pinned favorites shape the suggestions here; with no settings every leg passes, as before
+const GG = window.GGS || { ok: () => true, shown: () => true, pin: (x) => x, unit: () => 10, track: () => null, noteEl: () => null, x: {} };
 const LEGS = D.legs || []; const LEG = Object.fromEntries(LEGS.map((l) => [l.id, l]));
 const dec = (a) => (a > 0 ? 1 + a / 100 : 1 + 100 / -a);
 // Book (Thomas, 2026-11-23): Fanatics first, DraftKings as the fallback when Fanatics doesn't offer a bet (books.py). A parlay
@@ -1177,7 +1183,7 @@ try { PS.kinds = new Set(JSON.parse(localStorage.getItem('props-kinds') || '[]')
 if (PS.kinds.has('Milestone')) { PS.kinds.delete('Milestone'); ['AltRush', 'AltRec', 'AltRecs', 'AltPass'].forEach((k) => PS.kinds.add(k)); }   // old single 'Alt lines' filter
 // for building slips an alt line also counts as its main market (so "Most likely to hit" can swap in a safer alt); the leg list keeps them apart
 const kindOk = (l) => !PS.kinds.size || PS.kinds.has(mkt(l)) || (l.alt && PS.kinds.has('Alt' + mkt(l)));
-const listOk = (l) => !PS.kinds.size || PS.kinds.has(l.alt ? 'Alt' + mkt(l) : mkt(l));
+const listOk = (l) => GG.shown(l) && (!PS.kinds.size || PS.kinds.has(l.alt ? 'Alt' + mkt(l) : mkt(l)));
 // safer alt lines for a player's market (55%+, no flag), likeliest first. The list hint shows ones priced within 2 pts of
 // fair (and says what the extra juice costs); "Most likely to hit" only takes fairly priced ones (edge 0+, see sugPool).
 const ALT_BY_KEY = {};
@@ -1191,7 +1197,7 @@ const SECURE = 0.6, SWAP_OF = {};
 const ALT_MAIN = new Set(['Rush', 'Rec', 'Recs', 'Pass']);
 function safer(l) {
   if (l.alt || !ALT_MAIN.has(l.kind) || l.sl !== 'Over' || l.p >= SECURE) return l;
-  const a = (ALT_BY_KEY[l.key] || []).find((x) => x.p >= SECURE && x.edge >= 0 && x.p > l.p && kindOk(x) && inScope(x));
+  const a = (ALT_BY_KEY[l.key] || []).find((x) => x.p >= SECURE && x.edge >= 0 && x.p > l.p && kindOk(x) && inScope(x) && GG.ok(x));
   if (!a) return l;
   SWAP_OF[a.id] = l; return a;
 }
@@ -1317,7 +1323,7 @@ const saveSaved = () => { try { localStorage.setItem('props-saved', JSON.stringi
 const ALT_FIRST_P = 0.7, ALT_FIRST_SIZE = 3, ALT_JUICE = 0.03, ALT_MIN_PRICE = -500;
 const altFirstOk = (l) => l.p >= ALT_FIRST_P && l.edge >= -ALT_JUICE && l.offers[BOOK] >= ALT_MIN_PRICE;
 function sugPool(size = 1) {
-  const ok = (l) => inScope(l) && !l.flag && atBook(l) && kindOk(l) && !started(l.game);
+  const ok = (l) => inScope(l) && !l.flag && atBook(l) && kindOk(l) && !started(l.game) && GG.ok(l);
   if (PS.mode === 'likely' && size >= ALT_FIRST_SIZE) {
     const first = LEGS.filter((l) => l.alt && ok(l) && altFirstOk(l)).sort((a, b) => b.p - a.p || b.edge - a.edge);
     return dedupe(first.concat(modePool(ok)));
@@ -1381,7 +1387,7 @@ function fillWords(ls) {
 const fillHow = () => (HAS_ALT ? 'likely alt lines first (60%+ to hit), then next-best legs' : 'the next-best legs');
 function fillPool() {
   const by = PS.mode === 'likely' ? (a, b) => b.p - a.p || b.edge - a.edge : (a, b) => b.edge - a.edge || b.p - a.p;
-  const ls = LEGS.filter((l) => inScope(l) && atBook(l) && kindOk(l) && !started(l.game));
+  const ls = LEGS.filter((l) => inScope(l) && atBook(l) && kindOk(l) && !started(l.game) && GG.ok(l));
   const ok = (l) => !l.flag && l.offers[BOOK] >= ALT_MIN_PRICE && l.p >= 0.4;
   const alt = ls.filter((l) => l.alt && !l.flag && l.p >= FILL_ALT_P && l.offers[BOOK] >= FILL_ALT_MIN).sort((a, b) => b.p - a.p || b.edge - a.edge);
   const rest = ls.filter((l) => !alt.includes(l));
@@ -1392,6 +1398,7 @@ function fillPool() {
 function buildSlips(size, n = 6, relax = 0, used = new Set()) {
   let pool = sugPool(size);
   if (relax) pool = dedupe(pool.concat(fillPool()));
+  pool = GG.pin(pool);   // pinned teams and players first (My settings)
   const nG = new Set(pool.map((l) => l.game)).size, one = state.game !== 'all' || nG === 1;   // a window can hold just one game
   // across games: 1 leg per game, more only when the scope has too few games to fill the slip (max 3 per game)
   const perGame = one || relax >= 2 ? size : Math.min(3, Math.max(size > 6 ? 3 : 1, Math.ceil(size / nG)));
@@ -1454,6 +1461,12 @@ function renderWins() {
     b.onclick = () => { state.win = k; state.game = 'all'; PS.note = ''; render(); };
     box.append(b);
   }
+}
+// My record (settings.html): a saved slip is also kept there and graded from ESPN once its games finish
+function trackSlip(title) {
+  const m = parlayMath(slip);
+  GG.track('nfl', slip.map((i) => LEG[i]), { title: 'NFL · ' + title, day: `${D.season}_wk${String(D.week).padStart(2, '0')}`, price: amer(m.d), p: m.p, book: m.book || BOOK,
+    name: legName, start: (l) => STARTS[l.game], x: (l) => (GG.x.nfl ? GG.x.nfl(l, D.season, D.week) : null) });
 }
 function renderParlay() {
   document.getElementById('lede').textContent = 'Build a parlay from any priced leg this week: game lines, touchdowns, yards and receptions over/unders, and milestones. The slip shows the chance it hits, the payout, the EV, and a verdict on whether it is worth taking.';
@@ -1636,6 +1649,7 @@ function renderParlay() {
     sel.value = SG.size;
     sel.onchange = () => { const k = +sel.value; SS.size = k; try { localStorage.setItem('props-legs', k); } catch (e) {} SS.idx = -1; const s2 = slipsFor(k).slips; if (s2.length) { SS.idx = 0; slip = s2[0].slice(); PS.price = ''; PS.note = ''; saveSlip(); } renderParlay(); };
     lc.append(sel, el('span', 'dim sugbest', (SG.best == null ? `No leg meets the usual bar for ${scopeName()}` : SG.best === 1 ? `★ No parlay is worth it for ${scopeName()}: take a straight bet` : `★ ${SG.best} legs is best for ${scopeName()}`) + '. ⚠ = needs alt lines or next-best legs.')); sl.append(lc);
+    const gn = GG.noteEl('nfl'); if (gn) sl.append(gn);
     const got = SG.slips.length ? SG.slips[0].length : 0, fw = [];
     if (SG.fill >= 4) fw.push(`Only ${nLegs(got)} can go in one slip for ${scopeName()}, so this parlay has ${got}, not ${nLegs(SG.size)}.`);
     else if (SG.fill) fw.push(`Not enough legs meet the usual bar for ${nLegs(SG.size)}, so this parlay is filled with ${fillHow()} (marked ⚠ below)${HAS_ALT ? '' : '. No alt lines are on this board yet'}${SG.fill >= 2 ? ', with more legs from the same game, team or player than usual' : ''}. Expect a lower hit chance and value.`);
@@ -1650,7 +1664,7 @@ function renderParlay() {
   if (SAVED.length || slip.length) {
     const sv = el('div', 'savedrow'); const key = (ids) => ids.slice().sort().join('|');
     if (slip.length) { const sb = el('button', 'lnk', 'Save this slip'); sb.type = 'button';
-      sb.onclick = () => { if (!SAVED.some((s) => key(s.legs) === key(slip))) { SAVED.push({ name: SS.idx >= 0 ? `Suggestion ${SS.idx + 1} (${slip.length} legs)` : `My slip ${SAVED.length + 1}`, legs: slip.slice() }); saveSaved(); } renderParlay(); }; sv.append(sb); }
+      sb.onclick = () => { if (!SAVED.some((s) => key(s.legs) === key(slip))) { SAVED.push({ name: SS.idx >= 0 ? `Suggestion ${SS.idx + 1} (${slip.length} legs)` : `My slip ${SAVED.length + 1}`, legs: slip.slice() }); saveSaved(); trackSlip(SAVED[SAVED.length - 1].name); } renderParlay(); }; sv.append(sb); }
     SAVED.forEach((s, i) => { const c = el('button', 'chip', s.name); c.type = 'button'; c.setAttribute('aria-pressed', key(s.legs) === key(slip)); c.onclick = () => { slip = s.legs.slice(); SS.idx = -1; PS.price = ''; saveSlip(); renderParlay(); };
       const x = el('button', 'x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Delete ' + s.name); x.onclick = () => { SAVED.splice(i, 1); saveSaved(); renderParlay(); };
       const w = el('span', 'savedchip'); w.append(c, x); sv.append(w); });
@@ -1690,7 +1704,7 @@ function renderParlay() {
     const shr = el('div', 'dkrow'), shb = el('button', 'lnk sugb', 'Share slip'); shb.type = 'button';
     shb.onclick = () => window.shareSlip && window.shareSlip({ title: `NFL · ${m.ls.length === 1 ? 'straight bet' : m.ls.length + '-leg parlay'}`,
       legs: m.ls.map((l) => ({ label: legName(l), sub: l.game, odds: fmtOdds(l.price), tag: [FL.has(l.id) ? '⚠ ' + fillTag(l) : '', LineEdit.shareTag(l)].filter(Boolean).join(' · ') })),
-      odds: fmtOdds(amer(m.d)), chance: pct1(m.p), pays: '$' + (10 * m.d).toFixed(2),
+      odds: fmtOdds(amer(m.d)), chance: pct1(m.p), pays: '$' + (GG.unit() * m.d).toFixed(2),
       warn: FL.size ? `⚠ ${fillWords(m.ls.filter((l) => FL.has(l.id)))} added to fill the slip` : '' });
     shr.append(shb, el('span', 'dim', 'A compact card of this slip to screenshot or send to a friend.')); sl.append(shr);
     if (m.book) {
@@ -1704,7 +1718,7 @@ function renderParlay() {
     pin.append(ip); sl.append(pin);
     const simd = m.sim && m.sim.groups.length;   // same-game legs: say it's the simulated chance and what multiplying says
     const st = stats([[pct1(m.p), `chance it hits (about 1 in ${Math.max(1, Math.round(1 / m.p))})${simd ? `, simulated; ${pct1(m.pInd)} if the legs were independent` : ''}`], [fmtOdds(amer(m.d)), PS.price ? 'your price' : m.book ? `payout at ${m.book}` : 'payout (mixed books)'],
-      [pct1(m.be), 'break-even chance'], [`${m.ev > 0 ? '+' : ''}${(m.ev * 100).toFixed(0)}%`, 'expected value'], [`$${(10 * (m.d - 1)).toFixed(0)}`, 'profit on a $10 win'], [`${m.ev > 0 ? '+' : '-'}$${Math.abs(10 * m.ev).toFixed(2)}`, 'average result per $10']]);
+      [pct1(m.be), 'break-even chance'], [`${m.ev > 0 ? '+' : ''}${(m.ev * 100).toFixed(0)}%`, 'expected value'], [`$${(GG.unit() * (m.d - 1)).toFixed(0)}`, `profit on a $${GG.unit()} win`], [`${m.ev > 0 ? '+' : '-'}$${Math.abs(GG.unit() * m.ev).toFixed(2)}`, `average result per $${GG.unit()}`]]);
     st.classList.add('pad'); sl.append(st);
     const v = verdict(m, slip.length, warnings(slip));
     const vb = el('div', 'verdict ' + v[0]); vb.append(el('b', null, v[1]), el('span', null, v[2])); sl.append(vb);
