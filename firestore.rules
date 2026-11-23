@@ -10,6 +10,8 @@ rules_version = '2';
 //                          members read the group's picks; you write only your own, only before your leg kicks off.
 //                          The group's owner can delete (take away) any member's pick.
 //                          The page also checks every pick's save time against the site's own kickoff times.
+//   settings/{uid}         My settings and My record (settings.html, board/site/settings.js): only you can read or write
+//                          your own (added 2026-11-23).
 // Everything else is denied.
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -25,6 +27,17 @@ service cloud.firestore {
         && (!('photo' in request.resource.data) || request.resource.data.photo == null
             || (request.resource.data.photo is string && request.resource.data.photo.size() <= 500
                 && request.resource.data.photo.matches('https://[a-z0-9.-]+[.]googleusercontent[.]com/.*')))
+        && request.resource.data.updated == request.time;
+      allow delete: if signedIn() && uid == me();
+    }
+
+    match /settings/{uid} {
+      allow get: if signedIn() && uid == me();
+      allow create, update: if signedIn() && uid == me()
+        && request.resource.data.keys().hasOnly(['s', 'slips', 'gone', 'updated'])
+        && request.resource.data.s is map
+        && request.resource.data.slips is list && request.resource.data.slips.size() <= 300
+        && request.resource.data.gone is list && request.resource.data.gone.size() <= 500
         && request.resource.data.updated == request.time;
       allow delete: if signedIn() && uid == me();
     }

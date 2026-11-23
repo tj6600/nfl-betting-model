@@ -348,7 +348,21 @@ def build(log_it=True, now=None):
     open(os.path.join(SITE, 'bank.html'), 'w').write(html)
     print(f"Bank Builder: {len(pool)} legs, " + ', '.join(f'{len(v)} {k}-leg slips' for k, v in S.items())
           + f"; record {sum(g['bets'] for g in rec['groups'][:1])} graded, {rec['open']} open -> board/site/bank.html")
+    settings_page()
     return D
+
+
+def settings_page():
+    """board/site/settings.html: My settings and My record (board/settings_app.js; the shared logic is board/site/settings.js).
+    Static apart from head.html and the nav, so it is rebuilt with Bank Builder, which runs after every board push."""
+    B = os.path.join(ROOT, 'board')
+    head = open(os.path.join(B, 'head.html')).read().replace('<title>Player Props Board</title>', '<title>My settings</title>')
+    html = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+            '<meta name="robots" content="noindex, nofollow">\n' + APP_HEAD + head + SPORT_CSS + '\n<style>\n' + open(os.path.join(B, 'settings.css')).read() + '</style>\n</head>\n<body>\n'
+            + nav('settings') + open(os.path.join(B, 'settings_body.html')).read()
+            + '<script>\n' + open(os.path.join(B, 'settings_app.js')).read() + '</script>\n</body>\n</html>\n')
+    os.makedirs(SITE, exist_ok=True)
+    open(os.path.join(SITE, 'settings.html'), 'w').write(html)
 
 
 # the sport switch on every page (td_board.py, nba_board.py and nhl_board.py use nav() too)
@@ -367,6 +381,8 @@ SPORT_CSS = """<style>
 .sportnav a { font: 700 15px var(--display, sans-serif); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px; background: var(--panel); }
 .sportnav a[aria-current="page"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .sportnav a.bell { margin-left: auto; padding: 6px 12px; }
+.sportnav a.gear { margin-left: auto; padding: 6px 12px; }
+.sportnav a.gear + a.bell { margin-left: 0; }
 </style>"""
 # NBA was removed on 2026-11-18 (no edge over DraftKings in 7 days of graded lines); nba.html is now a notice page
 PAGES = [('nfl', 'NFL', 'index.html'), ('cfb', 'College', 'cfb.html'), ('nhl', 'NHL', 'nhl.html'), ('tennis', 'Tennis', 'tennis.html'), ('bank', 'Bank Builder', 'bank.html'), ('friends', 'Friends', 'friends.html')]
@@ -374,11 +390,13 @@ PAGES = [('nfl', 'NFL', 'index.html'), ('cfb', 'College', 'cfb.html'), ('nhl', '
 
 # alerts setup page (board/site/alerts.html): push notifications when new boards post (scripts/push_alert.py)
 BELL = '<a class="bell" href="alerts.html" aria-label="Alerts" title="Alerts">&#128276;</a>'
+# My settings (settings.html, Thomas 2026-11-23): each user's own betting settings and My record
+GEAR = '<a class="gear" href="settings.html" aria-label="My settings" title="My settings">&#9881;&#65039;</a>'
 
 
 def nav(cur):
     return ('<nav class="sportnav" aria-label="Sport">' + ''.join(
-        f'<a href="{h}"{" aria-current=\"page\"" if k == cur else ""}>{t}</a>' for k, t, h in PAGES) + BELL + '</nav>\n')
+        f'<a href="{h}"{" aria-current=\"page\"" if k == cur else ""}>{t}</a>' for k, t, h in PAGES) + GEAR + BELL + '</nav>\n')
 
 
 def safe_build(log_it=True):
