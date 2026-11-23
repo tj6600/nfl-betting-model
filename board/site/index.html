@@ -1117,12 +1117,22 @@ const dec = (a) => (a > 0 ? 1 + a / 100 : 1 + 100 / -a);
 // Open in FanDuel uses its addToBetslip ids (l.fd, from The Odds API's includeLinks)
 const PBOOKS = ['Fanatics', 'DraftKings', 'FanDuel'];
 const ABBR = { Fanatics: 'FAN', DraftKings: 'DK', FanDuel: 'FD' };
-let BOOK = 'Fanatics'; try { const b = localStorage.getItem('props-book'); if (PBOOKS.includes(b)) BOOK = b; } catch (e) {}
+let BOOK = 'Fanatics'; try { const b = localStorage.getItem('props-book') || (window.GGS && GGS.get().at ? GGS.book() : null); if (PBOOKS.includes(b)) BOOK = b; } catch (e) {}
 const bookN = Object.fromEntries(PBOOKS.map((b) => [b, LEGS.filter((l) => l.offers[b] != null).length]));
 if (!bookN[BOOK]) BOOK = 'Fanatics';   // e.g. FanDuel picked before this board carried FanDuel prices
 const FALL = [BOOK].concat(PBOOKS.filter((b) => b !== BOOK));
+// Your book (Thomas, 2026-11-23): a two-sided bet (yards, receptions, spreads, totals, moneylines) takes the market's chance from
+// that book's own two prices, margin removed, blended with the model as scripts/td_board.py does; one-sided bets (TDs, alt
+// rungs) keep the books' consensus chance. Price, edge, EV and the betslip link are that book's.
+const SIBS = {}; for (const l of LEGS) if (!l.alt && l.kind !== 'TD' && l.grp) (SIBS[l.grp] = SIBS[l.grp] || []).push(l);
+const imp0 = (a) => 1 / dec(a);
 for (const l of LEGS) {
   const b = FALL.find((x) => l.offers[x] != null); if (!b) continue;
+  const sib = (SIBS[l.grp] || []).find((x) => x !== l && x.offers[b] != null);
+  if (sib && l.model != null) {
+    const pb = imp0(l.offers[b]) / (imp0(l.offers[b]) + imp0(sib.offers[b])), w = 0.5 * Math.min(1, Math.max(0.4, (pb - 0.03) / 0.22));
+    l.book_p = Math.round(pb * 1e4) / 1e4; l.p = Math.round((w * l.model + (1 - w) * pb) * 1e4) / 1e4;
+  }
   const d = dec(l.offers[b]); l.book = b; l.price = l.offers[b]; l.ev = l.p * d - 1; l.edge = l.p - 1 / d;
 }
 const atBook = (l) => l.offers[BOOK] != null;
@@ -1277,6 +1287,15 @@ function patchYD() {
     if (!p._s0) p._s0 = { line: p.line, lean: p.lean, sides: JSON.stringify(p.sides) };
     p.sides = JSON.parse(p._s0.sides); p.line = p._s0.line; p.lean = p._s0.lean; p.edited = false;
     const K = p.market[0].toUpperCase() + p.market.slice(1);
+    for (const side of ['Over', 'Under']) {   // your book's line and price for each side, where it has the prop
+      const L = (YD_LEGS[`${p.pid}-${K}-${side}`] || [])[0]; if (!L) continue;
+      p.sides[side] = Object.assign(p.sides[side] || {}, { line: numIn(L.label), price: L.offers[BOOK], book: BOOK, p: L.p, model: L.model, mkt: L.book_p, ev: L.ev });
+    }
+    if (Object.values(p.sides).some((x) => x.book === BOOK)) {
+      const mine = Object.values(p.sides).find((x) => x.book === BOOK); p.line = mine.line;
+      p.lean = Object.keys(p.sides).reduce((a, b) => (p.sides[b].ev > p.sides[a].ev ? b : a));
+      p.ev = p.sides[p.lean].ev; p.p = p.sides[p.lean].p;
+    }
     for (const [side, x] of Object.entries(p.sides)) {
       const L = PBOOKS.includes(x.book) ? LEG[`y-${p.pid}-${K}-${side}-${x.line}`] : null;
       if (L) x.leg = L.id;
@@ -1287,6 +1306,20 @@ function patchYD() {
       p.lean = Object.keys(p.sides).reduce((a, b) => (p.sides[b].ev > p.sides[a].ev ? b : a)); }
   }
 }
+// the TD, yards and alt-line tables show your book's price wherever it has the bet (else the best price across books, as before)
+const K_OF = { rush: 'Rush', rec: 'Rec', recs: 'Recs', pass: 'Pass' };
+for (const p of TD) {
+  const L = LEG['t-' + p.id]; if (!L || L.offers[BOOK] == null) continue;
+  p.best = L.offers[BOOK]; p.bestBook = BOOK; p.ev = Math.round((p.model / 100 * dec(p.best) - 1) * 1000) / 10;
+}
+for (const p of MS) {
+  for (const x of p.steps) {
+    const L = LEG[`m-${p.pid}-${K_OF[p.market]}-${x.m}`]; if (!L || L.offers[BOOK] == null) continue;
+    x.price = L.offers[BOOK]; x.bk = BOOK; x.n = 1; x.ev = Math.round((x.p * dec(x.price) - 1) * 1e4) / 1e4;
+  }
+  p.ev = Math.max(...p.steps.map((x) => x.ev));
+}
+const YD_LEGS = {}; for (const l of LEGS) { const m = /^y-(.+)-(Rush|Rec|Recs|Pass)-(Over|Under)-/.exec(l.id); if (m && l.offers[BOOK] != null) (YD_LEGS[`${m[1]}-${m[2]}-${m[3]}`] = YD_LEGS[`${m[1]}-${m[2]}-${m[3]}`] || []).push(l); }
 LineEdit.setup({ sport: 'nfl', stamp: [D.season, D.week, D.taken, D.yardsTaken, D.altTaken].join('|'), legs: LEGS, fields: { pm: 'model', pb: 'book_p', pct: false },
   bar: (r) => r.p >= 0.55 && r.edge >= 0.01, barText: '55%+ to hit and edge 1+ pt',   // Most likely to hit's bar (modePool)
   inSlip: (l) => slip.includes(l.id), swap: (a, b) => { slip = slip.map((i) => (i === a ? b : i)); SS.idx = -1; saveSlip(); render(); },

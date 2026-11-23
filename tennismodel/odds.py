@@ -60,7 +60,7 @@ def pull(budget):
                     if m['key'] != 'h2h': continue
                     for o in m['outcomes']:
                         rows.append(dict(sport=s['key'], tournament=s['title'], tour=tour_of(s['key']), event=e['id'], start=e['commence_time'],
-                                         p1=e['home_team'], p2=e['away_team'], player=o['name'], price=o['price'], sid=o.get('sid'), fx=BK.fx(o.get('link')),
+                                         p1=e['home_team'], p2=e['away_team'], player=o['name'], price=o['price'], sid=o.get('sid'), fx=BK.fx(o.get('link')), fd=BK.fd(o.get('link')),
                                          book=b['key'], pulled=now.strftime('%Y-%m-%dT%H:%M:%SZ')))
     os.makedirs(SNAP, exist_ok=True)
     f = os.path.join(SNAP, f"{now.strftime('%Y-%m-%dT%H%MZ')}.csv")

@@ -71,8 +71,25 @@ if SNAP is not None and 'book' in SNAP:
     _n = {b: SNAP[SNAP.book == BK.KEY[b]].groupby('event').size().eq(2).sum() for b in BK.ORDER}
     BOOK = BK.PRIMARY if _n[BK.PRIMARY] and _n[BK.PRIMARY] >= 0.8 * _n[BK.FALLBACK] else BK.FALLBACK
     print('matches priced:', _n, '-> board book', BOOK)
+    SNAPALL = SNAP[SNAP.book.isin(BK.ALL)]   # every book, for each user's favorite book (My settings)
     SNAP = SNAP[SNAP.book == BK.KEY[BOOK]]
     if not len(SNAP): SNAP = None
+SNAPALL = globals().get('SNAPALL')
+
+
+def offers_for(event, name):
+    """{book title: price} and {book title: betslip id} for `name` in Odds API match `event`, at every book the snapshot has."""
+    off, ids = {}, {}
+    if SNAPALL is None or event is None: return off, ids
+    for b, g in SNAPALL[SNAPALL.event == event].groupby('book'):
+        r = g[(g.player.map(full) == full(name)) | (g.player.map(short) == short(name))]
+        if len(r) != 1: continue
+        r = r.iloc[0]; t = BK.ALL[b]; off[t] = int(r.price)
+        i = r.fx if b == 'fanatics' else (r.get('fd') if b == 'fanduel' else r.sid)
+        if isinstance(i, str) and i: ids[t] = i
+    return off, ids
+
+
 PRICE = {}      # (tour, name key) -> list of (event, start, player, price, sid, opponent)
 _fx = lambda x: x.fx if isinstance(getattr(x, 'fx', None), str) else None
 if SNAP is not None:
@@ -133,6 +150,9 @@ for x in S.itertuples() if len(S) else []:
                      who=nm, pid=f'{x.tour}{pid}', tour=x.tour, event=x.event, price=int(c['price']), p=round(pp, 4), pm=round(pmx, 4), pb=round(pbx, 4),
                      edge=round((pp - imp(c['price'])) * 100, 1), ev=round((pp * dec(c['price']) - 1) * 100, 1), flags=list(flags),
                      sid=c['sid'] if BOOK == 'DraftKings' else None, fx=c.get('fx'), book=BOOK, start=row['start'])
+            L['offers'], L['ids'] = offers_for(c.get('event'), nm)
+            L['offers'][BOOK] = L['price']
+            if L.get('fx' if BOOK == 'Fanatics' else 'sid'): L['ids'][BOOK] = L['fx' if BOOK == 'Fanatics' else 'sid']
             legs.append(L); LEG[L['id']] = L; row['legs'].append(L['id'])
     else:
         p = pm

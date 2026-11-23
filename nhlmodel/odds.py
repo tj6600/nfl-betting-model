@@ -38,7 +38,7 @@ def _call(path, **q):
     if not key:
         raise SystemExit('ODDS_API_KEY is not set.')
     # Fanatics and DraftKings (books.py, 2026-11-23): up to 10 books bill as one region, so the second book costs no extra credits.
-    q = urllib.parse.urlencode({'apiKey': key, 'regions': 'us', 'bookmakers': 'fanatics,draftkings', 'oddsFormat': 'american',
+    q = urllib.parse.urlencode({'apiKey': key, 'regions': 'us', 'bookmakers': 'fanatics,draftkings,fanduel', 'oddsFormat': 'american',
                                 'dateFormat': 'iso', 'includeLinks': 'true', 'includeSids': 'true', **q})
     with urllib.request.urlopen(f'{BASE}/{path}?{q}', timeout=60) as r:
         return json.loads(r.read()), r.headers.get('x-requests-remaining')
