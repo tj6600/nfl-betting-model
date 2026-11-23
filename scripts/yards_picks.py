@@ -214,8 +214,13 @@ M['note'] = np.select([M.missed_n >= 1, M.dc_demoted == 1, M.gap.abs() > MAX_GAP
     'The model and the line are far apart, so the books probably know about a role change or injury.'], '')
 M = M.sort_values('ev', ascending=False)
 path = os.path.join(ROOT, 'odds_log', 'picks', f'{season}_wk{week:02d}_yards.csv')
-M.round(4).to_csv(path, index=False)
-pd.DataFrame(per_book).round(4).to_csv(path.replace('_yards.csv', '_yards_books.csv'), index=False)
+# games that have kicked off keep the rows they had before kickoff (nflmodel/keep_started.py)
+from nflmodel import keep_started as KS
+GONE = KS.started_games(season, week)
+_old = KS.read(path)
+KS.merge(path, M.round(4), GONE).to_csv(path, index=False)
+_bp = path.replace('_yards.csv', '_yards_books.csv')
+KS.merge_books(_bp, pd.DataFrame(per_book).round(4), _old, GONE).to_csv(_bp, index=False)
 # outcome spreads by market, so the page can re-price a line a user says DraftKings moved to (board/site/lines.js)
 json.dump({k: Y.dist_json(models[k][1]) for k in Y.STATS} | {'pass': Y.dist_json(pspread)},
           open(os.path.join(ROOT, 'odds_log', 'picks', Y.DIST_FILE), 'w'), separators=(',', ':'))
@@ -276,8 +281,10 @@ if alt_events:
                                 (MS.ev >= 0.05) & (MS.prob >= 0.25) & (MS.books >= 2) & ~MS.risky & MS.regular],
                                ['Likely hit', 'Value'], '')
     mpath = os.path.join(ROOT, 'odds_log', 'picks', f'{season}_wk{week:02d}_milestones.csv')
-    MS.round(4).to_csv(mpath, index=False)
-    pd.DataFrame(ms_books).to_csv(mpath.replace('_milestones.csv', '_milestones_books.csv'), index=False)
+    _mold = KS.read(mpath)
+    KS.merge(mpath, MS.round(4), GONE).to_csv(mpath, index=False)
+    _mbp = mpath.replace('_milestones.csv', '_milestones_books.csv')
+    KS.merge_books(_mbp, pd.DataFrame(ms_books), _mold, GONE).to_csv(_mbp, index=False)
     print(f'\n{len(MS)} milestones priced; {(MS.category == "Likely hit").sum()} likely hits, {(MS.category == "Value").sum()} value')
     print(MS[MS.category != ''].sort_values(['category', 'ev'], ascending=[True, False]).head(40)[
         ['player', 'market', 'milestone', 'model_only', 'book_prob', 'prob', 'best_price', 'best_book', 'ev', 'category']].round(3).to_string(index=False))

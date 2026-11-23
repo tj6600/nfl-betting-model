@@ -88,7 +88,10 @@ keep = ['game', 'pid', 'posteam', 'full_name', 'position', 'model_prob', 'book_p
 M = M[keep].sort_values('ev', ascending=False)
 os.makedirs(os.path.join(ROOT, 'odds_log', 'picks'), exist_ok=True)
 out = os.path.join(ROOT, 'odds_log', 'picks', f'{season}_wk{week:02d}_td.csv')
-M.round(4).to_csv(out, index=False)
+# games that have kicked off keep the rows they had before kickoff (nflmodel/keep_started.py)
+from nflmodel import keep_started as KS
+GONE = KS.started_games(season, week)
+KS.merge(out, M.round(4), GONE).to_csv(out, index=False)
 pd.set_option('display.width', 250)
 print(f'{len(P)} players priced, {M.best_price.notna().sum()} matched to odds ({len(agg)} players offered)')
 print(M.head(25).round(3).to_string(index=False))
@@ -129,10 +132,12 @@ def why(r):
     return s
 M['why'] = M.apply(why, axis=1)
 C = M[M.category != ''].copy()
-C.round(4).to_csv(out.replace('_td.csv', '_td_picks.csv'), index=False)
+_cp = out.replace('_td.csv', '_td_picks.csv')
+KS.merge(_cp, C.round(4), GONE).to_csv(_cp, index=False)
 page = pd.DataFrame({'pick_id': (C.full_name + '-' + C.posteam).str.replace(' ', '_'), 'game': C.game, 'team': C.posteam,
                      'player': C.full_name, 'position': C.position, 'model_pct': (C.model_prob * 100).round(1),
                      'book_pct': (C.book_prob * 100).round(1), 'edge_pct': C.edge_pct.round(1), 'best_price': C.best_price.astype(int),
                      'best_book': C.best_book, 'ev_pct': (C.ev * 100).round(1), 'category': C.category, 'why': C.why})
-page.to_csv(out.replace('_td.csv', '_td_page.csv'), index=False)
+_pp = out.replace('_td.csv', '_td_page.csv')
+KS.merge(_pp, page, GONE).to_csv(_pp, index=False)
 print(M[M.category != ''][['game', 'full_name', 'model_prob', 'book_prob', 'best_price', 'ev', 'category']].round(3).to_string(index=False))

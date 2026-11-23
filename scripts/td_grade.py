@@ -8,6 +8,22 @@ ROOT = os.path.join(os.path.dirname(__file__), '..')
 import numpy as np, pandas as pd
 from nflmodel import touchdowns as T
 
+
+def keep_graded(new, name, key):
+    """Graded rows already saved stay, even if their pick is no longer in a picks file (a refresh once dropped
+    week 11's Thursday game this way). New grades replace old ones with the same key."""
+    path = os.path.join(ROOT, 'odds_log', name)
+    if not os.path.exists(path):
+        return new
+    old = pd.read_csv(path)
+    if not set(key) <= set(old.columns):
+        return new
+    k = lambda d: d[key].astype(str).agg('|'.join, axis=1)
+    old = old[~k(old).isin(set(k(new)))]
+    if len(old):
+        print(f'{name}: kept {len(old)} graded rows no longer in the picks files')
+    return pd.concat([new, old], ignore_index=True).sort_values(['season', 'week'], kind='stable').reset_index(drop=True)
+
 files = sorted(glob.glob(os.path.join(ROOT, 'odds_log', 'picks', '*_td_picks.csv')))
 if not files:
     raise SystemExit('no TD picks logged yet')
@@ -31,6 +47,7 @@ else:
     P['result'] = np.where(P.tds.fillna(0) > 0, 'Won', 'Lost')   # a player who did not touch the ball counts as a loss
     dec = np.where(P.best_price < 0, 1 + 100 / -P.best_price, 1 + P.best_price / 100)
     P['profit'] = np.where(P.result == 'Won', dec - 1, -1.0)
+    P = keep_graded(P, 'td_graded.csv', ['season', 'week', 'game', 'pid'])
     P.to_csv(os.path.join(ROOT, 'odds_log', 'td_graded.csv'), index=False)
     g = P.groupby('category').agg(bets=('result', 'size'), won=('result', lambda r: (r == 'Won').sum()),
                                   avg_model=('model_prob', 'mean'), units=('profit', 'sum'))
@@ -75,6 +92,7 @@ if Ys:
         Yp['result'] = np.select([Yp.actual == Yp.line, (Yp.side == 'Over') == (Yp.actual > Yp.line)], ['Push', 'Won'], 'Lost')
         d2 = np.where(Yp.price < 0, 1 + 100 / -Yp.price, 1 + Yp.price / 100)
         Yp['profit'] = np.select([Yp.result == 'Won', Yp.result == 'Lost'], [d2 - 1, -1.0], 0.0)
+        Yp = keep_graded(Yp, 'yards_graded.csv', ['season', 'week', 'game', 'pid', 'kind', 'side'])
         Yp.to_csv(os.path.join(ROOT, 'odds_log', 'yards_graded.csv'), index=False)
         gy = Yp.groupby('market').agg(bets=('result', 'size'), won=('result', lambda r: (r == 'Won').sum()), units=('profit', 'sum'))
         gy['hit'] = gy.won / gy.bets
