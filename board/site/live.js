@@ -39,8 +39,10 @@
       if (c && Date.now() - c.t < 30000) return c.v;
       try {
         const r = await fetch(`${base()}/status?${sport}=${encodeURIComponent(eventId)}`, { cache: 'no-store' });
-        const v = r.ok ? await r.json() : null; ST[k] = { t: Date.now(), v }; return v;
-      } catch (e) { return null; }
+        let v = null; try { v = await r.json(); } catch (e) { /* not JSON */ }
+        if (!r.ok) v = { error: (v && v.error) || `The live odds service said ${r.status}.` };
+        ST[k] = { t: Date.now(), v }; return v;
+      } catch (e) { return { error: 'Couldn\'t reach the live odds service.' }; }
     },
     ago(at) {
       const m = Math.max(0, Math.round((Date.now() - at) / 60000));
