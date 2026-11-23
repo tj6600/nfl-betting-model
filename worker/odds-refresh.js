@@ -1,0 +1,83 @@
+// GoonerGamble live odds refresh (Thomas, 2026-11-23): a Cloudflare Worker that holds the Odds API key, so the website never
+// sees it. The NFL board's "Live odds" button asks it for one game; the Worker pulls that game's odds from The Odds API at
+// most once per CACHE_MINUTES (every other tap in that window, from anyone, gets the saved copy for 0 credits) and stops
+// pulling for the day once DAILY_CAP credits are spent, or when the account has fewer than MIN_REMAINING credits left
+// (so the scheduled runs always have theirs).
+//
+// Routes:  GET /nfl/<event id>   one game's odds (The Odds API's event-odds JSON) plus { live: { at, cached, spent, cap } }
+//          GET /status           { spent, cap, remaining, cacheMinutes } (no pull)
+// Bindings (worker/wrangler.toml, or the Cloudflare dashboard): KV namespace ODDS_KV; secret ODDS_API_KEY;
+// vars DAILY_CAP (200), CACHE_MINUTES (10), MIN_REMAINING (1500), ALLOWED_ORIGINS (comma-separated site origins).
+const SPORTS = {
+  nfl: {
+    key: 'americanfootball_nfl',
+    markets: ['h2h', 'spreads', 'totals', 'player_anytime_td', 'player_rush_yds', 'player_reception_yds', 'player_receptions',
+      'player_pass_yds', 'player_rush_yds_alternate', 'player_reception_yds_alternate', 'player_receptions_alternate',
+      'player_pass_yds_alternate'],
+  },
+};
+const BOOKS = 'fanatics,draftkings,fanduel';   // 3 bookmakers = 1 region's cost
+const num = (v, d) => (v != null && v !== '' && isFinite(Number(v)) ? Number(v) : d);
+// the credit day runs on US Eastern time, like the scheduled runs
+const day = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+
+function corsHeaders(req, env) {
+  const allowed = String(env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean);
+  const origin = req.headers.get('Origin') || '';
+  const h = { 'Vary': 'Origin', 'Cache-Control': 'no-store', 'Content-Type': 'application/json' };
+  if (allowed.includes(origin) || allowed.includes('*')) {
+    h['Access-Control-Allow-Origin'] = origin || '*';
+    h['Access-Control-Allow-Methods'] = 'GET, OPTIONS';
+  }
+  return h;
+}
+const reply = (body, status, headers) => new Response(JSON.stringify(body), { status, headers });
+
+async function budget(env) {
+  const spent = num(await env.ODDS_KV.get('spent:' + day()), 0);
+  const remaining = num(await env.ODDS_KV.get('remaining'), null);
+  return { spent, cap: num(env.DAILY_CAP, 200), remaining, floor: num(env.MIN_REMAINING, 1500) };
+}
+
+export default {
+  async fetch(req, env) {
+    const headers = corsHeaders(req, env);
+    if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers });
+    if (req.method !== 'GET') return reply({ error: 'GET only' }, 405, headers);
+    if (!headers['Access-Control-Allow-Origin']) return reply({ error: 'This site is not allowed to use the live odds.' }, 403, headers);
+    const url = new URL(req.url), parts = url.pathname.split('/').filter(Boolean);
+    const cacheMin = num(env.CACHE_MINUTES, 10);
+    if (parts[0] === 'status') return reply({ ...(await budget(env)), cacheMinutes: cacheMin }, 200, headers);
+
+    const sport = SPORTS[parts[0]], id = parts[1] || '';
+    if (!sport || !/^[0-9a-f]{32}$/.test(id)) return reply({ error: 'Unknown game.' }, 404, headers);
+    const ck = `odds:${parts[0]}:${id}`;
+    const saved = await env.ODDS_KV.get(ck, 'json');
+    const b = await budget(env);
+    const meta = (at, cached, extra) => ({ at, cached, spent: b.spent, cap: b.cap, cacheMinutes: cacheMin, ...extra });
+    // someone pulled this game in the last CACHE_MINUTES: share it (0 credits)
+    if (saved && Date.now() - saved.at < cacheMin * 60e3) return reply({ ...saved.data, live: meta(saved.at, true) }, 200, headers);
+    // out of today's credits, or the account is low: hand back the last copy (if any) and say why
+    const est = sport.markets.length;
+    const stop = b.spent + est > b.cap ? `Today's live-odds credits are used up (${b.spent} of ${b.cap}). They reset at midnight ET.`
+      : b.remaining != null && b.remaining < b.floor ? `Live odds are paused: the odds account is down to ${b.remaining} credits, which are saved for the scheduled pulls.`
+      : null;
+    if (stop) return saved ? reply({ ...saved.data, live: meta(saved.at, true, { stopped: stop }) }, 200, headers) : reply({ error: stop }, 429, headers);
+    if (!env.ODDS_API_KEY) return reply({ error: 'The Worker has no ODDS_API_KEY secret yet.' }, 500, headers);
+
+    const q = new URLSearchParams({ apiKey: env.ODDS_API_KEY, bookmakers: BOOKS, markets: sport.markets.join(','), oddsFormat: 'american',
+      dateFormat: 'iso', includeSids: 'true', includeLinks: 'true' });
+    const r = await fetch(`https://api.the-odds-api.com/v4/sports/${sport.key}/events/${id}/odds?${q}`);
+    const used = num(r.headers.get('x-requests-last'), r.ok ? est : 0), left = r.headers.get('x-requests-remaining');
+    const spent = b.spent + used;
+    if (used) await env.ODDS_KV.put('spent:' + day(), String(spent), { expirationTtl: 3 * 86400 });
+    if (left != null) await env.ODDS_KV.put('remaining', String(left));
+    if (!r.ok) {
+      const why = r.status === 404 ? 'The odds service no longer lists this game (it may have started).' : `The odds service said ${r.status}.`;
+      return saved ? reply({ ...saved.data, live: meta(saved.at, true, { stopped: why }) }, 200, headers) : reply({ error: why }, 502, headers);
+    }
+    const data = await r.json(), at = Date.now();
+    await env.ODDS_KV.put(ck, JSON.stringify({ at, data }), { expirationTtl: 2 * 86400 });
+    return reply({ ...data, live: { at, cached: false, spent, cap: b.cap, cacheMinutes: cacheMin, credits: used } }, 200, headers);
+  },
+};

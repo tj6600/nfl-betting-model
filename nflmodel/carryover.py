@@ -51,6 +51,10 @@ def carry(D, now, P=None):
         D.setdefault('legs', []).append(L)
     logs = D.setdefault('logs', {})
     for k, v in (P.get('logs') or {}).items(): logs.setdefault(k, v)
+    if P.get('events'):   # Odds API event ids (live odds button)
+        e = D.setdefault('events', {})
+        for g in keep:
+            if g in P['events']: e.setdefault(g, P['events'][g])
     if P.get('weather'):
         w = D.setdefault('weather', {})
         for g in keep:
