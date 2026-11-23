@@ -1777,6 +1777,20 @@ function renderParlay() {
     } else out.textContent = 'Pick a game above, or add legs to the slip, to refresh its odds right now.';
     try { const m = sessionStorage.getItem('nfl-live-msg'); if (m) { out.textContent = m + ' ' + out.textContent; sessionStorage.removeItem('nfl-live-msg'); } } catch (e) {}
     lv.append(out); sl.append(lv);
+    if (gs.length) {   // credits left today, and whether this game is free right now (someone pulled it in the last few minutes)
+      const cr = el('span', 'dim sugbest livecr'); lv.append(cr);
+      GGLive.status('nfl', D.events[gs[0]]).then((s) => {
+        if (!s || !cr.isConnected) return;
+        const left = Math.max(0, s.cap - s.spent), pulls = Math.floor(left / 12), low = s.remaining != null && s.remaining < s.floor;
+        const g = s.game || {}, fresh = gs.length === 1 && g.free;
+        const head = low ? 'Live odds are paused: the odds account is saving its credits for the scheduled pulls.'
+          : !left ? `Today's ${s.cap} live-odds credits are used up. They reset at midnight ET.`
+          : fresh ? `Free right now: someone got ${gs[0]}'s odds ${GGLive.ago(g.at)}, so a tap uses that copy (0 credits).`
+          : `A tap now costs up to ${12 * gs.length} credits${g.at ? ` (${gs[0]} was last pulled ${GGLive.ago(g.at)})` : ''}.`;
+        cr.textContent = `${head} Today: ${s.spent} of ${s.cap} live-odds credits used, ${left} left (about ${pulls} fresh game pull${pulls === 1 ? '' : 's'}).${s.remaining != null ? ` Odds account: ${Number(s.remaining).toLocaleString()} credits left this month.` : ''}`;
+        cr.style.display = 'block'; cr.style.marginTop = '4px'; cr.style.fontWeight = '600';
+      });
+    }
   }
   if (LEGS.length) {
     const lc = el('div', 'sugnav'); lc.append(el('b', null, 'Legs'));
