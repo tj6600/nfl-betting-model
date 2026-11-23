@@ -154,7 +154,12 @@ def _inv(q):   # standard normal quantile by bisection
         else: hi = mid
     return (lo + hi) / 2
 LEGS = {}
-PARLAY_BOOKS = BK.ORDER
+# FanDuel (Thomas, 2026-11-23, for My settings' favorite book): its price is added to legs Fanatics or DraftKings also offer, so a
+# user who picks FanDuel sees FanDuel's numbers in the builder. It is already in every NFL pull (all US books), so it costs no
+# credits. It never changes a leg's chance (no FanDuel book chance in the blend), the headline book, or the logged suggestions.
+EXTRA_BOOKS = ['FanDuel']
+PARLAY_BOOKS = BK.ORDER + EXTRA_BOOKS
+BOOK_KEY = dict(BK.KEY, FanDuel='fanduel')
 # betslip ids so a slip can open in the book's betslip with its legs loaded (no extra credits):
 # DraftKings outcome ids ("sid", includeSids): https://sportsbook.draftkings.com/?outcomes=<sid>+<sid>
 # Fanatics legs ("fx" = eventId:marketId:selectionId, from includeLinks' share-bet link; see books.py)
@@ -188,12 +193,13 @@ def add_leg(lid, book, price, sk=None, **kw):
     l['offers'][book] = int(price)
     if book == 'DraftKings' and sk is not None and SID.get(sk): l['sid'] = SID[sk]
     if book == 'Fanatics' and sk is not None and FX.get(sk): l['fx'] = FX[sk]
+    if book in EXTRA_BOOKS: return   # price only
     if kw.get('bp') == kw.get('bp') and kw.get('bp') is not None: l['bps'].append(kw['bp'])
 
 # game lines: rebuild the model's margin and total from the picks file, then price every Fanatics/DraftKings number
 gp = pd.read_csv(os.path.join(ROOT, 'odds_log', 'picks', f'{season}_wk{week:02d}.csv'))
 snapf = sorted(glob.glob(os.path.join(ROOT, 'odds_log', 'snapshots', '*.csv')))[-1]
-SN = pd.read_csv(snapf); SN = SN[SN.book.isin([BK.KEY[b] for b in PARLAY_BOOKS])]
+SN = pd.read_csv(snapf); SN = SN[SN.book.isin([BOOK_KEY[b] for b in PARLAY_BOOKS])]
 _gk = lambda x: ('g', x.home_team, x.away_team, x.market, x.side, None if x.market == 'moneyline' else _pt(x.point))
 if 'sid' in SN:
     for x in SN[(SN.book == 'draftkings') & SN.sid.notna()].itertuples(): SID[_gk(x)] = x.sid
@@ -304,6 +310,7 @@ if os.path.exists(mb):
 # book picked in the Parlay builder.
 legs = []
 for l in LEGS.values():
+    if not BK.pick(l['offers']): continue   # FanDuel-only bets stay off the board
     bps = l.pop('bps'); l.pop('bp', None)
     bk = float(np.mean(bps)) if bps else l['model']
     bk = min(0.99, max(0.005, bk))
@@ -442,7 +449,7 @@ if len(LG):
     LG = pd.DataFrame([_safer(r) for _, r in LG.iterrows()]).drop_duplicates('id')
     LG['swapped'] = LG.get('swapped', False).fillna(False).astype(bool) if 'swapped' in LG else False
 sug = []
-for b in PARLAY_BOOKS:
+for b in BK.ORDER:
     X = LG[LG.offers.map(lambda o: b in o)].copy()
     X['d'] = X.offers.map(lambda o: _dec(o[b])); X['evb'] = X.p * X.d - 1; X['edgeb'] = X.p - 1 / X.d
     X = X[(X.evb > 0.03) | X.swapped].sort_values('edgeb', ascending=False).groupby('game').head(1).head(4)
