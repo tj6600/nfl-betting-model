@@ -209,6 +209,8 @@
       && (x.line == null || l.line == null || Math.abs(x.line) === Math.abs(l.line)) && x.offers && x.offers[UB] != null;
     const BY = {};
     for (const l of legs) {
+      // a line the board's book doesn't list, kept at the fallback book (NHL, 2026-11-24): fine for a user whose book that is
+      if (l.fb && l.book === UB) l.flags = (l.flags || []).filter((f) => !/^No .* line: priced at /.test(f));
       if (!l.offers || l.book === UB) { BY[l.id] = l; continue; }
       if (l.offers[UB] == null) { l.flags = (l.flags || []).concat([`no ${UB} price`]); BY[l.id] = l; continue; }
       const px = l.offers[UB], sib = legs.find((x) => two(l, x));
