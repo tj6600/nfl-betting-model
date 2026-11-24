@@ -1545,7 +1545,9 @@ function fillPool() {
   const ok = (l) => !l.flag && l.offers[BOOK] >= ALT_MIN_PRICE && l.p >= 0.4;
   const alt = ls.filter((l) => l.alt && !l.flag && l.p >= FILL_ALT_P && l.offers[BOOK] >= FILL_ALT_MIN).sort((a, b) => b.p - a.p || b.edge - a.edge);
   const rest = ls.filter((l) => !alt.includes(l));
-  return alt.concat(rest.filter(ok).sort(by), rest.filter((l) => !ok(l)).sort(by));
+  // Most likely to hit never fills with longshots (under 40% to hit, e.g. a +360 anytime TD): a shorter slip beats a junk leg (Thomas, 2026-11-24)
+  const junk = (x) => PS.mode === 'likely' && x.p < 0.4;
+  return alt.concat(rest.filter(ok).sort(by), rest.filter((l) => !ok(l) && !junk(l)).sort(by));
 }
 // relax: 0 = usual rules; 1 = next-best legs fill in after the usual ones; 2 = also any number of legs per game, team and market;
 // 3 = also more than one leg per player (still one per market); 4 = as many legs as the scope has (shorter than asked if it runs out)
