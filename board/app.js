@@ -388,7 +388,7 @@ function renderTest() {
 // ---- model record: picks and suggested parlays, graded at DraftKings once the games are final (nflmodel/record.py) ----
 function renderRecord() {
   const M = recordMenus({ sport: 'nfl', src: D.record, rerender: renderRecord,
-    views: [['all', 'Everything'], ['bets', 'Picks'], ['parlays', 'Parlays'], ['chance', 'Chance check'], ['tests', 'Backtests']],
+    views: [['all', 'Everything'], ['bets', 'Picks'], ['parlays', 'Parlays'], ['chance', 'Chance check'], ['sim', 'Simulation'], ['tests', 'Backtests']],
     dayNote: 'A day shows the games played that day. A parlay counts on the day of its last game.',
     weekNote: 'NFL weeks run Thursday to Monday.' });
   const R = M.rep, wk = (d) => `week ${+d.split('_wk')[1]}`;
@@ -397,6 +397,7 @@ function renderRecord() {
   for (const id of ['cats', 'games', 'legend']) document.getElementById(id).replaceChildren();
   document.querySelector('.bar').style.display = 'none';
   const board = document.getElementById('board'); board.replaceChildren(); board.className = 'cols'; board.append(M.bar);
+  if (M.show('sim') && (M.view === 'sim' || (D.record && (D.record.sim || []).length))) board.append(renderSimRecord((D.record || {}).sim, { sport: 'nfl', period: M.period, label: M.label }));
   const sg = (u) => `${u > 0 ? '+' : ''}${u.toFixed(2)}`;
   const mk = (title, sub, rows) => {
     const c = el('section', 'col'); const h = el('div', 'colhead'); h.append(el('h2', null, title), el('span', null, sub)); c.append(h);

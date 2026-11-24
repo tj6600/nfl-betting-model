@@ -280,8 +280,48 @@ table.res tr.hl td { background: var(--turf-soft); font-weight: 600; }
 .refstatus { font-size: 13px; color: var(--muted); margin: 0; }
 .refstatus.bad { color: var(--neg); font-weight: 600; } .refstatus.ok { color: var(--pos); font-weight: 600; }
 @media (max-width: 560px) { .recbar { padding: 10px; } .recrow > .seg { flex: 1 1 100%; } .recrow > .seg button { flex: 1 1 0; padding: 9px 4px; } .refbtn { flex: 1 1 100%; justify-content: center; } .recrow .grow { display: none; } }
+.simrec .simstats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; padding: 12px 14px 4px; }
+.simrec .simstat { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+.simrec .simstat b { display: block; font-size: 22px; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.simrec .simstat span { font-size: 12px; color: var(--muted); }
+.simrec .simbig { margin: 8px 14px 4px; font-size: 14px; } .simrec td.ok { color: var(--pos); font-weight: 600; } .simrec td.bad { color: var(--neg); font-weight: 600; }
+.simrec .more { margin: 6px 14px 12px; }
 </style>
 <script>
+// Model record: the Simulation tab's predicted final scores against the real finals (simscore.py rows; Thomas, 2026-11-24)
+function renderSimRecord(rows, o) {
+  // rows: [{d, g, ph, pa, p, ah, aa, k}]; o: {sport, period (menu key or null), label}
+  const mk = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const rs = (rows || []).filter((r) => !o.period || (r.k || []).includes(o.period)).sort((a, b) => (b.d > a.d ? 1 : b.d < a.d ? -1 : 0));
+  const c = mk('div', 'col simrec'); const h = mk('div', 'colhead'); h.append(mk('h2', null, 'Simulation'), mk('span', null, `${rs.length} game${rs.length === 1 ? '' : 's'} graded`)); c.append(h);
+  if (!rs.length) { c.append(mk('p', 'note logfoot', 'No predicted scores graded' + (o.period ? ' for ' + o.label : '') + ' yet. Each game\u2019s predicted final is graded the night it ends.')); return c; }
+  const unit = o.sport === 'nhl' ? 'goal' : 'point', near = o.sport === 'nba' ? 5 : o.sport === 'nfl' ? 3 : 1;
+  const off = (r) => Math.abs(r.ph - r.ah) + Math.abs(r.pa - r.aa), right = (r) => (r.ph > r.pa) === (r.ah > r.aa);
+  const n = rs.length, w = rs.filter(right).length, ex = rs.filter((r) => r.ph === r.ah && r.pa === r.aa).length;
+  const cl = rs.filter((r) => Math.abs(r.ph - r.ah) <= near && Math.abs(r.pa - r.aa) <= near).length, exp = rs.reduce((a, r) => a + r.p, 0) / n;
+  const avg = rs.reduce((a, r) => a + off(r), 0) / n / 2;
+  const st = mk('div', 'simstats');
+  const stat = (big, small) => { const d = mk('div', 'simstat'); d.append(mk('b', null, big), mk('span', null, small)); st.append(d); };
+  stat(`${w}-${n - w}`, `winner picked right (${Math.round(w / n * 100)}%; the simulation expected ${Math.round(exp * 100)}%)`);
+  stat(String(ex), `exact final score${ex === 1 ? '' : 's'}`);
+  stat(String(cl), `both teams within ${near} ${unit}${near === 1 ? '' : 's'}`);
+  stat((o.sport === 'nhl' ? avg.toFixed(1) : avg.toFixed(1)), `${unit}s off per team, on average`);
+  c.append(st);
+  const sc = (r, pred) => { const [aw, hm] = r.g.split(' @ '), h_ = pred ? r.ph : r.ah, a_ = pred ? r.pa : r.aa; return h_ > a_ ? `${hm} ${h_}\u2013${a_}` : `${aw} ${a_}\u2013${h_}`; };
+  const big = rs.reduce((a, r) => (off(r) > off(a) ? r : a));
+  c.append(mk('p', 'simbig', `Biggest miss: ${big.g} (${big.d.slice(5).replace('-', '/')}). Predicted ${sc(big, true)}, final ${sc(big, false)}, off by ${off(big)} ${unit}s in all${right(big) ? '' : ', and the other team won'}.`));
+  const tw = mk('div', 'tablewrap'), t = mk('table', 'res'), hr = mk('tr');
+  ['Date', 'Game', 'Predicted', 'Final', 'Winner', 'Off by'].forEach((x, i) => hr.append(mk('th', i > 1 ? 'num' : null, x))); t.append(hr);
+  let shown = 0;
+  const add = (lim) => { for (; shown < Math.min(lim, n); shown++) { const r = rs[shown], tr = mk('tr'); const ok = right(r), exact = r.ph === r.ah && r.pa === r.aa;
+    tr.append(mk('td', null, r.d.slice(5).replace('-', '/')), mk('td', null, r.g), mk('td', 'num', sc(r, true)), mk('td', 'num', sc(r, false)),
+      mk('td', 'num ' + (ok ? 'ok' : 'bad'), ok ? '\u2713' : '\u2717'), mk('td', 'num', exact ? 'Exact' : String(off(r)))); t.append(tr); } };
+  add(15); tw.append(t); c.append(tw);
+  if (n > shown) { const b = mk('button', 'lnk more', `Show all ${n} games`); b.type = 'button'; b.onclick = () => { add(n); b.remove(); }; c.append(b); }
+  c.append(mk('p', 'note logfoot', `Each predicted final is the one the Simulation tab shows, from the lines saved before the game (the graded board${o.sport === 'nfl' ? ', or the last odds snapshot before kickoff' : ''}). Games before Nov 24 are scored from the lines saved then, as the simulation would have shown them. Off by = how many ${unit}s each team\u2019s score missed by, added together.`));
+  c.style.marginBottom = '16px';
+  return c;
+}
 // Model record calibration sections (calib.py), shared by the NFL, NBA and NHL pages
 function renderCalibration(secs, title) {
   const mk = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };

@@ -111,6 +111,9 @@ def main():
     out = report()
     # the Model record's day / week / month menus: the same report for each game day, week and month with graded bets
     out['by_period'] = CAL.by_period(ALL.day.tolist() if len(ALL) else [], report)
+    # the Simulation tab's predicted final scores from each graded log's lines, against the finals (simscore.py; Thomas, 2026-11-24)
+    import simscore as SS
+    out['sim'] = SS.nhl_rows(logs, games, CAL.period_keys)
     # bets still waiting on a result, for the page's Refresh results button (calib.Pending; graded from ESPN box scores)
     since = (pd.Timestamp.now(tz='America/New_York').normalize() - pd.Timedelta(days=3)).strftime('%Y-%m-%d')
     PD = CAL.Pending(push_counts=False)
