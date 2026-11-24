@@ -6,7 +6,7 @@ const EXTRA = D.backup || [];
 // go first. The max-juice and minimum-chance settings don't apply here: Bank Builder is built from heavy favorites on purpose.
 const GG = window.GGS || { shown: () => true, pin: (x) => x, track: () => null, noteEl: () => null, x: {} };
 const LEG = Object.fromEntries(D.pool.concat(EXTRA).map((l) => [l.key, l]));
-const SPORTS = ['NFL', 'CFB', 'NHL'];   // NBA removed 2026-11-18; college football added 2026-11-18
+const SPORTS = ['NFL', 'CFB', 'NBA', 'NHL'];   // NBA removed 2026-11-18, back 2026-11-24; college football added 2026-11-18
 const started = (l) => !l.start || Date.parse(l.start) <= Date.now();
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 const dec = (a) => a > 0 ? 1 + a / 100 : 1 + 100 / -a;

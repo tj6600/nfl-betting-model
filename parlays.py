@@ -214,6 +214,7 @@ def build(pool, size, n=6, no_sgp=(), metric=lambda L: L['p'], sim=None):
         g, pl, fm = {}, set(), {}
 
         def fits(slip, L):
+            if any(ties(x)[:2] == ties(L)[:2] or ties(x)[1] == ties(L)[1] for x in slip): return False   # never one leg (or one market) twice, as the pages' sideKey
             if not allowed(L) or g.get(L['game'], 0) >= per or (L.get('pid') and L['pid'] in pl) or fm.get(fam(L), 0) >= cap: return False
             return not (g.get(L['game'], 0) and (L['kind'] in no_sgp or any(x['game'] == L['game'] and x['kind'] in no_sgp for x in slip)))
 
@@ -262,6 +263,58 @@ def suggest(legs, pool_ids, likely, no_sgp=(), sim=None):
         if lk and k >= ALT_FIRST_SIZE: pool = _dedupe(first + pool)
         return build(pool, k, no_sgp=no_sgp, metric=(lambda L: L['p']) if lk else (lambda L: L['edge'] / 100), sim=sim)
     return _pack(pools, builder, SHORT_SIZES, sim)
+
+
+# ---- NBA (Thomas, 2026-11-24): Most likely to hit ranks legs by the book's own chance ----
+# The Nov 11-17 likely legs said 60% and hit 45%: 96% of them were main lines where the model sat 5+ pts above DraftKings, and
+# the model's strong main-line opinions were backwards (model 65%+ hit 41-44%). Book-priced alt rungs hit what the book said
+# (60-70%: 65%, 70-80%: 76%, 80-90%: 88%). So NBA props use the book's chance only (nba_board.py MODEL_W_PROP = 0) and the likely
+# pool is: alt rungs 60%+ priced -400 or longer, moneylines and main-line Overs 55%+ at -200 or longer (no threes Overs, no
+# main-line Unders: book-priced Unders hit 53% when said 58%), no flags. Replay of Nov 11-17 at DraftKings: legs 67% vs 66% said,
+# 2-leg slips 52% (were 17%), 3-leg 41% (were 7%). Same rule as nbaLikely() in board/nba_app.js.
+NBA_ALT_MIN = -400
+
+
+def nba_likely(L):
+    if L.get('flags'): return False
+    if L.get('alt'): return L['p'] >= 0.6 and L['price'] >= NBA_ALT_MIN
+    if L.get('market') == 'moneyline': return L['p'] >= 0.55 and L['price'] >= MAX_JUICE
+    if L.get('pid') and L.get('side') == 'Over' and L.get('market') != 'fg3m': return L['p'] >= 0.55 and L['price'] >= MAX_JUICE
+    return False
+
+
+def nba_suggest(legs, pool_ids):
+    """NBA suggestions: 'value' as suggest() (game lines with edge only, capped at -200); 'likely' = nba_likely() legs by chance."""
+    by = {L['id']: L for L in legs}
+    pools = {'value': _dedupe([by[i] for i in pool_ids if i in by and by[i]['price'] >= MAX_JUICE]),
+             'likely': sorted([L for L in legs if nba_likely(L)], key=lambda L: (-L['p'], -L['edge']))}
+
+    def builder(pool, k):
+        lk = pool is pools['likely']
+        return build(pool, k, metric=(lambda L: L['p']) if lk else (lambda L: L['edge'] / 100))
+    out = _pack(pools, builder, SHORT_SIZES)
+    # ★ = the fewest legs whose top slip pays about even money (-110 or longer), as on the page (board/nba_app.js sizesFor)
+    for m in out.values():
+        ks = sorted(int(k) for k in m['slips'] if m['slips'][k])
+        pays = lambda k: math.prod(dec(L['price']) for L in m['slips'][str(k)][0])
+        m['best'] = next((k for k in ks if pays(k) >= 1.909), ks[-1] if ks else None)
+    return out
+
+
+def last_before(dirpath, kind, first_tip):
+    """{day: file}: for each day the LAST log (kind 'parlays' or 'picks') saved before that day's first tip-off
+    (first_tip(day) -> UTC Timestamp or None), i.e. the board someone betting that day saw; the earliest log when none was."""
+    import pandas as pd
+    by = {}
+    for f in sorted(glob.glob(os.path.join(dirpath, kind, '*.' + ('json' if kind == 'parlays' else 'csv')))):
+        day, stamp = os.path.basename(f).rsplit('.', 1)[0].split('_', 1)
+        by.setdefault(day, []).append((pd.Timestamp(stamp.replace('Z', ''), tz='UTC'), f))
+    out = {}
+    for day, fs in by.items():
+        t = first_tip(day)
+        before = [f for s, f in fs if t is not None and s < t]
+        out[day] = before[-1] if before else fs[0][1]
+    return out
 
 
 # ---- NFL: the same rules as board/app.js (sugPool, safer, buildSlips) for the whole week and every market ----
@@ -374,13 +427,13 @@ def calibration(ps, wins):
     return out
 
 
-def log(dirpath, day, stamp, legs, pool_ids=None, likely=None, no_sgp=(), nfl=False, pos=None, sim=None):
+def log(dirpath, day, stamp, legs, pool_ids=None, likely=None, no_sgp=(), nfl=False, pos=None, sim=None, nba=False):
     """Write <dirpath>/parlays/<day>_<stamp>.json once per odds snapshot (NFL: day = '2026_wk10'). pos: {pid: position} for
     the game simulation (NFL); sim: a Sim for NBA/NHL boards (None = legs multiplied, as before)."""
     d = os.path.join(dirpath, 'parlays'); os.makedirs(d, exist_ok=True)
     f = os.path.join(d, f'{day}_{stamp}.json')
     if not os.path.exists(f):
-        json.dump(nfl_suggest(legs, pos) if nfl else suggest(legs, pool_ids, likely, no_sgp, sim), open(f, 'w'))
+        json.dump(nfl_suggest(legs, pos) if nfl else nba_suggest(legs, pool_ids) if nba else suggest(legs, pool_ids, likely, no_sgp, sim), open(f, 'w'))
     return f
 
 

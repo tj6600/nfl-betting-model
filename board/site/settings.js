@@ -6,7 +6,7 @@
 // Also keeps "My record": the slips the user saves in any builder, graded from ESPN box scores (head.html liveCheck).
 (function () {
   const KEY = 'gg-settings', SLIPS = 'gg-my-slips', CLOUD = 'gg-cloud';
-  const PAGES = [['nfl', 'NFL', 'index.html'], ['cfb', 'College', 'cfb.html'], ['nhl', 'NHL', 'nhl.html'], ['tennis', 'Tennis', 'tennis.html'], ['bank', 'Bank Builder', 'bank.html'], ['friends', 'Friends', 'friends.html']];
+  const PAGES = [['nfl', 'NFL', 'index.html'], ['cfb', 'College', 'cfb.html'], ['nba', 'NBA', 'nba.html'], ['nhl', 'NHL', 'nhl.html'], ['tennis', 'Tennis', 'tennis.html'], ['bank', 'Bank Builder', 'bank.html'], ['friends', 'Friends', 'friends.html']];
   const DEF = { book: 'Fanatics', mode: '', maxJuice: null, minP: null, legs: null, unit: 10, bank: 10, hideSports: [], hideMkts: [], pins: [], hides: [], alerts: ['nfl', 'nhl'], track: true, at: 0 };
   const MKT_NAMES = { td: 'anytime TDs', alt: 'alt lines', under: 'Unders', props: 'player props', game: 'game lines' };
   const rd = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
@@ -28,14 +28,14 @@
 
   // The boards keep their own choices (Book, Build for, Legs) in their own keys; a new setting replaces them so each board opens
   // with it, and the board's own buttons still work for that visit.
-  const MODE_KEYS = ['props-mode', 'nhl-mode', 'cfb-mode', 'tennis-mode'], LEG_KEYS = ['props-legs', 'nhl-legs', 'cfb-legs', 'tennis-legs'];
+  const MODE_KEYS = ['props-mode', 'nhl-mode', 'cfb-mode', 'tennis-mode'], LEG_KEYS = ['props-legs', 'nba-legs', 'nhl-legs', 'cfb-legs', 'tennis-legs'];
   function applyKeys(a, b) {
     if (a.book !== b.book) put('props-book', b.book);
     if (a.mode !== b.mode) MODE_KEYS.forEach((k) => put(k, b.mode || null));
     if (a.legs !== b.legs) LEG_KEYS.forEach((k) => put(k, b.legs || null));
     if (a.bank !== b.bank) put('bank-stake', b.bank);
     if (a.hideSports.join() !== b.hideSports.join()) {
-      const lg = ['NFL', 'CFB', 'NHL'].filter((x) => !b.hideSports.includes(x.toLowerCase()));
+      const lg = ['NFL', 'CFB', 'NBA', 'NHL'].filter((x) => !b.hideSports.includes(x.toLowerCase()));
       put('bank-leagues', lg.length ? JSON.stringify(lg) : null);
     }
   }
