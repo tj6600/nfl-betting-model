@@ -339,7 +339,7 @@ function boardProps(k) {
     row.append(who, meter(pr), price); col.append(row);
   });
   B.append(col);
-  $('foot').textContent = hasProps ? `Props from ${BK}, pulled ${D.propsTaken || ''}. Chance = ${BK}'s no-vig chance. Edge = chance minus the price's break-even, in points.` :
+  $('foot').textContent = hasProps ? `Props from ${BK}, pulled ${D.propsTaken || ''}. Chance = ${BK}’${/s$/.test(BK) ? '' : 's'} no-vig chance. Edge = chance minus the price's break-even, in points.` :
     `Main over/under lines aren't pulled (saves credits); each player shows his likeliest alt line that a Most likely to hit slip would use (60%+, -400 or longer), pulled ${D.altTaken || '—'}. Chance = the book's price with about 6% margin taken out. Projections are the model's.`;
 }
 
@@ -371,7 +371,7 @@ function boardGames() {
   });
   B.append(wrap);
   const bt = D.backtest;
-  $('foot').textContent = `Game chances are ${BK}'s no-vig chances; the model margin and total are shown for reference only, because the model has not beaten the line (${bt.rows ? Math.round(bt.rows[0].ats * 1000) / 10 + '% against the spread over ' + bt.games + ' games' : 'see Model record'}). Lines pulled ${D.taken || '—'}. Box scores through ${D.through}.`;
+  $('foot').textContent = `Game chances are ${BK}’${/s$/.test(BK) ? '' : 's'} no-vig chances; the model margin and total are shown for reference only, because the model has not beaten the line (${bt.rows ? Math.round(bt.rows[0].ats * 1000) / 10 + '% against the spread over ' + bt.games + ' games' : 'see Model record'}). Lines pulled ${D.taken || '—'}. Box scores through ${D.through}.`;
 }
 
 function addBtn(id) {
@@ -614,20 +614,46 @@ function openLog(p, k, leg) {
   const esc = (e) => { if (e.key === 'Escape') { ov.remove(); document.removeEventListener('keydown', esc); } }; document.addEventListener('keydown', esc);
 }
 
-// ---- Simulation tab: each game's simulation (board/site/sim.js renderTab), from the board's chances ----
+// ---- Simulation tab (reworked 2026-11-24, Thomas: about the game itself): predicted score and how the game played out ----
+// GameSim.renderTab plays each game 20,000 times from its lines (sim.js score); stat lines come from the book's alt ladders
+// (the line where a rung would be 50/50) or, without one, our projection.
+const RUNGS = {}; for (const l of D.legs) if (l.alt && l.pid && l.p > 0.5 && l.p < 0.93) (RUNGS[l.pid + '|' + l.market] = RUNGS[l.pid + '|' + l.market] || []).push(l);
+function bookMed(p, k) {
+  const e = (p.props || {})[k]; if (!e) return null;
+  const sd = Math.max(0.8, (e.hi - e.lo) / 2.56), bp = (x) => (x.pb ?? x.p);
+  if (e.line != null && e.over) return e.line + sd * GameSim.ndtri(bp(e.over));
+  const rs = RUNGS[p.id + '|' + k];
+  if (rs && rs.length) return rs.reduce((a, l) => a + l.line + sd * GameSim.ndtri(bp(l)), 0) / rs.length;
+  return e.proj;
+}
+function simLines(g) {
+  const [aw, hm] = g.split(' @ '), L = { sp: [], tot: [], ml: null }, bp = (l) => (l.pb ?? l.p);
+  for (const l of D.legs) {
+    if (l.game !== g || l.alt || l.pid) continue;
+    if (l.kind === 'Spread') L.sp.push(l.side === hm ? { line: l.line, p: bp(l) } : { line: -l.line, p: 1 - bp(l) });
+    else if (l.kind === 'Total') L.tot.push(l.side === 'Over' ? { line: l.line, p: bp(l) } : { line: l.line, p: 1 - bp(l) });
+    else if (l.kind === 'Moneyline' && l.side === hm) L.ml = bp(l);
+    else if (l.kind === 'Moneyline' && l.side === aw && L.ml == null) L.ml = 1 - bp(l);
+  }
+  return L;
+}
+function simBox(g) {
+  const teams = {};
+  for (const ab of g.split(' @ ')) {
+    teams[ab] = D.players.filter((p) => p.game === g && p.team === ab && !(p.flags || []).some((f) => /^(Out|Doubtful)/.test(f)))
+      .sort((a, b) => b.mpg - a.mpg).slice(0, 6)
+      .map((p) => ({ name: p.name, vals: [Math.round(p.mpg), ...['pts', 'reb', 'ast'].map((k) => { const v = bookMed(p, k); return v == null ? null : Math.max(0, Math.round(v)); })] }));
+  }
+  return [{ title: 'Player', cols: ['Min', 'Pts', 'Reb', 'Ast'], teams }];
+}
 function boardSim() {
   const B = $('board'); B.innerHTML = '';
-  if (!simReady() || !GameSim.renderTab) { B.append(el('div', 'empty', 'The simulation tables did not load. Refresh the page.')); return; }
-  B.append(el('p', 'note', 'Each game simulated 20,000 times with correlations measured on 2,889 past NBA games: how each player\'s chance moves if each team wins or the game goes over or under, the likeliest same-game parlays, and the legs that rise and fall together. A player\'s points, rebounds, assists and threes move together strongly, and a team\'s players do better when it covers the spread or the game goes over; teammates\' stats are close to independent. Tap Build to open a parlay in the builder.'));
-  $('foot').textContent = 'Simulation: scripts/nba_sim_fit.py fits the correlations on 2,889 games (2024-25 to now; no odds credits). Backtest on games from Jan 15, 2026: same-game parlays the simulation called likelier hit 15.0% (multiplied 11.5%, simulated 17.2%); ones it called less likely hit 5.7% (multiplied 12.0%, simulated 6.9%).';
+  if (!window.GameSim || !GameSim.renderTab || !GameSim.score) { B.append(el('div', 'empty', 'The simulation did not load. Refresh the page.')); return; }
+  $('foot').textContent = 'Predicted scores: scripts/score_fit.py (no odds credits).';
   const box = el('div'); B.append(box);
   GameSim.renderTab(box, {
-    sport: 'nba', all: D.legs, posOf: (l) => SIM_POS[String(l.pid)], starts: STARTS, legs: D.legs.filter((l) => l.price != null),
-    name: (l) => l.label, price: (l) => l.price, side: (l) => String(l.side || ''), team: (l) => l.side,
-    role: (l) => (l.kind === 'Moneyline' ? 'win' : l.kind === 'Total' ? 'total' : l.kind === 'Spread' ? 'line' : 'player'),
-    main: (l) => !l.alt, slot: sideKey, who: (l) => (l.pid ? String(l.pid) : ''),
-    ok: (l) => !l.flags.length && l.p >= 0.5 && l.price >= NBA_ALT_MIN,
-    onBuild: (ids) => { slip = ids.slice(); sugIdx = -1; saveSlip(); state.tab = 'parlay'; render(); window.scrollTo(0, 0); },
+    sport: 'nba', games: (D.games || []).map((g) => g.game), starts: STARTS, lines: simLines, box: simBox,
+    foot: `Scores come from ${BK}’${/s$/.test(BK) ? '' : 's'} spread, total and moneyline (no-vig chances), played out 20,000 times with how far real NBA results land from their lines. On 3,955 past games the lines' favorite won 68%, and a team's score was off by about 9 points on average, so read the score as the middle of a range. Stat lines are minutes per game, and points, rebounds and assists where ${BK}’${/s$/.test(BK) ? '' : 's'} alt lines would be a coin flip (our projection where there are none).`,
   });
 }
 function render() {

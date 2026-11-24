@@ -199,151 +199,241 @@
     const F = bfav(all || [a, b]), v = (l) => nbaVar(l, posOf ? posOf(l) : null, F[l.game]);
     return linkOf('nba', a, b, v(a), v(b), tableRho('nba'));
   }
-  // ---- Simulation tab (Thomas, 2026-11-21): each game's simulation on one card ----
-  // cfg: { sport: 'nfl'|'nhl', legs: DraftKings-priced legs, all: every board leg, posOf, name(l), price(l), ok(l) (fit for
-  //        a same-game parlay), role(l): 'win' | 'total' | 'line' | 'player', main(l) (a main line, not an alt rung),
-  //        slot(l) (one leg per slot in a parlay), who(l) (player id, '' for game lines), starts {game: iso}, onBuild(ids) }
-  // A card shows: the game lines' chances; the game script (each player's chance if each team wins, and if the game goes over
-  // or under); the likeliest same-game parlays (simulated vs multiplied); the legs that move together or against each other.
-  // Every number is from the board's own chances and the correlations, so nothing here costs odds credits.
-  function gameView(cfg, game) {
-    const LN = { nfl: nflLink, nhl: nhlLink, nba: nbaLink }[cfg.sport], PL = { nfl: nflParlay, nhl: nhlParlay, nba: nbaParlay }[cfg.sport];
-    const link = (a, b) => LN(a, b, cfg.all, cfg.posOf), parl = (ls) => PL(ls, cfg.all, cfg.posOf);
-    const ls = cfg.legs.filter((l) => l.game === game), home = game.split(' @ ')[1];
-    const wins = ls.filter((l) => cfg.role(l) === 'win').sort((a, b) => b.p - a.p);
-    const tots = ls.filter((l) => cfg.role(l) === 'total' && cfg.main(l));
-    const over = tots.find((l) => /^Over/.test(cfg.side(l))), under = tots.find((l) => /^Under/.test(cfg.side(l)));
-    const lines = ls.filter((l) => cfg.role(l) !== 'player' && cfg.main(l)).sort((a, b) => b.p - a.p);
-    // game script: one row per player market (its Over / Yes side, main line), chance overall and in each scenario
-    const cond = (l, a) => { if (!a) return null; const j = l.p * a.p * link(l, a); return { hit: j / a.p, miss: (l.p - j) / (1 - a.p) }; };
-    const fav = wins[0], pl = {};
-    for (const l of ls) if (cfg.role(l) === 'player' && cfg.main(l) && /^(Over|Yes)/.test(cfg.side(l))) { const k = cfg.slot(l); if (!pl[k] || Math.abs(l.p - 0.5) < Math.abs(pl[k].p - 0.5)) pl[k] = l; }
-    const script = Object.values(pl).map((l) => {
-      const w = cond(l, fav), t = cond(l, over);
-      return { l, p: l.p, favWin: w && w.hit, dogWin: w && w.miss, over: t && t.hit, under: t && t.miss, swing: Math.max(w ? Math.abs(w.hit - w.miss) : 0, t ? Math.abs(t.hit - t.miss) : 0) };
-    }).sort((a, b) => b.swing - a.swing);
-    // likeliest same-game parlays from the legs fit for one (2 and 3 legs), screened on pair links, then simulated
-    const pool = ls.filter(cfg.ok).sort((a, b) => b.p - a.p).slice(0, 14), fits = (xs) => {
-      const sl = new Set(), wh = new Set(); let g = 0;
-      for (const x of xs) { if (sl.has(cfg.slot(x))) return false; sl.add(cfg.slot(x)); const w = cfg.who(x); if (w) { if (wh.has(w)) return false; wh.add(w); } else if (++g > 1) return false; }
-      return true;
-    };
-    const pairs = [];
-    for (let i = 0; i < pool.length; i++) for (let j = i + 1; j < pool.length; j++) {
-      const a = pool[i], b = pool[j]; if (!fits([a, b])) continue;
-      const r = link(a, b); pairs.push({ ids: [a.id, b.id], ls: [a, b], r, p: a.p * b.p * r, pInd: a.p * b.p });
-    }
-    const top2 = pairs.slice().sort((a, b) => b.p - a.p).slice(0, 3);
-    const tri = [];
-    for (let i = 0; i < pool.length; i++) for (let j = i + 1; j < pool.length; j++) for (let k = j + 1; k < pool.length; k++) {
-      const xs = [pool[i], pool[j], pool[k]]; if (!fits(xs)) continue;
-      tri.push({ xs, est: xs[0].p * xs[1].p * xs[2].p * link(xs[0], xs[1]) * link(xs[0], xs[2]) * link(xs[1], xs[2]) });
-    }
-    const top3 = tri.sort((a, b) => b.est - a.est).slice(0, 12).map((t) => { const r = parl(t.xs); return { ids: t.xs.map((x) => x.id), ls: t.xs, p: r.p, pInd: r.pInd }; })
-      .sort((a, b) => b.p - a.p).slice(0, 3);
-    const big = pairs.filter((x) => x.ls.every((l) => l.p >= 0.3));
-    const together = big.filter((x) => x.r > 1.03).sort((a, b) => b.r - a.r).slice(0, 3);
-    const against = big.filter((x) => x.r < 0.97).sort((a, b) => a.r - b.r).slice(0, 3);
-    return { game, home, wins, over, under, lines, fav, script, top2, top3, together, against };
+  // ---- Predicted score (Thomas, 2026-11-24): each game's final score simulated 20,000 times from its betting lines ----
+  // The lines (spread, total, moneyline no-vig chances) set where the score is centred; how spread out real results are around
+  // them was measured on past games by scripts/score_fit.py (odds_log/backtest/score_backtest.md). No odds credits.
+  //   NFL / NBA  home margin and total drawn as normals (sdM, sdT, slightly linked by rho); NFL team scores then land on real
+  //              football scores (17, 20, 24...) by how often each happened since 2018; a tie goes to overtime
+  //   NHL        regulation goals Poisson; a one-goal game is tied late (overtime) or gets an empty-netter, a two-goal lead
+  //              gets an empty-netter, at the rates past games showed
+  const SCORE = {"nfl":{"sdM":12.7,"sdT":13.17,"rho":0.024,"freq":[0.0099,0.0005,0.0007,0.0187,0.0005,0.0009,0.0174,0.0177,0.0024,0.0185,0.0457,0.0043,0.0124,0.0367,0.0271,0.0118,0.039,0.0624,0.0114,0.0279,0.0702,0.0342,0.0239,0.0457,0.0618,0.0151,0.0306,0.0597,0.029,0.0168,0.0373,0.0451,0.0105,0.0179,0.035,0.0147,0.0091,0.0172,0.0202,0.003,0.0097,0.0122,0.0091,0.0036,0.0051,0.0064,0.0013,0.0028,0.0047,0.0013,0.0007,0.0024,0.0015,0.0007,0.0011,0.0009,0.0011,0.0005,0.0005,0.0009,0.0005],"lgT":45},"nba":{"sdM":13.52,"sdT":18.17,"rho":0.023,"lgT":226},"nhl":{"tie":0.28,"en1":0.12,"en2":0.4}};
+  const Pz = (x) => Phi(x);
+  function centre(S, L) {
+    // L: { sp: [{line: home handicap, p: home covers}], tot: [{line, p: over}], ml: home win chance }
+    const m = L.sp.length ? L.sp.reduce((a, x) => a + (-x.line + S.sdM * ndtri(Math.min(0.97, Math.max(0.03, x.p)))), 0) / L.sp.length
+      : L.ml != null ? S.sdM * ndtri(Math.min(0.97, Math.max(0.03, L.ml))) : 0;
+    const t = L.tot.length ? L.tot.reduce((a, x) => a + x.line + S.sdT * ndtri(Math.min(0.97, Math.max(0.03, x.p))), 0) / L.tot.length : S.lgT;
+    return { m, t };
   }
-  const SIM_CSS = `.simcard{margin-bottom:16px}.simlines{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px}
-.simchip{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;white-space:nowrap}
-.simchip b{font-variant-numeric:tabular-nums}.simh{font-size:14px;margin:12px 14px 2px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
-.simcard .note{margin:0 14px 6px;font-size:13px;color:var(--muted)}td.simlegs{white-space:normal;min-width:180px;line-height:1.35}
-.simcard table.res td,.simcard table.res th{padding:7px 8px}.simgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:6px;margin-bottom:16px}
-.simtile{display:flex;flex-direction:column;gap:4px;text-align:left;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);
-border-radius:10px;padding:7px 9px;cursor:pointer;min-height:44px;gap:2px;position:relative}.simtile:hover{border-color:var(--muted)}
-.simtile[aria-expanded=true]{border-color:var(--turf,#2e7d4f);box-shadow:0 0 0 1px var(--turf,#2e7d4f)}
-.st-top{display:flex;flex-direction:column}.st-top b{font-size:14px;white-space:nowrap;padding-right:12px}.st-when{font-size:11px;color:var(--muted)}
-.st-sub{display:flex;flex-direction:column;font-size:12px;line-height:1.3;color:var(--muted)}.st-sub b{color:var(--ink);font-variant-numeric:tabular-nums}
-.st-open{position:absolute;top:7px;right:8px;font-size:11px;color:var(--turf,#2e7d4f)}.simtile[aria-expanded=true] .st-open{transform:rotate(180deg)}
+  const SNAP = {};
+  function nflSnap(x, u) {   // a team's simulated points -> a real football score, near x, weighted by how often it happens
+    const k = Math.round(Math.max(-4, Math.min(64, x)) * 4);
+    let c = SNAP[k];
+    if (!c) {
+      const xx = k / 4, f = SCORE.nfl.freq; let s = 0; c = [];
+      for (let i = 0; i < f.length; i++) { s += f[i] * Math.exp(-((i - xx) ** 2) / (2 * 2.4 * 2.4)); c.push(s); }
+      c = SNAP[k] = c.map((v) => v / s);
+    }
+    let i = 0; while (i < c.length - 1 && c[i] < u) i++;
+    return i;
+  }
+  function nflPick(x) {   // the likeliest real football score near x
+    const f = SCORE.nfl.freq; let best = 0, bv = -1;
+    for (let i = 0; i < f.length; i++) { const v = f[i] * Math.exp(-((i - x) ** 2) / (2 * 1.6 * 1.6)); if (v > bv) { bv = v; best = i; } }
+    return best;
+  }
+  function normalFinals(sport, L) {
+    const S = SCORE[sport], { m, t } = centre(S, L), z = draws(4), F = new Map(); let ot = 0;
+    const r = S.rho * (m >= 0 ? 1 : -1), q = Math.sqrt(1 - r * r);
+    for (let n = 0; n < N; n++) {
+      const o = n * 4, zm = z[o], zt = r * zm + q * z[o + 1];
+      const M = m + S.sdM * zm, Tt = t + S.sdT * zt;
+      let h = (Tt + M) / 2, a = (Tt - M) / 2;
+      if (sport === 'nfl') { h = nflSnap(h, Pz(z[o + 2])); a = nflSnap(a, Pz(z[o + 3])); }
+      else { h = Math.round(h); a = Math.round(a); }
+      if (h === a) {   // overtime
+        ot++;
+        const homeWins = z[o + 2] + z[o + 3] > -m / S.sdM * 1.4;
+        if (sport === 'nfl') { if (homeWins) h += z[o + 3] > 0.5 ? 6 : 3; else a += z[o + 3] > 0.5 ? 6 : 3; }
+        else { const ex = 9 + Math.round(Math.abs(z[o + 3]) * 3); h += Math.round(ex / 2); a += ex - Math.round(ex / 2); if (homeWins) h += 2 + Math.round(Math.abs(z[o + 2]) * 2); else a += 2 + Math.round(Math.abs(z[o + 2]) * 2); }
+      }
+      const k = h * 1000 + a; F.set(k, (F.get(k) || 0) + 1 / N);
+    }
+    let ph = m, pa = 0;
+    const eh = (t + m) / 2, ea = (t - m) / 2;
+    if (sport === 'nfl') { ph = nflPick(eh); pa = nflPick(ea); } else { ph = Math.round(eh); pa = Math.round(ea); }
+    return { F, ot: ot / N, eh, ea, pick: [ph, pa] };
+  }
+  function nhlFinals(lh, la) {
+    const S = SCORE.nhl, K = 14, pm = (l) => { const o = []; let v = Math.exp(-l); for (let k = 0; k < K; k++) { o.push(v); v *= l / (k + 1); } return o; };
+    const X = pm(lh), Y = pm(la), F = new Map(), w = lh / (lh + la); let ot = 0;
+    const add = (h, a, p) => { const k = h * 1000 + a; F.set(k, (F.get(k) || 0) + p); };
+    for (let i = 0; i < K; i++) for (let j = 0; j < K; j++) {
+      const p = X[i] * Y[j], d = i - j; if (p < 1e-9) continue;
+      if (Math.abs(d) === 1) {
+        const ti = d > 0 ? i : i + 1, tj = d > 0 ? j + 1 : j, pt = p * S.tie; ot += pt;
+        add(ti + 1, tj, pt * w); add(ti, tj + 1, pt * (1 - w));
+        if (d > 0) add(i + 1, j, p * (1 - S.tie) * S.en1); else add(i, j + 1, p * (1 - S.tie) * S.en1);
+        add(i, j, p * (1 - S.tie) * (1 - S.en1));
+      } else if (Math.abs(d) === 2) { if (d > 0) add(i + 1, j, p * S.en2); else add(i, j + 1, p * S.en2); add(i, j, p * (1 - S.en2)); }
+      else if (d === 0) { ot += p; add(i + 1, j, p * w); add(i, j + 1, p * (1 - w)); }
+      else add(i, j, p);
+    }
+    return { F, ot };
+  }
+  const fsum = (F, f) => { let s = 0; for (const [k, p] of F) if (f(Math.floor(k / 1000), k % 1000)) s += p; return s; };
+  function nhlScore(L) {
+    const ph = L.ml != null ? L.ml : 0.5, tl = L.tot.length ? L.tot[0] : null;
+    let lo = 2.5, hi = 9.5, s = 0.5, R = null;
+    for (let it = 0; it < (tl ? 16 : 1); it++) {
+      const Tt = tl ? (lo + hi) / 2 : 6.1; let s0 = 0.25, s1 = 0.75;
+      for (let jt = 0; jt < 16; jt++) { s = (s0 + s1) / 2; R = nhlFinals(Tt * s, Tt * (1 - s)); if (fsum(R.F, (h, a) => h > a) < ph) s0 = s; else s1 = s; }
+      if (tl) { if (fsum(R.F, (h, a) => h + a > tl.line) < tl.p) lo = Tt; else hi = Tt; }
+    }
+    const eh = fsum(R.F, () => true) && [...R.F].reduce((x, [k, p]) => x + Math.floor(k / 1000) * p, 0), ea = [...R.F].reduce((x, [k, p]) => x + (k % 1000) * p, 0);
+    const favHome = fsum(R.F, (h, a) => h > a) >= 0.5; let best = null;
+    for (const [k, p] of R.F) { const h = Math.floor(k / 1000), a = k % 1000; if ((h > a) === favHome && (!best || p > best.p)) best = { h, a, p }; }
+    return { F: R.F, ot: R.ot, eh, ea, pick: [best.h, best.a] };
+  }
+  const SC_CACHE = {};
+  function score(sport, game, L) {
+    const key = sport + '|' + game + '|' + JSON.stringify(L);
+    if (SC_CACHE[key]) return SC_CACHE[key];
+    const R = sport === 'nhl' ? nhlScore(L) : normalFinals(sport, L);
+    const pHome = fsum(R.F, (h, a) => h > a), favHome = pHome >= 0.5;
+    let [h, a] = R.pick;   // the predicted score always has the likelier winner ahead
+    if (favHome && h <= a) h = a + (sport === 'nhl' ? 1 : sport === 'nfl' ? 3 : 1);
+    if (!favHome && a <= h) a = h + (sport === 'nhl' ? 1 : sport === 'nfl' ? 3 : 1);
+    const q = (f, x) => { const v = [...R.F].map(([k, p]) => [f(k), p]).sort((u, w) => u[0] - w[0]); let c = 0; for (const [s, p] of v) { c += p; if (c >= x) return s; } return v[v.length - 1][0]; };
+    const H = (k) => Math.floor(k / 1000), A = (k) => k % 1000;
+    const top = [...R.F].sort((u, w) => w[1] - u[1]).slice(0, 6).map(([k, p]) => ({ h: H(k), a: A(k), p }));
+    const out = { F: R.F, pHome, ot: R.ot, eh: R.eh, ea: R.ea, h, a, top,
+      hR: [q(H, 0.25), q(H, 0.75)], aR: [q(A, 0.25), q(A, 0.75)], tR: [q((k) => H(k) + A(k), 0.25), q((k) => H(k) + A(k), 0.75)],
+      over: L.tot.length ? fsum(R.F, (x, y) => x + y > L.tot[0].line) : null, line: L.tot.length ? L.tot[0].line : null,
+      by: (lo, hi, home) => fsum(R.F, (x, y) => { const d = home ? x - y : y - x; return d >= lo && d <= hi; }) };
+    return (SC_CACHE[key] = out);
+  }
+  // ---- Simulation tab (Thomas, 2026-11-21; reworked 2026-11-24 around the game itself): predicted score, who wins and how ----
+  // cfg: { sport, games: [game 'AWY @ HOM'], starts {game: iso}, lines(game) -> {sp, tot, ml} from the book's no-vig chances,
+  //        box(game) -> [{title, cols, teams: {abbr: [{name, vals}]}}] projected stat lines (optional), foot (optional text) }
+  const SIM_CSS = `.simgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:16px}
+.simtile{display:flex;flex-direction:column;gap:3px;text-align:left;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);
+border-radius:10px;padding:9px 11px;cursor:pointer;min-height:44px;position:relative}.simtile:hover{border-color:var(--muted)}
+.simtile[aria-expanded=true]{border-color:var(--turf);box-shadow:0 0 0 1px var(--turf)}
+.st-when{font-size:11px;color:var(--muted)}.st-row{display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums;font-size:15px}
+.st-row.w b{color:var(--turf)}.st-row:not(.w){color:var(--muted)}.st-pct{font-size:12px;color:var(--muted)}
+.st-open{position:absolute;top:8px;right:9px;font-size:11px;color:var(--turf)}.simtile[aria-expanded=true] .st-open{transform:rotate(180deg)}
 .simpanel{grid-column:1/-1;margin:0}.simhint{margin:0 0 8px;font-size:13px;color:var(--muted)}.simclose{margin-left:auto;padding:4px 8px}
-.simpairs{margin:4px 14px 12px;padding-left:18px;font-size:14px;line-height:1.45}.simpairs b{margin-right:4px;font-variant-numeric:tabular-nums}`;
+.simcard{margin-bottom:16px}.simcard .colhead h2{margin-right:10px}.simbody{padding:12px 14px 14px}.simh{font-size:13px;margin:16px 0 6px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.sb{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 12px;max-width:460px}
+.sb-team{font-weight:600;font-size:17px}.sb-score{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;line-height:1.1}
+.sb-w .sb-score,.sb-w .sb-team{color:var(--turf)}.sb-l{color:var(--muted)}.sb-pct{font-size:13px;color:var(--muted);text-align:right;white-space:nowrap}
+.sb-lab{grid-column:1/-1;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.winbar{display:flex;height:10px;border-radius:999px;overflow:hidden;margin:10px 0 4px;max-width:460px;background:var(--line)}
+.winbar span{display:block;height:100%}.winbar .wb-h{background:var(--turf)}.winbar .wb-a{background:var(--muted);opacity:.55}
+.story{margin:6px 0 0;padding-left:18px;line-height:1.5;max-width:68ch}.story li{margin:2px 0}
+.outc{display:grid;grid-template-columns:minmax(90px,auto) 1fr 44px;gap:5px 10px;align-items:center;max-width:520px;font-size:14px}
+.outc .ob{height:14px;border-radius:4px;background:var(--turf);min-width:2px}.outc .ob.dog{background:var(--muted);opacity:.6}.outc .ot{font-size:12px;color:var(--muted)}
+.outc .op{text-align:right;font-variant-numeric:tabular-nums}.scorechips{display:flex;flex-wrap:wrap;gap:6px}
+.scorechips span{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.simcard table.res td,.simcard table.res th{padding:6px 8px}.boxgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 16px}
+.boxgrid h4{margin:4px 0;font-size:14px}.simnote{font-size:12px;color:var(--muted);margin:14px 0 0;max-width:68ch}`;
   function renderTab(box, cfg) {
     if (!document.getElementById('sim-css')) { const st = document.createElement('style'); st.id = 'sim-css'; st.textContent = SIM_CSS; document.head.append(st); }
     const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
-    const pc = (p) => (p == null ? '—' : p < 0.1 ? (p * 100).toFixed(1) + '%' : Math.round(p * 100) + '%');
-    const dec = (a) => (a > 0 ? 1 + a / 100 : 1 + 100 / -a), am = (d) => (d >= 2 ? '+' + Math.round((d - 1) * 100) : String(Math.round(-100 / (d - 1))));
-    const now = Date.now(), games = [...new Set(cfg.legs.map((l) => l.game))]
-      .filter((g) => !(cfg.starts[g] && Date.parse(cfg.starts[g]) <= now))
+    const pc = (p) => (p == null ? '—' : p > 0 && p < 0.01 ? '<1%' : Math.round(p * 100) + '%');
+    const sp = cfg.sport, unit = sp === 'nhl' ? 'goal' : 'point', units = (n) => `${n} ${unit}${n === 1 ? '' : 's'}`;
+    const now = Date.now(), games = cfg.games.filter((g) => !(cfg.starts[g] && Date.parse(cfg.starts[g]) <= now))
       .sort((a, b) => (Date.parse(cfg.starts[a] || 0) || 0) - (Date.parse(cfg.starts[b] || 0) || 0));
     box.replaceChildren();
-    if (!games.length) { box.append(el('div', 'empty', 'No upcoming games with DraftKings prices on this board.')); return; }
+    if (!games.length) { box.append(el('div', 'empty', 'No upcoming games with betting lines on this board.')); return; }
     const when = (g) => { const t = cfg.starts[g]; return t ? new Date(t).toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }) + ' ET' : ''; };
-    // compact grid (Thomas, 2026-11-21): every game as a small card on one screen; tapping one opens its full simulation
-    // right under it (one open at a time), built only when opened
-    box.append(el('p', 'note simhint', 'Tap a game to open its simulation. Each card shows the favorite\u2019s chance to win and the chance the game goes over its total.'));
+    const S = {}; for (const g of games) { const L = cfg.lines(g); if (L && (L.sp.length || L.tot.length || L.ml != null)) S[g] = score(sp, g, L); }
+    box.append(el('p', 'note simhint', 'Each game played 20,000 times from its betting lines. Cards show the predicted final score and each team’s chance to win. Tap a game to see how it played out.'));
     const grid = el('div', 'simgrid'); box.append(grid);
     let open = null;
     const close = () => { if (!open) return; open.tile.setAttribute('aria-expanded', 'false'); open.panel.remove(); open = null; };
     for (const g of games) {
-      const ls = cfg.legs.filter((l) => l.game === g);
-      const win = ls.filter((l) => cfg.role(l) === 'win').sort((a, b) => b.p - a.p)[0];
-      const ov = ls.find((l) => cfg.role(l) === 'total' && cfg.main(l) && /^Over/.test(cfg.side(l)));
+      const R = S[g]; if (!R) continue;
+      const [aw, hm] = g.split(' @ '), hw = R.h > R.a;
       const t = el('button', 'simtile'); t.type = 'button'; t.setAttribute('aria-expanded', 'false');
-      const [aw, hm] = g.split(' @ ');
-      const top = el('span', 'st-top'); top.append(el('b', null, `${aw} @ ${hm}`), el('span', 'st-when', when(g).replace(/ ET$/, '').replace(':00', '')));
-      const sub = el('span', 'st-sub');
-      if (win) { const x = el('span'); x.append(el('b', null, pc(win.p)), document.createTextNode(` ${cfg.team(win)}`)); sub.append(x); }
-      if (ov) { const x = el('span'); x.append(el('b', null, pc(ov.p)), document.createTextNode(' ' + cfg.name(ov).replace(g + ' ', ''))); sub.append(x); }
-      t.append(top, sub, el('span', 'st-open', '\u25BE')); t.setAttribute('aria-label', `${g}: open simulation`);
+      const row = (abbr, sc, p, w) => { const r = el('span', 'st-row' + (w ? ' w' : '')); r.append(el('b', null, abbr), el('span', null, String(sc))); return r; };
+      t.append(el('span', 'st-when', when(g).replace(/ ET$/, '').replace(':00', '')), row(aw, R.a, 1 - R.pHome, !hw), row(hm, R.h, R.pHome, hw),
+        el('span', 'st-pct', `${hw ? hm : aw} wins ${pc(hw ? R.pHome : 1 - R.pHome)}`), el('span', 'st-open', '▾'));
+      t.setAttribute('aria-label', `${g}: predicted ${aw} ${R.a}, ${hm} ${R.h}. Open the simulation`);
       t.onclick = () => {
         const was = open && open.tile === t; close(); if (was) return;
-        const panel = detail(g); panel.classList.add('simpanel');
-        const x = el('button', 'lnk simclose', 'Close \u25B4'); x.type = 'button'; x.onclick = () => { close(); t.focus(); };
+        const panel = detail(g, R); panel.classList.add('simpanel');
+        const x = el('button', 'lnk simclose', 'Close ▴'); x.type = 'button'; x.onclick = () => { close(); t.focus(); };
         panel.querySelector('.colhead').append(x);
         t.after(panel); t.setAttribute('aria-expanded', 'true'); open = { tile: t, panel };
         t.scrollIntoView({ block: 'start', behavior: 'smooth' });
       };
       grid.append(t);
     }
-    function detail(g) {
-      const V = gameView(cfg, g), c = el('section', 'col simcard');
-      const h = el('div', 'colhead'); h.append(el('h2', null, g), el('span', null, when(g))); c.append(h);
-      const chips = el('div', 'simlines');
-      for (const l of V.lines.slice(0, 6)) { const ch = el('span', 'simchip'); ch.append(el('b', null, pc(l.p)), el('span', null, ' ' + cfg.name(l))); chips.append(ch); }
-      c.append(chips);
-      // game script
-      if (V.script.length && (V.fav || V.over)) {
-        const fT = V.fav ? cfg.team(V.fav) : '', dT = V.fav ? (fT === V.home ? g.split(' @ ')[0] : V.home) : '';
-        c.append(el('h3', 'simh', 'Game script'), el('p', 'note', 'Each player’s chance overall and if the game goes each way, from 20,000 simulated games.'));
-        const tw = el('div', 'tablewrap'), t = el('table', 'res'), hr = el('tr');
-        ['Leg', 'Overall'].concat(V.fav ? [`${fT} wins`, `${dT} wins`] : []).concat(V.over ? ['Over', 'Under'] : []).forEach((x, i) => hr.append(el('th', i ? 'num' : null, x)));
-        t.append(hr);
-        for (const r of V.script.slice(0, 8)) {
-          const tr = el('tr'); tr.append(el('td', null, cfg.name(r.l)), el('td', 'num', pc(r.p)));
-          const cell = (x) => { const d = el('td', 'num ' + (x - r.p > 0.03 ? 'pos' : x - r.p < -0.03 ? 'neg' : 'dim'), pc(x)); tr.append(d); };
-          if (V.fav) { cell(r.favWin); cell(r.dogWin); } if (V.over) { cell(r.over); cell(r.under); }
-          t.append(tr);
+    function detail(g, R) {
+      const [aw, hm] = g.split(' @ '), favHome = R.pHome >= 0.5, fav = favHome ? hm : aw, dog = favHome ? aw : hm, pf = favHome ? R.pHome : 1 - R.pHome;
+      const c = el('section', 'col simcard'), h = el('div', 'colhead'); h.append(el('h2', null, g), el('span', null, when(g))); c.append(h);
+      const b = el('div', 'simbody'); c.append(b);
+      // scoreboard
+      const sbx = el('div', 'sb'); sbx.append(el('span', 'sb-lab', 'Predicted final'));
+      for (const [ab, sc, p, home] of [[aw, R.a, 1 - R.pHome, false], [hm, R.h, R.pHome, true]]) {
+        const w = (home ? R.h > R.a : R.a > R.h) ? 'sb-w' : 'sb-l';
+        const tm = el('span', 'sb-team ' + w, ab + (home ? ' (home)' : '')), s = el('span', 'sb-score ' + w, String(sc)), pp = el('span', 'sb-pct', `wins ${pc(p)}`);
+        sbx.append(tm, s, pp);
+      }
+      b.append(sbx);
+      const wb = el('div', 'winbar'); const sa = el('span', favHome ? 'wb-a' : 'wb-h'); sa.style.width = ((1 - R.pHome) * 100).toFixed(1) + '%'; const sh = el('span', favHome ? 'wb-h' : 'wb-a'); sh.style.width = (R.pHome * 100).toFixed(1) + '%';
+      wb.title = `${aw} ${pc(1 - R.pHome)} · ${hm} ${pc(R.pHome)}`; wb.append(sa, sh); b.append(wb);
+      // the story, in plain sentences
+      b.append(el('h3', 'simh', 'How it played out'));
+      const ul = el('ul', 'story'), li = (x) => ul.append(el('li', null, x));
+      const share = (p) => { const n = Math.round(1 / p); return p >= 0.45 ? `${pc(p)}` : `${pc(p)}, about 1 in ${n}`; };
+      li(`${fav} won ${Math.round(pf * N).toLocaleString()} of the 20,000 games (${pc(pf)}). ${dog} won the other ${pc(1 - pf)}.`);
+      const fBy = (lo, hi) => R.by(lo, hi, favHome), dBy = (lo, hi) => R.by(lo, hi, !favHome);
+      if (sp === 'nba') {
+        li(`Close finishes (decided by 5 or fewer): ${share(fBy(1, 5) + dBy(1, 5))}. Blowouts (15 or more): ${share(fBy(15, 99) + dBy(15, 99))}.`);
+        if (R.ot >= 0.01) li(`Went to overtime: ${share(R.ot)}.`);
+      } else if (sp === 'nfl') {
+        li(`One-score games (8 or fewer): ${share(fBy(1, 8) + dBy(1, 8))}. Decided by a field goal or less: ${share(fBy(1, 3) + dBy(1, 3))}. Blowouts (17 or more): ${share(fBy(17, 99) + dBy(17, 99))}.`);
+        if (R.ot >= 0.01) li(`Tied after 60 minutes and went to overtime: ${share(R.ot)}.`);
+      } else {
+        li(`One-goal games: ${share(fBy(1, 1) + dBy(1, 1))}. Went to overtime or a shootout: ${share(R.ot)}. Won by 3 or more (empty-net goals included): ${share(fBy(3, 99) + dBy(3, 99))}.`);
+      }
+      const med = (home) => { let c2 = 0; const tot = R.by(1, 999, home), v = [];
+        for (let d = 1; d < 80; d++) v.push([d, R.by(d, d, home)]);
+        for (const [d, p] of v) { c2 += p; if (c2 >= tot / 2) return d; } return 1; };
+      li(`When ${fav} won, the usual margin was ${units(med(favHome))}. When ${dog} won, it was usually by ${units(med(!favHome))}.`);
+      li(`${aw} usually scored ${R.aR[0]}–${R.aR[1]} and ${hm} ${R.hR[0]}–${R.hR[1]} (the middle half of games). Combined: ${R.tR[0]}–${R.tR[1]}` +
+        (R.line != null ? `, over ${R.line} in ${pc(R.over)} of games.` : '.'));
+      b.append(ul);
+      // outcomes chart
+      const bands = sp === 'nba' ? [[11, 99, 'by 11+'], [6, 10, 'by 6–10'], [1, 5, 'by 1–5']] : sp === 'nfl' ? [[15, 99, 'by 15+'], [9, 14, 'by 9–14'], [4, 8, 'by 4–8'], [1, 3, 'by 1–3']]
+        : [[3, 99, 'by 3+'], [2, 2, 'by 2'], [1, 1, 'by 1']];
+      b.append(el('h3', 'simh', 'How the 20,000 games ended'));
+      const oc = el('div', 'outc'), rows = [];
+      for (const [lo, hi, lab] of bands) rows.push([`${fav} ${lab}`, R.by(lo, hi, favHome), false]);
+      for (const [lo, hi, lab] of bands.slice().reverse()) rows.push([`${dog} ${lab}`, R.by(lo, hi, !favHome), true]);
+      const mx = Math.max(...rows.map((r) => r[1]));
+      for (const [lab, p, d] of rows) { const bar = el('div', 'ob' + (d ? ' dog' : '')); bar.style.width = (p / mx * 100).toFixed(1) + '%'; const wrap = el('div'); wrap.append(bar); oc.append(el('span', null, lab), wrap, el('span', 'op', pc(p))); }
+      b.append(oc);
+      if (sp === 'nhl') {
+        b.append(el('h3', 'simh', 'Most common final scores'));
+        const ch = el('div', 'scorechips');
+        for (const x of R.top.slice(0, sp === 'nhl' ? 6 : 5)) { const w = x.h > x.a ? hm : aw; ch.append(el('span', null, `${w} ${Math.max(x.h, x.a)}–${Math.min(x.h, x.a)} · ${pc(x.p)}`)); }
+        b.append(ch);
+      }
+      // projected stat lines
+      const secs = cfg.box ? cfg.box(g) || [] : [];
+      if (secs.some((s) => Object.values(s.teams).some((r) => r.length))) {
+        b.append(el('h3', 'simh', 'Projected stat lines'));
+        const bg = el('div', 'boxgrid');
+        for (const ab of [aw, hm]) {
+          const col = el('div'); col.append(el('h4', null, ab));
+          for (const s of secs) {
+            const rs = s.teams[ab] || []; if (!rs.length) continue;
+            const tw = el('div', 'tablewrap'), t = el('table', 'res'), hr = el('tr');
+            [s.title].concat(s.cols).forEach((x, i) => hr.append(el('th', i ? 'num' : null, x))); t.append(hr);
+            for (const r of rs) { const tr = el('tr'); tr.append(el('td', null, r.name)); r.vals.forEach((v) => tr.append(el('td', 'num', v == null ? '—' : String(v)))); t.append(tr); }
+            tw.append(t); col.append(tw);
+          }
+          bg.append(col);
         }
-        tw.append(t); c.append(tw);
+        b.append(bg);
       }
-      // likeliest same-game parlays
-      const sg = V.top2.concat(V.top3);
-      if (sg.length) {
-        c.append(el('h3', 'simh', 'Likeliest same-game parlays'), el('p', 'note', 'Simulated chance vs the legs multiplied as if unrelated. DraftKings prices same-game parlays itself, usually below the multiplied payout shown.'));
-        const tw = el('div', 'tablewrap'), t = el('table', 'res'), hr = el('tr');
-        ['Legs', 'Simulated', 'Multiplied', 'Payout', ''].forEach((x, i) => hr.append(el('th', i ? 'num' : null, x))); t.append(hr);
-        for (const x of sg) {
-          const tr = el('tr'), d = x.ls.reduce((a, l) => a * dec(cfg.price(l)), 1);
-          const nm = el('td', 'simlegs'); x.ls.forEach((l, i) => { if (i) nm.append(el('br')); nm.append(document.createTextNode(cfg.name(l))); });
-          const b = el('button', 'lnk', 'Build'); b.type = 'button'; b.onclick = () => cfg.onBuild(x.ids);
-          const bt = el('td', 'num'); bt.append(b);
-          tr.append(nm, el('td', 'num ' + (x.p - x.pInd >= 0.01 ? 'pos' : x.p - x.pInd <= -0.01 ? 'neg' : ''), pc(x.p)), el('td', 'num dim', pc(x.pInd)), el('td', 'num', am(d)), bt);
-          t.append(tr);
-        }
-        tw.append(t); c.append(tw);
-      }
-      // legs that move together / against each other
-      if (V.together.length || V.against.length) {
-        c.append(el('h3', 'simh', 'Legs that move together'));
-        const ul = el('ul', 'simpairs');
-        const li = (x, up) => { const i = el('li'); i.append(el('b', up ? 'pos' : 'neg', (up ? '+' : '−') + Math.round(Math.abs(x.r - 1) * 100) + '%'), document.createTextNode(` ${cfg.name(x.ls[0])} + ${cfg.name(x.ls[1])}: both hit ${pc(x.p)} vs ${pc(x.pInd)} if unrelated`)); ul.append(i); };
-        V.together.forEach((x) => li(x, true)); V.against.forEach((x) => li(x, false));
-        c.append(ul);
-      }
+      b.append(el('p', 'simnote', cfg.foot || ''));
       return c;
     }
   }
-  window.GameSim = { joint, parlay, ndtri, nfl: { parlay: nflParlay, rho: nflRho, v: nflVar, link: nflLink }, nhl: { parlay: nhlParlay, link: nhlLink }, nba: { parlay: nbaParlay, link: nbaLink }, ready: (s) => !!(T[s] && T[s].rho), gameView, renderTab, games: (s) => (T[s] || {}).games || 0 };
+  window.GameSim = { joint, parlay, ndtri, nfl: { parlay: nflParlay, rho: nflRho, v: nflVar, link: nflLink }, nhl: { parlay: nhlParlay, link: nhlLink }, nba: { parlay: nbaParlay, link: nbaLink }, ready: (s) => !!(T[s] && T[s].rho), renderTab, score, games: (s) => (T[s] || {}).games || 0 };
 })();
