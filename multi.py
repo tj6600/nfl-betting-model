@@ -30,6 +30,7 @@ def legs():
     D = BANK._data('index.html', 'td-data')
     if D:
         st = D.get('starts') or {}
+        logs = D.get('logs') or {}
         pools = PZ.nfl_pools(D['legs'], 'Fanatics'); dk = PZ.nfl_pools(D['legs'], 'DraftKings')
         seen = set()
         for L in pools['likely'] + pools['_alt_first'] + dk['likely'] + dk['_alt_first']:
@@ -37,7 +38,7 @@ def legs():
             seen.add(L['id'])
             out.append(dict(sport='NFL', id=L['id'], label=PZ._name(L), game=L['game'], start=st.get(L['game']), p=L['p'], offers=_offers(L),
                             who='' if L['kind'] == 'Game' else 'nfl|' + str(L.get('who')), win=L['kind'] == 'Game' and not str(L.get('key', '')).endswith('-total'),
-                            kind=L['kind']))
+                            kind=L['kind'], ids=_ids(L), st=_nfl_stat(L, logs)))
     for sport, page, tag in [('NBA', 'nba.html', 'nba-data'), ('NHL', 'nhl.html', 'nhl-data')]:
         D = BANK._data(page, tag)
         if not D: continue
@@ -55,8 +56,73 @@ def legs():
             seen.add(k)
             out.append(dict(sport=sport, id=L['id'], label=L['label'], game=L['game'], start=st.get(L['game']), p=L['p'], offers=_offers(L),
                             who=f"{sport.lower()}|{L['pid']}" if L.get('pid') and L.get('kind') not in ('Moneyline', 'Spread', 'Total', 'Puck line') else '',
-                            win=L.get('market') in ('moneyline', 'spread', 'puckline'), kind=L.get('kind')))
+                            win=L.get('market') in ('moneyline', 'spread', 'puckline'), kind=L.get('kind'), ids=_ids(L), st=_stat(sport, L, D)))
     return sorted([L for L in out if L['offers'] and L['start']], key=lambda L: -L['p'])
+
+
+# ---- player stats in the slip (Thomas, 2026-11-24: tap a player to see his games) ----
+# Each player leg carries st = {pk, col, line, side}: the player's log in PLAYERS[pk] (name, sub, cols, rows), the column the leg
+# is graded on, and its line (an alt "7+" rung is Over 6.5). Betslip links: ids = {Fanatics: event:market:selection, DraftKings: sid}.
+PLAYERS = {}
+
+
+def _ids(L):
+    ids = dict(L.get('ids') or {})
+    if L.get('fx'): ids.setdefault('Fanatics', L['fx'])
+    if L.get('sid'): ids.setdefault('DraftKings', L['sid'])
+    return {b: ids[b] for b in BOOKS if ids.get(b)}
+
+
+NBA_COLS = [('min', 'Min'), ('pts', 'Pts'), ('reb', 'Reb'), ('ast', 'Ast'), ('fg3m', '3PM'), ('pra', 'PRA')]
+
+
+def _stat(sport, L, D):
+    if not L.get('pid') or L.get('market') in ('moneyline', 'spread', 'puckline', 'total'): return None
+    pk = f'{sport}|{L["pid"]}'
+    if pk not in PLAYERS:
+        if sport == 'NBA':
+            P = next((x for x in D.get('players', []) if x['id'] == L['pid']), None)
+            if not P: return None
+            PLAYERS[pk] = dict(name=P['name'], sub=f"{P.get('pos', '')} · {P['team']} · {P.get('mpg', '')} min a game", cols=['Date', 'Opp'] + [c for _, c in NBA_COLS],
+                               rows=[[g['d'].replace('-', '/'), g['o']] + [g.get('m' if k == 'min' else k) for k, _ in NBA_COLS] for g in P.get('log', [])])
+        else:
+            G = next((x for x in D.get('goalies', []) if x['id'] == L['pid']), None)
+            if G:
+                PLAYERS[pk] = dict(name=G['name'], sub=f"G · {G['team']}{'' if G.get('confirmed') else ' · not confirmed to start'}", cols=['Date', 'Opp', 'Shots against', 'Saves', 'Save %'],
+                                   rows=[[g['d'].replace('-', '/'), g['o'], g.get('sa'), g.get('sv'), f"{g['pct']:.3f}" if g.get('pct') is not None else None] for g in G.get('log', [])])
+            else:
+                P = next((x for x in D.get('players', []) if x['id'] == L['pid']), None)
+                if not P: return None
+                PLAYERS[pk] = dict(name=P['name'], sub=f"{P.get('pos', '')} · {P['team']} · {P.get('toi', '')} min a game", cols=['Date', 'Opp', 'TOI', 'Shots', 'G', 'A', 'Blk'],
+                                   rows=[[g['d'].replace('-', '/'), g['o'], g.get('toi'), g.get('sog'), g.get('g'), g.get('a'), g.get('blk')] for g in P.get('log', [])])
+    cols = PLAYERS[pk]['cols']
+    name = {'pts': 'Pts', 'reb': 'Reb', 'ast': 'Ast', 'fg3m': '3PM', 'pra': 'PRA', 'sog': 'Shots', 'saves': 'Saves'}.get(L.get('market'))
+    if name not in cols or L.get('line') is None: return dict(pk=pk)
+    return dict(pk=pk, col=cols.index(name), line=float(L['line']), side=L.get('side') or 'Over')
+
+
+def _nfl_stat(L, logs):
+    import re
+    pid = L.get('pid')
+    if not pid or pid not in logs: return None
+    pk = 'NFL|' + pid; X = logs[pid]; qb = bool(X.get('p'))
+    if pk not in PLAYERS:
+        cols = ['Wk', 'Opp'] + (['C/Att', 'Pass yds', 'Pass TD', 'Int', 'Car', 'Rush yds', 'TD'] if qb else ['Car', 'Rush yds', 'Tgt', 'Rec', 'Rec yds', 'TD'])
+        rows = []
+        for i, g in enumerate(X['g']):
+            r = [g[0], ('@ ' if g[2] else 'vs ') + g[1]]
+            if g[3] is None: rows.append(r + [None] * (len(cols) - 2)); continue
+            if qb: q = X['p'][i]; r += [f'{q[0]}/{q[1]}', q[2], q[3], q[4]]
+            rows.append(r + ([g[3], g[4], g[8]] if qb else [g[3], g[4], g[5], g[6], g[7], g[8]]))
+        PLAYERS[pk] = dict(name=X['name'], sub=f"{X.get('pos', '')} · {X.get('team', '')} · season", cols=cols, rows=rows)
+    cols = PLAYERS[pk]['cols']; i = L['id']
+    col = {'Pass': 'Pass yds', 'Rush': 'Rush yds', 'Rec': 'Rec yds', 'Recs': 'Rec'}
+    m = re.match(r'^y-.+-(Pass|Rush|Rec|Recs)-(Over|Under)-([\d.]+)$', i)
+    if m and col[m.group(1)] in cols: return dict(pk=pk, col=cols.index(col[m.group(1)]), line=float(m.group(3)), side=m.group(2))
+    m = re.match(r'^m-.+-(Pass|Rush|Rec|Recs)-(\d+)$', i)
+    if m and col[m.group(1)] in cols: return dict(pk=pk, col=cols.index(col[m.group(1)]), line=int(m.group(2)) - 0.5, side='Over')
+    if i.startswith('t-'): return dict(pk=pk, col=cols.index('TD'), line=0.5, side='Over')
+    return dict(pk=pk)
 
 
 def build():
@@ -67,7 +133,7 @@ def build():
     for sport, page, tag, k in [('NFL', 'index.html', 'td-data', 'taken'), ('NBA', 'nba.html', 'nba-data', 'dayLabel'), ('NHL', 'nhl.html', 'nhl-data', 'dayLabel')]:
         D = BANK._data(page, tag)
         if D: taken[sport] = D.get(k)
-    D = dict(built=now.strftime('%Y-%m-%dT%H%MZ'), builtET=now.astimezone(ZoneInfo('America/New_York')).strftime('%a %b %-d, %-I:%M %p ET'), taken=taken, legs=legs())
+    D = dict(built=now.strftime('%Y-%m-%dT%H%MZ'), builtET=now.astimezone(ZoneInfo('America/New_York')).strftime('%a %b %-d, %-I:%M %p ET'), taken=taken, legs=legs(), players=PLAYERS)
     B = os.path.join(ROOT, 'board')
     head = open(os.path.join(B, 'head.html')).read().replace('<title>Player Props Board</title>', '<title>Multi-sport parlays</title>')
     data = json.dumps(D, separators=(',', ':')).replace('</', '<\\/')
