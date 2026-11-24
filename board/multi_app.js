@@ -60,7 +60,7 @@ function render() {
   // controls
   const bar = el('div', 'mx-bar');
   const r1 = el('div', 'mx-row'); r1.append(el('span', 'mx-lab', 'Sports'));
-  const seg = el('div', 'seg mx-seg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Sports');
+  const seg = el('div', 'mx-seg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Sports');
   COMBOS.forEach((c, i) => {
     const b = el('button'); b.type = 'button'; b.setAttribute('aria-pressed', i === S.combo);
     c.forEach((s, j) => { if (j) b.append(document.createTextNode(' + ')); b.append(el('span', 'sp ' + s, s)); });
