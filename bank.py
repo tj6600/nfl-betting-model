@@ -362,6 +362,7 @@ def build(log_it=True, now=None):
     print(f"Bank Builder: {len(pool)} legs, " + ', '.join(f'{len(v)} {k}-leg slips' for k, v in S.items())
           + f"; record {sum(g['bets'] for g in rec['groups'][:1])} graded, {rec['open']} open -> board/site/bank.html")
     settings_page()
+    import multi; multi.safe_build()   # Multi-sport parlays (Thomas, 2026-11-24): rebuilt with every board run
     return D
 
 
@@ -398,7 +399,7 @@ SPORT_CSS = """<style>
 .sportnav a.gear + a.bell { margin-left: 0; }
 </style>"""
 # NBA was removed on 2026-11-18 and came back on 2026-11-24 with book-first chances (scripts/nba_board.py)
-PAGES = [('nfl', 'NFL', 'index.html'), ('cfb', 'College', 'cfb.html'), ('nba', 'NBA', 'nba.html'), ('nhl', 'NHL', 'nhl.html'), ('tennis', 'Tennis', 'tennis.html'), ('bank', 'Bank Builder', 'bank.html'), ('friends', 'Friends', 'friends.html')]
+PAGES = [('nfl', 'NFL', 'index.html'), ('cfb', 'College', 'cfb.html'), ('nba', 'NBA', 'nba.html'), ('nhl', 'NHL', 'nhl.html'), ('tennis', 'Tennis', 'tennis.html'), ('bank', 'Bank Builder', 'bank.html'), ('multi', 'Multi-sport', 'multi.html'), ('friends', 'Friends', 'friends.html')]
 
 
 # alerts setup page (board/site/alerts.html): push notifications when new boards post (scripts/push_alert.py)
