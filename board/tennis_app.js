@@ -123,7 +123,9 @@ function fillPool() {
   const ok = (L) => !L.flags.length && L.price >= ALT_MIN_PRICE && L.p >= 0.4;
   const alt = ls.filter((L) => L.alt && !L.flags.length && L.p >= FILL_ALT_P && L.price >= FILL_ALT_MIN).sort((a, b) => b.p - a.p || b.edge - a.edge);
   const rest = ls.filter((L) => !alt.includes(L));
-  return alt.concat(rest.filter(ok).sort(by), rest.filter((L) => !ok(L)).sort(by));
+  // Most likely to hit never fills with longshots (under 40% to hit, e.g. a +360 anytime TD): a shorter slip beats a junk leg (Thomas, 2026-11-24)
+  const junk = (x) => mode === 'likely' && x.p < 0.4;
+  return alt.concat(rest.filter(ok).sort(by), rest.filter((L) => !ok(L) && !junk(L)).sort(by));
 }
 // relax: 0 = usual rules; 1 = next-best legs fill in after the usual ones; 2 = also any number of legs per game and market;
 // 3 = also more than one leg per player; 4 = as many legs as the slate has (a shorter slip than asked when it runs out)
