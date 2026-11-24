@@ -707,7 +707,7 @@ LineEdit.setup({ sport: 'nba', stamp: [D.day, D.altTaken, D.propsTaken].join('|'
 patchNba();
 const STATS = [['pts', 'Points'], ['reb', 'Rebounds'], ['ast', 'Assists'], ['fg3m', 'Threes'], ['pra', 'Pts+Reb+Ast']];
 const SL = Object.fromEntries(STATS);
-const TABS = [['games', 'Games']].concat(STATS).concat([['parlay', 'Parlay builder'], ['record', 'Model record']]);
+const TABS = [['games', 'Games']].concat(STATS).concat([['parlay', 'Parlay builder'], ['sim', 'Simulation'], ['record', 'Model record']]);
 const state = { tab: 'games', game: 'all', pos: 'all', q: '', sort: 'edge', pmin: 0.25, pq: '' };
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 const fmt = (o) => o == null ? '—' : (o > 0 ? '+' : '') + o;
@@ -844,14 +844,26 @@ function buildSlips(size, n = 6, relax = 0, used = new Set()) {
     return slip.length >= size || (relax >= 4 && slip.length) ? slip : null;
   }, used);
 }
-// no game simulation for NBA yet: legs multiply (linkedPick keeps the mode's own order)
-const LINK_W = 1;
-const simLink = () => 1;
-function linkedPick(c) { return c[0]; }
+// Game simulation (board/site/sim.js, Thomas 2026-11-24; correlations from scripts/nba_sim_fit.py on 2,889 games): a player's
+// points, rebounds, assists and threes rise and fall together, a team winning big goes with its players' stats, high totals lift
+// everyone's scoring. Each next leg is chosen from the next few that fit (LINK_W) by its chance given the slip's other legs from
+// its game; the mode's own leg stays first unless another is half a point better after the links (parlays.py linked_pick()).
+const LINK_W = 6, LINK_EPS = 0.005;
+const SIM_POS = Object.fromEntries((D.players || []).map((x) => [String(x.id), x.pos]));
+const simReady = () => !!(window.GameSim && GameSim.ready('nba') && GameSim.nba);
+const simLink = (a, b) => (simReady() ? GameSim.nba.link(a, b, D.legs || [], (l) => SIM_POS[String(l.pid)]) : 1);
+function linkedPick(c, slip, metric, link) {
+  if (!slip.length || c.length < 2) return c[0];
+  const gain = (L) => { let r = 1; for (const x of slip) if (x.game === L.game) r *= link(L, x); return Math.min(1, L.p * r) - L.p; };
+  let best = c[0], bg = gain(best);
+  for (const L of c.slice(1)) { const g = gain(L); if (g > bg + LINK_EPS && metric(L) + g > metric(best) + bg + LINK_EPS) { best = L; bg = g; } }
+  return best;
+}
 // growth score: Kelly bankroll growth of the slip, with each leg's chance cut 2 points for model error
-const simOf = () => null;
+const simOf = (ls, shade = 0) => (simReady() ? GameSim.nba.parlay(ls, D.legs || [], (l) => SIM_POS[String(l.pid)], shade) : null);
 function growth(ids) {
-  const p = ids.reduce((a, id) => a * Math.max(0.01, LEG[id].p - 0.02), 1), b = ids.reduce((a, id) => a * dec(LEG[id].price), 1) - 1;
+  const sm = simOf(ids.map((id) => LEG[id]), 0.02);
+  const p = sm ? sm.p : ids.reduce((a, id) => a * Math.max(0.01, LEG[id].p - 0.02), 1), b = ids.reduce((a, id) => a * dec(LEG[id].price), 1) - 1;
   const f = (b * p - (1 - p)) / b; if (f <= 0) return 0;
   return p * Math.log(1 + f * b) + (1 - p) * Math.log(1 - f);
 }
@@ -927,7 +939,7 @@ function header() {
 
 function strip() {
   const s = $('games'); s.innerHTML = '';
-  s.style.display = state.tab === 'record' || state.tab === 'parlay' ? 'none' : '';
+  s.style.display = state.tab === 'record' || state.tab === 'parlay' || state.tab === 'sim' ? 'none' : '';
   const mk = (id, m, sub) => { const b = el('button', 'game'); b.setAttribute('aria-pressed', state.game === id); b.append(el('span', 'm', m), el('span', 't', sub)); b.onclick = () => { state.game = id; render(); }; s.append(b); };
   mk('all', 'All games', `${D.games.length} tonight`);
   D.games.forEach((g) => mk(g.game, g.game, g.tip));
@@ -1182,7 +1194,8 @@ function boardParlay() {
     const warns = [];
     Object.entries(games).filter(([, n]) => n > 1).forEach(([g, n]) => {
       const bad = legs.filter((l) => l.game === g && NO_SGP.has(l.kind));
-      warns.push(['warn', `${n} legs from ${g}: ${BK} prices same-game legs together, so the real payout and chance differ from the legs multiplied.`]);
+      const x = sgOf[g], r = x ? x.p / Math.max(1e-9, x.pInd) : 1;
+      warns.push(['warn', `${n} legs from ${g}: ${x ? `the game simulation puts them at ${pct(x.p)} to all hit, ${r >= 1.05 ? 'more than' : r <= 0.95 ? 'less than' : 'about the same as'} the ${pct(x.pInd)} from multiplying them. ` : ''}${BK} prices same-game legs together, so the real payout differs from the legs multiplied.`]);
     });
     legs.filter((l) => started(l.game)).forEach((l) => warns.push(['bad', `${l.game} has started: the books have pulled their pregame lines, so ${l.label} won't load. Swap it out.`]));
     { const fa = legs.filter((l) => FL.has(l.id) && l.alt), fb = legs.filter((l) => FL.has(l.id) && !l.alt);
@@ -1196,7 +1209,7 @@ function boardParlay() {
     if (warns.length) { const ul = el('ul', 'warns'); warns.forEach(([c, t]) => ul.append(el('li', c, t))); sl.append(ul); }
   }
   cols.append(list, sl); B.append(cols);
-  $('foot').textContent = 'Chances are ' + BK + '\'s own (no model): an alt line\'s chance is its price with about 6% margin taken out, a main line\'s comes from both sides\' prices. In live grading those chances matched how often legs hit (alt rungs the book put at 70-80% hit 76%), and they include the book\'s cut, so expect to lose a few percent of each stake over time. Legs from different games multiply. ★ marks the fewest legs whose top suggestion pays about even money (-110 or longer), so the slip doesn\'t risk much more than it pays. Your slip is saved in this browser.';
+  $('foot').textContent = 'Chances are ' + BK + '\'s own (no model): an alt line\'s chance is its price with about 6% margin taken out, a main line\'s comes from both sides\' prices. In live grading those chances matched how often legs hit (alt rungs the book put at 70-80% hit 76%), and they include the book\'s cut, so expect to lose a few percent of each stake over time. Legs from the same game use the game simulation (2,889 past games); different games multiply. ★ marks the fewest legs whose top suggestion pays about even money (-110 or longer), so the slip doesn\'t risk much more than it pays. Your slip is saved in this browser.';
 }
 
 function boardRecord() {
@@ -1284,18 +1297,36 @@ function openLog(p, k, leg) {
   const esc = (e) => { if (e.key === 'Escape') { ov.remove(); document.removeEventListener('keydown', esc); } }; document.addEventListener('keydown', esc);
 }
 
+// ---- Simulation tab: each game's simulation (board/site/sim.js renderTab), from the board's chances ----
+function boardSim() {
+  const B = $('board'); B.innerHTML = '';
+  if (!simReady() || !GameSim.renderTab) { B.append(el('div', 'empty', 'The simulation tables did not load. Refresh the page.')); return; }
+  B.append(el('p', 'note', 'Each game simulated 20,000 times with correlations measured on 2,889 past NBA games: how each player\'s chance moves if each team wins or the game goes over or under, the likeliest same-game parlays, and the legs that rise and fall together. A player\'s points, rebounds, assists and threes move together strongly, and a team\'s players do better when it covers the spread or the game goes over; teammates\' stats are close to independent. Tap Build to open a parlay in the builder.'));
+  $('foot').textContent = 'Simulation: scripts/nba_sim_fit.py fits the correlations on 2,889 games (2024-25 to now; no odds credits). Backtest on games from Jan 15, 2026: same-game parlays the simulation called likelier hit 15.0% (multiplied 11.5%, simulated 17.2%); ones it called less likely hit 5.7% (multiplied 12.0%, simulated 6.9%).';
+  const box = el('div'); B.append(box);
+  GameSim.renderTab(box, {
+    sport: 'nba', all: D.legs, posOf: (l) => SIM_POS[String(l.pid)], starts: STARTS, legs: D.legs.filter((l) => l.price != null),
+    name: (l) => l.label, price: (l) => l.price, side: (l) => String(l.side || ''), team: (l) => l.side,
+    role: (l) => (l.kind === 'Moneyline' ? 'win' : l.kind === 'Total' ? 'total' : l.kind === 'Spread' ? 'line' : 'player'),
+    main: (l) => !l.alt, slot: sideKey, who: (l) => (l.pid ? String(l.pid) : ''),
+    ok: (l) => !l.flags.length && l.p >= 0.5 && l.price >= NBA_ALT_MIN,
+    onBuild: (ids) => { slip = ids.slice(); sugIdx = -1; saveSlip(); state.tab = 'parlay'; render(); window.scrollTo(0, 0); },
+  });
+}
 function render() {
   header(); strip(); bar();
   if (state.tab === 'games') boardGames();
   else if (state.tab === 'parlay') boardParlay();
   else if (state.tab === 'record') boardRecord();
+  else if (state.tab === 'sim') boardSim();
   else boardProps(state.tab);
 }
 render();
 // My record (settings.html): a saved slip is also kept there, graded from ESPN where it can be (else marked by hand there)
 function trackSlip(title) {
   const ls = slip.map((i) => LEG[i]).filter(Boolean); if (!ls.length) return;
-  GG.track('nba', ls, { title: 'NBA · ' + title, price: toAm(ls.reduce((a, l) => a * dec(l.price), 1)), p: ls.reduce((a, l) => a * l.p, 1), book: BK,
+  const sm = simOf(ls);
+  GG.track('nba', ls, { title: 'NBA · ' + title, price: toAm(ls.reduce((a, l) => a * dec(l.price), 1)), p: sm ? sm.p : ls.reduce((a, l) => a * l.p, 1), book: BK,
     name: (l) => l.label, start: (l) => STARTS[l.game],
     x: (l) => { if (!l.pid) return GG.x.line ? GG.x.line(l, null, null) : null;
       return l.line == null ? null : [String(l.gid), 'stat', l.market, l.side, Number(l.line), String(l.pid), null]; } });
