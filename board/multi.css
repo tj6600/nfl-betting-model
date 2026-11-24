@@ -1,0 +1,15 @@
+/* Multi-sport parlays (board/multi_app.js) */
+.mx-bar { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 12px; margin: 12px 0 14px; display: flex; flex-direction: column; gap: 10px; }
+.mx-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.mx-lab { font: 700 13px var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-right: 2px; }
+.mx-seg { flex-wrap: wrap; }
+.mx-seg button { display: inline-flex; align-items: center; gap: 4px; padding: 7px 10px; min-height: 40px; }
+.mx-seg button[aria-pressed="true"] .sp { box-shadow: 0 0 0 1px var(--bg); }
+.mx-seg button:disabled { opacity: .45; cursor: not-allowed; }
+.mx-k { font-size: 11px; opacity: .75; margin-right: 2px; }
+.mx-sel { display: inline-flex; align-items: center; gap: 6px; }
+.mx-sel select { font: 600 14px var(--body); padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); min-height: 40px; }
+.mx-note { margin: 0; font-size: 13px; color: var(--muted); }
+.mx-odds { font: 700 15px var(--display); font-variant-numeric: tabular-nums; }
+.bk-leg .num small { display: block; color: var(--muted); font-size: 12px; }
+@media (max-width: 560px) { .mx-seg { display: grid; grid-template-columns: 1fr 1fr; width: 100%; } .mx-seg button + button { border-left: 0; } .mx-seg button { justify-content: center; border-top: 1px solid var(--line); } .mx-seg button:nth-child(-n+2) { border-top: 0; } .mx-seg button:nth-child(even) { border-left: 1px solid var(--line); } }
