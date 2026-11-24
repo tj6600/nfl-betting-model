@@ -102,7 +102,10 @@ function render() {
     const kv = (k, v, cls) => { const d = el('div'); d.append(el('span', 'k', k), el('span', 'v' + (cls ? ' ' + cls : ''), v)); pay.append(d); };
     kv('Chance', pct(s.p)); kv(`$${unit} pays`, '$' + (unit * s.d).toFixed(2), 'win'); c.append(pay);
     for (const l of s.legs) {
-      const r = el('div', 'bk-leg'); const nm = el('span', 'nm', l.label); nm.append(el('small', null, `${l.game} · ${when(l.start)}`));
+      const r = el('div', 'bk-leg'), nm = el('span', 'nm');
+      if (l.st && D.players[l.st.pk]) { const nb = el('button', 'namebtn', l.label); nb.type = 'button'; nb.title = 'See his games'; nb.onclick = () => showLog(l); nm.append(nb); }
+      else nm.append(document.createTextNode(l.label));
+      nm.append(el('small', null, `${l.game} \u00b7 ${when(l.start)}`));
       const num = el('span', 'num'); num.append(document.createTextNode(fmt(l.price))); num.append(el('small', null, pct(l.p)));
       r.append(el('span', 'sp ' + l.sport, l.sport), nm, num); c.append(r);
     }
@@ -110,9 +113,37 @@ function render() {
     b.onclick = () => window.shareSlip && window.shareSlip({ title: `Multi-sport · ${s.legs.length}-leg parlay`,
       legs: s.legs.map((l) => ({ label: l.label, sub: `${l.game} · ${when(l.start)}`, odds: fmt(l.price), tag: l.sport })),
       odds: fmt(toAm(s.d)), chance: pct(s.p), pays: '$' + (unit * s.d).toFixed(2) });
+    const lk = window.slipLink ? window.slipLink(S.book, s.legs.map((l) => ({ fx: (l.ids || {}).Fanatics, sid: (l.ids || {}).DraftKings }))) : { n: 0 };
+    if (lk.url && lk.n === s.legs.length) { const a = el('a', 'btn dk', 'Open in ' + S.book); a.href = lk.url; a.target = '_blank'; a.rel = 'noopener'; act.append(a); }
     act.append(b); c.append(act);
+    if (!(lk.url && lk.n === s.legs.length)) c.append(el('p', 'mx-note', lk.n ? `${S.book} link is missing for ${s.legs.length - lk.n} of these legs, so add the slip by hand.` : `No ${S.book} betslip link for these legs yet; add the slip by hand.`));
     cards.append(c);
   });
   $('foot').textContent = `Legs are each sport’s own Most likely to hit legs (NFL: the board’s chance; NBA: the book’s no-vig chance; NHL: the board’s chance), at ${S.book} prices, games not started yet. Chance = the legs’ chances multiplied (one leg per game, so they barely move together). Boards as of: ${SPORTS.filter((s) => D.taken[s]).map((s) => `${s} ${D.taken[s]}`).join(' · ')}. Built ${D.builtET}. Tracking picks, not betting advice.`;
 }
 render();
+// a player's games (Thomas, 2026-11-24): tap the player in a slip; the leg's stat column is marked green when the game clears
+// the leg's line (red when it doesn't), with a hit count on top
+function showLog(l) {
+  const P = D.players[l.st.pk], st = l.st, prev = document.activeElement;
+  const ov = el('div', 'overlay'), pn = el('div', 'logpanel'); pn.setAttribute('role', 'dialog'); pn.setAttribute('aria-modal', 'true'); pn.setAttribute('aria-label', `${P.name} games`);
+  const close = () => { ov.remove(); document.removeEventListener('keydown', esc); if (prev) prev.focus(); };
+  const esc = (e) => { if (e.key === 'Escape') close(); };
+  document.addEventListener('keydown', esc); ov.onclick = (e) => { if (e.target === ov) close(); };
+  const hd = el('div', 'loghead'), t = el('div'); t.append(el('h2', null, P.name), el('span', 'dim', `${l.sport} \u00b7 ${P.sub}`));
+  const x = el('button', 'x', '\u00d7'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.onclick = close; hd.append(t, x); pn.append(hd);
+  const has = st.col != null, played = P.rows.filter((r) => r[2] != null);
+  const ok = (r) => (st.side === 'Under' ? r[st.col] < st.line : r[st.col] > st.line);
+  if (has && played.length) { const h = played.filter(ok).length; pn.append(el('p', 'loghit', `${l.label}: cleared in ${h} of his last ${played.length} games (${Math.round(100 * h / played.length)}%).`)); }
+  const wrap = el('div', 'tablewrap'), tb = el('table', 'res'), hr = el('tr');
+  P.cols.forEach((c, i) => hr.append(el('th', i > 1 ? 'num' : null, c))); tb.append(hr);
+  for (const r of P.rows) {
+    const tr = el('tr');
+    if (r[2] == null) { tr.append(el('td', null, String(r[0])), el('td', null, r[1])); const td = el('td', 'dim', 'Did not play'); td.colSpan = P.cols.length - 2; tr.append(td); }
+    else r.forEach((v, i) => tr.append(el('td', (i > 1 ? 'num' : '') + (has && i === st.col ? (ok(r) ? ' pos' : ' neg') : ''), v == null ? '\u2014' : String(v))));
+    tb.append(tr);
+  }
+  wrap.append(tb); pn.append(wrap);
+  pn.append(el('p', 'note logfoot', `${l.sport === 'NFL' ? 'This season, by week.' : 'His most recent games, newest first.'} Past games show his range, not a forecast: role, injuries and the opponent matter. The chance on the slip is ${l.sport === 'NBA' ? 'the book\u2019s own' : 'the board\u2019s'}.`));
+  ov.append(pn); document.body.append(ov); x.focus();
+}
