@@ -29,6 +29,9 @@ LOG = os.path.join(ROOT, 'odds_log', 'bank')
 
 PRICE_LO, PRICE_HI = -700, -250      # about -400: -250 pays 1.40x, -700 pays 1.14x
 P_MIN, JUICE = 0.70, 3.0             # model chance floor; at most 3 pts under DK's implied chance (same juice as PR 40)
+# NBA chances are the book's own no-vig ones (2026-11-24), so a leg's edge is just the book's cut: about 3.5 pts on a -400
+# moneyline at Fanatics and 4.5 on a -400 alt rung (6% margin). Bank Builder found no NBA legs under the 3-pt rule.
+JUICE_OF = {'NBA': 6.0}
 RET = {2: (1.50, 1.75), 3: (1.80, 2.10)}   # $10 returns $15 to $17.50 (2 legs) or $18 to $21 (3 legs)
 WINDOW_H, N_SLIPS, MAX_USE, TOP = 30, 5, 2, 45
 SIZES = (2, 3)
@@ -102,7 +105,7 @@ def legs(now=None, backup=False):
         k = (L['sport'], L['label'], L['price'], L['book'])   # the NBA board can list one alt rung twice
         if k in seen: continue
         seen.add(k)
-        good = PRICE_LO <= L['price'] <= PRICE_HI and L['p'] >= P_MIN and L['edge'] >= -JUICE
+        good = PRICE_LO <= L['price'] <= PRICE_HI and L['p'] >= P_MIN and L['edge'] >= -JUICE_OF.get(L['sport'], JUICE)
         if good and s <= now + dt.timedelta(hours=WINDOW_H): pool.append(L)
         elif good or (BACKUP_LO <= L['price'] <= BACKUP_HI and L['p'] >= BACKUP_P): extra.append(dict(L, backup=not good))
     pool.sort(key=lambda L: (-L['p'], -L['edge']))
@@ -124,6 +127,12 @@ def _who(L):   # one leg per player: the label up to its number ("Kevin Durant 1
 def slips(pool):
     """{size: [slip, ...]}, each slip a list of legs; best first."""
     top = pool[:TOP]
+    # plus the likeliest few legs of each game in each price band (2026-11-24): a deep slate like NBA's alt ladders fills the top
+    # TOP with -700 rungs from a few games, and no two of those pay the -400 a leg the slips need, so no slip got built
+    for g in {L['game'] for L in pool}:
+        for lo, hi in [(-700, -551), (-550, -451), (-450, -351), (-350, -250)]:
+            top += [L for L in pool if L['game'] == g and lo <= L['price'] <= hi][:4]
+    top = list({id(L): L for L in top}.values())
     out, used = {}, set()   # legs and players earlier slips took, shared by both sizes
     tie = lambda L: [L['sport'] + L['id']] + ([_who(L)] if _who(L) else [])   # a leg is used once, whichever book
     for k in SIZES:

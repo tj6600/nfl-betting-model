@@ -291,7 +291,7 @@ if LOGL and not args.no_log:
                            | {'alt': bool(l.get('alt')), 'flagged': bool(l['flags']), 'suggested': l['id'] in sug, 'likely': l['likely']} for l in LOGL])
         pl.to_csv(lf, index=False)
     # suggested parlays as the page builds them (every leg count), graded by scripts/nba_grade.py
-    PZ.log(O.DIR, day, stamp, LOGL, [], nba=True)
+    PZ.log(O.DIR, day, stamp, LOGL, [], nba=True, sim=PZ.Sim('nba', legs, {x['id']: x['pos'] for x in players}))
 # backtest summary for the page
 bt = {}
 bf = os.path.join(D.DIR, 'backtest_games.csv')

@@ -55,7 +55,7 @@ _NFL_POS = {'pass': 'QB', 'rush': 'RB', 'rec': 'WR', 'recs': 'WR', 'td': 'WR'}
 
 
 class Sim:
-    """Same-game links and parlay chances for one board. sport 'nfl' or 'nhl'; legs: every leg on the board (for each game's
+    """Same-game links and parlay chances for one board. sport 'nfl', 'nhl' or 'nba'; legs: every leg on the board (for each game's
     favorite); pos: {pid: position} (NFL QB/RB/WR/TE, NHL F/D). Off (every link 1, chances multiplied) without tables."""
 
     def __init__(self, sport, legs, pos=None):
@@ -84,6 +84,12 @@ class Sim:
             if ps not in ('QB', 'RB', 'WR', 'TE'): ps = _NFL_POS.get(stat)
             return dict(stat=stat, pos=ps, pid=L.get('pid'), team=L.get('team'), home=L.get('team') == home,
                         dir=1 if L.get('alt') or L.get('sl') in ('Over', 'Yes') else -1)
+        if self.sport == 'nba':   # scripts/nba_sim_fit.py: mar, tot, and pts/reb/ast/fg3m/pra by position group G/F/C
+            if L['kind'] in ('Moneyline', 'Spread'): return dict(stat='mar', dir=1 if L['side'] == home else -1, fav=fh)
+            if L['kind'] == 'Total': return dict(stat='tot', dir=-1 if L['side'] == 'Under' else 1, fav=fh)
+            ps = self.pos.get(str(L.get('pid')))
+            return dict(stat=L.get('market'), pos=ps if ps in ('G', 'F', 'C') else 'F', pid=L.get('pid'), team=L.get('team'), home=L.get('team') == home,
+                        dir=-1 if L.get('side') == 'Under' else 1)
         if L['kind'] in ('Moneyline', 'Puck line'): return dict(stat='mar', dir=1 if L['side'] == home else -1, fav=fh)
         if L['kind'] == 'Total': return dict(stat='tot', dir=-1 if L['side'] == 'Under' else 1, fav=fh)
         stat = 'saves' if 'saves' in L['kind'].lower() else 'sog'
@@ -283,7 +289,7 @@ def nba_likely(L):
     return False
 
 
-def nba_suggest(legs, pool_ids):
+def nba_suggest(legs, pool_ids, sim=None):
     """NBA suggestions: 'value' as suggest() (game lines with edge only, capped at -200); 'likely' = nba_likely() legs by chance."""
     by = {L['id']: L for L in legs}
     pools = {'value': _dedupe([by[i] for i in pool_ids if i in by and by[i]['price'] >= MAX_JUICE]),
@@ -291,8 +297,8 @@ def nba_suggest(legs, pool_ids):
 
     def builder(pool, k):
         lk = pool is pools['likely']
-        return build(pool, k, metric=(lambda L: L['p']) if lk else (lambda L: L['edge'] / 100))
-    out = _pack(pools, builder, SHORT_SIZES)
+        return build(pool, k, metric=(lambda L: L['p']) if lk else (lambda L: L['edge'] / 100), sim=sim)
+    out = _pack(pools, builder, SHORT_SIZES, sim)
     # ★ = the fewest legs whose top slip pays about even money (-110 or longer), as on the page (board/nba_app.js sizesFor)
     for m in out.values():
         ks = sorted(int(k) for k in m['slips'] if m['slips'][k])
@@ -433,7 +439,7 @@ def log(dirpath, day, stamp, legs, pool_ids=None, likely=None, no_sgp=(), nfl=Fa
     d = os.path.join(dirpath, 'parlays'); os.makedirs(d, exist_ok=True)
     f = os.path.join(d, f'{day}_{stamp}.json')
     if not os.path.exists(f):
-        json.dump(nfl_suggest(legs, pos) if nfl else nba_suggest(legs, pool_ids) if nba else suggest(legs, pool_ids, likely, no_sgp, sim), open(f, 'w'))
+        json.dump(nfl_suggest(legs, pos) if nfl else nba_suggest(legs, pool_ids, sim) if nba else suggest(legs, pool_ids, likely, no_sgp, sim), open(f, 'w'))
     return f
 
 

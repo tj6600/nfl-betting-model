@@ -156,6 +156,21 @@
     if (!NFAV) { NFAV = {}; for (const l of all || ls) if (l.kind === 'Moneyline' && l.p > 0.5) NFAV[l.game] = l.side === l.game.split(' @ ')[1]; }
     return parlay(ls.map((l) => ({ id: l.id, game: l.game, p: Math.max(0.01, l.p - shade), v: nhlVar(l, posOf ? posOf(l) : null, NFAV[l.game]) })), tableRho('nhl'));
   }
+  // ---- NBA (Thomas, 2026-11-24) ----  mar = home margin vs the spread, tot = points vs the total, a player's pts / reb / ast /
+  // fg3m / pra by position group G, F or C (scripts/nba_sim_fit.py)
+  function nbaVar(l, pos, favHome) {
+    const home = l.game.split(' @ ')[1];
+    if (l.kind === 'Moneyline' || l.kind === 'Spread') return { stat: 'mar', dir: l.side === home ? 1 : -1, favHome };
+    if (l.kind === 'Total') return { stat: 'tot', dir: l.side === 'Under' ? -1 : 1, favHome };
+    const ps = ['G', 'F', 'C'].includes(pos) ? pos : 'F';
+    return { stat: l.market || l.stat, pos: ps, pid: l.pid, team: l.team, home: l.team === home, dir: l.side === 'Under' ? -1 : 1 };
+  }
+  let BFAV = null;
+  const bfav = (all) => { if (!BFAV) { BFAV = {}; for (const l of all) if (l.kind === 'Moneyline' && l.p > 0.5) BFAV[l.game] = l.side === l.game.split(' @ ')[1]; } return BFAV; };
+  function nbaParlay(ls, all, posOf, shade = 0) {
+    const F = bfav(all || ls);
+    return parlay(ls.map((l) => ({ id: l.id, game: l.game, p: Math.max(0.01, l.p - shade), v: nbaVar(l, posOf ? posOf(l) : null, F[l.game]) })), tableRho('nba'));
+  }
   // how much two same-game legs help each other: P(both) / (P(a) x P(b)); 1 for different games. The builders use it to
   // pick legs that rise together and skip legs that work against each other (Thomas, 2026-11-21)
   const LK = {};
@@ -179,6 +194,11 @@
     const v = (l) => nhlVar(l, posOf ? posOf(l) : null, NFAV[l.game]);
     return linkOf('nhl', a, b, v(a), v(b), tableRho('nhl'));
   }
+  function nbaLink(a, b, all, posOf) {
+    if (a.game !== b.game) return 1;
+    const F = bfav(all || [a, b]), v = (l) => nbaVar(l, posOf ? posOf(l) : null, F[l.game]);
+    return linkOf('nba', a, b, v(a), v(b), tableRho('nba'));
+  }
   // ---- Simulation tab (Thomas, 2026-11-21): each game's simulation on one card ----
   // cfg: { sport: 'nfl'|'nhl', legs: DraftKings-priced legs, all: every board leg, posOf, name(l), price(l), ok(l) (fit for
   //        a same-game parlay), role(l): 'win' | 'total' | 'line' | 'player', main(l) (a main line, not an alt rung),
@@ -187,8 +207,8 @@
   // or under); the likeliest same-game parlays (simulated vs multiplied); the legs that move together or against each other.
   // Every number is from the board's own chances and the correlations, so nothing here costs odds credits.
   function gameView(cfg, game) {
-    const link = cfg.sport === 'nfl' ? (a, b) => nflLink(a, b, cfg.all, cfg.posOf) : (a, b) => nhlLink(a, b, cfg.all, cfg.posOf);
-    const parl = cfg.sport === 'nfl' ? (ls) => nflParlay(ls, cfg.all, cfg.posOf) : (ls) => nhlParlay(ls, cfg.all, cfg.posOf);
+    const LN = { nfl: nflLink, nhl: nhlLink, nba: nbaLink }[cfg.sport], PL = { nfl: nflParlay, nhl: nhlParlay, nba: nbaParlay }[cfg.sport];
+    const link = (a, b) => LN(a, b, cfg.all, cfg.posOf), parl = (ls) => PL(ls, cfg.all, cfg.posOf);
     const ls = cfg.legs.filter((l) => l.game === game), home = game.split(' @ ')[1];
     const wins = ls.filter((l) => cfg.role(l) === 'win').sort((a, b) => b.p - a.p);
     const tots = ls.filter((l) => cfg.role(l) === 'total' && cfg.main(l));
@@ -325,5 +345,5 @@ border-radius:10px;padding:7px 9px;cursor:pointer;min-height:44px;gap:2px;positi
       return c;
     }
   }
-  window.GameSim = { joint, parlay, ndtri, nfl: { parlay: nflParlay, rho: nflRho, v: nflVar, link: nflLink }, nhl: { parlay: nhlParlay, link: nhlLink }, ready: (s) => !!(T[s] && T[s].rho), gameView, renderTab, games: (s) => (T[s] || {}).games || 0 };
+  window.GameSim = { joint, parlay, ndtri, nfl: { parlay: nflParlay, rho: nflRho, v: nflVar, link: nflLink }, nhl: { parlay: nhlParlay, link: nhlLink }, nba: { parlay: nbaParlay, link: nbaLink }, ready: (s) => !!(T[s] && T[s].rho), gameView, renderTab, games: (s) => (T[s] || {}).games || 0 };
 })();
