@@ -59,18 +59,16 @@ function render() {
   const B = $('board'); B.replaceChildren();
   // controls
   const bar = el('div', 'mx-bar');
-  const r1 = el('div', 'mx-row'); r1.append(el('span', 'mx-lab', 'Sports'));
-  const seg = el('div', 'seg mx-seg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Sports');
+  const r1 = el('div', 'mx-row');
+  const sp = el('label', 'mx-sel'); sp.append(el('span', 'mx-lab', 'Sports'));
+  const ss = el('select'); ss.setAttribute('aria-label', 'Sports');
   COMBOS.forEach((c, i) => {
-    const b = el('button'); b.type = 'button'; b.setAttribute('aria-pressed', i === S.combo);
-    c.forEach((s, j) => { if (j) b.append(document.createTextNode(' + ')); b.append(el('span', 'sp ' + s, s)); });
-    if (i === 0) b.prepend(el('span', 'mx-k', '3/3 '));
-    else b.prepend(el('span', 'mx-k', '2/3 '));
-    if (!okCombo(c)) { b.disabled = true; b.title = c.filter((s) => !avail[s]).join(', ') + ': no likely legs on the board right now'; }
-    b.onclick = () => { if (S.combo !== i) { S.combo = i; S.legs = 0; S.shuffle = 0; save(); render(); } };
-    seg.append(b);
+    const miss = c.filter((s) => !avail[s]);
+    const o = el('option', null, `${i === 0 ? 'All 3' : '2 of 3'}: ${c.join(' + ')}${miss.length ? ` (no ${miss.join('/')} legs yet)` : ''}`);
+    o.value = i; o.disabled = !!miss.length; if (i === S.combo) o.selected = true; ss.append(o);
   });
-  r1.append(seg); bar.append(r1);
+  ss.onchange = () => { S.combo = +ss.value; S.legs = 0; S.shuffle = 0; save(); render(); };
+  sp.append(ss); r1.append(sp); bar.append(r1);
   const r2 = el('div', 'mx-row');
   const lg = el('label', 'mx-sel'); lg.append(el('span', 'mx-lab', 'Legs'));
   const sel = el('select'); sel.setAttribute('aria-label', 'Number of legs');
