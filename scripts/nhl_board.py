@@ -60,7 +60,15 @@ if len(_GR):
     _ng = sum((r.home, r.away) in _have for r in slate.itertuples())
     _PR = O.prop_rows(json.load(open(_pf))) if _pf else pd.DataFrame(columns=['book'])
     _np = {b: int((_PR.book == b).sum()) for b in ('fanatics', 'draftkings')}
-    if _ng >= 0.8 * len(slate) and (_np['draftkings'] == 0 or _np['fanatics'] >= 0.8 * _np['draftkings']):
+    # Fanatics sends The Odds API its "2+ shots" / "22+ saves" ladders but, so far, no regular over/under shots and saves lines
+    # (Nov 23: 655 Fanatics alt prices, 0 regular). Its ladders count too (Thomas, 2026-11-24: price NHL props at Fanatics), so
+    # the board, its logged suggestions and its record use the Fanatics bets he places; regular lines Fanatics doesn't list stay
+    # on the board at DraftKings for the tables and leans, flagged so no Fanatics parlay uses them.
+    _af = O.latest('alt', day)
+    _AR = {b: len(O.alt_rows(json.load(open(_af)), b)) for b in ('fanatics', 'draftkings')} if _af else {'fanatics': 0, 'draftkings': 0}
+    _props_ok = _np['draftkings'] == 0 or _np['fanatics'] >= 0.8 * _np['draftkings']
+    _alts_ok = _AR['draftkings'] > 0 and _AR['fanatics'] >= 0.8 * _AR['draftkings']
+    if _ng >= 0.8 * len(slate) and (_props_ok or _alts_ok):
         BOOK = BK.PRIMARY
         for i, r in slate.iterrows():   # Fanatics' own lines replace ESPN's DraftKings ones (missing ones stay empty, never DK)
             q = _fan[(_fan.home == r.home) & (_fan.away == r.away)]
@@ -70,7 +78,8 @@ if len(_GR):
                 mh.price.iloc[0] if len(mh) else np.nan, ma.price.iloc[0] if len(ma) else np.nan,
                 sh.point.iloc[0] if len(sh) and len(sa) else np.nan, sh.price.iloc[0] if len(sh) and len(sa) else np.nan, sa.price.iloc[0] if len(sh) and len(sa) else np.nan,
                 ov.point.iloc[0] if len(ov) and len(un) else np.nan, ov.price.iloc[0] if len(ov) and len(un) else np.nan, un.price.iloc[0] if len(ov) and len(un) else np.nan]
-    print(f'Fanatics game lines for {_ng} of {len(slate)} games, props Fanatics {_np["fanatics"]} vs DraftKings {_np["draftkings"]} -> board book {BOOK}')
+    print(f'Fanatics game lines for {_ng} of {len(slate)} games, props Fanatics {_np["fanatics"]} vs DraftKings {_np["draftkings"]}, '
+          f'alt rungs Fanatics {_AR["fanatics"]} vs DraftKings {_AR["draftkings"]} -> board book {BOOK}')
 BKEY = BK.KEY[BOOK]
 INJ = LV.injuries()
 games2, sk2, go2, tg2, GID, NOTES = LV.augment(games, sk, go, tg, slate, day, INJ)
@@ -153,8 +162,16 @@ gl = {g['id']: g for g in G}
 # ---------- props ----------
 pfile = O.latest('props', day)
 PRW = O.prop_rows(json.load(open(pfile))) if pfile else pd.DataFrame(columns=['player', 'stat', 'side', 'point', 'price', 'book'])
+FB_KEY = BK.KEY[BK.FALLBACK]
+FB_FLAG = f'No {BOOK} line: priced at {BK.FALLBACK}'   # a regular line the board's book doesn't list (kept for the tables and leans)
 if len(PRW):
-    PRW = PRW[PRW.book == BKEY].copy(); PRW['k'] = PRW.player.map(norm_name)
+    PRW['k'] = PRW.player.map(norm_name)
+    _own = PRW[PRW.book == BKEY].copy(); _own['fb'] = False
+    if BKEY != FB_KEY:   # Fanatics board: DraftKings' line where Fanatics has none for that player and stat
+        _have = set(zip(_own.k, _own.stat))
+        _fb = PRW[(PRW.book == FB_KEY) & ~pd.Series(list(zip(PRW.k, PRW.stat)), index=PRW.index).isin(_have)].copy(); _fb['fb'] = True
+        _own = pd.concat([_own, _fb])
+    PRW = _own
 
 
 # alternate lines (Over only) for the parlays: python -m nhlmodel.odds alt
@@ -181,7 +198,7 @@ def prop_line(name, stat):
     if not len(q): return None
     ln = q.point.mode().iloc[0]; q = q[q.point == ln]
     o, u = q[q.side == 'Over'], q[q.side == 'Under']
-    return (float(ln), int(o.price.iloc[0]), int(u.price.iloc[0])) if len(o) and len(u) else None
+    return (float(ln), int(o.price.iloc[0]), int(u.price.iloc[0]), bool(q.fb.iloc[0])) if len(o) and len(u) else None
 
 
 def chances(mu, r, lines):
@@ -206,12 +223,12 @@ for x in up.itertuples():
     e = dict(proj=round(mu, 2), lo=lo, hi=hi, ch=chances(mu, sm.r, [2, 3, 4]))
     pl = prop_line(x.full_name, 'sog')
     if pl:
-        ln, po, pu = pl
+        ln, po, pu, fb = pl
         pm = float(p_over(ln, mu, sm.r)[0]); b = nv(po, pu)
         e['line'] = ln
         for side, price, pmm, pb in [('Over', po, pm, b), ('Under', pu, 1 - pm, 1 - b)]:
             L = mk_leg(f'{x.player_id}-sog-{side}', g['game'], 'Shots on goal', f'{x.full_name} {side} {ln:g} shots', f'{x.team} vs {x.opp} · proj {mu:.1f}',
-                       price, pmm, pb, flags, dict(pid=int(x.player_id), team=x.team, gid=int(x.game_id), market='sog', side=side, line=ln))
+                       price, pmm, pb, flags + [FB_FLAG] * fb, dict(pid=int(x.player_id), team=x.team, gid=int(x.game_id), market='sog', side=side, line=ln, fb=fb))
             e[side.lower()] = dict(id=L['id'], price=price, p=L['p'], edge=L['edge'], ev=L['ev'])
     alt_legs(x, g, 'sog', mu, sm.r, 'Alt shots', 'shots', flags)
     players.append(dict(id=int(x.player_id), name=x.full_name, team=x.team, opp=x.opp, game=g['game'], pos='D' if x.position == 'D' else 'F',
@@ -232,12 +249,12 @@ for x in st[st.game_id.isin(gl)].itertuples():
              sv=round(float(x.sv_hat), 3))
     pl = prop_line(x.full_name, 'saves')
     if pl:
-        ln, po, pu = pl
+        ln, po, pu, fb = pl
         pm = float(p_over(ln, mu, vm.r)[0]); b = nv(po, pu)
         e['line'] = ln
         for side, price, pmm, pb in [('Over', po, pm, b), ('Under', pu, 1 - pm, 1 - b)]:
             L = mk_leg(f'{x.player_id}-sv-{side}', g['game'], 'Saves', f'{x.full_name} {side} {ln:g} saves', f'{x.team} vs {x.opp} · proj {mu:.1f}',
-                       price, pmm, pb, flags, dict(pid=int(x.player_id), team=x.team, gid=int(x.game_id), market='saves', side=side, line=ln))
+                       price, pmm, pb, flags + [FB_FLAG] * fb, dict(pid=int(x.player_id), team=x.team, gid=int(x.game_id), market='saves', side=side, line=ln, fb=fb))
             e[side.lower()] = dict(id=L['id'], price=price, p=L['p'], edge=L['edge'], ev=L['ev'])
     alt_legs(x, g, 'saves', mu, vm.r, 'Alt saves', 'saves', flags)
     goalies.append(dict(id=int(x.player_id), name=x.full_name, team=x.team, opp=x.opp, game=g['game'], confirmed=conf, flags=flags, log=log, saves=e))
@@ -258,12 +275,18 @@ if pfile:
     if 'sid' in pr_:
         for r in pr_[pr_.book == BKEY].itertuples():
             if _id(r): SID[('p', norm_name(r.player), r.stat, r.side, float(r.point))] = _id(r)
+        for r in pr_[pr_.book == FB_KEY].itertuples():   # fallback lines (Fanatics board): DraftKings outcome ids
+            if isinstance(r.sid, str): SID[('fb', norm_name(r.player), r.stat, r.side, float(r.point))] = r.sid
 NAME = {**{x['id']: x['name'] for x in players}, **{x['id']: x['name'] for x in goalies}}
 IDK = 'fx' if BOOK == 'Fanatics' else 'sid'
 for L in legs:
     L['book'] = BOOK
     if L.get('alt'):
         continue    # alt legs carry their own betslip id
+    if L.get('fb'):   # a DraftKings line on a Fanatics board
+        L['book'] = BK.FALLBACK
+        L['sid'] = SID.get(('fb', norm_name(NAME.get(L['pid'], '')), L['market'], L['side'], float(L['line'])))
+        continue
     if L.get('pid') is not None:
         L[IDK] = SID.get(('p', norm_name(NAME.get(L['pid'], '')), L['market'], L['side'], float(L['line'])))
     else:
@@ -291,7 +314,7 @@ for L in legs:
     for _b, _t in BK.ALL.items():
         v = OFF.get((_b,) + k)
         if v: off[_t] = v[0]; ids[_t] = v[1]
-    off[BOOK] = L['price']; ids[BOOK] = L.get('fx') if BOOK == 'Fanatics' else L.get('sid')
+    off[L['book']] = L['price']; ids[L['book']] = L.get('fx') if L['book'] == 'Fanatics' else L.get('sid')
     L['offers'] = off; L['ids'] = {b: i for b, i in ids.items() if i}
 
 # ---------- picks and suggested pool ----------
