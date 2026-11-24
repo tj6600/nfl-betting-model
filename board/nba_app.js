@@ -532,9 +532,10 @@ function boardParlay() {
 function boardRecord() {
   const B = $('board'); B.innerHTML = '';
   const M = recordMenus({ sport: 'nba', src: D.live, rerender: boardRecord,
-    views: [['all', 'Everything'], ['bets', 'Bets'], ['parlays', 'Parlays'], ['chance', 'Chance check'], ['tests', 'Backtests']] });
+    views: [['all', 'Everything'], ['bets', 'Bets'], ['parlays', 'Parlays'], ['chance', 'Chance check'], ['sim', 'Simulation'], ['tests', 'Backtests']] });
   B.append(M.bar);
   const LV = M.rep;
+  if (M.show('sim') && (M.view === 'sim' || (D.live && (D.live.sim || []).length))) B.append(renderSimRecord((D.live || {}).sim, { sport: 'nba', period: M.period, label: M.label }));
   if (LV && (LV.cal_sections || []).length && M.show('chance')) { const cw = renderCalibration(LV.cal_sections); cw.style.marginBottom = '8px'; B.append(cw); }
   const bt = D.backtest;
   const lv = LV;

@@ -174,6 +174,9 @@ def report(days=None):
 rep = report()
 # the Model record's day / week / month menus: the same report for each slate day, week and month with graded bets
 rep['by_period'] = CAL.by_period([r['day'] for r in rows if r['result'] in ('win', 'loss', 'push')], report)
+# the Simulation tab's predicted final scores from each graded log's lines, against the finals (simscore.py; Thomas, 2026-11-24)
+import simscore as SS
+rep['sim'] = SS.nba_rows(logs, CAL.period_keys)
 # bets still waiting on a result: the page's Refresh results button grades them from ESPN box scores (calib.Pending)
 import datetime as _dt
 _since = (pd.Timestamp.now(tz='America/New_York').normalize() - pd.Timedelta(days=3)).strftime('%Y-%m-%d')

@@ -335,6 +335,9 @@ def record():
                     rs = [graded.get((day, L['id'])) for L in sl]
                     if ('loss' in rs or all(rs)) and slip_day(day, sl) in wk_of: dates.append(slip_day(day, sl))
     out['by_period'] = CAL.by_period(dates, report, week_of)
+    # the Simulation tab's predicted final scores from the last odds snapshot before each kickoff (simscore.py; Thomas, 2026-11-24)
+    import simscore as SS
+    out['sim'] = SS.nfl_rows(_G, lambda d: CAL.period_keys(d, week_of) if d in wk_of else [])
     # bets still waiting on a final score, for the page's Refresh results button (calib.Pending; graded from ESPN box scores)
     since = (pd.Timestamp.now(tz='America/New_York').normalize() - pd.Timedelta(days=3)).strftime('%Y-%m-%d')
     PD = CAL.Pending(push_counts=False)
