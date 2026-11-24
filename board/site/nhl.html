@@ -1306,19 +1306,35 @@ function openLog(p, k, leg) {
   const esc = (e) => { if (e.key === 'Escape') { ov.remove(); document.removeEventListener('keydown', esc); } }; document.addEventListener('keydown', esc);
 }
 
-// ---- Simulation tab (Thomas, 2026-11-21): each game's simulation (board/site/sim.js renderTab), from the board's chances ----
+// ---- Simulation tab (reworked 2026-11-24, Thomas: about the game itself): predicted score and how the game played out ----
+// GameSim.renderTab plays each game from its moneyline and total (sim.js score: Poisson goals plus late-game ties and
+// empty-netters fit on past games); stat lines are our shots and saves projections.
+function simLines(g) {
+  const [aw, hm] = g.split(' @ '), L = { sp: [], tot: [], ml: null }, bp = (l) => (l.pb ?? l.p);
+  for (const l of D.legs) {
+    if (l.game !== g || l.alt) continue;
+    if (l.kind === 'Total') L.tot.push(l.side === 'Over' ? { line: l.line, p: bp(l) } : { line: l.line, p: 1 - bp(l) });
+    else if (l.kind === 'Moneyline' && l.side === hm) L.ml = bp(l);
+    else if (l.kind === 'Moneyline' && l.side === aw && L.ml == null) L.ml = 1 - bp(l);
+  }
+  return L;
+}
+function simBox(g) {
+  const sk = {}, gk = {};
+  for (const ab of g.split(' @ ')) {
+    sk[ab] = D.players.filter((p) => p.game === g && p.team === ab && p.sog && !(p.flags || []).some((f) => /^(Out|Doubtful)/.test(f)))
+      .sort((a, b) => b.sog.proj - a.sog.proj).slice(0, 4).map((p) => ({ name: p.name, vals: [p.sog.proj.toFixed(1)] }));
+    gk[ab] = D.goalies.filter((p) => p.game === g && p.team === ab && p.saves).map((p) => ({ name: p.name + (p.confirmed ? '' : ' (not confirmed)'), vals: [Math.round(p.saves.proj)] }));
+  }
+  return [{ title: 'Shots on goal', cols: ['Shots'], teams: sk }, { title: 'Goalie', cols: ['Saves'], teams: gk }];
+}
 function boardSim() {
   const B = $('board'); B.innerHTML = '';
-  if (!(window.GameSim && GameSim.ready('nhl') && GameSim.renderTab)) { B.append(el('div', 'empty', 'The simulation tables did not load. Refresh the page.')); return; }
-  B.append(el('p', 'note', 'Each game simulated 20,000 times with correlations measured on past NHL games: the game lines\' chances, how each player\'s chance moves if each team wins or the game goes over or under, the likeliest same-game parlays, and the legs that rise and fall together. Hockey legs are mostly independent, except goalie saves. Tap Build to open a parlay in the builder.'));
+  if (!window.GameSim || !GameSim.renderTab || !GameSim.score) { B.append(el('div', 'empty', 'The simulation did not load. Refresh the page.')); return; }
   const box = el('div'); B.append(box);
   GameSim.renderTab(box, {
-    sport: 'nhl', all: D.legs, posOf: (l) => SIM_POS[String(l.pid)], starts: STARTS, legs: D.legs.filter((l) => l.price != null),
-    name: (l) => l.label, price: (l) => l.price, side: (l) => String(l.side || ''), team: (l) => l.side,
-    role: (l) => (l.kind === 'Moneyline' ? 'win' : l.kind === 'Total' ? 'total' : l.kind === 'Puck line' ? 'line' : 'player'),
-    main: (l) => !l.alt, slot: sideKey, who: (l) => (l.pid && !['Moneyline', 'Puck line', 'Total'].includes(l.kind) ? String(l.pid) : ''),
-    ok: (l) => !l.flags.length && l.p >= 0.5 && l.price >= ALT_MIN_PRICE && !NO_SGP.has(l.kind),
-    onBuild: (ids) => { slip = ids.slice(); sugIdx = -1; saveSlip(); state.tab = 'parlay'; render(); window.scrollTo(0, 0); },
+    sport: 'nhl', games: (D.games || []).map((g) => g.game), starts: STARTS, lines: simLines, box: simBox,
+    foot: `Scores come from ${BK}’${/s$/.test(BK) ? '' : 's'} moneyline and total (no-vig chances). Goals are drawn the way past NHL games went: one-goal games sometimes get tied late (overtime) and leads grow with empty-net goals. On 1,316 games since 2025 the lines' favorite won 57%, the simulation called overtime 25% of the time (actual 23%), and a team's goals were off by about 1.4 on average. Stat lines are our shots and saves projections. scripts/score_fit.py; no odds credits.`,
   });
 }
 function render() {

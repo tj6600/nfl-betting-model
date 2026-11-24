@@ -1260,23 +1260,43 @@ function renderParlay() {
   board.append(pick, sl);
   document.getElementById('foot').textContent = 'Legs are ranked by edge: our chance minus the break-even chance the price implies. EV alone favors long shots, because a small overestimate of a 5% chance turns into a huge EV at +2500; edge in percentage points does not, so it rewards legs that are both likely and underpriced. Each leg\'s chance blends our model with the books\' own chance, 50/50 for normal prices and leaning more on the books for long shots (down to 20% model below about a 12% book chance), since the model is least reliable in the tails. Game lines are blended too, because on past closing lines the spread model showed no edge by itself. Fanatics comes first: each leg is Fanatics\' own number and price, and the parlay is priced at Fanatics; switch the builder\'s Book to DraftKings for bets Fanatics doesn\'t offer (its prop and alt-line menus are thinner). The parlay chance comes from a game simulation: legs from the same game are drawn together 20,000 times with the correlations measured on 2021–25 games (a QB\'s yards and his receivers\' yards rise together, a team that wins big runs more, and so on), so same-game legs that tend to hit together get a higher chance than multiplying them, and legs that work against each other a lower one; each leg keeps its own chance. Legs from different games multiply. On 2024–25 games the simulated chances matched how often same-game parlays hit far better than multiplying (see Backtests). EV uses that book\'s price unless you enter the parlay price your app shows (books sometimes boost or trim parlay payouts). None of these leg types has been graded against real lines yet, so treat the EV as the model\'s opinion, not a promise. Tracking only, not betting advice.';
 }
-// ---- Simulation tab (Thomas, 2026-11-21): each game's simulation (board/site/sim.js renderTab), from the board's chances ----
+// ---- Simulation tab (reworked 2026-11-24, Thomas: about the game itself): predicted score and how the game played out ----
+// GameSim.renderTab plays each game 20,000 times from its DraftKings lines (sim.js score); stat lines are where the
+// book's yardage and receptions lines would be a coin flip (our projection's spread), or our median without a line.
+function simLines(g) {
+  const [aw, hm] = g.split(' @ '), L = { sp: [], tot: [], ml: null }, bp = (l) => (l.book_p ?? l.p);
+  for (const l of LEGS) {
+    if (l.game !== g || l.kind !== 'Game' || l.alt || bp(l) == null) continue;
+    if (/-spread$/.test(l.key)) { const [tm, ln] = String(l.sl).split(' '), x = parseFloat(ln); if (!isFinite(x)) continue; L.sp.push(tm === hm ? { line: x, p: bp(l) } : { line: -x, p: 1 - bp(l) }); }
+    else if (/-total$/.test(l.key)) { const x = parseFloat(String(l.label).replace(/^\D+/, '')); if (!isFinite(x)) continue; L.tot.push(/^Over/.test(l.sl) ? { line: x, p: bp(l) } : { line: x, p: 1 - bp(l) }); }
+    else if (/-moneyline$/.test(l.key) && l.sl === hm) L.ml = bp(l);
+    else if (/-moneyline$/.test(l.key) && l.sl === aw && L.ml == null) L.ml = 1 - bp(l);
+  }
+  return L;
+}
+function simBox(g) {
+  const med = (y) => { const o = (y.sides || {}).Over, sd = (y.q75 - y.q25) / 1.349; return y.line != null && o && o.mkt != null && sd > 0 ? y.line + sd * GameSim.ndtri(o.mkt) : y.median; };
+  const sec = { pass: {}, rush: {}, rec: {} }, ys = (D.yards || []).filter((y) => y.game === g);
+  for (const ab of g.split(' @ ')) {
+    const t = ys.filter((y) => y.team === ab), by = (m) => t.filter((y) => y.market === m).map((y) => ({ y, v: med(y) })).filter((x) => x.v != null).sort((a, b) => b.v - a.v);
+    sec.pass[ab] = by('pass').slice(0, 1).map((x) => ({ name: x.y.name, vals: [Math.round(x.v)] }));
+    sec.rush[ab] = by('rush').slice(0, 2).map((x) => ({ name: x.y.name, vals: [Math.round(x.v)] }));
+    const recs = Object.fromEntries(by('recs').map((x) => [x.y.pid, x.v]));
+    sec.rec[ab] = by('rec').slice(0, 3).map((x) => ({ name: x.y.name, vals: [recs[x.y.pid] == null ? null : Math.max(0, Math.round(recs[x.y.pid])), Math.round(x.v)] }));
+  }
+  return [{ title: 'Passing', cols: ['Yds'], teams: sec.pass }, { title: 'Rushing', cols: ['Yds'], teams: sec.rush }, { title: 'Receiving', cols: ['Rec', 'Yds'], teams: sec.rec }];
+}
 function renderSim() {
-  document.getElementById('lede').textContent = 'Each game simulated 20,000 times with the correlations measured on past games: the game lines\' chances, how each player\'s chance moves if each team wins or the game goes over or under, the likeliest same-game parlays, and the legs that rise and fall together. Tap Build to open a parlay in the builder.';
+  document.getElementById('lede').textContent = 'Each game played 20,000 times from its betting lines: the predicted final score, each team\'s chance to win, and how the games ended.';
   for (const id of ['cats', 'games', 'legend']) document.getElementById(id).replaceChildren();
   document.querySelector('.bar').style.display = 'none';
   const board = document.getElementById('board'); board.replaceChildren(); board.className = 'cols';
-  if (!(window.GameSim && GameSim.ready('nfl') && GameSim.renderTab)) { board.append(el('div', 'empty', 'The simulation tables did not load. Refresh the page.')); return; }
-  const dk = (l) => l.price;
+  if (!(window.GameSim && GameSim.renderTab && GameSim.score)) { board.append(el('div', 'empty', 'The simulation did not load. Refresh the page.')); return; }
   GameSim.renderTab(board, {
-    sport: 'nfl', all: LEGS, posOf, starts: STARTS, legs: LEGS.filter((l) => dk(l) != null),
-    name: legName, price: dk, side: (l) => String(l.sl || ''), team: (l) => String(l.sl).split(' ')[0],
-    role: (l) => (l.kind !== 'Game' ? 'player' : /-moneyline$/.test(l.key) ? 'win' : /-total$/.test(l.key) ? 'total' : 'line'),
-    main: (l) => !l.alt, slot: (l) => l.key, who: (l) => (l.kind === 'Game' ? '' : l.who),
-    ok: (l) => !l.flag && l.p >= 0.5 && dk(l) >= ALT_MIN_PRICE,
-    onBuild: (ids) => { slip = ids.slice(); SS.idx = -1; PS.price = ''; PS.note = ''; saveSlip(); state.tab = 'parlay'; state.game = LEG[ids[0]].game; render(); window.scrollTo(0, 0); },
+    sport: 'nfl', games: [...new Set(LEGS.filter((l) => l.kind === 'Game').map((l) => l.game))], starts: STARTS, lines: simLines, box: simBox,
+    foot: 'Scores come from DraftKings\' spread, total and moneyline (no-vig chances), played out 20,000 times with how far real NFL results land from their lines, and each team\'s points land on real football scores (17, 20, 24...) as often as they have since 2018. On 2,390 past games the lines\' favorite won 66%, and a team\'s score was off by about 7 points on average. Stat lines are where DraftKings\' lines would be a coin flip. scripts/score_fit.py; no odds credits.',
   });
-  document.getElementById('foot').textContent = 'The simulation keeps each leg\'s own chance from the board and only models how legs move together (scripts/sim_fit.py, 2021\u20132025 games). Chances are not a promise, and DraftKings prices same-game parlays itself. These are tracking picks, not betting advice.';
+  document.getElementById('foot').textContent = 'Chances are not a promise. These are tracking picks, not betting advice.';
 }
 function render() {
   if (state.tab === 'test') { renderTabs(); renderTest(); return; }
