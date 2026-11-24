@@ -1,8 +1,8 @@
 """Grade the NBA board's logged legs against results and DraftKings closing lines.
 
-For each slate day, the earliest pick log (odds_log/nba/picks/<day>_<stamp>.csv) is the set of bets as offered.
+For each slate day, the last pick log saved before the first tip-off (odds_log/nba/picks/<day>_<stamp>.csv) is the set of bets as offered.
   * Result: props from the box score (a player who doesn't play is void), game legs from the final score.
-    Profit is in units at the logged DraftKings price (1 unit risked per leg).
+    Profit is in units at the logged price (DraftKings, or the board's book: Fanatics first from 2026-11-24) (1 unit risked per leg).
   * Closing line value: the last DraftKings snapshot of that day taken after the pick log (props_<day>_*.json,
     games_*.json). A leg "beat the close" when the line moved its way (Over: line went up; Under: down; spread:
     the team's number got worse) or, at the same line, its no-vig chance rose by 0.5 pts or more.
@@ -50,10 +50,10 @@ def nv_side(q, side):
 
 
 key = lambda s: s.str.lower().str.replace(r'[^a-z]', '', regex=True).str.replace(r'(jr|sr|ii|iii|iv)$', '', regex=True)
-logs = {}
-for f in sorted(glob.glob(os.path.join(O.DIR, 'picks', '*.csv'))):
-    day = os.path.basename(f)[:10]
-    logs.setdefault(day, f)          # earliest log of the day
+# the log each day is graded from: the last one saved before the day's first tip-off (nbamodel/odds.py graded_logs; it was the
+# earliest log of the day until 2026-11-24)
+logs = O.graded_logs('picks')
+PLOGS = O.graded_logs('parlays')
 rows = []
 names = P.drop_duplicates('pid').set_index('pid').name
 for day, f in logs.items():
@@ -167,7 +167,7 @@ def report(days=None):
         *[(k, [r for r in _fav if r['kind'] == k], 'Over or Under on the main DraftKings line, whichever the board favored.', True)
           for k in ['Points', 'Rebounds', 'Assists', 'Threes', 'Pts+Reb+Ast']],
         ('Alt lines', [r for r in _c if r['alt']], 'Every alt-line rung offered as a parlay leg (overs only, so chances run the full range).', False))
-    rep['parlays'] = PZ.grade(O.DIR, _res, dates=days)
+    rep['parlays'] = PZ.grade(O.DIR, _res, dates=days, logs=PLOGS)
     return rep
 
 
@@ -208,7 +208,7 @@ for r in _wait:
         elif r['kind'] in _KIND: cal = ('cal_sections', r['kind'], True, 'Over or Under on the main DraftKings line, whichever the board favored.')
     PD.add_leg(f"{r['day']}|{r['id']}", r['day'], _grade_x(r), r['price'], r['p'], g, cal)
 _byid = {(r['day'], r['id']): r for r in rows}
-PZ.pending(O.DIR, _res, PD, since=_since,
+PZ.pending(O.DIR, _res, PD, since=_since, logs=PLOGS,
            add_leg=lambda day, L: PD.add_leg(f"{day}|{L['id']}", day, _grade_x(_byid[(day, L['id'])]), L['price'], L['p']) if (day, L['id']) in _byid else None)
 rep['pending'] = PD.out()
 # leg results for the Bank Builder record (bank.py)

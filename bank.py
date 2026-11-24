@@ -1,4 +1,4 @@
-"""Bank Builder: small parlays of heavy favorites from the boards (NFL, college football, NHL; NBA removed). Each slip sits at one book:
+"""Bank Builder: small parlays of heavy favorites from the boards (NFL, college football, NBA, NHL). Each slip sits at one book:
 Fanatics or DraftKings (Thomas, 2026-11-23: Fanatics first; college football is DraftKings only, from ESPN). DraftKings before then.
 
 Thomas, 2026-11-16: "takes a $10 bet and makes it into a $15 or $20 total win ... two or three -400 legs ... any of the
@@ -86,7 +86,7 @@ def legs(now=None, backup=False):
             if L.get('flags') or L.get('price') is None: continue
             out.append(dict(sport='CFB', day=D['week'], id=L['id'], label=L['label'], kind=L['kind'], game=L['game'], book='DraftKings',
                             start=L.get('start'), price=int(L['price']), p=L['p'], sid=L.get('sid')))
-    for sport, page, tag in [('NHL', 'nhl.html', 'nhl-data')]:   # NBA removed 2026-11-18
+    for sport, page, tag in [('NBA', 'nba.html', 'nba-data'), ('NHL', 'nhl.html', 'nhl-data')]:   # NBA removed 2026-11-18, back 2026-11-24
         D = _data(page, tag)
         if not D: continue
         st = {g['game']: g.get('start') for g in D.get('games', [])}
@@ -156,6 +156,9 @@ def summary(s):
 # ---------- logging ----------
 def _first_log_ids(sport, day):
     fs = sorted(glob.glob(os.path.join(ROOT, 'odds_log', sport.lower(), 'picks', f'{day}_*.csv')))
+    if sport == 'NBA':   # NBA grades the last log before the first tip-off (nbamodel/odds.py graded_logs, 2026-11-24)
+        from nbamodel import odds as NO
+        g = NO.graded_logs('picks').get(day); fs = [g] if g else []
     if not fs: return set()
     import csv
     return {(r['id'], r['label']) for r in csv.DictReader(open(fs[0]))}
@@ -333,7 +336,7 @@ def build(log_it=True, now=None):
         log(L, stamp, et.strftime('%Y-%m-%d'))
     rec = grade()
     taken = {}
-    for sport, page, tag, k in [('NFL', 'index.html', 'td-data', 'taken'), ('CFB', 'cfb.html', 'cfb-data', 'weekLabel'), ('NHL', 'nhl.html', 'nhl-data', 'dayLabel')]:
+    for sport, page, tag, k in [('NFL', 'index.html', 'td-data', 'taken'), ('CFB', 'cfb.html', 'cfb-data', 'weekLabel'), ('NBA', 'nba.html', 'nba-data', 'dayLabel'), ('NHL', 'nhl.html', 'nhl-data', 'dayLabel')]:
         D = _data(page, tag)
         if D: taken[sport] = D.get(k)
     D = dict(built=stamp, stake=STAKE, rules=dict(lo=PRICE_LO, hi=PRICE_HI, pmin=P_MIN, juice=JUICE, ret={str(k): v for k, v in RET.items()}, window=WINDOW_H),
@@ -385,8 +388,8 @@ SPORT_CSS = """<style>
 .sportnav a.gear { margin-left: auto; padding: 6px 12px; }
 .sportnav a.gear + a.bell { margin-left: 0; }
 </style>"""
-# NBA was removed on 2026-11-18 (no edge over DraftKings in 7 days of graded lines); nba.html is now a notice page
-PAGES = [('nfl', 'NFL', 'index.html'), ('cfb', 'College', 'cfb.html'), ('nhl', 'NHL', 'nhl.html'), ('tennis', 'Tennis', 'tennis.html'), ('bank', 'Bank Builder', 'bank.html'), ('friends', 'Friends', 'friends.html')]
+# NBA was removed on 2026-11-18 and came back on 2026-11-24 with book-first chances (scripts/nba_board.py)
+PAGES = [('nfl', 'NFL', 'index.html'), ('cfb', 'College', 'cfb.html'), ('nba', 'NBA', 'nba.html'), ('nhl', 'NHL', 'nhl.html'), ('tennis', 'Tennis', 'tennis.html'), ('bank', 'Bank Builder', 'bank.html'), ('friends', 'Friends', 'friends.html')]
 
 
 # alerts setup page (board/site/alerts.html): push notifications when new boards post (scripts/push_alert.py)

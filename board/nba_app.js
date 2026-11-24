@@ -1,8 +1,27 @@
 const D = JSON.parse(document.getElementById('nba-data').textContent);
-// games that have started: DraftKings pulls pregame lines at the start, so their legs leave suggestions and the DraftKings link
+// the board's book (scripts/nba_board.py): Fanatics when it prices the slate, else DraftKings (Thomas, 2026-11-23)
+// your favorite book (My settings) where it has the bet; else the board's book (board/site/settings.js rebook)
+const BK = (window.GGS && GGS.rebook ? GGS.rebook(D.legs, [D.players, D.games]) : null) || D.book || 'DraftKings';
+// games that have started: the books pull pregame lines at the start, so their legs leave suggestions and the betslip link
 const STARTS = {}; (D.games || []).forEach((g) => { if (g.start) STARTS[g.game] = g.start; });
 const started = (game) => !!STARTS[game] && Date.parse(STARTS[game]) <= Date.now();
 const LEG = Object.fromEntries(D.legs.map((l) => [l.id, l]));
+const P_BY = Object.fromEntries(D.players.map((p) => [p.id, p]));
+// "Line changed?" (board/site/lines.js): the user enters the book's new price; chances are the book's own (no model), so the
+// leg is re-priced from the new price alone
+function patchNba() {
+  for (const p of D.players) for (const k in p.props) {
+    const pr = p.props[k]; p.edited = false;
+    for (const sd of ['over', 'under']) { const x = pr[sd], L = x && LEG[x.id]; if (!L) continue; Object.assign(x, { price: L.price, p: L.p, edge: L.edge, ev: L.ev }); pr.line = L.line; if (L.edited) p.edited = true; }
+  }
+}
+LineEdit.setup({ sport: 'nba', stamp: [D.day, D.altTaken, D.propsTaken].join('|'), legs: D.legs, model: () => null, name: (L) => L.label,
+  bar: (r) => r.p >= 0.55 && r.price >= -400, barText: '55%+ to hit, -400 or longer',
+  inSlip: (L) => slip.includes(L.id), swap: (a, b) => { slip = slip.map((i) => (i === a ? b : i)); sugIdx = -1; saveSlip(); render(); },
+  weight: () => 0,
+  sibling: (L) => D.legs.find((x) => x.id !== L.id && !x.alt && x.gid === L.gid && x.market === L.market && x.pid === L.pid) || null,
+  onChange: () => { patchNba(); render(); } });
+patchNba();
 const STATS = [['pts', 'Points'], ['reb', 'Rebounds'], ['ast', 'Assists'], ['fg3m', 'Threes'], ['pra', 'Pts+Reb+Ast']];
 const SL = Object.fromEntries(STATS);
 const TABS = [['games', 'Games']].concat(STATS).concat([['parlay', 'Parlay builder'], ['record', 'Model record']]);
@@ -18,8 +37,8 @@ let slip = [];
 try { slip = JSON.parse(localStorage.getItem('nba-slip-' + D.day) || '[]').filter((id) => LEG[id]); } catch (e) { slip = []; }
 const saveSlip = () => { try { localStorage.setItem('nba-slip-' + D.day, JSON.stringify(slip)); } catch (e) {} };
 // suggested parlays are built here so the leg count can be chosen: best remaining legs, 1 per game and 1 per player,
-// no leg reused across suggestions (same rule as scripts/nba_board.py)
-// two ways to build: 'value' = biggest edge first (scripts/nba_board.py pool); 'likely' = most likely to hit first,
+// no leg reused across suggestions (same rule as scripts/nhl_board.py)
+// two ways to build: 'value' = biggest edge first (scripts/nhl_board.py pool); 'likely' = most likely to hit first,
 // among legs that still pay more than they risk on average (edge 1+ pt) and carry no flags
 // alternate lines (alt: true, Over only, e.g. "25+ points") as in the NFL builder: a shaky Over main line (under 60%) gives way to
 // the same player's likeliest fairly priced alt line at 60%+, and Most likely to hit slips of 3+ legs lead with alt lines
@@ -30,84 +49,166 @@ const SECURE = 0.6, ALT_FIRST_P = 0.7, ALT_FIRST_SIZE = 3, ALT_JUICE = 3, ALT_MI
 const ALT_BY = {};
 for (const l of D.legs) if (l.alt && !l.flags.length && l.p >= SECURE && l.edge >= -3 && l.price >= ALT_MIN_PRICE) (ALT_BY[l.pid + '|' + l.market] = ALT_BY[l.pid + '|' + l.market] || []).push(l);
 Object.values(ALT_BY).forEach((xs) => xs.sort((a, b) => b.p - a.p));
-const safer = (l) => (l.alt || l.side !== 'Over' || l.p >= SECURE) ? l : ((ALT_BY[l.pid + '|' + l.market] || []).find((a) => a.p > l.p) || l);
+// My settings (board/site/settings.js, Thomas 2026-11-23): the user's max juice, minimum chance, hidden markets/teams/players
+// and pinned favorites shape the suggestions here; with no settings every leg passes, as before
+const GG = window.GGS || { ok: () => true, shown: () => true, pin: (x) => x, unit: () => 10, track: () => null, noteEl: () => null, x: {} };
+const safer = (l) => (l.alt || l.side !== 'Over' || l.p >= SECURE) ? l : ((ALT_BY[l.pid + '|' + l.market] || []).find((a) => a.p > l.p && GG.ok(a)) || l);
 const dedupe = (xs) => { const s = new Set(); return xs.filter((l) => !s.has(l.id) && s.add(l.id)); };
 const ALT_FIRST = D.legs.filter((l) => l.alt && !l.flags.length && l.p >= ALT_FIRST_P && l.edge >= -ALT_JUICE && l.price >= ALT_MIN_PRICE).sort((a, b) => b.p - a.p || b.edge - a.edge);
 const capped = (xs) => xs.filter((l) => l.price >= ALT_MIN_PRICE);
-const VALUE_POOL = capped(dedupe((D.pool || []).map((id) => LEG[id]).filter(Boolean).map(safer)));
-const LIKELY_POOL = capped(dedupe(D.legs.filter((l) => l.edge >= -3 && l.p >= 0.55 && l.price >= ALT_MIN_PRICE && !l.flags.length).sort((a, b) => b.p - a.p || b.edge - a.edge).map(safer)));
-// props no longer count as value (the model's prop edge lost live), so Most likely to hit is the default
+// Most likely to hit (Thomas, 2026-11-24): chances are the book's own, so ranking by chance is honest. The Nov 11-17 likely
+// legs said 60% and hit 45% because the old rule only let in main lines where the model argued with DraftKings, and the model's
+// strong opinions were backwards. Now: alt rungs 60%+ priced -400 or longer, moneylines and main-line Overs 55%+ at -200 or
+// longer, no threes Overs and no main-line Unders, nothing flagged (injury report, returning, a teammate ruled out after the odds
+// pull). Same rule as parlays.py nba_likely(). With no model edge nothing is Best value, so the builder only builds for chance.
+const NBA_ALT_MIN = -400;
+const nbaLikely = (l) => !l.flags.length && (l.alt ? l.p >= 0.6 && l.price >= NBA_ALT_MIN
+  : l.market === 'moneyline' ? l.p >= 0.55 && l.price >= ALT_MIN_PRICE
+  : !!l.pid && l.side === 'Over' && l.market !== 'fg3m' && l.p >= 0.55 && l.price >= ALT_MIN_PRICE);
+const VALUE_POOL = [];
+const LIKELY_POOL = D.legs.filter(nbaLikely).sort((a, b) => b.p - a.p || b.edge - a.edge);
 let mode = 'likely';
-try { mode = localStorage.getItem('nba-mode') === 'value' ? 'value' : 'likely'; } catch (e) {}
-let POOL = mode === 'likely' ? LIKELY_POOL : VALUE_POOL;
+let POOL = LIKELY_POOL;
 // market filter: pick any mix of markets (e.g. Points + Assists); none picked = every market. Suggestions follow it.
 let KINDS = new Set();
 const OPEN = new Set(), GLIM = {};
 try { KINDS = new Set(JSON.parse(localStorage.getItem('nba-kinds') || '[]')); } catch (e) {}
 const kindOk = (L) => !KINDS.size || KINDS.has(L.kind);
 const MKTS = [...new Set(D.legs.map((L) => L.kind))];
+// markets DraftKings won't take in a same-game parlay: such a leg can't share its game with any other leg
+const NO_SGP = new Set();
 // market family, for mixing markets within a slip (alt and main lines of a stat are one family)
 function fam(L) {
   if (L.kind === 'Milestone') return (L.key || '').split('-').pop().toLowerCase();
   let k = L.kind.toLowerCase(); if (k.startsWith('alt ')) k = k.slice(4);
   return k === 'shots on goal' ? 'shots' : k;
 }
-// up to n slips: at most half of a slip from one market family when the pool allows; legs are used once across the
-// suggestions first, then (least-used first) a leg may appear in up to 3, so each size shows n different slips
-// whenever the pool allows. Same rule as parlays.py many(). pick(pool, size, allowed, cap) -> array of legs or null
-function many(pool, size, n, pick) {
-  const out = [], uses = {}, seen = new Set(), cap = size < 2 ? size : Math.ceil(size / 2);
+// Shuffle (Thomas, 2026-11-21): goes through every suggestion once, in random order, before any repeats
+let BAG = [];
+function shuffleIdx(cur, n) {
+  BAG = BAG.filter((i) => i < n && i !== cur);
+  if (!BAG.length) { BAG = [...Array(n).keys()].filter((i) => i !== cur); for (let i = BAG.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [BAG[i], BAG[j]] = [BAG[j], BAG[i]]; } }
+  return BAG.shift();
+}
+// up to n slips: at most half of a slip from one market family when the pool allows. Suggestions never share a leg, a player,
+// a market (two lines of one prop) or a game's winner (moneyline and spread of one game), so Shuffle flips between slips that don't
+// all hit or all lose together (Thomas, 2026-11-21). When the pool runs out, fewer slips are shown. Same rule as parlays.py many().
+// used: what earlier suggestions took (filled in as slips are added). pick(pool, size, allowed, cap) -> array of legs or null
+const WIN_MKT = new Set(['moneyline', 'spread', 'puckline']);
+const ties = (L) => [L.id, 'k:' + sideKey(L), ...(L.pid ? ['p:' + L.pid] : []), ...(WIN_MKT.has(L.market) && (!L.pid || L.kind === 'Winner') ? ['w:' + L.game] : [])];
+function many(pool, size, n, pick, used = new Set()) {
+  const out = [], cap = size < 2 ? size : Math.ceil(size / 2);
+  const allowed = (L) => !ties(L).some((t) => used.has(t));
   for (let s = 0; s < n; s++) {
     let slip = null;
-    for (const [mx, c] of [[0, cap], [0, size], [1, cap], [1, size], [2, cap], [2, size]]) {
-      const cand = mx ? pool.map((L, i) => [L, i]).sort((a, b) => (uses[a[0].id] || 0) - (uses[b[0].id] || 0) || a[1] - b[1]).map((x) => x[0]) : pool;
-      const t = pick(cand, size, (L) => (uses[L.id] || 0) <= mx, c);
-      if (t && !seen.has(t.map((L) => L.id).sort().join('|'))) { slip = t; break; }
-    }
+    for (const c of [cap, size]) { slip = pick(pool, size, allowed, c); if (slip) break; }
     if (!slip) break;
-    seen.add(slip.map((L) => L.id).sort().join('|')); out.push(slip.map((L) => L.id));
-    slip.forEach((L) => { uses[L.id] = (uses[L.id] || 0) + 1; });
+    out.push(slip.map((L) => L.id)); slip.forEach((L) => ties(L).forEach((t) => used.add(t)));
   }
   return out;
 }
-function buildSlips(size, n = 6) {
-  const pool = (mode === 'likely' && size >= ALT_FIRST_SIZE ? dedupe(ALT_FIRST.concat(POOL)) : POOL).filter((L) => kindOk(L) && !started(L.game));
-  const nG = new Set(pool.map((L) => L.game)).size;
-  const perGame = Math.min(3, Math.max(size > 6 ? 3 : 1, Math.ceil(size / Math.max(1, nG))));   // more per game only when the slate is too small
-  return many(pool, size, n, (pool, size, allowed, cap) => {
-    const slip = [], g = {}, pl = new Set(), fm = {};
-    for (const L of pool) {
-      if (!allowed(L) || (g[L.game] || 0) >= perGame || (L.pid && pl.has(L.pid)) || (fm[fam(L)] || 0) >= cap) continue;
-      slip.push(L); g[L.game] = (g[L.game] || 0) + 1; fm[fam(L)] = (fm[fam(L)] || 0) + 1; if (L.pid) pl.add(L.pid);
-      if (slip.length >= size) return slip;
-    }
-    return null;
-  });
+// one market of one game (of one player for props): a slip never holds two of them, e.g. both teams to win
+const sideKey = (L) => `${L.game}|${L.market}|${L.pid && L.kind !== 'Winner' ? L.pid : ''}`;
+// the usual pool for a slip of this size (relax 0 in buildSlips)
+const usualPool = (size) => POOL.filter((L) => kindOk(L) && !started(L.game) && GG.ok(L));
+// next-best legs (Thomas, 2026-11-19): every other leg not yet started, ranked like the mode (chance for Most likely to hit, edge for
+// Best value), with legs that carry no flags, are priced no shorter than ALT_MIN_PRICE and are 40%+ to hit ahead of the rest
+// fill order (Thomas, 2026-11-19): alt-line rungs that are 60%+ to hit and priced -500 or longer go first (likeliest first, since
+// they hit more often than next-best main lines), then the next-best legs. Boards with no alt lines saved go straight to next-best.
+const FILL_ALT_P = 0.6, FILL_ALT_MIN = -500;
+const fillTag = (L) => (L.alt ? 'alt line' : 'next-best');
+const HAS_ALT = D.legs.some((L) => L.alt);
+// "2 alt lines and 1 next-best leg" for the warnings and the share card
+function fillWords(ls) {
+  const a = ls.filter((l) => l.alt).length, b = ls.length - a, w = [];
+  if (a) w.push(`${a} alt line${a === 1 ? '' : 's'}`); if (b) w.push(`${b} next-best leg${b === 1 ? '' : 's'}`);
+  return w.join(' and ');
 }
+const fillHow = () => (HAS_ALT ? 'likely alt lines first (60%+ to hit), then next-best legs' : 'the next-best legs');
+function fillPool() {
+  const by = mode === 'likely' ? (a, b) => b.p - a.p || b.edge - a.edge : (a, b) => b.edge - a.edge || b.p - a.p;
+  const ls = D.legs.filter((L) => kindOk(L) && !started(L.game) && GG.ok(L));
+  const ok = (L) => !L.flags.length && L.price >= ALT_MIN_PRICE && L.p >= 0.4;
+  const alt = ls.filter((L) => L.alt && !L.flags.length && L.p >= FILL_ALT_P && L.price >= FILL_ALT_MIN).sort((a, b) => b.p - a.p || b.edge - a.edge);
+  const rest = ls.filter((L) => !alt.includes(L));
+  // Most likely to hit never fills with longshots (under 40% to hit, e.g. a +360 anytime TD): a shorter slip beats a junk leg (Thomas, 2026-11-24)
+  const junk = (x) => mode === 'likely' && x.p < 0.4;
+  return alt.concat(rest.filter(ok).sort(by), rest.filter((L) => !ok(L) && !junk(L)).sort(by));
+}
+// relax: 0 = usual rules; 1 = next-best legs fill in after the usual ones; 2 = also any number of legs per game and market;
+// 3 = also more than one leg per player; 4 = as many legs as the slate has (a shorter slip than asked when it runs out)
+function buildSlips(size, n = 6, relax = 0, used = new Set()) {
+  let pool = usualPool(size);
+  if (relax) pool = dedupe(pool.concat(fillPool()));
+  pool = GG.pin(pool);   // pinned teams and players first (My settings)
+  const nG = new Set(pool.map((L) => L.game)).size;
+  const perGame = relax >= 2 ? size : Math.min(3, Math.max(size > 6 ? 3 : 1, Math.ceil(size / Math.max(1, nG))));   // more per game only when the slate is too small
+  const metric = mode === 'likely' ? (L) => L.p : (L) => L.edge / 100;
+  return many(pool, size, n, (pool, size, allowed, cap) => {
+    if (relax >= 2) cap = size;
+    const slip = [], g = {}, pl = new Set(), fm = {}, sk = new Set();
+    const fits = (L) => {
+      if (sk.has(sideKey(L))) return false;   // never both sides (or two lines) of one market
+      if (!allowed(L) || (g[L.game] || 0) >= perGame || (relax < 3 && L.pid && pl.has(L.pid)) || (fm[fam(L)] || 0) >= cap) return false;
+      return !((g[L.game] || 0) && (NO_SGP.has(L.kind) || slip.some((x) => x.game === L.game && NO_SGP.has(x.kind))));
+    };
+    while (slip.length < size) {
+      const c = []; for (const L of pool) if (fits(L) && c.push(L) >= LINK_W) break;
+      if (!c.length) break;
+      const L = linkedPick(c, slip, metric, simLink);
+      slip.push(L); sk.add(sideKey(L)); g[L.game] = (g[L.game] || 0) + 1; fm[fam(L)] = (fm[fam(L)] || 0) + 1; if (L.pid) pl.add(L.pid);
+    }
+    return slip.length >= size || (relax >= 4 && slip.length) ? slip : null;
+  }, used);
+}
+// no game simulation for NBA yet: legs multiply (linkedPick keeps the mode's own order)
+const LINK_W = 1;
+const simLink = () => 1;
+function linkedPick(c) { return c[0]; }
 // growth score: Kelly bankroll growth of the slip, with each leg's chance cut 2 points for model error
+const simOf = () => null;
 function growth(ids) {
   const p = ids.reduce((a, id) => a * Math.max(0.01, LEG[id].p - 0.02), 1), b = ids.reduce((a, id) => a * dec(LEG[id].price), 1) - 1;
   const f = (b * p - (1 - p)) / b; if (f <= 0) return 0;
   return p * Math.log(1 + f * b) + (1 - p) * Math.log(1 - f);
 }
-let SIZES = [], BEST = null;
+// Legs picker (Thomas, 2026-11-19): any size from 1 to 12 from a menu. A size the usual rules can't fill is still built, with the
+// next-best legs (relax levels in buildSlips); those legs are marked and warned about. ★ marks the best size among the usual ones.
+const MAX_PICK = 12, EVEN = 1.909;
+let SIZES = [], BEST = null, OK_SIZES = new Set(), FILL = 0, FILLS = [];
+const curFill = () => FILLS[Math.max(0, sugIdx)] || 0;   // the shown suggestion's relax level
 // best parlay size by growth; when no parlay has positive growth (or none can be built), suggest a straight bet
 function sizesFor() {
-  SIZES = [1, 2, 3, 4, 5, 6, 11].filter((k) => k <= MAX_LEGS && buildSlips(k, 1).length);
-  const PS = SIZES.filter((k) => k > 1 && growth(buildSlips(k, 1)[0]) > 0);
-  BEST = PS.length ? PS.reduce((a, k) => (growth(buildSlips(k, 1)[0]) > growth(buildSlips(a, 1)[0]) ? k : a), PS[0]) : SIZES.includes(1) ? 1 : null;
+  OK_SIZES = new Set(Array.from({ length: MAX_PICK }, (_, i) => i + 1).filter((k) => buildSlips(k, 1).length));
+  SIZES = [...OK_SIZES].filter((k) => k <= MAX_LEGS);
+  // ★ (NBA, Thomas 2026-11-24: likely legs that still pay about what they risk): with no model edge every size loses the book's cut,
+  // so the star marks the fewest legs whose top slip pays about even money (-110 or longer), else the most legs the cap allows
+  const pays = (k) => buildSlips(k, 1)[0].reduce((a, id) => a * dec(LEG[id].price), 1);
+  BEST = SIZES.find((k) => pays(k) >= EVEN) || (SIZES.length ? SIZES[SIZES.length - 1] : null);
 }
 sizesFor();
 const sizeName = (k) => (k === 1 ? 'Straight' : String(k));
 let legCount = null;
 try { legCount = +localStorage.getItem('nba-legs') || null; } catch (e) {}
-if (!SIZES.includes(legCount)) legCount = BEST;
+if (!(legCount >= 1 && legCount <= MAX_PICK)) legCount = BEST || 1;
 let SLIPS = [];
 const setMode = (m) => {
-  mode = m; POOL = m === 'likely' ? LIKELY_POOL : VALUE_POOL; try { localStorage.setItem('nba-mode', m); } catch (e) {}
-  sizesFor(); if (!SIZES.includes(legCount)) legCount = BEST;
+  mode = 'likely'; POOL = LIKELY_POOL;
+  sizesFor(); if (!legCount) legCount = BEST || 1;
 };
-const setSize = (k) => { legCount = k; try { localStorage.setItem('nba-legs', k); } catch (e) {} SLIPS = !k ? [] : POOL.length ? buildSlips(k) : (D.slips || []); };
+const setSize = (k) => { legCount = k; try { localStorage.setItem('nba-legs', k); } catch (e) {} SLIPS = !k ? [] : slipsFor(k); };
+// the first relax level that builds at least one slip of k legs (FILL says which); the saved suggestions as a last resort
+function slipsFor(k) {
+  for (let r = 0; r <= 4; r++) {
+    const used = new Set(), s = buildSlips(k, 6, r, used); if (!s.length) continue;
+    FILL = r; FILLS = s.map(() => r);
+    // suggestions share no legs (many()): when the usual legs run out before 6 slips, more come from the next-best legs (marked ⚠)
+    if (r === 0 && s.length < 6) { const more = buildSlips(k, 6 - s.length, 1, used); s.push(...more); more.forEach(() => FILLS.push(1)); }
+    return s;
+  }
+  FILL = 0; FILLS = []; return D.slips || [];
+}
+const sizeOpt = (k) => (k === 1 ? '1 · straight bet' : `${k} legs`) + (k === BEST ? ' ★' : '') + (OK_SIZES.has(k) ? '' : ' ⚠');
 setSize(legCount);
 let sugIdx = -1;   // which suggestion is loaded (-1 = own slip)
 let saved = [];
@@ -115,11 +216,28 @@ try { saved = JSON.parse(localStorage.getItem('nba-saved-' + D.day) || '[]').map
 const saveSaved = () => { try { localStorage.setItem('nba-saved-' + D.day, JSON.stringify(saved)); } catch (e) {} };
 const loadSug = (i) => { sugIdx = (i + SLIPS.length) % SLIPS.length; slip = SLIPS[sugIdx].slice(); saveSlip(); render(); };
 const hasProps = D.players.some((p) => Object.values(p.props).some((x) => x.line != null));
-if (!hasProps) state.sort = 'proj';
+if (!hasProps) state.sort = 'chance';
+// a player's likeliest alt rung for one stat that the board would use (props tabs when no main lines were pulled)
+const ALT_OF = {};
+for (const l of D.legs) if (l.alt && nbaLikely(l)) { const k = l.pid + '|' + l.market; if (!ALT_OF[k] || l.line > ALT_OF[k].line) ALT_OF[k] = l; }
+
+const nLegs = (k) => `${k} leg${k === 1 ? '' : 's'}`;
+// warning under the Legs menu when the chosen size needs next-best legs or goes past the usual cap
+function fillWarn() {
+  const t = [];
+  const got = SLIPS.length ? SLIPS[0].length : 0;
+  if (curFill() >= 4) t.push(`Only ${got} leg${got === 1 ? '' : 's'} can go in one slip on this slate, so this parlay has ${got}, not ${nLegs(legCount)}.`);
+  else if (curFill()) t.push(`Not enough legs meet the usual bar for ${nLegs(legCount)}, so this parlay is filled with ${fillHow()} (marked ⚠ below)${HAS_ALT ? '' : '. No alt lines are on this board yet'}${curFill() >= 2 ? ', with more legs from the same game, market or player than usual' : ''}. Expect a lower hit chance and value.`);
+  if (legCount > MAX_LEGS) t.push(`${nLegs(legCount)} is past the usual ${MAX_LEGS}-leg cap: every extra leg multiplies the chance of a miss.`);
+  if (!t.length) return null;
+  const ul = el('ul', 'warns'); ul.style.paddingTop = '8px'; ul.style.paddingBottom = '0'; t.forEach((x) => ul.append(el('li', 'warn', '⚠ ' + x))); return ul;
+}
+// legs of a loaded suggestion that came from the next-best fill, not the usual pool
+const fillers = (legs) => { if (sugIdx < 0 || !curFill()) return new Set(); const u = new Set(usualPool(legCount).map((L) => L.id)); return new Set(legs.filter((L) => !u.has(L.id)).map((L) => L.id)); };
 
 function header() {
   $('eyebrow').textContent = `NBA · ${D.dayLabel}`;
-  $('lede').textContent = 'Game lines and player points, rebounds, assists and threes for tonight\'s slate, set against DraftKings. Chances blend the model with the book; pick a game, open a player for his game log, or build a parlay ranked by edge.';
+  $('lede').textContent = 'Tonight\'s game lines and player points, rebounds, assists and threes at ' + BK + '. Chances are the book\'s own; the model projects each player and flags injury and role news. Open a player for his game log, or build a parlay of the likeliest legs.';
   const t = $('tabs'); t.innerHTML = '';
   TABS.forEach(([k, label]) => { const b = el('button', 'tab', label); b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', state.tab === k); b.onclick = () => { state.tab = k; render(); }; t.append(b); });
 }
@@ -149,7 +267,7 @@ function bar() {
   const i1 = el('i'); i1.style.cssText = 'width:22px;height:8px;background:var(--bar);border-radius:3px';
   const i2 = el('i'); i2.style.cssText = 'width:3px;height:12px;background:var(--turf)';
   const i3 = el('i'); i3.style.cssText = 'width:2px;height:14px;background:var(--tick)';
-  [[i1, 'Likely range (10th to 90th percentile)'], [i2, 'Projection'], [i3, 'DraftKings line']].forEach(([i, t]) => { const s = el('span'); s.append(i, t); lg.append(s); });
+  [[i1, 'Likely range (10th to 90th percentile)'], [i2, 'Projection'], [i3, BK + ' line']].forEach(([i, t]) => { const s = el('span'); s.append(i, t); lg.append(s); });
 }
 
 function bestSide(pr) {
@@ -164,7 +282,7 @@ function propRows(k) {
   if (state.pos !== 'all') ps = ps.filter((p) => p.pos === state.pos);
   if (state.q) ps = ps.filter((p) => (p.name + ' ' + p.team).toLowerCase().includes(state.q));
   if (hasProps) ps = ps.filter((p) => p.props[k].line != null);
-  const key = { edge: (p) => -((bestSide(p.props[k]) || {}).edge ?? -99), proj: (p) => -p.props[k].proj, chance: (p) => -((bestSide(p.props[k]) || {}).p ?? 0), name: (p) => p.name };
+  const key = { edge: (p) => -((bestSide(p.props[k]) || {}).edge ?? -99), proj: (p) => -p.props[k].proj, chance: (p) => -((bestSide(p.props[k]) || ALT_OF[p.id + '|' + k] || {}).p ?? 0), name: (p) => p.name };
   const f = key[state.sort] || key.proj;
   return ps.sort((a, b) => { const x = f(a), y = f(b); return x < y ? -1 : x > y ? 1 : 0; });
 }
@@ -186,7 +304,7 @@ function boardProps(k) {
   const rows = propRows(k);
   $('count').textContent = `${rows.length} players`;
   const col = el('div', 'col');
-  const h = el('div', 'colhead'); h.append(el('h2', null, SL[k]), el('span', null, hasProps ? 'Lean side and DraftKings price' : 'Lines not pulled for this slate yet'));
+  const h = el('div', 'colhead'); h.append(el('h2', null, SL[k]), el('span', null, hasProps ? 'Likelier side and ' + BK + ' price' : 'Likeliest alt line at ' + BK));
   col.append(h);
   if (!rows.length) col.append(el('div', 'empty', 'No players match.'));
   rows.forEach((p) => {
@@ -202,13 +320,15 @@ function boardProps(k) {
       const L = LEG[best.id];
       if (L && L.cat === 'Value') price.append(el('span', 'pill value', 'Value'));
     } else {
-      price.append(el('span', 'o dim', pr.proj.toFixed(1)), el('span', 'e dim', `avg ${p.avg[k] ?? '—'}`));
+      const A = ALT_OF[p.id + '|' + k];
+      if (A) { price.append(el('span', 'side over', A.label.replace(p.name + ' ', '')), el('span', 'o', fmt(A.price)), el('span', 'e', pct(A.p))); price.append(addBtn(A.id)); }
+      else price.append(el('span', 'o dim', pr.proj.toFixed(1)), el('span', 'e dim', `avg ${p.avg[k] ?? '—'}`));
     }
     row.append(who, meter(pr), price); col.append(row);
   });
   B.append(col);
-  $('foot').textContent = hasProps ? `Props from DraftKings, pulled ${D.propsTaken || ''}. Chance = half model, half DraftKings no-vig. Edge = chance minus the price's break-even, in points. Value = edge 3+ and chance 55%+ with no role flag.` :
-    'Player prop lines have not been pulled for this slate, so this shows projections only. Pulling props for one slate costs about 5 Odds API credits per game.';
+  $('foot').textContent = hasProps ? `Props from ${BK}, pulled ${D.propsTaken || ''}. Chance = ${BK}'s no-vig chance. Edge = chance minus the price's break-even, in points.` :
+    `Main over/under lines aren't pulled (saves credits); each player shows his likeliest alt line that a Most likely to hit slip would use (60%+, -400 or longer), pulled ${D.altTaken || '—'}. Chance = the book's price with about 6% margin taken out. Projections are the model's.`;
 }
 
 function boardGames() {
@@ -221,25 +341,25 @@ function boardGames() {
     const h = el('div', 'colhead'); h.append(el('h2', null, g.game), el('span', null, g.tip)); c.append(h);
     const pj = el('div', 'proj');
     const fav = g.margin >= 0 ? `${g.home} by ${g.margin.toFixed(1)}` : `${g.away} by ${(-g.margin).toFixed(1)}`;
-    [[fav, 'Model margin'], [g.total.toFixed(1), 'Model total'], [g.spread != null ? `${g.home} ${sgn(g.spread)}` : '—', 'DK spread'], [g.line_total ?? '—', 'DK total'], [`#${g.rank_away} / #${g.rank_home}`, 'Rating rank, away / home']].forEach(([v, k]) => { const d = el('div'); d.append(el('b', null, v), el('span', null, k)); pj.append(d); });
+    [[fav, 'Model margin'], [g.total.toFixed(1), 'Model total'], [g.spread != null ? `${g.home} ${sgn(g.spread)}` : '—', BK + ' spread'], [g.line_total ?? '—', BK + ' total'], [`#${g.rank_away} / #${g.rank_home}`, 'Rating rank, away / home']].forEach(([v, k]) => { const d = el('div'); d.append(el('b', null, v), el('span', null, k)); pj.append(d); });
     c.append(pj);
     if (g.legs.length) {
       const tw = el('div', 'tablewrap'); const t = el('table', 'res');
-      const hr = el('tr'); ['Bet', 'DK', 'Chance', 'Edge', ''].forEach((x, i) => hr.append(el('th', i ? 'num' : null, x))); t.append(hr);
+      const hr = el('tr'); ['Bet', BK === 'DraftKings' ? 'DK' : BK === 'Fanatics' ? 'FAN' : BK, 'Chance', 'Edge', ''].forEach((x, i) => hr.append(el('th', i ? 'num' : null, x))); t.append(hr);
       g.legs.map((id) => LEG[id]).forEach((L) => {
         const tr = el('tr'); if (L.cat === 'Value') tr.className = 'hl';
         tr.append(el('td', null, `${L.kind}: ${L.label}`), el('td', 'num', fmt(L.price)), el('td', 'num', pct(L.p)), el('td', 'num ' + (L.edge > 0 ? 'pos' : 'neg'), sgn(L.edge)));
         const td = el('td', 'num'); td.append(addBtn(L.id)); tr.append(td); t.append(tr);
       });
       tw.append(t); c.append(tw);
-    } else c.append(el('div', 'outs', 'DraftKings lines not posted yet.'));
+    } else c.append(el('div', 'outs', BK + ' lines not posted yet.'));
     const outs = [...g.out_away.map((o) => `${g.away}: ${o.name}`), ...g.out_home.map((o) => `${g.home}: ${o.name}`)];
     c.append(el('div', 'outs', D.injuries ? (outs.length ? `Out tonight (ESPN injury report): ${outs.join(', ')}.` : 'No regulars listed out.') : (outs.length ? `Sat out their last game: ${outs.join(', ')}. Check the injury report.` : 'No regulars sat out either team\'s last game.')));
     wrap.append(c);
   });
   B.append(wrap);
   const bt = D.backtest;
-  $('foot').textContent = `Game chances are 25% model and 75% DraftKings no-vig, because the model has not beaten the line in testing (${bt.rows ? Math.round(bt.rows[0].ats * 1000) / 10 + '% against the spread over ' + bt.games + ' games' : 'see Model record'}). Lines pulled ${D.taken || '—'}. Box scores through ${D.through}.`;
+  $('foot').textContent = `Game chances are ${BK}'s no-vig chances; the model margin and total are shown for reference only, because the model has not beaten the line (${bt.rows ? Math.round(bt.rows[0].ats * 1000) / 10 + '% against the spread over ' + bt.games + ' games' : 'see Model record'}). Lines pulled ${D.taken || '—'}. Box scores through ${D.through}.`;
 }
 
 function addBtn(id) {
@@ -253,7 +373,7 @@ function boardParlay() {
   const B = $('board'); B.innerHTML = '';
   const cols = el('div', 'cols pl');
   const list = el('div', 'col');
-  const h = el('div', 'colhead'); h.append(el('h2', null, 'Legs'), el('span', null, mode === 'likely' ? 'Ranked by chance to hit, DraftKings prices' : 'Ranked by edge, DraftKings prices')); list.append(h);
+  const h = el('div', 'colhead'); h.append(el('h2', null, 'Legs'), el('span', null, 'Ranked by chance to hit, ' + BK + ' prices')); list.append(h);
   const ctl = el('div', 'plctl');
   const q = el('input'); q.type = 'search'; q.placeholder = 'Search legs'; q.value = state.pq; q.oninput = (e) => { state.pq = e.target.value.toLowerCase(); drawList(); };
   const kl = el('span', 'dim seglab', 'Markets: tap one or more');
@@ -263,7 +383,7 @@ function boardParlay() {
     b.onclick = () => {
       if (k === 'all') KINDS.clear(); else if (KINDS.has(k)) KINDS.delete(k); else KINDS.add(k);
       try { localStorage.setItem('nba-kinds', JSON.stringify([...KINDS])); } catch (e) {}
-      sizesFor(); if (!SIZES.includes(legCount)) legCount = BEST; setSize(legCount); sugIdx = -1; render();
+      sizesFor(); if (!legCount) legCount = BEST || 1; setSize(legCount); sugIdx = -1; render();
     };
     kinds.append(b);
   });
@@ -272,10 +392,10 @@ function boardParlay() {
   const pl = el('div', 'pllist'); list.append(pl);
   function drawList() {
     pl.innerHTML = '';
-    let ls = D.legs.filter((l) => l.p >= state.pmin);
+    let ls = D.legs.filter((l) => l.p >= state.pmin && GG.shown(l));
     ls = ls.filter(kindOk);
     if (state.pq) ls = ls.filter((l) => (l.label + ' ' + l.game).toLowerCase().includes(state.pq));
-    ls.sort(mode === 'likely' ? (a, b) => (b.edge >= 1) - (a.edge >= 1) || b.p - a.p : (a, b) => b.edge - a.edge);
+    ls.sort((a, b) => nbaLikely(b) - nbaLikely(a) || b.p - a.p);
     if (!ls.length) pl.append(el('div', 'empty', 'No legs match.'));
     const row = (L) => {
       const r = el('div', 'leg'); const who = el('div', 'who');
@@ -307,21 +427,21 @@ function boardParlay() {
   acts.append(clr); sh.append(acts); sl.append(sh);
   {
     const md = el('div', 'sugnav');
-    md.append(el('b', null, 'Build for'));
-    const seg = el('div', 'seg');
-    [['value', 'Best value'], ['likely', 'Most likely to hit']].forEach(([k, l]) => { const b = el('button', null, l); b.setAttribute('aria-pressed', mode === k); b.onclick = () => { setMode(k); setSize(legCount); if (SLIPS.length) loadSug(0); else { sugIdx = -1; render(); } }; seg.append(b); });
-    md.append(seg);
-    md.append(el('span', 'dim sugbest', (mode === 'likely' ? 'Highest-chance legs at DraftKings\' usual juice or better: 55%+ chance, nothing shorter than -200, no flags, up to 3 legs. A shaky Over swaps to a safer alt line' : 'Game lines with edge 3+ and 55%+ chance (player props no longer count as value: the model\'s prop edge lost money live)') + (KINDS.size ? `. Only ${[...KINDS].join(' + ')} legs (market filter).` : '')));
+    md.append(el('b', null, 'Most likely to hit'));
+    md.append(el('span', 'dim sugbest', 'Ranked by ' + BK + '\'s own chance: alt lines 60%+ priced -400 or longer, moneylines and main-line Overs 55%+ at -200 or longer. No threes Overs, no main-line Unders, and nobody on the injury report' + (KINDS.size ? `. Only ${[...KINDS].join(' + ')} legs (market filter).` : '.')));
     sl.append(md);
   }
-  if (SIZES.length) {
+  if (D.legs.length) {
     const lc = el('div', 'sugnav');
     lc.append(el('b', null, 'Legs'));
-    const seg = el('div', 'seg');
-    SIZES.forEach((k) => { const b = el('button', null, k === BEST ? `${sizeName(k)} ★` : sizeName(k)); b.setAttribute('aria-pressed', k === legCount); b.title = k === BEST ? 'Best number of legs tonight' : ''; b.onclick = () => { setSize(k); loadSug(0); }; seg.append(b); });
-    lc.append(seg);
-    lc.append(el('span', 'dim sugbest', BEST === 1 ? '★ No parlay is worth it tonight: take a straight bet' : `★ ${BEST} legs is best tonight`));
+    const sel = el('select', 'legsel'); sel.setAttribute('aria-label', 'Number of legs');
+    for (let k = 1; k <= MAX_PICK; k++) sel.append(new Option(sizeOpt(k), k));
+    sel.value = legCount; sel.onchange = () => { setSize(+sel.value); if (SLIPS.length) loadSug(0); else { sugIdx = -1; render(); } };
+    lc.append(sel);
+    lc.append(el('span', 'dim sugbest', (BEST == null ? 'No leg meets the usual bar tonight' : `★ ${BEST === 1 ? 'A straight bet' : BEST + ' legs'} is the fewest that pays about what it risks`) + '. ⚠ = needs alt lines or next-best legs.'));
     sl.append(lc);
+    const fw = fillWarn(); if (fw) sl.append(fw);
+    const gn = GG.noteEl('nba'); if (gn) sl.append(gn);
   }
   if (SLIPS.length) {
     const nav = el('div', 'sugnav');
@@ -329,14 +449,14 @@ function boardParlay() {
     const lab = el('span', 'suglab', sugIdx >= 0 ? `${legCount === 1 ? 'Straight bet' : 'Suggestion'} ${sugIdx + 1} of ${SLIPS.length}` : `${SLIPS.length} suggested parlays`);
     const next = el('button', 'lnk', '›'); next.setAttribute('aria-label', 'Next suggestion'); next.onclick = () => loadSug(sugIdx + 1);
     const shuf = el('button', 'lnk sugb', sugIdx < 0 ? 'Load suggested' : 'Shuffle');
-    shuf.onclick = () => { if (sugIdx < 0 || SLIPS.length < 2) return loadSug(0); let k = sugIdx; while (k === sugIdx) k = Math.floor(Math.random() * SLIPS.length); loadSug(k); };
+    shuf.onclick = () => { if (sugIdx < 0 || SLIPS.length < 2) return loadSug(0); loadSug(shuffleIdx(sugIdx, SLIPS.length)); };
     nav.append(prev, lab, next, shuf); sl.append(nav);
   }
   if (saved.length || slip.length) {
     const sv = el('div', 'savedrow');
     if (slip.length) {
       const sb = el('button', 'lnk', 'Save this slip');
-      sb.onclick = () => { const key = slip.slice().sort().join('|'); if (!saved.some((s) => s.legs.slice().sort().join('|') === key)) { saved.push({ name: sugIdx >= 0 ? `Suggestion ${sugIdx + 1}` : `My slip ${saved.length + 1}`, legs: slip.slice() }); saveSaved(); } render(); };
+      sb.onclick = () => { const key = slip.slice().sort().join('|'); if (!saved.some((s) => s.legs.slice().sort().join('|') === key)) { saved.push({ name: sugIdx >= 0 ? `Suggestion ${sugIdx + 1}` : `My slip ${saved.length + 1}`, legs: slip.slice() }); saveSaved(); trackSlip(saved[saved.length - 1].name); } render(); };
       sv.append(sb);
     }
     saved.forEach((s, i) => {
@@ -348,38 +468,52 @@ function boardParlay() {
     sl.append(sv);
   }
   const legs = slip.map((id) => LEG[id]).filter(Boolean);
-  if (!legs.length) sl.append(el('div', 'empty', SLIPS.length ? 'Add legs, or load a suggested parlay. Use the arrows or Shuffle to flip between suggestions, and Save to keep one.' : mode === 'likely' ? 'Add legs from the list. No leg is 55%+ to hit at -200 or longer on this slate.' : 'Add legs from the list. No game line meets the value rule (edge 3+, chance 55%+) on this slate.'));
-  const box = el('div', 'slipl');
-  legs.forEach((L) => { const d = el('div'); const n = el('span'); n.append(legLabel(L), el('small', null, `${L.game} · ${pct(L.p)}`)); const x = el('button', 'x', '×'); x.setAttribute('aria-label', 'Remove'); x.onclick = () => { slip = slip.filter((i) => i !== L.id); sugIdx = -1; saveSlip(); render(); }; d.append(n, el('span', 'num', fmt(L.price)), x); box.append(d); });
+  if (!legs.length) sl.append(el('div', 'empty', SLIPS.length ? 'Add legs, or load a suggested parlay. Use the arrows or Shuffle to flip between suggestions, and Save to keep one.' : 'Add legs from the list. No leg meets the Most likely to hit rule on this slate yet (alt lines come with the 2:47 PM ET pull).'));
+  const box = el('div', 'slipl'), FL = fillers(legs);
+  legs.forEach((L) => { const d = el('div'); const n = el('span'); n.append(legLabel(L), el('small', null, `${L.game} · ${pct(L.p)}`)); if (FL.has(L.id)) { const m = el('small', null, L.alt ? '⚠ Alt line, added to fill the slip' : '⚠ Next-best leg, below the usual bar'); m.style.color = 'var(--gold)'; n.append(m); } { const t = LineEdit.tag(L); if (t) n.append(t); n.append(LineEdit.btn(L)); } const x = el('button', 'x', '×'); x.setAttribute('aria-label', 'Remove'); x.onclick = () => { slip = slip.filter((i) => i !== L.id); sugIdx = -1; saveSlip(); render(); }; d.append(n, el('span', 'num', fmt(L.price)), x); box.append(d); });
   if (legs.length) {
     sl.append(box);
-    const p = legs.reduce((a, l) => a * l.p, 1), d = legs.reduce((a, l) => a * dec(l.price), 1), ev = p * d - 1;
+    { const bn = LineEdit.banner(); if (bn) sl.append(bn); }
+    const pInd = legs.reduce((a, l) => a * l.p, 1), sim = simOf(legs), p = sim ? sim.p : pInd, d = legs.reduce((a, l) => a * dec(l.price), 1), ev = p * d - 1;
+    const simd = sim && sim.groups.length, sgOf = Object.fromEntries(((sim && sim.groups) || []).map((x) => [x.game, x]));
     const st = el('div', 'stats pad');
-    [[pct(p), 'Hit chance'], [fmt(toAm(d)), 'Payout'], [sgn(Math.round(ev * 100)) + '%', 'Expected value']].forEach(([v, k]) => { const s = el('div', 'stat'); s.append(el('b', null, v), el('span', null, k)); st.append(s); });
+    [[pct(p), simd ? `Hit chance (simulated; ${pct(pInd)} if independent)` : 'Hit chance'], [fmt(toAm(d)), 'Payout'], [sgn(Math.round(ev * 100)) + '%', 'Expected value']].forEach(([v, k]) => { const s = el('div', 'stat'); s.append(el('b', null, v), el('span', null, k)); st.append(s); });
     sl.append(st);
-    // DraftKings betslip link: every leg's DraftKings outcome id, so the slip opens in DraftKings ready to place
-    const sids = legs.filter((l) => !started(l.game)).map((l) => l.sid).filter(Boolean);
+    // betslip link at the board's book (share.js slipLink), so the slip opens in Fanatics or DraftKings ready to place
+    const lk = window.slipLink ? window.slipLink(BK, legs.filter((l) => !started(l.game))) : { n: 0, url: null };
     const dk = el('div', 'dkrow');
-    if (sids.length) {
-      const a = el('a', 'lnk sugb dkbtn', sids.length === legs.length ? 'Open in DraftKings' : `Open ${sids.length} of ${legs.length} legs in DraftKings`);
-      a.href = 'https://sportsbook.draftkings.com/?outcomes=' + sids.map(encodeURIComponent).join('+'); a.target = '_blank'; a.rel = 'noopener';
-      dk.append(a, el('span', 'dim', sids.length === legs.length ? 'Loads these legs into your DraftKings betslip. Sign in, check the prices, and place it.' : 'The other legs have no DraftKings link (game started, or none on this pull); add them by hand.'));
-    } else dk.append(el('span', 'dim', 'No DraftKings link for these legs yet: links come with the next odds pull.'));
+    if (lk.url) {
+      const a = el('a', 'lnk sugb dkbtn', lk.n === legs.length ? `Open in ${BK}` : `Open ${lk.n} of ${legs.length} legs in ${BK}`);
+      a.href = lk.url; a.target = '_blank'; a.rel = 'noopener';
+      dk.append(a, el('span', 'dim', lk.n === legs.length ? `Loads these legs into your ${BK} betslip. Sign in, check the prices, and place it.` : `The other legs have no ${BK} link (game started, or none on this pull); add them by hand.`));
+    } else dk.append(el('span', 'dim', `No ${BK} link for these legs yet: links come with the next odds pull.`));
     sl.append(dk);
+    // Share (Thomas, 2026-11-19): a compact card of the slip for a screenshot or a text (board/site/share.js)
+    const shr = el('div', 'dkrow'), shb = el('button', 'lnk sugb', 'Share slip'); shb.type = 'button';
+    shb.onclick = () => window.shareSlip && window.shareSlip({ title: `NBA · ${legs.length === 1 ? 'straight bet' : legs.length + '-leg parlay'}`,
+      legs: legs.map((l) => ({ label: l.label, sub: l.game, odds: fmt(l.price), tag: [FL.has(l.id) ? '⚠ ' + fillTag(l) : '', LineEdit.shareTag(l)].filter(Boolean).join(' · ') })),
+      odds: fmt(toAm(d)), chance: pct(p), pays: '$' + (GG.unit() * d).toFixed(2),
+      warn: FL.size ? `⚠ ${fillWords(legs.filter((l) => FL.has(l.id)))} added to fill the slip` : '' });
+    shr.append(shb, el('span', 'dim', 'A compact card of this slip to screenshot or send to a friend.')); sl.append(shr);
     const games = {}; legs.forEach((l) => { games[l.game] = (games[l.game] || 0) + 1; });
     const warns = [];
-    Object.entries(games).filter(([, n]) => n > 1).forEach(([g, n]) => warns.push(['warn', `${n} legs from ${g}: DraftKings prices same-game legs together, so the real payout differs and the legs are not independent.`]));
-    legs.filter((l) => started(l.game)).forEach((l) => warns.push(['bad', `${l.game} has started: DraftKings has pulled its pregame lines, so ${l.label} won't load. Swap it out.`]));
-    legs.filter((l) => l.edge < 0).forEach((l) => warns.push(['bad', `${l.label} has negative edge.`]));
-    legs.filter((l) => l.flags.length).forEach((l) => warns.push(['warn', `${l.label}: ${l.flags.join('; ')}.`]));
-    const good = ev > 0 && !warns.some((w) => w[0] === 'bad');
+    Object.entries(games).filter(([, n]) => n > 1).forEach(([g, n]) => {
+      const bad = legs.filter((l) => l.game === g && NO_SGP.has(l.kind));
+      warns.push(['warn', `${n} legs from ${g}: ${BK} prices same-game legs together, so the real payout and chance differ from the legs multiplied.`]);
+    });
+    legs.filter((l) => started(l.game)).forEach((l) => warns.push(['bad', `${l.game} has started: the books have pulled their pregame lines, so ${l.label} won't load. Swap it out.`]));
+    { const fa = legs.filter((l) => FL.has(l.id) && l.alt), fb = legs.filter((l) => FL.has(l.id) && !l.alt);
+      if (fa.length) warns.push(['warn', `Alt lines, added to reach ${nLegs(legCount)}: ${fa.map((l) => l.label).join(', ')}. Likelier to hit, but they pay less and aren't the board's usual picks.`]);
+      if (fb.length) warns.push(['warn', `Next-best legs, added to reach ${nLegs(legCount)}: ${fb.map((l) => l.label).join(', ')}. They miss the usual bar for ${mode === 'likely' ? 'Most likely to hit' : 'Best value'}.`]); }
+        legs.filter((l) => l.flags.length).forEach((l) => warns.push(['warn', `${l.label}: ${l.flags.join('; ')}.`]));
+    const good = !warns.some((w) => w[0] === 'bad') && p >= 0.5;
     const v = el('div', 'verdict ' + (good ? 'good' : ev > -0.1 ? 'warn' : 'bad'));
-    v.append(el('b', null, good ? 'Positive expected value' : ev > -0.1 ? 'Close to break-even' : 'Long shot'), el('span', null, `${legs.length} leg${legs.length > 1 ? "s" : ""}. Chance assumes the legs are independent.`));
+    v.append(el('b', null, p >= 0.5 && good ? 'Likelier to hit than not' : p >= 0.3 ? 'Fair chance' : 'Long shot'), el('span', null, `${legs.length} leg${legs.length > 1 ? "s" : ""}. ${simd ? 'Same-game legs use the game simulation; different games multiply.' : 'Legs from different games are independent, so the chance multiplies them.'}`));
     sl.append(v);
     if (warns.length) { const ul = el('ul', 'warns'); warns.forEach(([c, t]) => ul.append(el('li', c, t))); sl.append(ul); }
   }
   cols.append(list, sl); B.append(cols);
-  $('foot').textContent = 'Edge is the leg\'s chance minus the break-even of its DraftKings price, in percentage points. Ranking by edge rather than payout keeps long shots from crowding the top. ★ marks the leg count whose top suggestion grows a bankroll fastest (Kelly growth, with each leg\'s chance cut 2 points for model error): more legs raise the payout, but every leg compounds the chance of being wrong. Your slip is saved in this browser.';
+  $('foot').textContent = 'Chances are ' + BK + '\'s own (no model): an alt line\'s chance is its price with about 6% margin taken out, a main line\'s comes from both sides\' prices. In live grading those chances matched how often legs hit (alt rungs the book put at 70-80% hit 76%), and they include the book\'s cut, so expect to lose a few percent of each stake over time. Legs from different games multiply. ★ marks the fewest legs whose top suggestion pays about even money (-110 or longer), so the slip doesn\'t risk much more than it pays. Your slip is saved in this browser.';
 }
 
 function boardRecord() {
@@ -394,26 +528,26 @@ function boardRecord() {
   const fmtp = (x) => x == null ? '—' : (x * 100).toFixed(1) + '%';
   const liveRows = lv ? lv.groups.concat(lv.by_kind || []).filter((g) => g.bets || g.clv_n) : [];
   if (liveRows.length && M.show('bets')) {
-    const c = el('div', 'col'); const h = el('div', 'colhead'); h.append(el('h2', null, 'Live record at DraftKings'), el('span', null, `${lv.days.length} slate${lv.days.length > 1 ? 's' : ''} logged`)); c.append(h);
+    const c = el('div', 'col'); const h = el('div', 'colhead'); h.append(el('h2', null, 'Live record'), el('span', null, `${lv.days.length} slate${lv.days.length > 1 ? 's' : ''} logged`)); c.append(h);
     const tw = el('div', 'tablewrap'); const t = el('table', 'res'); const hr = el('tr');
     ['Group', 'Bets', 'W-L', 'Hit', 'Expected', 'Units', 'ROI', 'Beat close', 'Lost to close'].forEach((x, i) => hr.append(el('th', i ? 'num' : null, x))); t.append(hr);
     liveRows.forEach((g) => { const tr = el('tr'); [g.group, g.bets, `${g.won}-${g.lost}`, g.bets ? fmtp(g.hit) : '—', fmtp(g.exp_hit), g.bets ? sgn(g.units) : '—', g.bets ? sgn(Math.round(g.roi * 1000) / 10) + '%' : '—',
       g.clv_n ? fmtp(g.beat) : '—', g.clv_n ? fmtp(g.lost_clv) : '—'].forEach((x, i) => tr.append(el('td', i ? 'num' : null, String(x)))); t.append(tr); });
     tw.append(t); c.append(tw);
-    c.append(el('p', 'note logfoot', 'Every priced leg is logged when the board is built (about 2:47 PM ET) and graded at that DraftKings price, 1 unit per leg; players who sit are void. Beat close = DraftKings moved its line toward our side by tip-off, or kept the line and raised our side\'s chance by half a point or more. Beating the close more often than losing to it is the earliest sign of a real edge; results take hundreds of bets to mean much.'));
+    c.append(el('p', 'note logfoot', 'Every priced leg is logged when the board is built (2:47 PM ET, and again before tip-off with fresh injury news; the last board before the first tip is graded) at the board\'s price (DraftKings until Nov 18, Fanatics first from Nov 24), 1 unit per leg; players who sit are void. Beat close = DraftKings moved its line toward our side by tip-off, or kept the line and raised our side\'s chance by half a point or more. Beating the close more often than losing to it is the earliest sign of a real edge; results take hundreds of bets to mean much.'));
     c.style.marginBottom = '16px'; B.append(c);
   }
   const pz = lv && lv.parlays && lv.parlays.groups.filter((g) => g.bets);
   if (M.period && !liveRows.length && !(pz && pz.length)) B.append(el('div', 'empty', `Nothing graded for ${M.label} yet.`));
   if (pz && pz.length && M.show('parlays')) {
-    const c = el('div', 'col'); const h = el('div', 'colhead'); h.append(el('h2', null, 'Suggested parlays at DraftKings'), el('span', null, `${lv.parlays.days.length} slate${lv.parlays.days.length > 1 ? 's' : ''} logged`)); c.append(h);
+    const c = el('div', 'col'); const h = el('div', 'colhead'); h.append(el('h2', null, 'Suggested parlays'), el('span', null, `${lv.parlays.days.length} slate${lv.parlays.days.length > 1 ? 's' : ''} logged`)); c.append(h);
     const tw = el('div', 'tablewrap'); const t = el('table', 'res'); const hr = el('tr');
     ['Parlays', 'Count', 'W-L', 'Hit', 'Expected', 'Units', 'ROI'].forEach((x, i) => hr.append(el('th', i ? 'num' : null, x))); t.append(hr);
     pz.forEach((g) => { const tr = el('tr'); [g.group, g.bets, `${g.won}-${g.lost}`, fmtp(g.hit), fmtp(g.exp_hit), sgn(g.units), sgn(Math.round(g.roi * 1000) / 10) + '%'].forEach((x, i) => tr.append(el('td', i ? 'num' : null, String(x)))); t.append(tr); });
-    tw.append(t); c.append(tw); c.append(el('p', 'note logfoot', 'Each day\'s suggested parlays are saved when the board is built, for both Best value and Most likely to hit and every leg count (up to 6 suggestions each a day; fewer on a slate without enough qualifying legs, and from Nov 15 a leg can repeat in up to 3 suggestions so the 6 fill more often), and graded as whole parlays at DraftKings prices, 1 unit each. A parlay loses if any leg loses; pushed or voided legs drop out. Expected is the chance the board gave the parlays.'));
+    tw.append(t); c.append(tw); c.append(el('p', 'note logfoot', 'Each day\'s suggested parlays are saved when the board is built, for every leg count (up to 6 suggestions each a day), and graded as whole parlays at the board\'s prices, 1 unit each. From Nov 24 Most likely to hit ranks legs by the book\'s own chance (before, model-driven legs went 3-39 as 3-leg parlays). A parlay loses if any leg loses; pushed or voided legs drop out. Expected is the chance the board gave the parlays.'));
     c.style.marginBottom = '16px'; B.append(c);
   }
-  if (!M.show('tests')) { $('foot').textContent = 'Every priced leg is graded at the DraftKings price the board showed, 1 unit per leg. Grading uses free box scores, so it costs no odds credits.'; return; }
+  if (!M.show('tests')) { $('foot').textContent = 'Every priced leg is graded at the price the board showed, 1 unit per leg. Grading uses free box scores, so it costs no odds credits.'; return; }
   if (!bt.rows) { B.append(el('div', 'empty', 'No backtest yet.')); return; }
   const tiles = el('div', 'tiles');
   const r0 = bt.rows[0];
@@ -475,3 +609,11 @@ function render() {
   else boardProps(state.tab);
 }
 render();
+// My record (settings.html): a saved slip is also kept there, graded from ESPN where it can be (else marked by hand there)
+function trackSlip(title) {
+  const ls = slip.map((i) => LEG[i]).filter(Boolean); if (!ls.length) return;
+  GG.track('nba', ls, { title: 'NBA · ' + title, price: toAm(ls.reduce((a, l) => a * dec(l.price), 1)), p: ls.reduce((a, l) => a * l.p, 1), book: BK,
+    name: (l) => l.label, start: (l) => STARTS[l.game],
+    x: (l) => { if (!l.pid) return GG.x.line ? GG.x.line(l, null, null) : null;
+      return l.line == null ? null : [String(l.gid), 'stat', l.market, l.side, Number(l.line), String(l.pid), null]; } });
+}

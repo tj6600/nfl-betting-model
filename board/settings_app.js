@@ -127,7 +127,7 @@ function alertCode() {
 }
 function alertCard(S) {
   const c = h('section', { class: 'st-card' }, h('h2', null, 'Alerts'));
-  const ck = h('div', { class: 'st-checks' }, [['nfl', 'NFL'], ['nhl', 'NHL']].map(([k, t]) => h('label', null, h('input', { type: 'checkbox', checked: S.alerts.includes(k),
+  const ck = h('div', { class: 'st-checks' }, [['nfl', 'NFL'], ['nba', 'NBA'], ['nhl', 'NHL']].map(([k, t]) => h('label', null, h('input', { type: 'checkbox', checked: S.alerts.includes(k),
     onchange: (e) => set({ alerts: e.target.checked ? S.alerts.concat([k]) : S.alerts.filter((x) => x !== k) }) }), t)));
   const have = alertCode();
   const same = have && have.slice().sort().join() === S.alerts.slice().sort().join();
@@ -153,7 +153,7 @@ const profit = (s, r) => (r.st === 'won' ? (s.stake || 10) * (r.d - 1) : r.st ==
 async function refresh() {
   if (A.busy) return; A.busy = true; A.recMsg = 'Checking ESPN…'; A.recCls = ''; render();
   const xs = G.slips().filter((s) => !s.res), by = {};
-  for (const s of xs) for (const L of s.legs) if (L.x && ['nfl', 'nhl', 'cfb'].includes(L.lg) && L.d) (by[L.lg] = by[L.lg] || new Map()).set(L.k, [L.k, L.d, L.x]);
+  for (const s of xs) for (const L of s.legs) if (L.x && ['nfl', 'nba', 'nhl', 'cfb'].includes(L.lg) && L.d) (by[L.lg] = by[L.lg] || new Map()).set(L.k, [L.k, L.d, L.x]);
   const out = [];
   for (const [lg, m] of Object.entries(by)) {
     try { await liveCheck(lg, { legs: [...m.values()] }, (t, c) => { if (c === 'bad') out.push(t); }, LIVE(lg)); } catch (e) { out.push('Could not reach ESPN for ' + lg.toUpperCase() + '.'); }
@@ -180,7 +180,7 @@ function recordCard(S) {
     h('div', { class: 'st-tile' }, h('span', { class: 'k' }, 'Hit rate'), h('span', { class: 'v' }, done.length ? Math.round(100 * w / done.length) + '%' : '—'), h('span', { class: 's' }, exp != null ? `model said ${Math.round(exp * 100)}%` : 'after the first result')),
     h('div', { class: 'st-tile' }, h('span', { class: 'k' }, 'Profit'), h('span', { class: 'v ' + (pl >= 0 ? 'pos' : 'neg') }, (pl >= 0 ? '+' : '') + money(pl)), h('span', { class: 's' }, staked ? `${pl >= 0 ? '+' : ''}${Math.round(100 * pl / staked)}% on ${money(staked)} staked` : 'at each slip\'s stake'))));
   c.append(h('div', { class: 'st-inline' }, h('button', { type: 'button', class: 'st-btn main', disabled: A.busy, onclick: refresh }, '↻ Refresh results'),
-    A.recMsg ? h('p', { class: 'st-msg ' + A.recCls, 'aria-live': 'polite' }, A.recMsg) : h('span', { class: 'st-hint' }, 'NFL, NHL and college slips grade from ESPN box scores. Tennis slips, and any leg ESPN can\'t read, you mark yourself.')));
+    A.recMsg ? h('p', { class: 'st-msg ' + A.recCls, 'aria-live': 'polite' }, A.recMsg) : h('span', { class: 'st-hint' }, 'NFL, NBA, NHL and college slips grade from ESPN box scores. Tennis slips, and any leg ESPN can\'t read, you mark yourself.')));
   const lim = 20 + A.more;
   xs.slice(0, lim).forEach((s, i) => {
     const r = rs[i];
