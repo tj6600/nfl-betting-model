@@ -1,0 +1,1266 @@
+{
+ "days": [
+  "2026-11-18",
+  "2026-11-19",
+  "2026-11-20",
+  "2026-11-21",
+  "2026-11-22",
+  "2026-11-23",
+  "2026-11-24"
+ ],
+ "groups": [
+  {
+   "group": "Board picks (every match)",
+   "bets": 76,
+   "won": 50,
+   "lost": 26,
+   "hit": 0.6578947368421053,
+   "exp_hit": 0.627,
+   "units": 5.61,
+   "roi": 0.35083428455596477
+  },
+  {
+   "group": "Board picks, main draw",
+   "bets": 68,
+   "won": 46,
+   "lost": 22,
+   "hit": 0.6764705882352942,
+   "exp_hit": 0.6288823529411766,
+   "units": 5.61,
+   "roi": 0.35083428455596477
+  },
+  {
+   "group": "Board picks DraftKings priced",
+   "bets": 16,
+   "won": 16,
+   "lost": 0,
+   "hit": 1.0,
+   "exp_hit": 0.713,
+   "units": 5.61,
+   "roi": 0.35083428455596477
+  },
+  {
+   "group": "Value legs (blend EV 3%+)",
+   "bets": 3,
+   "won": 0,
+   "lost": 3,
+   "hit": 0.0,
+   "exp_hit": 0.3232,
+   "units": -3.0,
+   "roi": -1.0
+  }
+ ],
+ "cal_sections": [
+  {
+   "name": "Board picks",
+   "note": "The player the board gave the better chance, every match.",
+   "n": 76,
+   "won": 50,
+   "lost": 26,
+   "said": 0.627,
+   "hit": 0.6579,
+   "units": 5.61,
+   "roi": 0.0739,
+   "buckets": [
+    {
+     "label": "50\u201360%",
+     "n": 31,
+     "won": 10,
+     "lost": 21,
+     "said": 0.5475,
+     "hit": 0.3226,
+     "units": 0.0
+    },
+    {
+     "label": "60\u201370%",
+     "n": 38,
+     "won": 33,
+     "lost": 5,
+     "said": 0.6565,
+     "hit": 0.8684,
+     "units": 4.78
+    },
+    {
+     "label": "70\u201380%",
+     "n": 4,
+     "won": 4,
+     "lost": 0,
+     "said": 0.78,
+     "hit": 1.0,
+     "units": 0.49
+    },
+    {
+     "label": "80\u201390%",
+     "n": 3,
+     "won": 3,
+     "lost": 0,
+     "said": 0.8707,
+     "hit": 1.0,
+     "units": 0.34
+    }
+   ]
+  }
+ ],
+ "parlays": {
+  "days": [
+   "2026-11-18",
+   "2026-11-19",
+   "2026-11-20",
+   "2026-11-21",
+   "2026-11-22"
+  ],
+  "groups": [
+   {
+    "group": "Best value: \u2605 suggestion",
+    "bets": 2,
+    "won": 0,
+    "lost": 2,
+    "hit": 0.0,
+    "exp_hit": 0.31805,
+    "units": -2.0,
+    "roi": -1.0
+   },
+   {
+    "group": "Best value: straight (all suggestions)",
+    "bets": 3,
+    "won": 0,
+    "lost": 3,
+    "hit": 0.0,
+    "exp_hit": 0.3232,
+    "units": -3.0,
+    "roi": -1.0
+   },
+   {
+    "group": "Best value: 2-leg (all suggestions)",
+    "bets": 1,
+    "won": 0,
+    "lost": 1,
+    "hit": 0.0,
+    "exp_hit": 0.1009171,
+    "units": -1.0,
+    "roi": -1.0
+   },
+   {
+    "group": "Most likely to hit: \u2605 suggestion",
+    "bets": 1,
+    "won": 1,
+    "lost": 0,
+    "hit": 1.0,
+    "exp_hit": 0.6078,
+    "units": 0.59,
+    "roi": 0.5917159763313609
+   },
+   {
+    "group": "Most likely to hit: straight (all suggestions)",
+    "bets": 1,
+    "won": 1,
+    "lost": 0,
+    "hit": 1.0,
+    "exp_hit": 0.6078,
+    "units": 0.59,
+    "roi": 0.5917159763313609
+   }
+  ]
+ },
+ "by_period": {
+  "menu": {
+   "day": [
+    {
+     "key": "d:2026-11-24",
+     "label": "Tue Nov 24"
+    },
+    {
+     "key": "d:2026-11-23",
+     "label": "Mon Nov 23"
+    },
+    {
+     "key": "d:2026-11-22",
+     "label": "Sun Nov 22"
+    },
+    {
+     "key": "d:2026-11-21",
+     "label": "Sat Nov 21"
+    },
+    {
+     "key": "d:2026-11-20",
+     "label": "Fri Nov 20"
+    },
+    {
+     "key": "d:2026-11-19",
+     "label": "Thu Nov 19"
+    },
+    {
+     "key": "d:2026-11-18",
+     "label": "Wed Nov 18"
+    }
+   ],
+   "week": [
+    {
+     "key": "w:2026-11-23",
+     "label": "Nov 23 \u2013 29"
+    },
+    {
+     "key": "w:2026-11-16",
+     "label": "Nov 16 \u2013 22"
+    }
+   ],
+   "month": [
+    {
+     "key": "m:2026-11",
+     "label": "November 2026"
+    }
+   ]
+  },
+  "reports": {
+   "d:2026-11-24": {
+    "days": [
+     "2026-11-24"
+    ],
+    "groups": [
+     {
+      "group": "Board picks (every match)",
+      "bets": 6,
+      "won": 3,
+      "lost": 3,
+      "hit": 0.5,
+      "exp_hit": 0.5928333333333334,
+      "units": null,
+      "roi": null
+     },
+     {
+      "group": "Board picks, main draw",
+      "bets": 6,
+      "won": 3,
+      "lost": 3,
+      "hit": 0.5,
+      "exp_hit": 0.5928333333333334,
+      "units": null,
+      "roi": null
+     }
+    ],
+    "cal_sections": [
+     {
+      "name": "Board picks",
+      "note": "The player the board gave the better chance, every match.",
+      "n": 6,
+      "won": 3,
+      "lost": 3,
+      "said": 0.5928,
+      "hit": 0.5,
+      "units": 0.0,
+      "roi": 0.0,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 4,
+        "won": 1,
+        "lost": 3,
+        "said": 0.5545,
+        "hit": 0.25,
+        "units": 0.0
+       },
+       {
+        "label": "60\u201370%",
+        "n": 2,
+        "won": 2,
+        "lost": 0,
+        "said": 0.6695,
+        "hit": 1.0,
+        "units": 0.0
+       }
+      ]
+     }
+    ],
+    "parlays": {
+     "days": [],
+     "groups": []
+    }
+   },
+   "d:2026-11-23": {
+    "days": [
+     "2026-11-23"
+    ],
+    "groups": [
+     {
+      "group": "Board picks (every match)",
+      "bets": 13,
+      "won": 7,
+      "lost": 6,
+      "hit": 0.5384615384615384,
+      "exp_hit": 0.6017692307692308,
+      "units": null,
+      "roi": null
+     },
+     {
+      "group": "Board picks, main draw",
+      "bets": 13,
+      "won": 7,
+      "lost": 6,
+      "hit": 0.5384615384615384,
+      "exp_hit": 0.6017692307692308,
+      "units": null,
+      "roi": null
+     }
+    ],
+    "cal_sections": [
+     {
+      "name": "Board picks",
+      "note": "The player the board gave the better chance, every match.",
+      "n": 13,
+      "won": 7,
+      "lost": 6,
+      "said": 0.6018,
+      "hit": 0.5385,
+      "units": 0.0,
+      "roi": 0.0,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 7,
+        "won": 2,
+        "lost": 5,
+        "said": 0.5563,
+        "hit": 0.2857,
+        "units": 0.0
+       },
+       {
+        "label": "60\u201370%",
+        "n": 6,
+        "won": 5,
+        "lost": 1,
+        "said": 0.6548,
+        "hit": 0.8333,
+        "units": 0.0
+       }
+      ]
+     }
+    ],
+    "parlays": {
+     "days": [],
+     "groups": []
+    }
+   },
+   "d:2026-11-22": {
+    "days": [
+     "2026-11-22"
+    ],
+    "groups": [
+     {
+      "group": "Board picks (every match)",
+      "bets": 19,
+      "won": 10,
+      "lost": 9,
+      "hit": 0.5263157894736842,
+      "exp_hit": 0.6071052631578947,
+      "units": 0.43,
+      "roi": 0.4347826086956521
+     },
+     {
+      "group": "Board picks, main draw",
+      "bets": 15,
+      "won": 8,
+      "lost": 7,
+      "hit": 0.5333333333333333,
+      "exp_hit": 0.6060666666666666,
+      "units": 0.43,
+      "roi": 0.4347826086956521
+     },
+     {
+      "group": "Board picks DraftKings priced",
+      "bets": 1,
+      "won": 1,
+      "lost": 0,
+      "hit": 1.0,
+      "exp_hit": 0.676,
+      "units": 0.43,
+      "roi": 0.4347826086956521
+     }
+    ],
+    "cal_sections": [
+     {
+      "name": "Board picks",
+      "note": "The player the board gave the better chance, every match.",
+      "n": 19,
+      "won": 10,
+      "lost": 9,
+      "said": 0.6071,
+      "hit": 0.5263,
+      "units": 0.43,
+      "roi": 0.0229,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 9,
+        "won": 2,
+        "lost": 7,
+        "said": 0.5558,
+        "hit": 0.2222,
+        "units": 0.0
+       },
+       {
+        "label": "60\u201370%",
+        "n": 10,
+        "won": 8,
+        "lost": 2,
+        "said": 0.6533,
+        "hit": 0.8,
+        "units": 0.43
+       }
+      ]
+     }
+    ],
+    "parlays": {
+     "days": [],
+     "groups": []
+    }
+   },
+   "d:2026-11-21": {
+    "days": [
+     "2026-11-21"
+    ],
+    "groups": [
+     {
+      "group": "Board picks (every match)",
+      "bets": 9,
+      "won": 6,
+      "lost": 3,
+      "hit": 0.6666666666666666,
+      "exp_hit": 0.634888888888889,
+      "units": 1.22,
+      "roi": 0.4061916457960961
+     },
+     {
+      "group": "Board picks, main draw",
+      "bets": 5,
+      "won": 4,
+      "lost": 1,
+      "hit": 0.8,
+      "exp_hit": 0.654,
+      "units": 1.22,
+      "roi": 0.4061916457960961
+     },
+     {
+      "group": "Board picks DraftKings priced",
+      "bets": 3,
+      "won": 3,
+      "lost": 0,
+      "hit": 1.0,
+      "exp_hit": 0.6936666666666667,
+      "units": 1.22,
+      "roi": 0.4061916457960961
+     }
+    ],
+    "cal_sections": [
+     {
+      "name": "Board picks",
+      "note": "The player the board gave the better chance, every match.",
+      "n": 9,
+      "won": 6,
+      "lost": 3,
+      "said": 0.6349,
+      "hit": 0.6667,
+      "units": 1.22,
+      "roi": 0.1354,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 3,
+        "won": 0,
+        "lost": 3,
+        "said": 0.566,
+        "hit": 0.0,
+        "units": 0.0
+       },
+       {
+        "label": "60\u201370%",
+        "n": 5,
+        "won": 5,
+        "lost": 0,
+        "said": 0.6446,
+        "hit": 1.0,
+        "units": 1.01
+       },
+       {
+        "label": "70\u201380%",
+        "n": 1,
+        "won": 1,
+        "lost": 0,
+        "said": 0.793,
+        "hit": 1.0,
+        "units": 0.2
+       }
+      ]
+     }
+    ],
+    "parlays": {
+     "days": [
+      "2026-11-21"
+     ],
+     "groups": [
+      {
+       "group": "Most likely to hit: \u2605 suggestion",
+       "bets": 1,
+       "won": 1,
+       "lost": 0,
+       "hit": 1.0,
+       "exp_hit": 0.6078,
+       "units": 0.59,
+       "roi": 0.5917159763313609
+      },
+      {
+       "group": "Most likely to hit: straight (all suggestions)",
+       "bets": 1,
+       "won": 1,
+       "lost": 0,
+       "hit": 1.0,
+       "exp_hit": 0.6078,
+       "units": 0.59,
+       "roi": 0.5917159763313609
+      }
+     ]
+    }
+   },
+   "d:2026-11-20": {
+    "days": [
+     "2026-11-20"
+    ],
+    "groups": [
+     {
+      "group": "Board picks (every match)",
+      "bets": 9,
+      "won": 8,
+      "lost": 1,
+      "hit": 0.8888888888888888,
+      "exp_hit": 0.662,
+      "units": 1.36,
+      "roi": 0.34027075147883856
+     },
+     {
+      "group": "Board picks, main draw",
+      "bets": 9,
+      "won": 8,
+      "lost": 1,
+      "hit": 0.8888888888888888,
+      "exp_hit": 0.662,
+      "units": 1.36,
+      "roi": 0.34027075147883856
+     },
+     {
+      "group": "Board picks DraftKings priced",
+      "bets": 4,
+      "won": 4,
+      "lost": 0,
+      "hit": 1.0,
+      "exp_hit": 0.7265,
+      "units": 1.36,
+      "roi": 0.34027075147883856
+     },
+     {
+      "group": "Value legs (blend EV 3%+)",
+      "bets": 1,
+      "won": 0,
+      "lost": 1,
+      "hit": 0.0,
+      "exp_hit": 0.3335,
+      "units": -1.0,
+      "roi": -1.0
+     }
+    ],
+    "cal_sections": [
+     {
+      "name": "Board picks",
+      "note": "The player the board gave the better chance, every match.",
+      "n": 9,
+      "won": 8,
+      "lost": 1,
+      "said": 0.662,
+      "hit": 0.8889,
+      "units": 1.36,
+      "roi": 0.1512,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 2,
+        "won": 1,
+        "lost": 1,
+        "said": 0.544,
+        "hit": 0.5,
+        "units": 0.0
+       },
+       {
+        "label": "60\u201370%",
+        "n": 5,
+        "won": 5,
+        "lost": 0,
+        "said": 0.648,
+        "hit": 1.0,
+        "units": 0.97
+       },
+       {
+        "label": "70\u201380%",
+        "n": 1,
+        "won": 1,
+        "lost": 0,
+        "said": 0.755,
+        "hit": 1.0,
+        "units": 0.29
+       },
+       {
+        "label": "80\u201390%",
+        "n": 1,
+        "won": 1,
+        "lost": 0,
+        "said": 0.875,
+        "hit": 1.0,
+        "units": 0.11
+       }
+      ]
+     }
+    ],
+    "parlays": {
+     "days": [
+      "2026-11-20"
+     ],
+     "groups": [
+      {
+       "group": "Best value: \u2605 suggestion",
+       "bets": 1,
+       "won": 0,
+       "lost": 1,
+       "hit": 0.0,
+       "exp_hit": 0.3335,
+       "units": -1.0,
+       "roi": -1.0
+      },
+      {
+       "group": "Best value: straight (all suggestions)",
+       "bets": 1,
+       "won": 0,
+       "lost": 1,
+       "hit": 0.0,
+       "exp_hit": 0.3335,
+       "units": -1.0,
+       "roi": -1.0
+      }
+     ]
+    }
+   },
+   "d:2026-11-19": {
+    "days": [
+     "2026-11-19"
+    ],
+    "groups": [
+     {
+      "group": "Board picks (every match)",
+      "bets": 11,
+      "won": 9,
+      "lost": 2,
+      "hit": 0.8181818181818182,
+      "exp_hit": 0.6596363636363637,
+      "units": 1.21,
+      "roi": 0.3020029761348849
+     },
+     {
+      "group": "Board picks, main draw",
+      "bets": 11,
+      "won": 9,
+      "lost": 2,
+      "hit": 0.8181818181818182,
+      "exp_hit": 0.6596363636363637,
+      "units": 1.21,
+      "roi": 0.3020029761348849
+     },
+     {
+      "group": "Board picks DraftKings priced",
+      "bets": 4,
+      "won": 4,
+      "lost": 0,
+      "hit": 1.0,
+      "exp_hit": 0.72725,
+      "units": 1.21,
+      "roi": 0.3020029761348849
+     },
+     {
+      "group": "Value legs (blend EV 3%+)",
+      "bets": 2,
+      "won": 0,
+      "lost": 2,
+      "hit": 0.0,
+      "exp_hit": 0.31805,
+      "units": -2.0,
+      "roi": -1.0
+     }
+    ],
+    "cal_sections": [
+     {
+      "name": "Board picks",
+      "note": "The player the board gave the better chance, every match.",
+      "n": 11,
+      "won": 9,
+      "lost": 2,
+      "said": 0.6596,
+      "hit": 0.8182,
+      "units": 1.21,
+      "roi": 0.1098,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 3,
+        "won": 2,
+        "lost": 1,
+        "said": 0.516,
+        "hit": 0.6667,
+        "units": 0.0
+       },
+       {
+        "label": "60\u201370%",
+        "n": 6,
+        "won": 5,
+        "lost": 1,
+        "said": 0.6745,
+        "hit": 0.8333,
+        "units": 1.1
+       },
+       {
+        "label": "70\u201380%",
+        "n": 1,
+        "won": 1,
+        "lost": 0,
+        "said": 0.786,
+        "hit": 1.0,
+        "units": 0.0
+       },
+       {
+        "label": "80\u201390%",
+        "n": 1,
+        "won": 1,
+        "lost": 0,
+        "said": 0.875,
+        "hit": 1.0,
+        "units": 0.11
+       }
+      ]
+     }
+    ],
+    "parlays": {
+     "days": [
+      "2026-11-19"
+     ],
+     "groups": [
+      {
+       "group": "Best value: \u2605 suggestion",
+       "bets": 1,
+       "won": 0,
+       "lost": 1,
+       "hit": 0.0,
+       "exp_hit": 0.3026,
+       "units": -1.0,
+       "roi": -1.0
+      },
+      {
+       "group": "Best value: straight (all suggestions)",
+       "bets": 2,
+       "won": 0,
+       "lost": 2,
+       "hit": 0.0,
+       "exp_hit": 0.31805,
+       "units": -2.0,
+       "roi": -1.0
+      },
+      {
+       "group": "Best value: 2-leg (all suggestions)",
+       "bets": 1,
+       "won": 0,
+       "lost": 1,
+       "hit": 0.0,
+       "exp_hit": 0.1009171,
+       "units": -1.0,
+       "roi": -1.0
+      }
+     ]
+    }
+   },
+   "d:2026-11-18": {
+    "days": [
+     "2026-11-18"
+    ],
+    "groups": [
+     {
+      "group": "Board picks (every match)",
+      "bets": 9,
+      "won": 7,
+      "lost": 2,
+      "hit": 0.7777777777777778,
+      "exp_hit": 0.6454444444444445,
+      "units": 1.39,
+      "roi": 0.3477240240891506
+     },
+     {
+      "group": "Board picks, main draw",
+      "bets": 9,
+      "won": 7,
+      "lost": 2,
+      "hit": 0.7777777777777778,
+      "exp_hit": 0.6454444444444445,
+      "units": 1.39,
+      "roi": 0.3477240240891506
+     },
+     {
+      "group": "Board picks DraftKings priced",
+      "bets": 4,
+      "won": 4,
+      "lost": 0,
+      "hit": 1.0,
+      "exp_hit": 0.7090000000000001,
+      "units": 1.39,
+      "roi": 0.3477240240891506
+     }
+    ],
+    "cal_sections": [
+     {
+      "name": "Board picks",
+      "note": "The player the board gave the better chance, every match.",
+      "n": 9,
+      "won": 7,
+      "lost": 2,
+      "said": 0.6454,
+      "hit": 0.7778,
+      "units": 1.39,
+      "roi": 0.1545,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 3,
+        "won": 2,
+        "lost": 1,
+        "said": 0.5083,
+        "hit": 0.6667,
+        "units": 0.0
+       },
+       {
+        "label": "60\u201370%",
+        "n": 4,
+        "won": 3,
+        "lost": 1,
+        "said": 0.659,
+        "hit": 0.75,
+        "units": 1.26
+       },
+       {
+        "label": "70\u201380%",
+        "n": 1,
+        "won": 1,
+        "lost": 0,
+        "said": 0.786,
+        "hit": 1.0,
+        "units": 0.0
+       },
+       {
+        "label": "80\u201390%",
+        "n": 1,
+        "won": 1,
+        "lost": 0,
+        "said": 0.862,
+        "hit": 1.0,
+        "units": 0.13
+       }
+      ]
+     }
+    ],
+    "parlays": {
+     "days": [],
+     "groups": []
+    }
+   },
+   "w:2026-11-23": {
+    "days": [
+     "2026-11-23",
+     "2026-11-24"
+    ],
+    "groups": [
+     {
+      "group": "Board picks (every match)",
+      "bets": 19,
+      "won": 10,
+      "lost": 9,
+      "hit": 0.5263157894736842,
+      "exp_hit": 0.5989473684210527,
+      "units": null,
+      "roi": null
+     },
+     {
+      "group": "Board picks, main draw",
+      "bets": 19,
+      "won": 10,
+      "lost": 9,
+      "hit": 0.5263157894736842,
+      "exp_hit": 0.5989473684210527,
+      "units": null,
+      "roi": null
+     }
+    ],
+    "cal_sections": [
+     {
+      "name": "Board picks",
+      "note": "The player the board gave the better chance, every match.",
+      "n": 19,
+      "won": 10,
+      "lost": 9,
+      "said": 0.5989,
+      "hit": 0.5263,
+      "units": 0.0,
+      "roi": 0.0,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 11,
+        "won": 3,
+        "lost": 8,
+        "said": 0.5556,
+        "hit": 0.2727,
+        "units": 0.0
+       },
+       {
+        "label": "60\u201370%",
+        "n": 8,
+        "won": 7,
+        "lost": 1,
+        "said": 0.6585,
+        "hit": 0.875,
+        "units": 0.0
+       }
+      ]
+     }
+    ],
+    "parlays": {
+     "days": [],
+     "groups": []
+    }
+   },
+   "w:2026-11-16": {
+    "days": [
+     "2026-11-18",
+     "2026-11-19",
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22"
+    ],
+    "groups": [
+     {
+      "group": "Board picks (every match)",
+      "bets": 57,
+      "won": 40,
+      "lost": 17,
+      "hit": 0.7017543859649122,
+      "exp_hit": 0.6363508771929824,
+      "units": 5.61,
+      "roi": 0.35083428455596477
+     },
+     {
+      "group": "Board picks, main draw",
+      "bets": 49,
+      "won": 36,
+      "lost": 13,
+      "hit": 0.7346938775510204,
+      "exp_hit": 0.6404897959183673,
+      "units": 5.61,
+      "roi": 0.35083428455596477
+     },
+     {
+      "group": "Board picks DraftKings priced",
+      "bets": 16,
+      "won": 16,
+      "lost": 0,
+      "hit": 1.0,
+      "exp_hit": 0.713,
+      "units": 5.61,
+      "roi": 0.35083428455596477
+     },
+     {
+      "group": "Value legs (blend EV 3%+)",
+      "bets": 3,
+      "won": 0,
+      "lost": 3,
+      "hit": 0.0,
+      "exp_hit": 0.3232,
+      "units": -3.0,
+      "roi": -1.0
+     }
+    ],
+    "cal_sections": [
+     {
+      "name": "Board picks",
+      "note": "The player the board gave the better chance, every match.",
+      "n": 57,
+      "won": 40,
+      "lost": 17,
+      "said": 0.6364,
+      "hit": 0.7018,
+      "units": 5.61,
+      "roi": 0.0985,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 20,
+        "won": 7,
+        "lost": 13,
+        "said": 0.5431,
+        "hit": 0.35,
+        "units": 0.0
+       },
+       {
+        "label": "60\u201370%",
+        "n": 30,
+        "won": 26,
+        "lost": 4,
+        "said": 0.656,
+        "hit": 0.8667,
+        "units": 4.78
+       },
+       {
+        "label": "70\u201380%",
+        "n": 4,
+        "won": 4,
+        "lost": 0,
+        "said": 0.78,
+        "hit": 1.0,
+        "units": 0.49
+       },
+       {
+        "label": "80\u201390%",
+        "n": 3,
+        "won": 3,
+        "lost": 0,
+        "said": 0.8707,
+        "hit": 1.0,
+        "units": 0.34
+       }
+      ]
+     }
+    ],
+    "parlays": {
+     "days": [
+      "2026-11-19",
+      "2026-11-20",
+      "2026-11-21"
+     ],
+     "groups": [
+      {
+       "group": "Best value: \u2605 suggestion",
+       "bets": 2,
+       "won": 0,
+       "lost": 2,
+       "hit": 0.0,
+       "exp_hit": 0.31805,
+       "units": -2.0,
+       "roi": -1.0
+      },
+      {
+       "group": "Best value: straight (all suggestions)",
+       "bets": 3,
+       "won": 0,
+       "lost": 3,
+       "hit": 0.0,
+       "exp_hit": 0.3232,
+       "units": -3.0,
+       "roi": -1.0
+      },
+      {
+       "group": "Best value: 2-leg (all suggestions)",
+       "bets": 1,
+       "won": 0,
+       "lost": 1,
+       "hit": 0.0,
+       "exp_hit": 0.1009171,
+       "units": -1.0,
+       "roi": -1.0
+      },
+      {
+       "group": "Most likely to hit: \u2605 suggestion",
+       "bets": 1,
+       "won": 1,
+       "lost": 0,
+       "hit": 1.0,
+       "exp_hit": 0.6078,
+       "units": 0.59,
+       "roi": 0.5917159763313609
+      },
+      {
+       "group": "Most likely to hit: straight (all suggestions)",
+       "bets": 1,
+       "won": 1,
+       "lost": 0,
+       "hit": 1.0,
+       "exp_hit": 0.6078,
+       "units": 0.59,
+       "roi": 0.5917159763313609
+      }
+     ]
+    }
+   },
+   "m:2026-11": {
+    "days": [
+     "2026-11-18",
+     "2026-11-19",
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-11-23",
+     "2026-11-24"
+    ],
+    "groups": [
+     {
+      "group": "Board picks (every match)",
+      "bets": 76,
+      "won": 50,
+      "lost": 26,
+      "hit": 0.6578947368421053,
+      "exp_hit": 0.627,
+      "units": 5.61,
+      "roi": 0.35083428455596477
+     },
+     {
+      "group": "Board picks, main draw",
+      "bets": 68,
+      "won": 46,
+      "lost": 22,
+      "hit": 0.6764705882352942,
+      "exp_hit": 0.6288823529411766,
+      "units": 5.61,
+      "roi": 0.35083428455596477
+     },
+     {
+      "group": "Board picks DraftKings priced",
+      "bets": 16,
+      "won": 16,
+      "lost": 0,
+      "hit": 1.0,
+      "exp_hit": 0.713,
+      "units": 5.61,
+      "roi": 0.35083428455596477
+     },
+     {
+      "group": "Value legs (blend EV 3%+)",
+      "bets": 3,
+      "won": 0,
+      "lost": 3,
+      "hit": 0.0,
+      "exp_hit": 0.3232,
+      "units": -3.0,
+      "roi": -1.0
+     }
+    ],
+    "cal_sections": [
+     {
+      "name": "Board picks",
+      "note": "The player the board gave the better chance, every match.",
+      "n": 76,
+      "won": 50,
+      "lost": 26,
+      "said": 0.627,
+      "hit": 0.6579,
+      "units": 5.61,
+      "roi": 0.0739,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 31,
+        "won": 10,
+        "lost": 21,
+        "said": 0.5475,
+        "hit": 0.3226,
+        "units": 0.0
+       },
+       {
+        "label": "60\u201370%",
+        "n": 38,
+        "won": 33,
+        "lost": 5,
+        "said": 0.6565,
+        "hit": 0.8684,
+        "units": 4.78
+       },
+       {
+        "label": "70\u201380%",
+        "n": 4,
+        "won": 4,
+        "lost": 0,
+        "said": 0.78,
+        "hit": 1.0,
+        "units": 0.49
+       },
+       {
+        "label": "80\u201390%",
+        "n": 3,
+        "won": 3,
+        "lost": 0,
+        "said": 0.8707,
+        "hit": 1.0,
+        "units": 0.34
+       }
+      ]
+     }
+    ],
+    "parlays": {
+     "days": [
+      "2026-11-19",
+      "2026-11-20",
+      "2026-11-21"
+     ],
+     "groups": [
+      {
+       "group": "Best value: \u2605 suggestion",
+       "bets": 2,
+       "won": 0,
+       "lost": 2,
+       "hit": 0.0,
+       "exp_hit": 0.31805,
+       "units": -2.0,
+       "roi": -1.0
+      },
+      {
+       "group": "Best value: straight (all suggestions)",
+       "bets": 3,
+       "won": 0,
+       "lost": 3,
+       "hit": 0.0,
+       "exp_hit": 0.3232,
+       "units": -3.0,
+       "roi": -1.0
+      },
+      {
+       "group": "Best value: 2-leg (all suggestions)",
+       "bets": 1,
+       "won": 0,
+       "lost": 1,
+       "hit": 0.0,
+       "exp_hit": 0.1009171,
+       "units": -1.0,
+       "roi": -1.0
+      },
+      {
+       "group": "Most likely to hit: \u2605 suggestion",
+       "bets": 1,
+       "won": 1,
+       "lost": 0,
+       "hit": 1.0,
+       "exp_hit": 0.6078,
+       "units": 0.59,
+       "roi": 0.5917159763313609
+      },
+      {
+       "group": "Most likely to hit: straight (all suggestions)",
+       "bets": 1,
+       "won": 1,
+       "lost": 0,
+       "hit": 1.0,
+       "exp_hit": 0.6078,
+       "units": 0.59,
+       "roi": 0.5917159763313609
+      }
+     ]
+    }
+   }
+  }
+ }
+}

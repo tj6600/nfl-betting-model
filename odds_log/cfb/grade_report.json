@@ -1,0 +1,7087 @@
+{
+ "days": [
+  "2026-11-18",
+  "2026-11-19",
+  "2026-11-20",
+  "2026-11-21",
+  "2026-11-24"
+ ],
+ "groups": [
+  {
+   "group": "Board winner picks",
+   "bets": 66,
+   "won": 49,
+   "lost": 17,
+   "hit": 0.7424242424242424,
+   "exp_hit": 0.7176393939393939,
+   "units": -0.65,
+   "roi": -0.009793212606229312
+  },
+  {
+   "group": "Board spread picks",
+   "bets": 66,
+   "won": 25,
+   "lost": 41,
+   "hit": 0.3787878787878788,
+   "exp_hit": 0.5266575757575758,
+   "units": -18.61,
+   "roi": -0.28201306536984616
+  },
+  {
+   "group": "Board total picks",
+   "bets": 69,
+   "won": 27,
+   "lost": 42,
+   "hit": 0.391304347826087,
+   "exp_hit": 0.502476811594203,
+   "units": -17.73,
+   "roi": -0.25695510549675216
+  },
+  {
+   "group": "Value spreads (model 3+ points off the line)",
+   "bets": 15,
+   "won": 5,
+   "lost": 10,
+   "hit": 0.3333333333333333,
+   "exp_hit": 0.5515133333333334,
+   "units": -5.61,
+   "roi": -0.37409759241004636
+  }
+ ],
+ "cal_sections": [
+  {
+   "name": "Moneyline picks",
+   "note": "The team the board gave the better chance to win, every game.",
+   "n": 66,
+   "won": 49,
+   "lost": 17,
+   "said": 0.7176,
+   "hit": 0.7424,
+   "units": -0.65,
+   "roi": -0.0098,
+   "buckets": [
+    {
+     "label": "50\u201360%",
+     "n": 16,
+     "won": 9,
+     "lost": 7,
+     "said": 0.5601,
+     "hit": 0.5625,
+     "units": -0.56
+    },
+    {
+     "label": "60\u201370%",
+     "n": 17,
+     "won": 13,
+     "lost": 4,
+     "said": 0.6561,
+     "hit": 0.7647,
+     "units": 1.69
+    },
+    {
+     "label": "70\u201380%",
+     "n": 14,
+     "won": 10,
+     "lost": 4,
+     "said": 0.7493,
+     "hit": 0.7143,
+     "units": -1.37
+    },
+    {
+     "label": "80\u201390%",
+     "n": 11,
+     "won": 10,
+     "lost": 1,
+     "said": 0.8518,
+     "hit": 0.9091,
+     "units": 0.25
+    },
+    {
+     "label": "90\u2013100%",
+     "n": 8,
+     "won": 7,
+     "lost": 1,
+     "said": 0.9235,
+     "hit": 0.875,
+     "units": -0.66
+    }
+   ]
+  },
+  {
+   "name": "Spreads",
+   "note": "The side the board favored on each DraftKings spread (half model, half DraftKings).",
+   "n": 66,
+   "won": 25,
+   "lost": 41,
+   "said": 0.5267,
+   "hit": 0.3788,
+   "units": -18.61,
+   "roi": -0.282,
+   "buckets": [
+    {
+     "label": "50\u201360%",
+     "n": 65,
+     "won": 25,
+     "lost": 40,
+     "said": 0.5254,
+     "hit": 0.3846,
+     "units": -17.61
+    },
+    {
+     "label": "60\u201370%",
+     "n": 1,
+     "won": 0,
+     "lost": 1,
+     "said": 0.6087,
+     "hit": 0.0,
+     "units": -1.0
+    }
+   ]
+  },
+  {
+   "name": "Totals",
+   "note": "Over or Under, whichever DraftKings' no-vig price favored (the board uses DraftKings' chances for totals).",
+   "n": 69,
+   "won": 35,
+   "lost": 34,
+   "said": 0.505,
+   "hit": 0.5072,
+   "units": -2.78,
+   "roi": -0.0403,
+   "buckets": [
+    {
+     "label": "50\u201360%",
+     "n": 69,
+     "won": 35,
+     "lost": 34,
+     "said": 0.505,
+     "hit": 0.5072,
+     "units": -2.78
+    }
+   ]
+  }
+ ],
+ "parlays": {
+  "days": [
+   "2026_wk12",
+   "2026_wk13"
+  ],
+  "groups": [
+   {
+    "group": "Best value: \u2605 suggestion",
+    "bets": 1,
+    "won": 1,
+    "lost": 0,
+    "hit": 1.0,
+    "exp_hit": 0.32689344,
+    "units": 0.87,
+    "roi": 0.8695652173913042
+   },
+   {
+    "group": "Best value: straight (all suggestions)",
+    "bets": 5,
+    "won": 1,
+    "lost": 4,
+    "hit": 0.2,
+    "exp_hit": 0.5632400000000001,
+    "units": -3.13,
+    "roi": -0.6260869565217392
+   },
+   {
+    "group": "Best value: 2-leg (all suggestions)",
+    "bets": 6,
+    "won": 1,
+    "lost": 5,
+    "hit": 0.16666666666666666,
+    "exp_hit": 0.310419765,
+    "units": -4.13,
+    "roi": -0.6884057971014492
+   },
+   {
+    "group": "Best value: 3-leg (all suggestions)",
+    "bets": 6,
+    "won": 0,
+    "lost": 6,
+    "hit": 0.0,
+    "exp_hit": 0.16762866430633336,
+    "units": -6.0,
+    "roi": -1.0
+   },
+   {
+    "group": "Most likely to hit: \u2605 suggestion",
+    "bets": 1,
+    "won": 1,
+    "lost": 0,
+    "hit": 1.0,
+    "exp_hit": 0.6237,
+    "units": 0.54,
+    "roi": 0.5405405405405406
+   },
+   {
+    "group": "Most likely to hit: straight (all suggestions)",
+    "bets": 6,
+    "won": 3,
+    "lost": 3,
+    "hit": 0.5,
+    "exp_hit": 0.6103,
+    "units": -1.25,
+    "roi": -0.20899003578742137
+   },
+   {
+    "group": "Most likely to hit: 2-leg (all suggestions)",
+    "bets": 6,
+    "won": 1,
+    "lost": 5,
+    "hit": 0.16666666666666666,
+    "exp_hit": 0.3457648933333333,
+    "units": -4.46,
+    "roi": -0.7432432432432433
+   },
+   {
+    "group": "Most likely to hit: 3-leg (all suggestions)",
+    "bets": 6,
+    "won": 0,
+    "lost": 6,
+    "hit": 0.0,
+    "exp_hit": 0.20490874826116667,
+    "units": -6.0,
+    "roi": -1.0
+   }
+  ]
+ },
+ "by_period": {
+  "menu": {
+   "day": [
+    {
+     "key": "d:2026-11-24",
+     "label": "Tue Nov 24"
+    },
+    {
+     "key": "d:2026-11-21",
+     "label": "Sat Nov 21"
+    },
+    {
+     "key": "d:2026-11-20",
+     "label": "Fri Nov 20"
+    },
+    {
+     "key": "d:2026-11-19",
+     "label": "Thu Nov 19"
+    },
+    {
+     "key": "d:2026-11-18",
+     "label": "Wed Nov 18"
+    }
+   ],
+   "week": [
+    {
+     "key": "w:2026-11-23",
+     "label": "Nov 23 \u2013 29"
+    },
+    {
+     "key": "w:2026-11-16",
+     "label": "Nov 16 \u2013 22"
+    }
+   ],
+   "month": [
+    {
+     "key": "m:2026-11",
+     "label": "November 2026"
+    }
+   ]
+  },
+  "reports": {
+   "d:2026-11-24": {
+    "days": [
+     "2026-11-24"
+    ],
+    "groups": [
+     {
+      "group": "Board winner picks",
+      "bets": 2,
+      "won": 1,
+      "lost": 1,
+      "hit": 0.5,
+      "exp_hit": 0.6948000000000001,
+      "units": -0.56,
+      "roi": -0.2777777777777778
+     },
+     {
+      "group": "Board spread picks",
+      "bets": 2,
+      "won": 0,
+      "lost": 2,
+      "hit": 0.0,
+      "exp_hit": 0.51615,
+      "units": -2.0,
+      "roi": -1.0
+     },
+     {
+      "group": "Board total picks",
+      "bets": 2,
+      "won": 1,
+      "lost": 1,
+      "hit": 0.5,
+      "exp_hit": 0.50215,
+      "units": -0.11,
+      "roi": -0.0535714285714286
+     }
+    ],
+    "cal_sections": [
+     {
+      "name": "Moneyline picks",
+      "note": "The team the board gave the better chance to win, every game.",
+      "n": 2,
+      "won": 1,
+      "lost": 1,
+      "said": 0.6948,
+      "hit": 0.5,
+      "units": -0.56,
+      "roi": -0.2778,
+      "buckets": [
+       {
+        "label": "60\u201370%",
+        "n": 1,
+        "won": 1,
+        "lost": 0,
+        "said": 0.6733,
+        "hit": 1.0,
+        "units": 0.44
+       },
+       {
+        "label": "70\u201380%",
+        "n": 1,
+        "won": 0,
+        "lost": 1,
+        "said": 0.7163,
+        "hit": 0.0,
+        "units": -1.0
+       }
+      ]
+     },
+     {
+      "name": "Spreads",
+      "note": "The side the board favored on each DraftKings spread (half model, half DraftKings).",
+      "n": 2,
+      "won": 0,
+      "lost": 2,
+      "said": 0.5161,
+      "hit": 0.0,
+      "units": -2.0,
+      "roi": -1.0,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 2,
+        "won": 0,
+        "lost": 2,
+        "said": 0.5161,
+        "hit": 0.0,
+        "units": -2.0
+       }
+      ]
+     },
+     {
+      "name": "Totals",
+      "note": "Over or Under, whichever DraftKings' no-vig price favored (the board uses DraftKings' chances for totals).",
+      "n": 2,
+      "won": 1,
+      "lost": 1,
+      "said": 0.5021,
+      "hit": 0.5,
+      "units": -0.11,
+      "roi": -0.0536,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 2,
+        "won": 1,
+        "lost": 1,
+        "said": 0.5021,
+        "hit": 0.5,
+        "units": -0.11
+       }
+      ]
+     }
+    ],
+    "parlays": {
+     "days": [],
+     "groups": []
+    }
+   },
+   "d:2026-11-21": {
+    "days": [
+     "2026-11-21"
+    ],
+    "groups": [
+     {
+      "group": "Board winner picks",
+      "bets": 55,
+      "won": 42,
+      "lost": 13,
+      "hit": 0.7636363636363637,
+      "exp_hit": 0.7189418181818182,
+      "units": 0.78,
+      "roi": 0.014154725076305785
+     },
+     {
+      "group": "Board spread picks",
+      "bets": 55,
+      "won": 23,
+      "lost": 32,
+      "hit": 0.41818181818181815,
+      "exp_hit": 0.5265036363636364,
+      "units": -11.43,
+      "roi": -0.20790560880331097
+     },
+     {
+      "group": "Board total picks",
+      "bets": 58,
+      "won": 21,
+      "lost": 37,
+      "hit": 0.3620689655172414,
+      "exp_hit": 0.502498275862069,
+      "units": -18.15,
+      "roi": -0.3129651758854107
+     },
+     {
+      "group": "Value spreads (model 3+ points off the line)",
+      "bets": 12,
+      "won": 4,
+      "lost": 8,
+      "hit": 0.3333333333333333,
+      "exp_hit": 0.551325,
+      "units": -4.48,
+      "roi": -0.37341909196183326
+     }
+    ],
+    "cal_sections": [
+     {
+      "name": "Moneyline picks",
+      "note": "The team the board gave the better chance to win, every game.",
+      "n": 55,
+      "won": 42,
+      "lost": 13,
+      "said": 0.7189,
+      "hit": 0.7636,
+      "units": 0.78,
+      "roi": 0.0142,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 13,
+        "won": 7,
+        "lost": 6,
+        "said": 0.5607,
+        "hit": 0.5385,
+        "units": -1.06
+       },
+       {
+        "label": "60\u201370%",
+        "n": 15,
+        "won": 12,
+        "lost": 3,
+        "said": 0.6575,
+        "hit": 0.8,
+        "units": 2.24
+       },
+       {
+        "label": "70\u201380%",
+        "n": 11,
+        "won": 9,
+        "lost": 2,
+        "said": 0.7503,
+        "hit": 0.8182,
+        "units": 0.3
+       },
+       {
+        "label": "80\u201390%",
+        "n": 9,
+        "won": 8,
+        "lost": 1,
+        "said": 0.8521,
+        "hit": 0.8889,
+        "units": -0.0
+       },
+       {
+        "label": "90\u2013100%",
+        "n": 7,
+        "won": 6,
+        "lost": 1,
+        "said": 0.924,
+        "hit": 0.8571,
+        "units": -0.71
+       }
+      ]
+     },
+     {
+      "name": "Spreads",
+      "note": "The side the board favored on each DraftKings spread (half model, half DraftKings).",
+      "n": 55,
+      "won": 23,
+      "lost": 32,
+      "said": 0.5265,
+      "hit": 0.4182,
+      "units": -11.43,
+      "roi": -0.2079,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 54,
+        "won": 23,
+        "lost": 31,
+        "said": 0.525,
+        "hit": 0.4259,
+        "units": -10.43
+       },
+       {
+        "label": "60\u201370%",
+        "n": 1,
+        "won": 0,
+        "lost": 1,
+        "said": 0.6087,
+        "hit": 0.0,
+        "units": -1.0
+       }
+      ]
+     },
+     {
+      "name": "Totals",
+      "note": "Over or Under, whichever DraftKings' no-vig price favored (the board uses DraftKings' chances for totals).",
+      "n": 58,
+      "won": 28,
+      "lost": 30,
+      "said": 0.5053,
+      "hit": 0.4828,
+      "units": -5.1,
+      "roi": -0.0878,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 58,
+        "won": 28,
+        "lost": 30,
+        "said": 0.5053,
+        "hit": 0.4828,
+        "units": -5.1
+       }
+      ]
+     }
+    ],
+    "parlays": {
+     "days": [
+      "2026_wk12"
+     ],
+     "groups": [
+      {
+       "group": "Best value: \u2605 suggestion",
+       "bets": 1,
+       "won": 1,
+       "lost": 0,
+       "hit": 1.0,
+       "exp_hit": 0.32689344,
+       "units": 0.87,
+       "roi": 0.8695652173913042
+      },
+      {
+       "group": "Best value: straight (all suggestions)",
+       "bets": 3,
+       "won": 0,
+       "lost": 3,
+       "hit": 0.0,
+       "exp_hit": 0.5644,
+       "units": -3.0,
+       "roi": -1.0
+      },
+      {
+       "group": "Best value: 2-leg (all suggestions)",
+       "bets": 6,
+       "won": 1,
+       "lost": 5,
+       "hit": 0.16666666666666666,
+       "exp_hit": 0.310419765,
+       "units": -4.13,
+       "roi": -0.6884057971014492
+      },
+      {
+       "group": "Best value: 3-leg (all suggestions)",
+       "bets": 6,
+       "won": 0,
+       "lost": 6,
+       "hit": 0.0,
+       "exp_hit": 0.16762866430633336,
+       "units": -6.0,
+       "roi": -1.0
+      },
+      {
+       "group": "Most likely to hit: \u2605 suggestion",
+       "bets": 1,
+       "won": 1,
+       "lost": 0,
+       "hit": 1.0,
+       "exp_hit": 0.6237,
+       "units": 0.54,
+       "roi": 0.5405405405405406
+      },
+      {
+       "group": "Most likely to hit: straight (all suggestions)",
+       "bets": 5,
+       "won": 3,
+       "lost": 2,
+       "hit": 0.6,
+       "exp_hit": 0.60878,
+       "units": -0.25,
+       "roi": -0.050788042944905645
+      },
+      {
+       "group": "Most likely to hit: 2-leg (all suggestions)",
+       "bets": 6,
+       "won": 1,
+       "lost": 5,
+       "hit": 0.16666666666666666,
+       "exp_hit": 0.3457648933333333,
+       "units": -4.46,
+       "roi": -0.7432432432432433
+      },
+      {
+       "group": "Most likely to hit: 3-leg (all suggestions)",
+       "bets": 6,
+       "won": 0,
+       "lost": 6,
+       "hit": 0.0,
+       "exp_hit": 0.20490874826116667,
+       "units": -6.0,
+       "roi": -1.0
+      }
+     ]
+    }
+   },
+   "d:2026-11-20": {
+    "days": [
+     "2026-11-20"
+    ],
+    "groups": [
+     {
+      "group": "Board winner picks",
+      "bets": 6,
+      "won": 5,
+      "lost": 1,
+      "hit": 0.8333333333333334,
+      "exp_hit": 0.7783666666666668,
+      "units": 0.43,
+      "roi": 0.07107804870582113
+     },
+     {
+      "group": "Board spread picks",
+      "bets": 6,
+      "won": 2,
+      "lost": 4,
+      "hit": 0.3333333333333333,
+      "exp_hit": 0.5321,
+      "units": -2.18,
+      "roi": -0.36300897170462393
+     },
+     {
+      "group": "Board total picks",
+      "bets": 6,
+      "won": 4,
+      "lost": 2,
+      "hit": 0.6666666666666666,
+      "exp_hit": 0.4992833333333333,
+      "units": 1.64,
+      "roi": 0.27272727272727276
+     },
+     {
+      "group": "Value spreads (model 3+ points off the line)",
+      "bets": 2,
+      "won": 1,
+      "lost": 1,
+      "hit": 0.5,
+      "exp_hit": 0.5615,
+      "units": -0.13,
+      "roi": -0.0652173913043479
+     }
+    ],
+    "cal_sections": [
+     {
+      "name": "Moneyline picks",
+      "note": "The team the board gave the better chance to win, every game.",
+      "n": 6,
+      "won": 5,
+      "lost": 1,
+      "said": 0.7784,
+      "hit": 0.8333,
+      "units": 0.43,
+      "roi": 0.0711,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 1,
+        "won": 1,
+        "lost": 0,
+        "said": 0.5283,
+        "hit": 1.0,
+        "units": 0.8
+       },
+       {
+        "label": "70\u201380%",
+        "n": 2,
+        "won": 1,
+        "lost": 1,
+        "said": 0.7601,
+        "hit": 0.5,
+        "units": -0.67
+       },
+       {
+        "label": "80\u201390%",
+        "n": 2,
+        "won": 2,
+        "lost": 0,
+        "said": 0.8507,
+        "hit": 1.0,
+        "units": 0.25
+       },
+       {
+        "label": "90\u2013100%",
+        "n": 1,
+        "won": 1,
+        "lost": 0,
+        "said": 0.9204,
+        "hit": 1.0,
+        "units": 0.05
+       }
+      ]
+     },
+     {
+      "name": "Spreads",
+      "note": "The side the board favored on each DraftKings spread (half model, half DraftKings).",
+      "n": 6,
+      "won": 2,
+      "lost": 4,
+      "said": 0.5321,
+      "hit": 0.3333,
+      "units": -2.18,
+      "roi": -0.363,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 6,
+        "won": 2,
+        "lost": 4,
+        "said": 0.5321,
+        "hit": 0.3333,
+        "units": -2.18
+       }
+      ]
+     },
+     {
+      "name": "Totals",
+      "note": "Over or Under, whichever DraftKings' no-vig price favored (the board uses DraftKings' chances for totals).",
+      "n": 6,
+      "won": 5,
+      "lost": 1,
+      "said": 0.5007,
+      "hit": 0.8333,
+      "units": 3.53,
+      "roi": 0.5882,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 6,
+        "won": 5,
+        "lost": 1,
+        "said": 0.5007,
+        "hit": 0.8333,
+        "units": 3.53
+       }
+      ]
+     }
+    ],
+    "parlays": {
+     "days": [
+      "2026_wk12"
+     ],
+     "groups": [
+      {
+       "group": "Best value: straight (all suggestions)",
+       "bets": 2,
+       "won": 1,
+       "lost": 1,
+       "hit": 0.5,
+       "exp_hit": 0.5615,
+       "units": -0.13,
+       "roi": -0.0652173913043479
+      }
+     ]
+    }
+   },
+   "d:2026-11-19": {
+    "days": [
+     "2026-11-19"
+    ],
+    "groups": [
+     {
+      "group": "Board winner picks",
+      "bets": 1,
+      "won": 0,
+      "lost": 1,
+      "hit": 0.0,
+      "exp_hit": 0.5921,
+      "units": -1.0,
+      "roi": -1.0
+     },
+     {
+      "group": "Board spread picks",
+      "bets": 1,
+      "won": 0,
+      "lost": 1,
+      "hit": 0.0,
+      "exp_hit": 0.5338,
+      "units": -1.0,
+      "roi": -1.0
+     },
+     {
+      "group": "Board total picks",
+      "bets": 1,
+      "won": 0,
+      "lost": 1,
+      "hit": 0.0,
+      "exp_hit": 0.5174,
+      "units": -1.0,
+      "roi": -1.0
+     },
+     {
+      "group": "Value spreads (model 3+ points off the line)",
+      "bets": 1,
+      "won": 0,
+      "lost": 1,
+      "hit": 0.0,
+      "exp_hit": 0.5338,
+      "units": -1.0,
+      "roi": -1.0
+     }
+    ],
+    "cal_sections": [
+     {
+      "name": "Moneyline picks",
+      "note": "The team the board gave the better chance to win, every game.",
+      "n": 1,
+      "won": 0,
+      "lost": 1,
+      "said": 0.5921,
+      "hit": 0.0,
+      "units": -1.0,
+      "roi": -1.0,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 1,
+        "won": 0,
+        "lost": 1,
+        "said": 0.5921,
+        "hit": 0.0,
+        "units": -1.0
+       }
+      ]
+     },
+     {
+      "name": "Spreads",
+      "note": "The side the board favored on each DraftKings spread (half model, half DraftKings).",
+      "n": 1,
+      "won": 0,
+      "lost": 1,
+      "said": 0.5338,
+      "hit": 0.0,
+      "units": -1.0,
+      "roi": -1.0,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 1,
+        "won": 0,
+        "lost": 1,
+        "said": 0.5338,
+        "hit": 0.0,
+        "units": -1.0
+       }
+      ]
+     },
+     {
+      "name": "Totals",
+      "note": "Over or Under, whichever DraftKings' no-vig price favored (the board uses DraftKings' chances for totals).",
+      "n": 1,
+      "won": 0,
+      "lost": 1,
+      "said": 0.5174,
+      "hit": 0.0,
+      "units": -1.0,
+      "roi": -1.0,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 1,
+        "won": 0,
+        "lost": 1,
+        "said": 0.5174,
+        "hit": 0.0,
+        "units": -1.0
+       }
+      ]
+     }
+    ],
+    "parlays": {
+     "days": [],
+     "groups": []
+    }
+   },
+   "d:2026-11-18": {
+    "days": [
+     "2026-11-18"
+    ],
+    "groups": [
+     {
+      "group": "Board winner picks",
+      "bets": 2,
+      "won": 1,
+      "lost": 1,
+      "hit": 0.5,
+      "exp_hit": 0.58525,
+      "units": -0.3,
+      "roi": -0.147887323943662
+     },
+     {
+      "group": "Board spread picks",
+      "bets": 2,
+      "won": 0,
+      "lost": 2,
+      "hit": 0.0,
+      "exp_hit": 0.5215000000000001,
+      "units": -2.0,
+      "roi": -1.0
+     },
+     {
+      "group": "Board total picks",
+      "bets": 2,
+      "won": 1,
+      "lost": 1,
+      "hit": 0.5,
+      "exp_hit": 0.5043,
+      "units": -0.11,
+      "roi": -0.0535714285714286
+     }
+    ],
+    "cal_sections": [
+     {
+      "name": "Moneyline picks",
+      "note": "The team the board gave the better chance to win, every game.",
+      "n": 2,
+      "won": 1,
+      "lost": 1,
+      "said": 0.5853,
+      "hit": 0.5,
+      "units": -0.3,
+      "roi": -0.1479,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 1,
+        "won": 1,
+        "lost": 0,
+        "said": 0.5526,
+        "hit": 1.0,
+        "units": 0.7
+       },
+       {
+        "label": "60\u201370%",
+        "n": 1,
+        "won": 0,
+        "lost": 1,
+        "said": 0.6179,
+        "hit": 0.0,
+        "units": -1.0
+       }
+      ]
+     },
+     {
+      "name": "Spreads",
+      "note": "The side the board favored on each DraftKings spread (half model, half DraftKings).",
+      "n": 2,
+      "won": 0,
+      "lost": 2,
+      "said": 0.5215,
+      "hit": 0.0,
+      "units": -2.0,
+      "roi": -1.0,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 2,
+        "won": 0,
+        "lost": 2,
+        "said": 0.5215,
+        "hit": 0.0,
+        "units": -2.0
+       }
+      ]
+     },
+     {
+      "name": "Totals",
+      "note": "Over or Under, whichever DraftKings' no-vig price favored (the board uses DraftKings' chances for totals).",
+      "n": 2,
+      "won": 1,
+      "lost": 1,
+      "said": 0.5043,
+      "hit": 0.5,
+      "units": -0.11,
+      "roi": -0.0536,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 2,
+        "won": 1,
+        "lost": 1,
+        "said": 0.5043,
+        "hit": 0.5,
+        "units": -0.11
+       }
+      ]
+     }
+    ],
+    "parlays": {
+     "days": [
+      "2026_wk12"
+     ],
+     "groups": [
+      {
+       "group": "Most likely to hit: straight (all suggestions)",
+       "bets": 1,
+       "won": 0,
+       "lost": 1,
+       "hit": 0.0,
+       "exp_hit": 0.6179,
+       "units": -1.0,
+       "roi": -1.0
+      }
+     ]
+    }
+   },
+   "w:2026-11-23": {
+    "days": [
+     "2026-11-24"
+    ],
+    "groups": [
+     {
+      "group": "Board winner picks",
+      "bets": 2,
+      "won": 1,
+      "lost": 1,
+      "hit": 0.5,
+      "exp_hit": 0.6948000000000001,
+      "units": -0.56,
+      "roi": -0.2777777777777778
+     },
+     {
+      "group": "Board spread picks",
+      "bets": 2,
+      "won": 0,
+      "lost": 2,
+      "hit": 0.0,
+      "exp_hit": 0.51615,
+      "units": -2.0,
+      "roi": -1.0
+     },
+     {
+      "group": "Board total picks",
+      "bets": 2,
+      "won": 1,
+      "lost": 1,
+      "hit": 0.5,
+      "exp_hit": 0.50215,
+      "units": -0.11,
+      "roi": -0.0535714285714286
+     }
+    ],
+    "cal_sections": [
+     {
+      "name": "Moneyline picks",
+      "note": "The team the board gave the better chance to win, every game.",
+      "n": 2,
+      "won": 1,
+      "lost": 1,
+      "said": 0.6948,
+      "hit": 0.5,
+      "units": -0.56,
+      "roi": -0.2778,
+      "buckets": [
+       {
+        "label": "60\u201370%",
+        "n": 1,
+        "won": 1,
+        "lost": 0,
+        "said": 0.6733,
+        "hit": 1.0,
+        "units": 0.44
+       },
+       {
+        "label": "70\u201380%",
+        "n": 1,
+        "won": 0,
+        "lost": 1,
+        "said": 0.7163,
+        "hit": 0.0,
+        "units": -1.0
+       }
+      ]
+     },
+     {
+      "name": "Spreads",
+      "note": "The side the board favored on each DraftKings spread (half model, half DraftKings).",
+      "n": 2,
+      "won": 0,
+      "lost": 2,
+      "said": 0.5161,
+      "hit": 0.0,
+      "units": -2.0,
+      "roi": -1.0,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 2,
+        "won": 0,
+        "lost": 2,
+        "said": 0.5161,
+        "hit": 0.0,
+        "units": -2.0
+       }
+      ]
+     },
+     {
+      "name": "Totals",
+      "note": "Over or Under, whichever DraftKings' no-vig price favored (the board uses DraftKings' chances for totals).",
+      "n": 2,
+      "won": 1,
+      "lost": 1,
+      "said": 0.5021,
+      "hit": 0.5,
+      "units": -0.11,
+      "roi": -0.0536,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 2,
+        "won": 1,
+        "lost": 1,
+        "said": 0.5021,
+        "hit": 0.5,
+        "units": -0.11
+       }
+      ]
+     }
+    ],
+    "parlays": {
+     "days": [],
+     "groups": []
+    }
+   },
+   "w:2026-11-16": {
+    "days": [
+     "2026-11-18",
+     "2026-11-19",
+     "2026-11-20",
+     "2026-11-21"
+    ],
+    "groups": [
+     {
+      "group": "Board winner picks",
+      "bets": 64,
+      "won": 48,
+      "lost": 16,
+      "hit": 0.75,
+      "exp_hit": 0.718353125,
+      "units": -0.09,
+      "roi": -0.0014186949446184233
+     },
+     {
+      "group": "Board spread picks",
+      "bets": 64,
+      "won": 25,
+      "lost": 39,
+      "hit": 0.390625,
+      "exp_hit": 0.5269859375,
+      "units": -16.61,
+      "roi": -0.25957597366265384
+     },
+     {
+      "group": "Board total picks",
+      "bets": 67,
+      "won": 26,
+      "lost": 41,
+      "hit": 0.3880597014925373,
+      "exp_hit": 0.5024865671641792,
+      "units": -17.62,
+      "roi": -0.26302626003183643
+     },
+     {
+      "group": "Value spreads (model 3+ points off the line)",
+      "bets": 15,
+      "won": 5,
+      "lost": 10,
+      "hit": 0.3333333333333333,
+      "exp_hit": 0.5515133333333334,
+      "units": -5.61,
+      "roi": -0.37409759241004636
+     }
+    ],
+    "cal_sections": [
+     {
+      "name": "Moneyline picks",
+      "note": "The team the board gave the better chance to win, every game.",
+      "n": 64,
+      "won": 48,
+      "lost": 16,
+      "said": 0.7184,
+      "hit": 0.75,
+      "units": -0.09,
+      "roi": -0.0014,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 16,
+        "won": 9,
+        "lost": 7,
+        "said": 0.5601,
+        "hit": 0.5625,
+        "units": -0.56
+       },
+       {
+        "label": "60\u201370%",
+        "n": 16,
+        "won": 12,
+        "lost": 4,
+        "said": 0.6551,
+        "hit": 0.75,
+        "units": 1.24
+       },
+       {
+        "label": "70\u201380%",
+        "n": 13,
+        "won": 10,
+        "lost": 3,
+        "said": 0.7518,
+        "hit": 0.7692,
+        "units": -0.37
+       },
+       {
+        "label": "80\u201390%",
+        "n": 11,
+        "won": 10,
+        "lost": 1,
+        "said": 0.8518,
+        "hit": 0.9091,
+        "units": 0.25
+       },
+       {
+        "label": "90\u2013100%",
+        "n": 8,
+        "won": 7,
+        "lost": 1,
+        "said": 0.9235,
+        "hit": 0.875,
+        "units": -0.66
+       }
+      ]
+     },
+     {
+      "name": "Spreads",
+      "note": "The side the board favored on each DraftKings spread (half model, half DraftKings).",
+      "n": 64,
+      "won": 25,
+      "lost": 39,
+      "said": 0.527,
+      "hit": 0.3906,
+      "units": -16.61,
+      "roi": -0.2596,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 63,
+        "won": 25,
+        "lost": 38,
+        "said": 0.5257,
+        "hit": 0.3968,
+        "units": -15.61
+       },
+       {
+        "label": "60\u201370%",
+        "n": 1,
+        "won": 0,
+        "lost": 1,
+        "said": 0.6087,
+        "hit": 0.0,
+        "units": -1.0
+       }
+      ]
+     },
+     {
+      "name": "Totals",
+      "note": "Over or Under, whichever DraftKings' no-vig price favored (the board uses DraftKings' chances for totals).",
+      "n": 67,
+      "won": 34,
+      "lost": 33,
+      "said": 0.5051,
+      "hit": 0.5075,
+      "units": -2.67,
+      "roi": -0.0399,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 67,
+        "won": 34,
+        "lost": 33,
+        "said": 0.5051,
+        "hit": 0.5075,
+        "units": -2.67
+       }
+      ]
+     }
+    ],
+    "parlays": {
+     "days": [
+      "2026_wk12"
+     ],
+     "groups": [
+      {
+       "group": "Best value: \u2605 suggestion",
+       "bets": 1,
+       "won": 1,
+       "lost": 0,
+       "hit": 1.0,
+       "exp_hit": 0.32689344,
+       "units": 0.87,
+       "roi": 0.8695652173913042
+      },
+      {
+       "group": "Best value: straight (all suggestions)",
+       "bets": 5,
+       "won": 1,
+       "lost": 4,
+       "hit": 0.2,
+       "exp_hit": 0.5632400000000001,
+       "units": -3.13,
+       "roi": -0.6260869565217392
+      },
+      {
+       "group": "Best value: 2-leg (all suggestions)",
+       "bets": 6,
+       "won": 1,
+       "lost": 5,
+       "hit": 0.16666666666666666,
+       "exp_hit": 0.310419765,
+       "units": -4.13,
+       "roi": -0.6884057971014492
+      },
+      {
+       "group": "Best value: 3-leg (all suggestions)",
+       "bets": 6,
+       "won": 0,
+       "lost": 6,
+       "hit": 0.0,
+       "exp_hit": 0.16762866430633336,
+       "units": -6.0,
+       "roi": -1.0
+      },
+      {
+       "group": "Most likely to hit: \u2605 suggestion",
+       "bets": 1,
+       "won": 1,
+       "lost": 0,
+       "hit": 1.0,
+       "exp_hit": 0.6237,
+       "units": 0.54,
+       "roi": 0.5405405405405406
+      },
+      {
+       "group": "Most likely to hit: straight (all suggestions)",
+       "bets": 6,
+       "won": 3,
+       "lost": 3,
+       "hit": 0.5,
+       "exp_hit": 0.6103,
+       "units": -1.25,
+       "roi": -0.20899003578742137
+      },
+      {
+       "group": "Most likely to hit: 2-leg (all suggestions)",
+       "bets": 6,
+       "won": 1,
+       "lost": 5,
+       "hit": 0.16666666666666666,
+       "exp_hit": 0.3457648933333333,
+       "units": -4.46,
+       "roi": -0.7432432432432433
+      },
+      {
+       "group": "Most likely to hit: 3-leg (all suggestions)",
+       "bets": 6,
+       "won": 0,
+       "lost": 6,
+       "hit": 0.0,
+       "exp_hit": 0.20490874826116667,
+       "units": -6.0,
+       "roi": -1.0
+      }
+     ]
+    }
+   },
+   "m:2026-11": {
+    "days": [
+     "2026-11-18",
+     "2026-11-19",
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-24"
+    ],
+    "groups": [
+     {
+      "group": "Board winner picks",
+      "bets": 66,
+      "won": 49,
+      "lost": 17,
+      "hit": 0.7424242424242424,
+      "exp_hit": 0.7176393939393939,
+      "units": -0.65,
+      "roi": -0.009793212606229312
+     },
+     {
+      "group": "Board spread picks",
+      "bets": 66,
+      "won": 25,
+      "lost": 41,
+      "hit": 0.3787878787878788,
+      "exp_hit": 0.5266575757575758,
+      "units": -18.61,
+      "roi": -0.28201306536984616
+     },
+     {
+      "group": "Board total picks",
+      "bets": 69,
+      "won": 27,
+      "lost": 42,
+      "hit": 0.391304347826087,
+      "exp_hit": 0.502476811594203,
+      "units": -17.73,
+      "roi": -0.25695510549675216
+     },
+     {
+      "group": "Value spreads (model 3+ points off the line)",
+      "bets": 15,
+      "won": 5,
+      "lost": 10,
+      "hit": 0.3333333333333333,
+      "exp_hit": 0.5515133333333334,
+      "units": -5.61,
+      "roi": -0.37409759241004636
+     }
+    ],
+    "cal_sections": [
+     {
+      "name": "Moneyline picks",
+      "note": "The team the board gave the better chance to win, every game.",
+      "n": 66,
+      "won": 49,
+      "lost": 17,
+      "said": 0.7176,
+      "hit": 0.7424,
+      "units": -0.65,
+      "roi": -0.0098,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 16,
+        "won": 9,
+        "lost": 7,
+        "said": 0.5601,
+        "hit": 0.5625,
+        "units": -0.56
+       },
+       {
+        "label": "60\u201370%",
+        "n": 17,
+        "won": 13,
+        "lost": 4,
+        "said": 0.6561,
+        "hit": 0.7647,
+        "units": 1.69
+       },
+       {
+        "label": "70\u201380%",
+        "n": 14,
+        "won": 10,
+        "lost": 4,
+        "said": 0.7493,
+        "hit": 0.7143,
+        "units": -1.37
+       },
+       {
+        "label": "80\u201390%",
+        "n": 11,
+        "won": 10,
+        "lost": 1,
+        "said": 0.8518,
+        "hit": 0.9091,
+        "units": 0.25
+       },
+       {
+        "label": "90\u2013100%",
+        "n": 8,
+        "won": 7,
+        "lost": 1,
+        "said": 0.9235,
+        "hit": 0.875,
+        "units": -0.66
+       }
+      ]
+     },
+     {
+      "name": "Spreads",
+      "note": "The side the board favored on each DraftKings spread (half model, half DraftKings).",
+      "n": 66,
+      "won": 25,
+      "lost": 41,
+      "said": 0.5267,
+      "hit": 0.3788,
+      "units": -18.61,
+      "roi": -0.282,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 65,
+        "won": 25,
+        "lost": 40,
+        "said": 0.5254,
+        "hit": 0.3846,
+        "units": -17.61
+       },
+       {
+        "label": "60\u201370%",
+        "n": 1,
+        "won": 0,
+        "lost": 1,
+        "said": 0.6087,
+        "hit": 0.0,
+        "units": -1.0
+       }
+      ]
+     },
+     {
+      "name": "Totals",
+      "note": "Over or Under, whichever DraftKings' no-vig price favored (the board uses DraftKings' chances for totals).",
+      "n": 69,
+      "won": 35,
+      "lost": 34,
+      "said": 0.505,
+      "hit": 0.5072,
+      "units": -2.78,
+      "roi": -0.0403,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 69,
+        "won": 35,
+        "lost": 34,
+        "said": 0.505,
+        "hit": 0.5072,
+        "units": -2.78
+       }
+      ]
+     }
+    ],
+    "parlays": {
+     "days": [
+      "2026_wk12"
+     ],
+     "groups": [
+      {
+       "group": "Best value: \u2605 suggestion",
+       "bets": 1,
+       "won": 1,
+       "lost": 0,
+       "hit": 1.0,
+       "exp_hit": 0.32689344,
+       "units": 0.87,
+       "roi": 0.8695652173913042
+      },
+      {
+       "group": "Best value: straight (all suggestions)",
+       "bets": 5,
+       "won": 1,
+       "lost": 4,
+       "hit": 0.2,
+       "exp_hit": 0.5632400000000001,
+       "units": -3.13,
+       "roi": -0.6260869565217392
+      },
+      {
+       "group": "Best value: 2-leg (all suggestions)",
+       "bets": 6,
+       "won": 1,
+       "lost": 5,
+       "hit": 0.16666666666666666,
+       "exp_hit": 0.310419765,
+       "units": -4.13,
+       "roi": -0.6884057971014492
+      },
+      {
+       "group": "Best value: 3-leg (all suggestions)",
+       "bets": 6,
+       "won": 0,
+       "lost": 6,
+       "hit": 0.0,
+       "exp_hit": 0.16762866430633336,
+       "units": -6.0,
+       "roi": -1.0
+      },
+      {
+       "group": "Most likely to hit: \u2605 suggestion",
+       "bets": 1,
+       "won": 1,
+       "lost": 0,
+       "hit": 1.0,
+       "exp_hit": 0.6237,
+       "units": 0.54,
+       "roi": 0.5405405405405406
+      },
+      {
+       "group": "Most likely to hit: straight (all suggestions)",
+       "bets": 6,
+       "won": 3,
+       "lost": 3,
+       "hit": 0.5,
+       "exp_hit": 0.6103,
+       "units": -1.25,
+       "roi": -0.20899003578742137
+      },
+      {
+       "group": "Most likely to hit: 2-leg (all suggestions)",
+       "bets": 6,
+       "won": 1,
+       "lost": 5,
+       "hit": 0.16666666666666666,
+       "exp_hit": 0.3457648933333333,
+       "units": -4.46,
+       "roi": -0.7432432432432433
+      },
+      {
+       "group": "Most likely to hit: 3-leg (all suggestions)",
+       "bets": 6,
+       "won": 0,
+       "lost": 6,
+       "hit": 0.0,
+       "exp_hit": 0.20490874826116667,
+       "units": -6.0,
+       "roi": -1.0
+      }
+     ]
+    }
+   }
+  }
+ },
+ "pending": {
+  "push": false,
+  "g": [
+   [
+    "groups",
+    "Board spread picks"
+   ],
+   [
+    "groups",
+    "Board winner picks"
+   ],
+   [
+    "groups",
+    "Board total picks"
+   ],
+   [
+    "groups",
+    "Value spreads (model 3+ points off the line)"
+   ],
+   [
+    "parlays.groups",
+    "Best value: straight (all suggestions)"
+   ],
+   [
+    "parlays.groups",
+    "Best value: 2-leg (all suggestions)"
+   ],
+   [
+    "parlays.groups",
+    "Best value: \u2605 suggestion"
+   ],
+   [
+    "parlays.groups",
+    "Best value: 3-leg (all suggestions)"
+   ],
+   [
+    "parlays.groups",
+    "Most likely to hit: straight (all suggestions)"
+   ],
+   [
+    "parlays.groups",
+    "Most likely to hit: 2-leg (all suggestions)"
+   ],
+   [
+    "parlays.groups",
+    "Most likely to hit: \u2605 suggestion"
+   ],
+   [
+    "parlays.groups",
+    "Most likely to hit: 3-leg (all suggestions)"
+   ]
+  ],
+  "c": [
+   [
+    "cal_sections",
+    "Spreads",
+    true,
+    "The side the board favored on each DraftKings spread (half model, half DraftKings)."
+   ],
+   [
+    "cal_sections",
+    "Moneyline picks",
+    true,
+    "The team the board gave the better chance to win, every game."
+   ],
+   [
+    "cal_sections",
+    "Totals",
+    true,
+    "Over or Under, whichever DraftKings' no-vig price favored (the board uses DraftKings' chances for totals)."
+   ]
+  ],
+  "per": {
+   "d:2026-11-26": "Thu Nov 26",
+   "w:2026-11-23": "Nov 23 \u2013 29",
+   "m:2026-11": "November 2026",
+   "d:2026-11-27": "Fri Nov 27",
+   "d:2026-11-28": "Sat Nov 28"
+  },
+  "days": {
+   "2026-11-26": [
+    "d:2026-11-26",
+    "w:2026-11-23",
+    "m:2026-11"
+   ],
+   "2026-11-27": [
+    "d:2026-11-27",
+    "w:2026-11-23",
+    "m:2026-11"
+   ],
+   "2026-11-28": [
+    "d:2026-11-28",
+    "w:2026-11-23",
+    "m:2026-11"
+   ]
+  },
+  "legs": [
+   [
+    "2026_wk13|401856879-sp-home",
+    "2026-11-26",
+    [
+     "401856879",
+     "sp",
+     null,
+     "home",
+     -11.5,
+     null,
+     null
+    ],
+    -112,
+    0.507,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401856879-ml-home",
+    "2026-11-26",
+    [
+     "401856879",
+     "ml",
+     null,
+     "home",
+     null,
+     null,
+     null
+    ],
+    -455,
+    0.7846,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401856879-to-Over",
+    "2026-11-26",
+    [
+     "401856879",
+     "tot",
+     null,
+     "Over",
+     46.5,
+     null,
+     null
+    ],
+    -112,
+    0.5043,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401858536-sp-away",
+    "2026-11-27",
+    [
+     "401858536",
+     "sp",
+     null,
+     "away",
+     5.5,
+     null,
+     null
+    ],
+    -112,
+    0.5159,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401858536-ml-home",
+    "2026-11-27",
+    [
+     "401858536",
+     "ml",
+     null,
+     "home",
+     null,
+     null,
+     null
+    ],
+    -218,
+    0.6463,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401858536-to-Over",
+    "2026-11-27",
+    [
+     "401858536",
+     "tot",
+     null,
+     "Over",
+     39.5,
+     null,
+     null
+    ],
+    -110,
+    0.5,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401856762-sp-away",
+    "2026-11-27",
+    [
+     "401856762",
+     "sp",
+     null,
+     "away",
+     18.5,
+     null,
+     null
+    ],
+    -105,
+    0.5348,
+    [
+     0,
+     3
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401856762-ml-home",
+    "2026-11-27",
+    [
+     "401856762",
+     "ml",
+     null,
+     "home",
+     null,
+     null,
+     null
+    ],
+    -1200,
+    0.875,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401856762-to-Over",
+    "2026-11-27",
+    [
+     "401856762",
+     "tot",
+     null,
+     "Over",
+     56.5,
+     null,
+     null
+    ],
+    -110,
+    0.5,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401862840-sp-home",
+    "2026-11-27",
+    [
+     "401862840",
+     "sp",
+     null,
+     "home",
+     -1.5,
+     null,
+     null
+    ],
+    -110,
+    0.5113,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401862840-ml-home",
+    "2026-11-27",
+    [
+     "401862840",
+     "ml",
+     null,
+     "home",
+     null,
+     null,
+     null
+    ],
+    -115,
+    0.5234,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401862840-to-Under",
+    "2026-11-27",
+    [
+     "401862840",
+     "tot",
+     null,
+     "Under",
+     58.5,
+     null,
+     null
+    ],
+    -112,
+    0.5043,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401866472-sp-home",
+    "2026-11-27",
+    [
+     "401866472",
+     "sp",
+     null,
+     "home",
+     8.5,
+     null,
+     null
+    ],
+    -110,
+    0.5501,
+    [
+     0,
+     3
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401866472-ml-away",
+    "2026-11-27",
+    [
+     "401866472",
+     "ml",
+     null,
+     "away",
+     null,
+     null,
+     null
+    ],
+    -360,
+    0.717,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401866472-to-Over",
+    "2026-11-27",
+    [
+     "401866472",
+     "tot",
+     null,
+     "Over",
+     50.5,
+     null,
+     null
+    ],
+    -110,
+    0.5,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401866473-sp-home",
+    "2026-11-27",
+    [
+     "401866473",
+     "sp",
+     null,
+     "home",
+     3.5,
+     null,
+     null
+    ],
+    -108,
+    0.5114,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401866473-ml-away",
+    "2026-11-27",
+    [
+     "401866473",
+     "ml",
+     null,
+     "away",
+     null,
+     null,
+     null
+    ],
+    -185,
+    0.6075,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401866473-to-Over",
+    "2026-11-27",
+    [
+     "401866473",
+     "tot",
+     null,
+     "Over",
+     49.5,
+     null,
+     null
+    ],
+    -110,
+    0.5,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401869930-sp-home",
+    "2026-11-27",
+    [
+     "401869930",
+     "sp",
+     null,
+     "home",
+     -3.0,
+     null,
+     null
+    ],
+    -105,
+    0.501,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401869930-ml-home",
+    "2026-11-27",
+    [
+     "401869930",
+     "ml",
+     null,
+     "home",
+     null,
+     null,
+     null
+    ],
+    -148,
+    0.5764,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401869930-to-Over",
+    "2026-11-27",
+    [
+     "401869930",
+     "tot",
+     null,
+     "Over",
+     56.5,
+     null,
+     null
+    ],
+    -110,
+    0.5,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401864549-sp-home",
+    "2026-11-27",
+    [
+     "401864549",
+     "sp",
+     null,
+     "home",
+     10.5,
+     null,
+     null
+    ],
+    -112,
+    0.5102,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401864549-ml-away",
+    "2026-11-27",
+    [
+     "401864549",
+     "ml",
+     null,
+     "away",
+     null,
+     null,
+     null
+    ],
+    -425,
+    0.7671,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401864549-to-Over",
+    "2026-11-27",
+    [
+     "401864549",
+     "tot",
+     null,
+     "Over",
+     39.5,
+     null,
+     null
+    ],
+    -115,
+    0.5108,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401856759-sp-home",
+    "2026-11-27",
+    [
+     "401856759",
+     "sp",
+     null,
+     "home",
+     5.5,
+     null,
+     null
+    ],
+    -112,
+    0.5197,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401856759-ml-away",
+    "2026-11-27",
+    [
+     "401856759",
+     "ml",
+     null,
+     "away",
+     null,
+     null,
+     null
+    ],
+    -225,
+    0.649,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401856759-to-Over",
+    "2026-11-27",
+    [
+     "401856759",
+     "tot",
+     null,
+     "Over",
+     52.5,
+     null,
+     null
+    ],
+    -110,
+    0.5,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401862838-sp-away",
+    "2026-11-27",
+    [
+     "401862838",
+     "sp",
+     null,
+     "away",
+     17.5,
+     null,
+     null
+    ],
+    -112,
+    0.5121,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401862838-ml-home",
+    "2026-11-27",
+    [
+     "401862838",
+     "ml",
+     null,
+     "home",
+     null,
+     null,
+     null
+    ],
+    -900,
+    0.8622,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401862838-to-Over",
+    "2026-11-27",
+    [
+     "401862838",
+     "tot",
+     null,
+     "Over",
+     64.5,
+     null,
+     null
+    ],
+    -110,
+    0.5,
+    [],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401862838-to-Under",
+    "2026-11-27",
+    [
+     "401862838",
+     "tot",
+     null,
+     "Under",
+     64.5,
+     null,
+     null
+    ],
+    -110,
+    0.5,
+    [
+     2
+    ],
+    []
+   ],
+   [
+    "2026_wk13|401864546-sp-home",
+    "2026-11-27",
+    [
+     "401864546",
+     "sp",
+     null,
+     "home",
+     -6.5,
+     null,
+     null
+    ],
+    -115,
+    0.537,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401864546-ml-home",
+    "2026-11-27",
+    [
+     "401864546",
+     "ml",
+     null,
+     "home",
+     null,
+     null,
+     null
+    ],
+    -245,
+    0.69,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401864546-to-Over",
+    "2026-11-27",
+    [
+     "401864546",
+     "tot",
+     null,
+     "Over",
+     41.5,
+     null,
+     null
+    ],
+    -105,
+    0.4892,
+    [
+     2
+    ],
+    []
+   ],
+   [
+    "2026_wk13|401864546-to-Under",
+    "2026-11-27",
+    [
+     "401864546",
+     "tot",
+     null,
+     "Under",
+     41.5,
+     null,
+     null
+    ],
+    -115,
+    0.5108,
+    [],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401856756-sp-home",
+    "2026-11-27",
+    [
+     "401856756",
+     "sp",
+     null,
+     "home",
+     11.5,
+     null,
+     null
+    ],
+    -112,
+    0.5428,
+    [
+     0,
+     3
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401856756-ml-away",
+    "2026-11-27",
+    [
+     "401856756",
+     "ml",
+     null,
+     "away",
+     null,
+     null,
+     null
+    ],
+    -440,
+    0.7625,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401856756-to-Over",
+    "2026-11-27",
+    [
+     "401856756",
+     "tot",
+     null,
+     "Over",
+     40.5,
+     null,
+     null
+    ],
+    -105,
+    0.4892,
+    [
+     2
+    ],
+    []
+   ],
+   [
+    "2026_wk13|401856756-to-Under",
+    "2026-11-27",
+    [
+     "401856756",
+     "tot",
+     null,
+     "Under",
+     40.5,
+     null,
+     null
+    ],
+    -115,
+    0.5108,
+    [],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401858544-sp-home",
+    "2026-11-27",
+    [
+     "401858544",
+     "sp",
+     null,
+     "home",
+     -7.5,
+     null,
+     null
+    ],
+    -108,
+    0.5395,
+    [
+     0,
+     3
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401858544-ml-home",
+    "2026-11-27",
+    [
+     "401858544",
+     "ml",
+     null,
+     "home",
+     null,
+     null,
+     null
+    ],
+    -290,
+    0.7242,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401858544-to-Under",
+    "2026-11-27",
+    [
+     "401858544",
+     "tot",
+     null,
+     "Under",
+     37.5,
+     null,
+     null
+    ],
+    -115,
+    0.5108,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401856880-sp-away",
+    "2026-11-27",
+    [
+     "401856880",
+     "sp",
+     null,
+     "away",
+     21.0,
+     null,
+     null
+    ],
+    -112,
+    0.5192,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401856880-ml-home",
+    "2026-11-27",
+    [
+     "401856880",
+     "ml",
+     null,
+     "home",
+     null,
+     null,
+     null
+    ],
+    -1450,
+    0.8986,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401856880-to-Under",
+    "2026-11-27",
+    [
+     "401856880",
+     "tot",
+     null,
+     "Under",
+     68.5,
+     null,
+     null
+    ],
+    -112,
+    0.5043,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401862842-sp-home",
+    "2026-11-28",
+    [
+     "401862842",
+     "sp",
+     null,
+     "home",
+     16.5,
+     null,
+     null
+    ],
+    -110,
+    0.5137,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401862842-ml-away",
+    "2026-11-28",
+    [
+     "401862842",
+     "ml",
+     null,
+     "away",
+     null,
+     null,
+     null
+    ],
+    -800,
+    0.8494,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401862842-to-Over",
+    "2026-11-28",
+    [
+     "401862842",
+     "tot",
+     null,
+     "Over",
+     55.5,
+     null,
+     null
+    ],
+    -110,
+    0.5,
+    [],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401862842-to-Under",
+    "2026-11-28",
+    [
+     "401862842",
+     "tot",
+     null,
+     "Under",
+     55.5,
+     null,
+     null
+    ],
+    -110,
+    0.5,
+    [
+     2
+    ],
+    []
+   ],
+   [
+    "2026_wk13|401869954-sp-away",
+    "2026-11-28",
+    [
+     "401869954",
+     "sp",
+     null,
+     "away",
+     2.5,
+     null,
+     null
+    ],
+    -105,
+    0.5291,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401869954-ml-home",
+    "2026-11-28",
+    [
+     "401869954",
+     "ml",
+     null,
+     "home",
+     null,
+     null,
+     null
+    ],
+    -155,
+    0.561,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401869954-to-Over",
+    "2026-11-28",
+    [
+     "401869954",
+     "tot",
+     null,
+     "Over",
+     52.5,
+     null,
+     null
+    ],
+    -110,
+    0.5,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401866474-sp-away",
+    "2026-11-28",
+    [
+     "401866474",
+     "sp",
+     null,
+     "away",
+     -4.5,
+     null,
+     null
+    ],
+    -112,
+    0.5031,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401866474-ml-away",
+    "2026-11-28",
+    [
+     "401866474",
+     "ml",
+     null,
+     "away",
+     null,
+     null,
+     null
+    ],
+    -205,
+    0.6376,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401866474-to-Over",
+    "2026-11-28",
+    [
+     "401866474",
+     "tot",
+     null,
+     "Over",
+     47.5,
+     null,
+     null
+    ],
+    -108,
+    0.4957,
+    [
+     2
+    ],
+    []
+   ],
+   [
+    "2026_wk13|401866474-to-Under",
+    "2026-11-28",
+    [
+     "401866474",
+     "tot",
+     null,
+     "Under",
+     47.5,
+     null,
+     null
+    ],
+    -112,
+    0.5043,
+    [],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401861969-sp-home",
+    "2026-11-28",
+    [
+     "401861969",
+     "sp",
+     null,
+     "home",
+     3.5,
+     null,
+     null
+    ],
+    -108,
+    0.5068,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401861969-ml-away",
+    "2026-11-28",
+    [
+     "401861969",
+     "ml",
+     null,
+     "away",
+     null,
+     null,
+     null
+    ],
+    -170,
+    0.5958,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401861969-to-Over",
+    "2026-11-28",
+    [
+     "401861969",
+     "tot",
+     null,
+     "Over",
+     48.5,
+     null,
+     null
+    ],
+    -112,
+    0.5043,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401858311-sp-home",
+    "2026-11-28",
+    [
+     "401858311",
+     "sp",
+     null,
+     "home",
+     -25.5,
+     null,
+     null
+    ],
+    -110,
+    0.5531,
+    [
+     0,
+     3
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401858311-ml-home",
+    "2026-11-28",
+    [
+     "401858311",
+     "ml",
+     null,
+     "home",
+     null,
+     null,
+     null
+    ],
+    -3200,
+    0.9448,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401858311-to-Over",
+    "2026-11-28",
+    [
+     "401858311",
+     "tot",
+     null,
+     "Over",
+     53.5,
+     null,
+     null
+    ],
+    -110,
+    0.5,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401856761-sp-home",
+    "2026-11-28",
+    [
+     "401856761",
+     "sp",
+     null,
+     "home",
+     3.0,
+     null,
+     null
+    ],
+    -110,
+    0.502,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401856761-ml-away",
+    "2026-11-28",
+    [
+     "401856761",
+     "ml",
+     null,
+     "away",
+     null,
+     null,
+     null
+    ],
+    -142,
+    0.5658,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401856761-to-Over",
+    "2026-11-28",
+    [
+     "401856761",
+     "tot",
+     null,
+     "Over",
+     55.5,
+     null,
+     null
+    ],
+    -105,
+    0.4892,
+    [
+     2
+    ],
+    []
+   ],
+   [
+    "2026_wk13|401856761-to-Under",
+    "2026-11-28",
+    [
+     "401856761",
+     "tot",
+     null,
+     "Under",
+     55.5,
+     null,
+     null
+    ],
+    -115,
+    0.5108,
+    [],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401858540-sp-home",
+    "2026-11-28",
+    [
+     "401858540",
+     "sp",
+     null,
+     "home",
+     -10.5,
+     null,
+     null
+    ],
+    -115,
+    0.5878,
+    [
+     0,
+     3
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401858540-ml-home",
+    "2026-11-28",
+    [
+     "401858540",
+     "ml",
+     null,
+     "home",
+     null,
+     null,
+     null
+    ],
+    -440,
+    0.8027,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401858540-to-Over",
+    "2026-11-28",
+    [
+     "401858540",
+     "tot",
+     null,
+     "Over",
+     38.5,
+     null,
+     null
+    ],
+    -110,
+    0.5,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401858314-sp-home",
+    "2026-11-28",
+    [
+     "401858314",
+     "sp",
+     null,
+     "home",
+     25.5,
+     null,
+     null
+    ],
+    -108,
+    0.5118,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401858314-ml-away",
+    "2026-11-28",
+    [
+     "401858314",
+     "ml",
+     null,
+     "away",
+     null,
+     null,
+     null
+    ],
+    -2400,
+    0.93,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401858314-to-Over",
+    "2026-11-28",
+    [
+     "401858314",
+     "tot",
+     null,
+     "Over",
+     52.5,
+     null,
+     null
+    ],
+    -112,
+    0.5043,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401858313-sp-home",
+    "2026-11-28",
+    [
+     "401858313",
+     "sp",
+     null,
+     "home",
+     -5.5,
+     null,
+     null
+    ],
+    -112,
+    0.5281,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401858313-ml-home",
+    "2026-11-28",
+    [
+     "401858313",
+     "ml",
+     null,
+     "home",
+     null,
+     null,
+     null
+    ],
+    -218,
+    0.6647,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401858313-to-Over",
+    "2026-11-28",
+    [
+     "401858313",
+     "tot",
+     null,
+     "Over",
+     54.5,
+     null,
+     null
+    ],
+    -120,
+    0.5217,
+    [],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401858313-to-Under",
+    "2026-11-28",
+    [
+     "401858313",
+     "tot",
+     null,
+     "Under",
+     54.5,
+     null,
+     null
+    ],
+    100,
+    0.4783,
+    [
+     2
+    ],
+    []
+   ],
+   [
+    "2026_wk13|401858537-sp-home",
+    "2026-11-28",
+    [
+     "401858537",
+     "sp",
+     null,
+     "home",
+     -3.0,
+     null,
+     null
+    ],
+    -102,
+    0.5371,
+    [
+     0,
+     3
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401858537-ml-home",
+    "2026-11-28",
+    [
+     "401858537",
+     "ml",
+     null,
+     "home",
+     null,
+     null,
+     null
+    ],
+    -142,
+    0.5888,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401858537-to-Over",
+    "2026-11-28",
+    [
+     "401858537",
+     "tot",
+     null,
+     "Over",
+     49.5,
+     null,
+     null
+    ],
+    -110,
+    0.5,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401856758-sp-away",
+    "2026-11-28",
+    [
+     "401856758",
+     "sp",
+     null,
+     "away",
+     -13.5,
+     null,
+     null
+    ],
+    -110,
+    0.5051,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401856758-ml-away",
+    "2026-11-28",
+    [
+     "401856758",
+     "ml",
+     null,
+     "away",
+     null,
+     null,
+     null
+    ],
+    -575,
+    0.8167,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401856758-to-Over",
+    "2026-11-28",
+    [
+     "401856758",
+     "tot",
+     null,
+     "Over",
+     47.5,
+     null,
+     null
+    ],
+    -112,
+    0.5043,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401862837-sp-home",
+    "2026-11-28",
+    [
+     "401862837",
+     "sp",
+     null,
+     "home",
+     -1.5,
+     null,
+     null
+    ],
+    -112,
+    0.5271,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401862837-ml-home",
+    "2026-11-28",
+    [
+     "401862837",
+     "ml",
+     null,
+     "home",
+     null,
+     null,
+     null
+    ],
+    -122,
+    0.5415,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401862837-to-Over",
+    "2026-11-28",
+    [
+     "401862837",
+     "tot",
+     null,
+     "Over",
+     55.5,
+     null,
+     null
+    ],
+    -110,
+    0.5,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401870804-sp-home",
+    "2026-11-28",
+    [
+     "401870804",
+     "sp",
+     null,
+     "home",
+     3.0,
+     null,
+     null
+    ],
+    -108,
+    0.529,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401870804-ml-away",
+    "2026-11-28",
+    [
+     "401870804",
+     "ml",
+     null,
+     "away",
+     null,
+     null,
+     null
+    ],
+    -135,
+    0.5423,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401870804-to-Over",
+    "2026-11-28",
+    [
+     "401870804",
+     "tot",
+     null,
+     "Over",
+     54.5,
+     null,
+     null
+    ],
+    -115,
+    0.5108,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401871102-sp-away",
+    "2026-11-28",
+    [
+     "401871102",
+     "sp",
+     null,
+     "away",
+     -4.5,
+     null,
+     null
+    ],
+    -110,
+    0.5221,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401871102-ml-away",
+    "2026-11-28",
+    [
+     "401871102",
+     "ml",
+     null,
+     "away",
+     null,
+     null,
+     null
+    ],
+    -185,
+    0.6308,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401871102-to-Over",
+    "2026-11-28",
+    [
+     "401871102",
+     "tot",
+     null,
+     "Over",
+     50.5,
+     null,
+     null
+    ],
+    -115,
+    0.5108,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401871103-sp-home",
+    "2026-11-28",
+    [
+     "401871103",
+     "sp",
+     null,
+     "home",
+     -5.5,
+     null,
+     null
+    ],
+    -105,
+    0.532,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401871103-ml-home",
+    "2026-11-28",
+    [
+     "401871103",
+     "ml",
+     null,
+     "home",
+     null,
+     null,
+     null
+    ],
+    -205,
+    0.6602,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401871103-to-Over",
+    "2026-11-28",
+    [
+     "401871103",
+     "tot",
+     null,
+     "Over",
+     50.5,
+     null,
+     null
+    ],
+    -118,
+    0.5174,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401871063-sp-home",
+    "2026-11-28",
+    [
+     "401871063",
+     "sp",
+     null,
+     "home",
+     15.5,
+     null,
+     null
+    ],
+    -108,
+    0.5187,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401871063-ml-away",
+    "2026-11-28",
+    [
+     "401871063",
+     "ml",
+     null,
+     "away",
+     null,
+     null,
+     null
+    ],
+    -575,
+    0.8166,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401871063-to-Over",
+    "2026-11-28",
+    [
+     "401871063",
+     "tot",
+     null,
+     "Over",
+     51.5,
+     null,
+     null
+    ],
+    -115,
+    0.5108,
+    [],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401871063-to-Under",
+    "2026-11-28",
+    [
+     "401871063",
+     "tot",
+     null,
+     "Under",
+     51.5,
+     null,
+     null
+    ],
+    -105,
+    0.4892,
+    [
+     2
+    ],
+    []
+   ],
+   [
+    "2026_wk13|401871083-sp-home",
+    "2026-11-28",
+    [
+     "401871083",
+     "sp",
+     null,
+     "home",
+     -3.0,
+     null,
+     null
+    ],
+    -110,
+    0.5152,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401871083-ml-home",
+    "2026-11-28",
+    [
+     "401871083",
+     "ml",
+     null,
+     "home",
+     null,
+     null,
+     null
+    ],
+    -155,
+    0.5888,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401871083-to-Over",
+    "2026-11-28",
+    [
+     "401871083",
+     "tot",
+     null,
+     "Over",
+     52.5,
+     null,
+     null
+    ],
+    -110,
+    0.5,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401871082-sp-home",
+    "2026-11-28",
+    [
+     "401871082",
+     "sp",
+     null,
+     "home",
+     -10.5,
+     null,
+     null
+    ],
+    -112,
+    0.5327,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401871082-ml-home",
+    "2026-11-28",
+    [
+     "401871082",
+     "ml",
+     null,
+     "home",
+     null,
+     null,
+     null
+    ],
+    -470,
+    0.7928,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401871082-to-Under",
+    "2026-11-28",
+    [
+     "401871082",
+     "tot",
+     null,
+     "Under",
+     41.5,
+     null,
+     null
+    ],
+    -115,
+    0.5108,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401869959-sp-home",
+    "2026-11-28",
+    [
+     "401869959",
+     "sp",
+     null,
+     "home",
+     5.5,
+     null,
+     null
+    ],
+    -105,
+    0.5451,
+    [
+     0,
+     3
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401869959-ml-away",
+    "2026-11-28",
+    [
+     "401869959",
+     "ml",
+     null,
+     "away",
+     null,
+     null,
+     null
+    ],
+    -218,
+    0.6279,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401869959-to-Over",
+    "2026-11-28",
+    [
+     "401869959",
+     "tot",
+     null,
+     "Over",
+     56.5,
+     null,
+     null
+    ],
+    -105,
+    0.4892,
+    [
+     2
+    ],
+    []
+   ],
+   [
+    "2026_wk13|401869959-to-Under",
+    "2026-11-28",
+    [
+     "401869959",
+     "tot",
+     null,
+     "Under",
+     56.5,
+     null,
+     null
+    ],
+    -115,
+    0.5108,
+    [],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401869947-sp-home",
+    "2026-11-28",
+    [
+     "401869947",
+     "sp",
+     null,
+     "home",
+     -15.5,
+     null,
+     null
+    ],
+    -110,
+    0.517,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401869947-ml-home",
+    "2026-11-28",
+    [
+     "401869947",
+     "ml",
+     null,
+     "home",
+     null,
+     null,
+     null
+    ],
+    -750,
+    0.8502,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401869947-to-Under",
+    "2026-11-28",
+    [
+     "401869947",
+     "tot",
+     null,
+     "Under",
+     56.5,
+     null,
+     null
+    ],
+    -112,
+    0.5043,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401862841-sp-away",
+    "2026-11-28",
+    [
+     "401862841",
+     "sp",
+     null,
+     "away",
+     -6.5,
+     null,
+     null
+    ],
+    -112,
+    0.5174,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401862841-ml-away",
+    "2026-11-28",
+    [
+     "401862841",
+     "ml",
+     null,
+     "away",
+     null,
+     null,
+     null
+    ],
+    -258,
+    0.6906,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401862841-to-Over",
+    "2026-11-28",
+    [
+     "401862841",
+     "tot",
+     null,
+     "Over",
+     48.5,
+     null,
+     null
+    ],
+    -110,
+    0.5,
+    [],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401862841-to-Under",
+    "2026-11-28",
+    [
+     "401862841",
+     "tot",
+     null,
+     "Under",
+     48.5,
+     null,
+     null
+    ],
+    -110,
+    0.5,
+    [
+     2
+    ],
+    []
+   ],
+   [
+    "2026_wk13|401856878-sp-home",
+    "2026-11-28",
+    [
+     "401856878",
+     "sp",
+     null,
+     "home",
+     -4.5,
+     null,
+     null
+    ],
+    -110,
+    0.5026,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401856878-ml-home",
+    "2026-11-28",
+    [
+     "401856878",
+     "ml",
+     null,
+     "home",
+     null,
+     null,
+     null
+    ],
+    -198,
+    0.6325,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401856878-to-Over",
+    "2026-11-28",
+    [
+     "401856878",
+     "tot",
+     null,
+     "Over",
+     54.5,
+     null,
+     null
+    ],
+    -115,
+    0.5108,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401856875-sp-away",
+    "2026-11-28",
+    [
+     "401856875",
+     "sp",
+     null,
+     "away",
+     2.5,
+     null,
+     null
+    ],
+    -108,
+    0.5437,
+    [
+     0,
+     3
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401856875-ml-home",
+    "2026-11-28",
+    [
+     "401856875",
+     "ml",
+     null,
+     "home",
+     null,
+     null,
+     null
+    ],
+    -118,
+    0.506,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401856875-to-Over",
+    "2026-11-28",
+    [
+     "401856875",
+     "tot",
+     null,
+     "Over",
+     51.5,
+     null,
+     null
+    ],
+    -110,
+    0.5,
+    [],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401856875-to-Under",
+    "2026-11-28",
+    [
+     "401856875",
+     "tot",
+     null,
+     "Under",
+     51.5,
+     null,
+     null
+    ],
+    -110,
+    0.5,
+    [
+     2
+    ],
+    []
+   ],
+   [
+    "2026_wk13|401856764-sp-home",
+    "2026-11-28",
+    [
+     "401856764",
+     "sp",
+     null,
+     "home",
+     4.5,
+     null,
+     null
+    ],
+    -108,
+    0.5345,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401856764-ml-away",
+    "2026-11-28",
+    [
+     "401856764",
+     "ml",
+     null,
+     "away",
+     null,
+     null,
+     null
+    ],
+    -170,
+    0.5883,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401856764-to-Over",
+    "2026-11-28",
+    [
+     "401856764",
+     "tot",
+     null,
+     "Over",
+     40.5,
+     null,
+     null
+    ],
+    -118,
+    0.5174,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401858317-sp-away",
+    "2026-11-28",
+    [
+     "401858317",
+     "sp",
+     null,
+     "away",
+     3.0,
+     null,
+     null
+    ],
+    -108,
+    0.5286,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401858317-ml-home",
+    "2026-11-28",
+    [
+     "401858317",
+     "ml",
+     null,
+     "home",
+     null,
+     null,
+     null
+    ],
+    -142,
+    0.5515,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401858317-to-Over",
+    "2026-11-28",
+    [
+     "401858317",
+     "tot",
+     null,
+     "Over",
+     51.5,
+     null,
+     null
+    ],
+    -118,
+    0.5174,
+    [],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401858317-to-Under",
+    "2026-11-28",
+    [
+     "401858317",
+     "tot",
+     null,
+     "Under",
+     51.5,
+     null,
+     null
+    ],
+    -102,
+    0.4826,
+    [
+     2
+    ],
+    []
+   ],
+   [
+    "2026_wk13|401869939-sp-home",
+    "2026-11-28",
+    [
+     "401869939",
+     "sp",
+     null,
+     "home",
+     -3.5,
+     null,
+     null
+    ],
+    -105,
+    0.5055,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401869939-ml-home",
+    "2026-11-28",
+    [
+     "401869939",
+     "ml",
+     null,
+     "home",
+     null,
+     null,
+     null
+    ],
+    -166,
+    0.6023,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401869939-to-Over",
+    "2026-11-28",
+    [
+     "401869939",
+     "tot",
+     null,
+     "Over",
+     46.5,
+     null,
+     null
+    ],
+    -110,
+    0.5,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401856760-sp-away",
+    "2026-11-28",
+    [
+     "401856760",
+     "sp",
+     null,
+     "away",
+     35.5,
+     null,
+     null
+    ],
+    -112,
+    0.5308,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401856760-ml-home",
+    "2026-11-28",
+    [
+     "401856760",
+     "ml",
+     null,
+     "home",
+     null,
+     null,
+     null
+    ],
+    -50000,
+    0.9781,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401856760-to-Under",
+    "2026-11-28",
+    [
+     "401856760",
+     "tot",
+     null,
+     "Under",
+     55.5,
+     null,
+     null
+    ],
+    -112,
+    0.5043,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401858543-sp-home",
+    "2026-11-28",
+    [
+     "401858543",
+     "sp",
+     null,
+     "home",
+     7.0,
+     null,
+     null
+    ],
+    -115,
+    0.6033,
+    [
+     0,
+     3
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401858543-ml-away",
+    "2026-11-28",
+    [
+     "401858543",
+     "ml",
+     null,
+     "away",
+     null,
+     null,
+     null
+    ],
+    -258,
+    0.637,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401858543-to-Over",
+    "2026-11-28",
+    [
+     "401858543",
+     "tot",
+     null,
+     "Over",
+     46.5,
+     null,
+     null
+    ],
+    -108,
+    0.4957,
+    [
+     2
+    ],
+    []
+   ],
+   [
+    "2026_wk13|401858543-to-Under",
+    "2026-11-28",
+    [
+     "401858543",
+     "tot",
+     null,
+     "Under",
+     46.5,
+     null,
+     null
+    ],
+    -112,
+    0.5043,
+    [],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401856876-sp-home",
+    "2026-11-28",
+    [
+     "401856876",
+     "sp",
+     null,
+     "home",
+     -14.5,
+     null,
+     null
+    ],
+    -110,
+    0.505,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401856876-ml-home",
+    "2026-11-28",
+    [
+     "401856876",
+     "ml",
+     null,
+     "home",
+     null,
+     null,
+     null
+    ],
+    -575,
+    0.8208,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401856876-to-Over",
+    "2026-11-28",
+    [
+     "401856876",
+     "tot",
+     null,
+     "Over",
+     55.5,
+     null,
+     null
+    ],
+    -115,
+    0.5108,
+    [],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401856876-to-Under",
+    "2026-11-28",
+    [
+     "401856876",
+     "tot",
+     null,
+     "Under",
+     55.5,
+     null,
+     null
+    ],
+    -105,
+    0.4892,
+    [
+     2
+    ],
+    []
+   ],
+   [
+    "2026_wk13|401858312-sp-away",
+    "2026-11-28",
+    [
+     "401858312",
+     "sp",
+     null,
+     "away",
+     14.0,
+     null,
+     null
+    ],
+    -108,
+    0.5391,
+    [
+     0,
+     3
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401858312-ml-home",
+    "2026-11-28",
+    [
+     "401858312",
+     "ml",
+     null,
+     "home",
+     null,
+     null,
+     null
+    ],
+    -625,
+    0.8094,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401858312-to-Over",
+    "2026-11-28",
+    [
+     "401858312",
+     "tot",
+     null,
+     "Over",
+     55.5,
+     null,
+     null
+    ],
+    -112,
+    0.5043,
+    [],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401858312-to-Under",
+    "2026-11-28",
+    [
+     "401858312",
+     "tot",
+     null,
+     "Under",
+     55.5,
+     null,
+     null
+    ],
+    -108,
+    0.4957,
+    [
+     2
+    ],
+    []
+   ],
+   [
+    "2026_wk13|401858316-sp-away",
+    "2026-11-28",
+    [
+     "401858316",
+     "sp",
+     null,
+     "away",
+     -8.5,
+     null,
+     null
+    ],
+    -108,
+    0.5246,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401858316-ml-away",
+    "2026-11-28",
+    [
+     "401858316",
+     "ml",
+     null,
+     "away",
+     null,
+     null,
+     null
+    ],
+    -310,
+    0.7325,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401858539-sp-away",
+    "2026-11-28",
+    [
+     "401858539",
+     "sp",
+     null,
+     "away",
+     -7.0,
+     null,
+     null
+    ],
+    -115,
+    0.5383,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401858539-ml-away",
+    "2026-11-28",
+    [
+     "401858539",
+     "ml",
+     null,
+     "away",
+     null,
+     null,
+     null
+    ],
+    -290,
+    0.718,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401858539-to-Over",
+    "2026-11-28",
+    [
+     "401858539",
+     "tot",
+     null,
+     "Over",
+     50.5,
+     null,
+     null
+    ],
+    -110,
+    0.5,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401862839-sp-home",
+    "2026-11-28",
+    [
+     "401862839",
+     "sp",
+     null,
+     "home",
+     -6.5,
+     null,
+     null
+    ],
+    -108,
+    0.5144,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401862839-ml-home",
+    "2026-11-28",
+    [
+     "401862839",
+     "ml",
+     null,
+     "home",
+     null,
+     null,
+     null
+    ],
+    -238,
+    0.6794,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401862839-to-Over",
+    "2026-11-28",
+    [
+     "401862839",
+     "tot",
+     null,
+     "Over",
+     42.5,
+     null,
+     null
+    ],
+    -115,
+    0.5108,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401864550-sp-home",
+    "2026-11-28",
+    [
+     "401864550",
+     "sp",
+     null,
+     "home",
+     -4.5,
+     null,
+     null
+    ],
+    -112,
+    0.5332,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401864550-ml-home",
+    "2026-11-28",
+    [
+     "401864550",
+     "ml",
+     null,
+     "home",
+     null,
+     null,
+     null
+    ],
+    -175,
+    0.625,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401864550-to-Over",
+    "2026-11-28",
+    [
+     "401864550",
+     "tot",
+     null,
+     "Over",
+     48.5,
+     null,
+     null
+    ],
+    -108,
+    0.4957,
+    [
+     2
+    ],
+    []
+   ],
+   [
+    "2026_wk13|401864550-to-Under",
+    "2026-11-28",
+    [
+     "401864550",
+     "tot",
+     null,
+     "Under",
+     48.5,
+     null,
+     null
+    ],
+    -112,
+    0.5043,
+    [],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401866475-sp-home",
+    "2026-11-28",
+    [
+     "401866475",
+     "sp",
+     null,
+     "home",
+     -3.0,
+     null,
+     null
+    ],
+    -112,
+    0.512,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401866475-ml-home",
+    "2026-11-28",
+    [
+     "401866475",
+     "ml",
+     null,
+     "home",
+     null,
+     null,
+     null
+    ],
+    -142,
+    0.5716,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401866475-to-Over",
+    "2026-11-28",
+    [
+     "401866475",
+     "tot",
+     null,
+     "Over",
+     43.5,
+     null,
+     null
+    ],
+    -118,
+    0.5174,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401871062-sp-away",
+    "2026-11-28",
+    [
+     "401871062",
+     "sp",
+     null,
+     "away",
+     2.5,
+     null,
+     null
+    ],
+    -105,
+    0.5201,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401871062-ml-home",
+    "2026-11-28",
+    [
+     "401871062",
+     "ml",
+     null,
+     "home",
+     null,
+     null,
+     null
+    ],
+    -122,
+    0.5229,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401871062-to-Over",
+    "2026-11-28",
+    [
+     "401871062",
+     "tot",
+     null,
+     "Over",
+     57.5,
+     null,
+     null
+    ],
+    -115,
+    0.5108,
+    [],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401871062-to-Under",
+    "2026-11-28",
+    [
+     "401871062",
+     "tot",
+     null,
+     "Under",
+     57.5,
+     null,
+     null
+    ],
+    -105,
+    0.4892,
+    [
+     2
+    ],
+    []
+   ],
+   [
+    "2026_wk13|401862843-sp-home",
+    "2026-11-28",
+    [
+     "401862843",
+     "sp",
+     null,
+     "home",
+     -3.5,
+     null,
+     null
+    ],
+    -112,
+    0.6339,
+    [
+     0,
+     3
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401862843-ml-home",
+    "2026-11-28",
+    [
+     "401862843",
+     "ml",
+     null,
+     "home",
+     null,
+     null,
+     null
+    ],
+    -166,
+    0.6566,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401862843-to-Over",
+    "2026-11-28",
+    [
+     "401862843",
+     "tot",
+     null,
+     "Over",
+     47.5,
+     null,
+     null
+    ],
+    -115,
+    0.5108,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401856763-sp-away",
+    "2026-11-28",
+    [
+     "401856763",
+     "sp",
+     null,
+     "away",
+     1.5,
+     null,
+     null
+    ],
+    -112,
+    0.5074,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401856763-ml-home",
+    "2026-11-28",
+    [
+     "401856763",
+     "ml",
+     null,
+     "home",
+     null,
+     null,
+     null
+    ],
+    -120,
+    0.5233,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401856763-to-Over",
+    "2026-11-28",
+    [
+     "401856763",
+     "tot",
+     null,
+     "Over",
+     41.5,
+     null,
+     null
+    ],
+    -105,
+    0.4892,
+    [
+     2
+    ],
+    []
+   ],
+   [
+    "2026_wk13|401856763-to-Under",
+    "2026-11-28",
+    [
+     "401856763",
+     "tot",
+     null,
+     "Under",
+     41.5,
+     null,
+     null
+    ],
+    -115,
+    0.5108,
+    [],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401858542-sp-home",
+    "2026-11-28",
+    [
+     "401858542",
+     "sp",
+     null,
+     "home",
+     3.5,
+     null,
+     null
+    ],
+    -115,
+    0.5203,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401858542-ml-away",
+    "2026-11-28",
+    [
+     "401858542",
+     "ml",
+     null,
+     "away",
+     null,
+     null,
+     null
+    ],
+    -162,
+    0.5851,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401858542-to-Over",
+    "2026-11-28",
+    [
+     "401858542",
+     "tot",
+     null,
+     "Over",
+     47.5,
+     null,
+     null
+    ],
+    -112,
+    0.5043,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401860926-sp-home",
+    "2026-11-28",
+    [
+     "401860926",
+     "sp",
+     null,
+     "home",
+     21.0,
+     null,
+     null
+    ],
+    -110,
+    0.5118,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401860926-ml-away",
+    "2026-11-28",
+    [
+     "401860926",
+     "ml",
+     null,
+     "away",
+     null,
+     null,
+     null
+    ],
+    -1800,
+    0.9099,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401860926-to-Over",
+    "2026-11-28",
+    [
+     "401860926",
+     "tot",
+     null,
+     "Over",
+     76.5,
+     null,
+     null
+    ],
+    -112,
+    0.5043,
+    [],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401860926-to-Under",
+    "2026-11-28",
+    [
+     "401860926",
+     "tot",
+     null,
+     "Under",
+     76.5,
+     null,
+     null
+    ],
+    -108,
+    0.4957,
+    [
+     2
+    ],
+    []
+   ],
+   [
+    "2026_wk13|401856877-sp-home",
+    "2026-11-28",
+    [
+     "401856877",
+     "sp",
+     null,
+     "home",
+     -7.0,
+     null,
+     null
+    ],
+    -110,
+    0.5081,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401856877-ml-home",
+    "2026-11-28",
+    [
+     "401856877",
+     "ml",
+     null,
+     "home",
+     null,
+     null,
+     null
+    ],
+    -250,
+    0.6862,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401856877-to-Over",
+    "2026-11-28",
+    [
+     "401856877",
+     "tot",
+     null,
+     "Over",
+     66.5,
+     null,
+     null
+    ],
+    -115,
+    0.5108,
+    [],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401856877-to-Under",
+    "2026-11-28",
+    [
+     "401856877",
+     "tot",
+     null,
+     "Under",
+     66.5,
+     null,
+     null
+    ],
+    -105,
+    0.4892,
+    [
+     2
+    ],
+    []
+   ],
+   [
+    "2026_wk13|401860929-sp-home",
+    "2026-11-28",
+    [
+     "401860929",
+     "sp",
+     null,
+     "home",
+     2.5,
+     null,
+     null
+    ],
+    -115,
+    0.5861,
+    [
+     0,
+     3
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401860929-ml-away",
+    "2026-11-28",
+    [
+     "401860929",
+     "ml",
+     null,
+     "away",
+     null,
+     null,
+     null
+    ],
+    -130,
+    0.5069,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401860929-to-Over",
+    "2026-11-28",
+    [
+     "401860929",
+     "tot",
+     null,
+     "Over",
+     45.5,
+     null,
+     null
+    ],
+    -110,
+    0.5,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401858538-sp-home",
+    "2026-11-28",
+    [
+     "401858538",
+     "sp",
+     null,
+     "home",
+     -22.5,
+     null,
+     null
+    ],
+    -112,
+    0.5322,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401858538-ml-home",
+    "2026-11-28",
+    [
+     "401858538",
+     "ml",
+     null,
+     "home",
+     null,
+     null,
+     null
+    ],
+    -1800,
+    0.9207,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401858538-to-Under",
+    "2026-11-28",
+    [
+     "401858538",
+     "tot",
+     null,
+     "Under",
+     52.5,
+     null,
+     null
+    ],
+    -118,
+    0.5174,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401856765-sp-home",
+    "2026-11-28",
+    [
+     "401856765",
+     "sp",
+     null,
+     "home",
+     11.5,
+     null,
+     null
+    ],
+    -108,
+    0.5001,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401856765-ml-away",
+    "2026-11-28",
+    [
+     "401856765",
+     "ml",
+     null,
+     "away",
+     null,
+     null,
+     null
+    ],
+    -440,
+    0.7783,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401856765-to-Over",
+    "2026-11-28",
+    [
+     "401856765",
+     "tot",
+     null,
+     "Over",
+     43.5,
+     null,
+     null
+    ],
+    -110,
+    0.5,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401856757-sp-away",
+    "2026-11-28",
+    [
+     "401856757",
+     "sp",
+     null,
+     "away",
+     16.5,
+     null,
+     null
+    ],
+    -110,
+    0.5239,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401856757-ml-home",
+    "2026-11-28",
+    [
+     "401856757",
+     "ml",
+     null,
+     "home",
+     null,
+     null,
+     null
+    ],
+    -650,
+    0.8306,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401856757-to-Over",
+    "2026-11-28",
+    [
+     "401856757",
+     "tot",
+     null,
+     "Over",
+     49.5,
+     null,
+     null
+    ],
+    -108,
+    0.4957,
+    [
+     2
+    ],
+    []
+   ],
+   [
+    "2026_wk13|401856757-to-Under",
+    "2026-11-28",
+    [
+     "401856757",
+     "tot",
+     null,
+     "Under",
+     49.5,
+     null,
+     null
+    ],
+    -112,
+    0.5043,
+    [],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401858541-sp-home",
+    "2026-11-28",
+    [
+     "401858541",
+     "sp",
+     null,
+     "home",
+     -14.0,
+     null,
+     null
+    ],
+    -110,
+    0.5002,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401858541-ml-home",
+    "2026-11-28",
+    [
+     "401858541",
+     "ml",
+     null,
+     "home",
+     null,
+     null,
+     null
+    ],
+    -520,
+    0.8075,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401858541-to-Over",
+    "2026-11-28",
+    [
+     "401858541",
+     "tot",
+     null,
+     "Over",
+     49.5,
+     null,
+     null
+    ],
+    -110,
+    0.5,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401858315-sp-away",
+    "2026-11-28",
+    [
+     "401858315",
+     "sp",
+     null,
+     "away",
+     -9.5,
+     null,
+     null
+    ],
+    -110,
+    0.5052,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401858315-ml-away",
+    "2026-11-28",
+    [
+     "401858315",
+     "ml",
+     null,
+     "away",
+     null,
+     null,
+     null
+    ],
+    -310,
+    0.729,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401858315-to-Over",
+    "2026-11-28",
+    [
+     "401858315",
+     "tot",
+     null,
+     "Over",
+     47.5,
+     null,
+     null
+    ],
+    -110,
+    0.5,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401856873-sp-home",
+    "2026-11-28",
+    [
+     "401856873",
+     "sp",
+     null,
+     "home",
+     -7.5,
+     null,
+     null
+    ],
+    -115,
+    0.5639,
+    [
+     0,
+     3
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401856873-ml-home",
+    "2026-11-28",
+    [
+     "401856873",
+     "ml",
+     null,
+     "home",
+     null,
+     null,
+     null
+    ],
+    -298,
+    0.7342,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401856873-to-Under",
+    "2026-11-28",
+    [
+     "401856873",
+     "tot",
+     null,
+     "Under",
+     54.5,
+     null,
+     null
+    ],
+    -115,
+    0.5108,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401864548-sp-home",
+    "2026-11-28",
+    [
+     "401864548",
+     "sp",
+     null,
+     "home",
+     -4.5,
+     null,
+     null
+    ],
+    -105,
+    0.5402,
+    [
+     0,
+     3
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401864548-ml-home",
+    "2026-11-28",
+    [
+     "401864548",
+     "ml",
+     null,
+     "home",
+     null,
+     null,
+     null
+    ],
+    -180,
+    0.637,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401864548-to-Over",
+    "2026-11-28",
+    [
+     "401864548",
+     "tot",
+     null,
+     "Over",
+     43.5,
+     null,
+     null
+    ],
+    -110,
+    0.5,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401856874-sp-away",
+    "2026-11-28",
+    [
+     "401856874",
+     "sp",
+     null,
+     "away",
+     6.0,
+     null,
+     null
+    ],
+    -105,
+    0.5126,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401856874-ml-home",
+    "2026-11-28",
+    [
+     "401856874",
+     "ml",
+     null,
+     "home",
+     null,
+     null,
+     null
+    ],
+    -198,
+    0.6318,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401856874-to-Under",
+    "2026-11-28",
+    [
+     "401856874",
+     "tot",
+     null,
+     "Under",
+     55.5,
+     null,
+     null
+    ],
+    -115,
+    0.5108,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401860928-sp-home",
+    "2026-11-28",
+    [
+     "401860928",
+     "sp",
+     null,
+     "home",
+     7.0,
+     null,
+     null
+    ],
+    -108,
+    0.5126,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401860928-ml-away",
+    "2026-11-28",
+    [
+     "401860928",
+     "ml",
+     null,
+     "away",
+     null,
+     null,
+     null
+    ],
+    -285,
+    0.6939,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401860928-to-Over",
+    "2026-11-28",
+    [
+     "401860928",
+     "tot",
+     null,
+     "Over",
+     52.5,
+     null,
+     null
+    ],
+    -108,
+    0.4957,
+    [
+     2
+    ],
+    []
+   ],
+   [
+    "2026_wk13|401860928-to-Under",
+    "2026-11-28",
+    [
+     "401860928",
+     "tot",
+     null,
+     "Under",
+     52.5,
+     null,
+     null
+    ],
+    -112,
+    0.5043,
+    [],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401860927-sp-away",
+    "2026-11-28",
+    [
+     "401860927",
+     "sp",
+     null,
+     "away",
+     2.5,
+     null,
+     null
+    ],
+    -105,
+    0.5121,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401860927-ml-home",
+    "2026-11-28",
+    [
+     "401860927",
+     "ml",
+     null,
+     "home",
+     null,
+     null,
+     null
+    ],
+    -130,
+    0.5394,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401860927-to-Over",
+    "2026-11-28",
+    [
+     "401860927",
+     "tot",
+     null,
+     "Over",
+     56.5,
+     null,
+     null
+    ],
+    -115,
+    0.5108,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401864547-sp-home",
+    "2026-11-28",
+    [
+     "401864547",
+     "sp",
+     null,
+     "home",
+     -13.5,
+     null,
+     null
+    ],
+    -105,
+    0.5659,
+    [
+     0,
+     3
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk13|401864547-ml-home",
+    "2026-11-28",
+    [
+     "401864547",
+     "ml",
+     null,
+     "home",
+     null,
+     null,
+     null
+    ],
+    -575,
+    0.8359,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk13|401864547-to-Over",
+    "2026-11-28",
+    [
+     "401864547",
+     "tot",
+     null,
+     "Over",
+     38.5,
+     null,
+     null
+    ],
+    -110,
+    0.5,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    "2026_wk13|401858316-to-Under",
+    "2026-11-28",
+    [
+     "401858316",
+     "tot",
+     null,
+     "Under",
+     61.5,
+     null,
+     null
+    ],
+    -115,
+    0.5108,
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ]
+  ],
+  "parlays": [
+   [
+    "2026-11-28",
+    [
+     [
+      "2026_wk13|401862843-sp-home",
+      null,
+      -112
+     ]
+    ],
+    [
+     4
+    ],
+    0.6339
+   ],
+   [
+    "2026-11-28",
+    [
+     [
+      "2026_wk13|401858543-sp-home",
+      null,
+      -115
+     ]
+    ],
+    [
+     4
+    ],
+    0.6033
+   ],
+   [
+    "2026-11-28",
+    [
+     [
+      "2026_wk13|401858540-sp-home",
+      null,
+      -115
+     ]
+    ],
+    [
+     4
+    ],
+    0.5878
+   ],
+   [
+    "2026-11-28",
+    [
+     [
+      "2026_wk13|401860929-sp-home",
+      null,
+      -115
+     ]
+    ],
+    [
+     4
+    ],
+    0.5861
+   ],
+   [
+    "2026-11-28",
+    [
+     [
+      "2026_wk13|401864547-sp-home",
+      null,
+      -105
+     ]
+    ],
+    [
+     4
+    ],
+    0.5659
+   ],
+   [
+    "2026-11-28",
+    [
+     [
+      "2026_wk13|401856873-sp-home",
+      null,
+      -115
+     ]
+    ],
+    [
+     4
+    ],
+    0.5639
+   ],
+   [
+    "2026-11-28",
+    [
+     [
+      "2026_wk13|401862843-sp-home",
+      null,
+      -112
+     ],
+     [
+      "2026_wk13|401858543-sp-home",
+      null,
+      -115
+     ]
+    ],
+    [
+     5,
+     6
+    ],
+    0.3824
+   ],
+   [
+    "2026-11-28",
+    [
+     [
+      "2026_wk13|401858540-sp-home",
+      null,
+      -115
+     ],
+     [
+      "2026_wk13|401860929-sp-home",
+      null,
+      -115
+     ]
+    ],
+    [
+     5
+    ],
+    0.3445
+   ],
+   [
+    "2026-11-28",
+    [
+     [
+      "2026_wk13|401864547-sp-home",
+      null,
+      -105
+     ],
+     [
+      "2026_wk13|401856873-sp-home",
+      null,
+      -115
+     ]
+    ],
+    [
+     5
+    ],
+    0.3191
+   ],
+   [
+    "2026-11-28",
+    [
+     [
+      "2026_wk13|401858311-sp-home",
+      null,
+      -110
+     ],
+     [
+      "2026_wk13|401869959-sp-home",
+      null,
+      -105
+     ]
+    ],
+    [
+     5
+    ],
+    0.3015
+   ],
+   [
+    "2026-11-28",
+    [
+     [
+      "2026_wk13|401866472-sp-home",
+      null,
+      -110
+     ],
+     [
+      "2026_wk13|401858537-sp-home",
+      null,
+      -102
+     ]
+    ],
+    [
+     5
+    ],
+    0.2955
+   ],
+   [
+    "2026-11-28",
+    [
+     [
+      "2026_wk13|401856875-sp-away",
+      null,
+      -108
+     ],
+     [
+      "2026_wk13|401864548-sp-home",
+      null,
+      -105
+     ]
+    ],
+    [
+     5
+    ],
+    0.2937
+   ],
+   [
+    "2026-11-28",
+    [
+     [
+      "2026_wk13|401862843-sp-home",
+      null,
+      -112
+     ],
+     [
+      "2026_wk13|401858543-sp-home",
+      null,
+      -115
+     ],
+     [
+      "2026_wk13|401858540-sp-home",
+      null,
+      -115
+     ]
+    ],
+    [
+     7
+    ],
+    0.2248
+   ],
+   [
+    "2026-11-28",
+    [
+     [
+      "2026_wk13|401860929-sp-home",
+      null,
+      -115
+     ],
+     [
+      "2026_wk13|401864547-sp-home",
+      null,
+      -105
+     ],
+     [
+      "2026_wk13|401856873-sp-home",
+      null,
+      -115
+     ]
+    ],
+    [
+     7
+    ],
+    0.187
+   ],
+   [
+    "2026-11-28",
+    [
+     [
+      "2026_wk13|401858311-sp-home",
+      null,
+      -110
+     ],
+     [
+      "2026_wk13|401869959-sp-home",
+      null,
+      -105
+     ],
+     [
+      "2026_wk13|401866472-sp-home",
+      null,
+      -110
+     ]
+    ],
+    [
+     7
+    ],
+    0.1659
+   ],
+   [
+    "2026-11-28",
+    [
+     [
+      "2026_wk13|401858537-sp-home",
+      null,
+      -102
+     ],
+     [
+      "2026_wk13|401856875-sp-away",
+      null,
+      -108
+     ],
+     [
+      "2026_wk13|401864548-sp-home",
+      null,
+      -105
+     ]
+    ],
+    [
+     7
+    ],
+    0.1577
+   ],
+   [
+    "2026-11-28",
+    [
+     [
+      "2026_wk13|401858544-sp-home",
+      null,
+      -108
+     ],
+     [
+      "2026_wk13|401856756-sp-home",
+      null,
+      -112
+     ],
+     [
+      "2026_wk13|401858312-sp-away",
+      null,
+      -108
+     ]
+    ],
+    [
+     7
+    ],
+    0.1579
+   ],
+   [
+    "2026-11-28",
+    [
+     [
+      "2026_wk13|401856762-sp-away",
+      null,
+      -105
+     ],
+     [
+      "2026_wk13|401871103-sp-home",
+      null,
+      -105
+     ],
+     [
+      "2026_wk13|401856764-sp-home",
+      null,
+      -108
+     ]
+    ],
+    [
+     7
+    ],
+    0.1521
+   ],
+   [
+    "2026-11-28",
+    [
+     [
+      "2026_wk13|401862843-ml-home",
+      null,
+      -166
+     ]
+    ],
+    [
+     8
+    ],
+    0.6566
+   ],
+   [
+    "2026-11-28",
+    [
+     [
+      "2026_wk13|401864548-ml-home",
+      null,
+      -180
+     ]
+    ],
+    [
+     8
+    ],
+    0.637
+   ],
+   [
+    "2026-11-28",
+    [
+     [
+      "2026_wk13|401856878-ml-home",
+      null,
+      -198
+     ]
+    ],
+    [
+     8
+    ],
+    0.6325
+   ],
+   [
+    "2026-11-28",
+    [
+     [
+      "2026_wk13|401856874-ml-home",
+      null,
+      -198
+     ]
+    ],
+    [
+     8
+    ],
+    0.6318
+   ],
+   [
+    "2026-11-28",
+    [
+     [
+      "2026_wk13|401871102-ml-away",
+      null,
+      -185
+     ]
+    ],
+    [
+     8
+    ],
+    0.6308
+   ],
+   [
+    "2026-11-28",
+    [
+     [
+      "2026_wk13|401864550-ml-home",
+      null,
+      -175
+     ]
+    ],
+    [
+     8
+    ],
+    0.625
+   ],
+   [
+    "2026-11-28",
+    [
+     [
+      "2026_wk13|401862843-ml-home",
+      null,
+      -166
+     ],
+     [
+      "2026_wk13|401858543-sp-home",
+      null,
+      -115
+     ]
+    ],
+    [
+     9,
+     10
+    ],
+    0.3961
+   ],
+   [
+    "2026-11-28",
+    [
+     [
+      "2026_wk13|401864548-ml-home",
+      null,
+      -180
+     ],
+     [
+      "2026_wk13|401858540-sp-home",
+      null,
+      -115
+     ]
+    ],
+    [
+     9
+    ],
+    0.3744
+   ],
+   [
+    "2026-11-28",
+    [
+     [
+      "2026_wk13|401856878-ml-home",
+      null,
+      -198
+     ],
+     [
+      "2026_wk13|401860929-sp-home",
+      null,
+      -115
+     ]
+    ],
+    [
+     9
+    ],
+    0.3707
+   ],
+   [
+    "2026-11-28",
+    [
+     [
+      "2026_wk13|401856874-ml-home",
+      null,
+      -198
+     ],
+     [
+      "2026_wk13|401864547-sp-home",
+      null,
+      -105
+     ]
+    ],
+    [
+     9
+    ],
+    0.3575
+   ],
+   [
+    "2026-11-28",
+    [
+     [
+      "2026_wk13|401871102-ml-away",
+      null,
+      -185
+     ],
+     [
+      "2026_wk13|401856873-sp-home",
+      null,
+      -115
+     ]
+    ],
+    [
+     9
+    ],
+    0.3557
+   ],
+   [
+    "2026-11-28",
+    [
+     [
+      "2026_wk13|401864550-ml-home",
+      null,
+      -175
+     ],
+     [
+      "2026_wk13|401858311-sp-home",
+      null,
+      -110
+     ]
+    ],
+    [
+     9
+    ],
+    0.3457
+   ],
+   [
+    "2026-11-28",
+    [
+     [
+      "2026_wk13|401862843-ml-home",
+      null,
+      -166
+     ],
+     [
+      "2026_wk13|401864548-ml-home",
+      null,
+      -180
+     ],
+     [
+      "2026_wk13|401858543-sp-home",
+      null,
+      -115
+     ]
+    ],
+    [
+     11
+    ],
+    0.2523
+   ],
+   [
+    "2026-11-28",
+    [
+     [
+      "2026_wk13|401856878-ml-home",
+      null,
+      -198
+     ],
+     [
+      "2026_wk13|401856874-ml-home",
+      null,
+      -198
+     ],
+     [
+      "2026_wk13|401858540-sp-home",
+      null,
+      -115
+     ]
+    ],
+    [
+     11
+    ],
+    0.2349
+   ],
+   [
+    "2026-11-28",
+    [
+     [
+      "2026_wk13|401871102-ml-away",
+      null,
+      -185
+     ],
+     [
+      "2026_wk13|401864550-ml-home",
+      null,
+      -175
+     ],
+     [
+      "2026_wk13|401860929-sp-home",
+      null,
+      -115
+     ]
+    ],
+    [
+     11
+    ],
+    0.2311
+   ],
+   [
+    "2026-11-28",
+    [
+     [
+      "2026_wk13|401866473-ml-away",
+      null,
+      -185
+     ],
+     [
+      "2026_wk13|401869939-ml-home",
+      null,
+      -166
+     ],
+     [
+      "2026_wk13|401864547-sp-home",
+      null,
+      -105
+     ]
+    ],
+    [
+     11
+    ],
+    0.2071
+   ],
+   [
+    "2026-11-28",
+    [
+     [
+      "2026_wk13|401861969-ml-away",
+      null,
+      -170
+     ],
+     [
+      "2026_wk13|401858537-ml-home",
+      null,
+      -142
+     ],
+     [
+      "2026_wk13|401856873-sp-home",
+      null,
+      -115
+     ]
+    ],
+    [
+     11
+    ],
+    0.1978
+   ],
+   [
+    "2026-11-28",
+    [
+     [
+      "2026_wk13|401871083-ml-home",
+      null,
+      -155
+     ],
+     [
+      "2026_wk13|401856764-ml-away",
+      null,
+      -170
+     ],
+     [
+      "2026_wk13|401858311-sp-home",
+      null,
+      -110
+     ]
+    ],
+    [
+     11
+    ],
+    0.1916
+   ]
+  ]
+ }
+}
