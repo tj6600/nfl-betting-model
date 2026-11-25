@@ -1,7 +1,12 @@
 const D = JSON.parse(document.getElementById('bank-data').textContent);
 // Bank Builder (bank.py builds the data): 2-3 heavy favorites (about -400 at DraftKings) from any of the three boards, so a
 // $10 stake comes back as about $15 to $20. Legs whose game has started drop out of suggestions and the DraftKings link.
-const EXTRA = D.backup || [];
+// your book (My settings, Thomas 2026-11-25): once settings are saved, every leg and slip is at that book (bank.py lists each leg
+// at every book that prices it); with no settings, Fanatics first and DraftKings where Fanatics has no price, as before
+const UB = (window.GGS && GGS.get && GGS.get().at) ? GGS.book() : null;
+const atBook = (l) => (UB ? (l.book || 'DraftKings') === UB : l.book !== 'FanDuel');
+D.pool = D.pool.filter(atBook);
+const EXTRA = (D.backup || []).filter(atBook);
 // My settings (board/site/settings.js, Thomas 2026-11-23): hidden markets, teams and players stay out of these slips and pinned ones
 // go first. The max-juice and minimum-chance settings don't apply here: Bank Builder is built from heavy favorites on purpose.
 const GG = window.GGS || { shown: () => true, pin: (x) => x, track: () => null, noteEl: () => null, x: {} };
@@ -139,6 +144,7 @@ function payTiles(legs, st) {
 function renderSlips(root) {
   leagueBox(root);
   const gn = GG.noteEl('bank'); if (gn) root.append(gn);
+  if (UB) root.append(el('p', 'note', `Slips at ${UB}, your book in My settings${UB !== 'DraftKings' ? ' (college football is DraftKings only, so it drops out)' : ''}. The record below stays at the board's book.`));
   const picked = [...leagues];
   let backupUsed = false;
   const used = new Set();

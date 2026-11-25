@@ -87,12 +87,12 @@ def legs(now=None, backup=False):
         for L in D['legs']:
             of = L.get('offers') or {}
             if L.get('flag'): continue
-            for bk in BK.ORDER:   # a leg at each book that offers it, so a slip can stay at one book (Fanatics first, 2026-11-23)
-                if bk not in of: continue
+            for bk in BK.ORDER + ['FanDuel']:   # a leg at each book that offers it, so a slip can stay at one book (Fanatics first, 2026-11-23;
+                if bk not in of: continue          # FanDuel only for the page, for anyone whose My settings book is FanDuel, 2026-11-25)
                 # a game kept from last week (nflmodel/carryover.py) is logged and graded as last week's bet
                 out.append(dict(st=_st('NFL', L, D), sport='NFL', day=f"{D['season']}_wk{int(L['wk']):02d}" if L.get('wk') else day, id=L.get('oid', L['id']), prev=bool(L.get('wk')), label=PZ._name(L), kind=L['kind'], game=L['game'], book=bk,
                                 start=(D.get('starts') or {}).get(L['game']), price=int(of[bk]), p=L['p'],
-                                sid=L.get('sid') if bk == 'DraftKings' else None, fx=L.get('fx') if bk == 'Fanatics' else None))
+                                sid=L.get('sid') if bk == 'DraftKings' else None, fx=L.get('fx') if bk == 'Fanatics' else None, fd=L.get('fd') if bk == 'FanDuel' else None))
     D = _data('cfb.html', 'cfb-data')   # college football (added 2026-11-18): one board per football week, game lines only
     if D:
         for L in D['legs']:
@@ -105,8 +105,17 @@ def legs(now=None, backup=False):
         st = {g['game']: g.get('start') for g in D.get('games', [])}
         for L in D['legs']:
             if L.get('flags') or L.get('price') is None: continue
-            out.append(dict(st=_st(sport, L, D), sport=sport, day=D['day'], id=L['id'], label=L['label'], kind=L['kind'], game=L['game'], book=L.get('book') or 'DraftKings',
-                            start=st.get(L['game']), price=int(L['price']), p=L['p'], sid=L.get('sid'), fx=L.get('fx')))
+            # the board's own book first, then every other book that prices the leg (its price and betslip id), so the page can
+            # build every slip at the user's My settings book (Thomas, 2026-11-25); the chance stays the board's
+            of, ids, b0 = dict(L.get('offers') or {}), L.get('ids') or {}, L.get('book') or 'DraftKings'
+            of[b0] = L['price']
+            for bk in [b0] + [b for b in ('Fanatics', 'DraftKings', 'FanDuel') if b != b0 and of.get(b) is not None]:
+                own = bk == b0
+                out.append(dict(st=_st(sport, L, D), sport=sport, day=D['day'], id=L['id'], label=L['label'], kind=L['kind'], game=L['game'], book=bk,
+                                start=st.get(L['game']), price=int(of[bk]), p=L['p'],
+                                sid=(L.get('sid') if own else None) or (ids.get('DraftKings') if bk == 'DraftKings' else None),
+                                fx=(L.get('fx') if own else None) or (ids.get('Fanatics') if bk == 'Fanatics' else None),
+                                fd=ids.get('FanDuel') if bk == 'FanDuel' else None))
     pool, extra, seen = [], [], set()
     from zoneinfo import ZoneInfo
     et = ZoneInfo('America/New_York'); today = now.astimezone(et).date()
@@ -129,7 +138,8 @@ def legs(now=None, backup=False):
     extra.sort(key=lambda L: (-L['p'], -L['edge']))
     keep, per = [], {}
     for L in extra:
-        if per.get(L['sport'], 0) < BACKUP_N: keep.append(L); per[L['sport']] = per.get(L['sport'], 0) + 1
+        k = (L['sport'], L['book'])   # BACKUP_N per league at each book
+        if per.get(k, 0) < BACKUP_N: keep.append(L); per[k] = per.get(k, 0) + 1
     return pool, keep
 
 
@@ -140,6 +150,7 @@ def _who(L):   # one leg per player: the label up to its number ("Kevin Durant 1
 
 def slips(pool):
     """{size: [slip, ...]}, each slip a list of legs; best first."""
+    pool = [L for L in pool if L['book'] != 'FanDuel']   # logged and default slips stay at Fanatics or DraftKings
     top = pool[:TOP]
     # plus the likeliest few legs of each game in each price band (2026-11-24): a deep slate like NBA's alt ladders fills the top
     # TOP with -700 rungs from a few games, and no two of those pay the -400 a leg the slips need, so no slip got built
