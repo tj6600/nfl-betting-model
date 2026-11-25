@@ -435,6 +435,12 @@ for l in legs:
     l['season'] = f'{hits}/{len(rows)}'
     if len(rows) >= 4 and l['p'] >= 0.55 and hits / len(rows) < 0.4 and not l['flag']:
         l['flag'] = 'season disagrees'
+    # recent trend (Thomas, 2026-11-25: Corum had cleared 57.5 rushing yds in each of his last 3 games as the lead back,
+    # yet his Under was a likely leg): a side his last 3 games all went against is flagged and kept off suggestions, so
+    # an alt rung that follows the trend fills in instead
+    last = rows[-3:]
+    if len(last) == 3 and not l['flag'] and not any((r[i] > line) if over else (r[i] < line) for r in last):
+        l['flag'] = 'trend disagrees'
 
 # suggested parlay: at each book, the best-edge qualifying leg from each of the four strongest games; keep the book with the higher EV
 LG = pd.DataFrame(legs)
