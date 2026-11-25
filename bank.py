@@ -223,7 +223,7 @@ def results():
 def nfl_wanted():
     """{(season, week): {leg_id: game}} for NFL legs in bank logs (nflmodel/record.py grades them)."""
     want = {}
-    for f in glob.glob(os.path.join(LOG, '*_*T*.json')):
+    for f in glob.glob(os.path.join(LOG, '*_*T*.json')) + glob.glob(os.path.join(ROOT, 'odds_log', 'multi', '*_*T*.json')):   # + Multi-sport slips
         for v in json.load(open(f)).values():
             for s in v:
                 for L in s['legs']:
@@ -362,7 +362,7 @@ def build(log_it=True, now=None):
     print(f"Bank Builder: {len(pool)} legs, " + ', '.join(f'{len(v)} {k}-leg slips' for k, v in S.items())
           + f"; record {sum(g['bets'] for g in rec['groups'][:1])} graded, {rec['open']} open -> board/site/bank.html")
     settings_page()
-    import multi; multi.safe_build()   # Multi-sport parlays (Thomas, 2026-11-24): rebuilt with every board run
+    import multi; multi.safe_build(log_it, now)   # Multi-sport parlays (Thomas, 2026-11-24): rebuilt with every board run
     return D
 
 
