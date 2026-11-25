@@ -703,7 +703,7 @@ const mkt = (l) => (l.alt ? l.key.split('-').pop() : l.kind !== 'Game' ? l.kind 
 const MKTS = [['all', 'All'], ['ML', 'Moneyline'], ['Spread', 'Spread'], ['Total', 'Game total'], ['TD', 'TDs'], ['Pass', 'Pass yds'], ['Rush', 'Rush yds'], ['Rec', 'Rec yds'], ['Recs', 'Receptions'], ['AltRush', 'Alt rushing'], ['AltRec', 'Alt receiving'], ['AltRecs', 'Alt receptions'], ['AltPass', 'Alt passing']];
 // one row per bet: both sides of an over/under or spread together, so either side can be picked
 const GROUPS = Object.values(LEGS.reduce((acc, l) => { (acc[l.grp] = acc[l.grp] || { grp: l.grp, title: l.gt, kind: l.kind, sides: [] }).sides.push(l); return acc; }, {}))
-  .map((g) => { g.sides.sort((a, b) => (a.sl === 'Over' ? -1 : b.sl === 'Over' ? 1 : 0)); g.flag = g.sides.map((x) => x.flag).find((f) => f && f !== 'season disagrees') || '';
+  .map((g) => { g.sides.sort((a, b) => (a.sl === 'Over' ? -1 : b.sl === 'Over' ? 1 : 0)); g.flag = g.sides.map((x) => x.flag).find((f) => f && f !== 'season disagrees' && f !== 'trend disagrees') || '';
     if (g.sides[0].alt) g.sides.sort((a, b) => parseFloat(a.sl) - parseFloat(b.sl));
     g.mkt = (g.sides[0].alt ? 'Alt' : '') + mkt(g.sides[0]); g.text = (g.title + ' ' + g.sides[0].game + ' ' + (g.sides[0].team || '')).toLowerCase(); return g; });
 const pts = (e) => `${e > 0 ? '+' : ''}${(e * 100).toFixed(1)} pts`;
@@ -762,7 +762,7 @@ function warnings(ids) {
   for (const xs of Object.values(byKey)) if (xs.length > 1) w.push(['bad', `${xs.map(legName).join(' and ')} are the same bet market twice. Most books won't allow it, and the chances aren't independent.`]);
   ls.filter((l) => started(l.game)).forEach((l) => w.push(['bad', `${l.game} has kicked off: the books have pulled their pregame lines, so ${legName(l)} won't load. Swap it out.`]));
   ls.filter((l) => l.ev < 0).forEach((l) => w.push(['bad', `${legName(l)} is negative EV on its own (${(l.ev * 100).toFixed(0)}%). It drags the whole parlay down.`]));
-  ls.filter((l) => l.flag).forEach((l) => w.push(['warn', `${legName(l)}: ${l.flag === 'Check role' ? 'role flag (missed time, moved down the depth chart, or the model and books disagree a lot)' : l.flag === 'season disagrees' ? `this side has hit only ${l.season} games this season, so the model may be leaning on an old role` : 'small role, so the chance is less reliable'}.`]));
+  ls.filter((l) => l.flag).forEach((l) => w.push(['warn', `${legName(l)}: ${l.flag === 'Check role' ? 'role flag (missed time, moved down the depth chart, or the model and books disagree a lot)' : l.flag === 'season disagrees' ? `this side has hit only ${l.season} games this season, so the model may be leaning on an old role` : l.flag === 'trend disagrees' ? 'his last 3 games all went the other way, so the model may be behind a role change (an alt line that follows his trend is safer)' : 'small role, so the chance is less reliable'}.`]));
   ls.filter((l) => l.p < 0.25).forEach((l) => w.push(['warn', `${legName(l)} is a long shot (${pct1(l.p)}). Most of its EV rests on the model being right about a rare event, and it cuts the parlay's hit chance a lot.`]));
   if (!PBOOKS.some((b) => ls.every((l) => l.offers[b] != null))) {
     const only = ls.filter((l) => Object.keys(l.offers).length === 1).map((l) => `${legName(l)} (${Object.keys(l.offers)[0]} only)`);
@@ -1086,6 +1086,10 @@ function renderParlay() {
       else if (g.sides.length > 1 && !likely) box.append(el('span', 'e dim', 'None of his lines is fairly priced, so there is no ✓ pick'));
     } else if (g.sides.length > 1 && cur !== lean && lean.edge > 0) box.append(el('span', 'e dim', `Going against our lean (${lean.sl})`));
     if (cur.flag === 'season disagrees') box.append(el('span', 'e warnc', `Caution: hit only ${cur.season} this season`));
+    if (cur.flag === 'trend disagrees') {   // Thomas, 2026-11-25: follow the trend with an alt line instead
+      const fol = cur.sl === 'Under' ? LEGS.filter((a) => a.alt && a.key === l0.key && !a.flag && a.p >= 0.6 && atBook(a)).sort((a, b) => a.p - b.p)[0] : null;
+      box.append(el('span', 'e warnc', `Caution: his last 3 games all went the other way${fol ? `; follow the trend with ${legName(fol)} (${pct1(fol.p)}, ${fmtOdds(fol.offers[BOOK])})` : ''}`));
+    }
     // safer alt line for this player's market, when one is fairly priced and likelier than the side shown
     const alt = !l0.alt && l0.kind !== 'Game' && cur.sl === 'Over' && (ALT_BY_KEY[l0.key] || []).find((a) => a.p > cur.p + 0.05);
     if (alt) {
