@@ -79,16 +79,32 @@ def consensus_spread(snaps):
     return s.assign(spread_line=-s.point)[['taken_at', 'kickoff', 'home_team', 'away_team', 'spread_line']]
 
 
-def props_snapshot(days=8, markets='player_anytime_td', prefix='anytime_td'):
-    """Player prop odds for every game in the next `days` days (1 credit per market per game) -> odds_log/props/."""
+def events():
+    """Upcoming NFL events (free: the /events endpoint costs no credits)."""
     key = os.environ.get('ODDS_API_KEY')
     if not key:
         raise SystemExit('ODDS_API_KEY is not set.')
     base = API.rsplit('/odds', 1)[0]
     with urllib.request.urlopen(f'{base}/events?apiKey={key}', timeout=60) as r:
-        events = json.loads(r.read())
+        return json.loads(r.read())
+
+
+def props_snapshot(days=8, markets='player_anytime_td', prefix='anytime_td', only=None):
+    """Player prop odds for every game in the next `days` days (1 credit per market per game) -> odds_log/props/.
+
+    only: a set of event ids to pull instead (an off-schedule game, Thomas 2026-11-25). The new file is the newest
+    earlier pull of the same markets with those games replaced, so the board, which reads the newest file, keeps the
+    other games' props."""
+    key = os.environ.get('ODDS_API_KEY')
+    if not key:
+        raise SystemExit('ODDS_API_KEY is not set.')
+    base = API.rsplit('/odds', 1)[0]
+    evs = events()
     now = dt.datetime.now(dt.timezone.utc)
-    soon = [e for e in events if dt.datetime.fromisoformat(e['commence_time'].replace('Z', '+00:00')) < now + dt.timedelta(days=days)]
+    if only is not None:
+        soon = [e for e in evs if e['id'] in only]
+    else:
+        soon = [e for e in evs if dt.datetime.fromisoformat(e['commence_time'].replace('Z', '+00:00')) < now + dt.timedelta(days=days)]
     out, remaining = [], None
     for e in soon:
         # includeSids + includeLinks: each outcome's sportsbook id and betslip link (both free), so the board can open a
@@ -98,15 +114,57 @@ def props_snapshot(days=8, markets='player_anytime_td', prefix='anytime_td'):
         with urllib.request.urlopen(f"{base}/events/{e['id']}/odds?{q}", timeout=60) as r:
             remaining = r.headers.get('x-requests-remaining'); out.append(json.loads(r.read()))
     d = os.path.join(os.path.dirname(SNAP_DIR), 'props'); os.makedirs(d, exist_ok=True)
+    if only is not None:
+        import glob
+        prev = sorted(glob.glob(os.path.join(d, f'{prefix}_*.json')))
+        got = {e['id'] for e in out}
+        keep = [e for e in (json.load(open(prev[-1])) if prev else []) if e['id'] not in got
+                and dt.datetime.fromisoformat(e['commence_time'].replace('Z', '+00:00')) > now - dt.timedelta(days=2)]
+        out = keep + out
     path = os.path.join(d, f"{prefix}_{now.strftime('%Y-%m-%dT%H%MZ')}.json")
     json.dump(out, open(path, 'w'))
     print(f'saved {markets} odds for {len(out)} games to {path}; API credits left: {remaining}')
     return path
 
 
+# every props pull the board uses: (CLI option, markets, file prefix); about 1 credit per market per game
+PULLS = [('props', 'player_anytime_td', 'anytime_td'),
+         ('yards', 'player_rush_yds,player_reception_yds,player_pass_yds', 'yards'),
+         ('recs', 'player_receptions', 'recs'),
+         ('altpass', 'player_pass_yds_alternate', 'altpass'),
+         ('alt', 'player_rush_yds_alternate,player_reception_yds_alternate', 'altyards'),
+         ('altrecs', 'player_receptions_alternate', 'altrecs')]
+
+
+def off_schedule(day=None):
+    """Today's games (Eastern date) that the Monday opener and Saturday refresh pulls don't price fresh: any game
+    kicking off Tuesday to Saturday (Thanksgiving, Thursday night, Friday, Saturday games, a moved game)."""
+    from zoneinfo import ZoneInfo
+    et = ZoneInfo('America/New_York')
+    day = day or dt.datetime.now(et).date()
+    out = []
+    for e in events():
+        t = dt.datetime.fromisoformat(e['commence_time'].replace('Z', '+00:00')).astimezone(et)
+        if t.date() == day and t.weekday() in (1, 2, 3, 4, 5) and t > dt.datetime.now(et):
+            out.append(e)
+    return out
+
+
+def pull_games(evs):
+    """Every props market for these games only (about 9 credits a game), merged into the newest pulls."""
+    ids = {e['id'] for e in evs}
+    for _, markets, prefix in PULLS:
+        props_snapshot(markets=markets, prefix=prefix, only=ids)
+
+
 if __name__ == '__main__':
     import sys
-    if 'props' in sys.argv[1:]:
+    if 'today' in sys.argv[1:]:   # off-schedule games today: no games, no credits (the /events check is free)
+        evs = off_schedule()
+        print('off-schedule games today:', ', '.join(f"{e['away_team']} @ {e['home_team']} {e['commence_time']}" for e in evs) or 'none')
+        if evs: pull_games(evs)
+        else: sys.exit(3)   # tells the scheduled run there's nothing to rebuild
+    elif 'props' in sys.argv[1:]:
         props_snapshot()
     elif 'alt' in sys.argv[1:]:
         props_snapshot(markets='player_rush_yds_alternate,player_reception_yds_alternate', prefix='altyards')
