@@ -8,7 +8,7 @@ The legs come from the built board pages (board/site/index.html, nba.html, nhl.h
 credits: whatever the scheduled runs last pulled is what it uses.
   * a leg: DraftKings price from PRICE_LO to PRICE_HI (about -400), no flags, model chance P_MIN+, at most JUICE pts
     below DraftKings' implied chance (implied includes the vig; "beats DK" = model chance above it), game starts in the
-    next WINDOW_H hours and hasn't started.
+    same Eastern day as the build (today's games only, Thomas 2026-11-25) and hasn't started.
   * a slip: 2 or 3 legs, one per game, whose total return on $10 is in RET: about $15 for 2 legs, about $20 for 3. Slips are
     ranked by combined model hit chance (Thomas values hitting over edge), then by expected value. No two suggestions
     share a leg or a player, across both sizes (Thomas, 2026-11-22); up to N_SLIPS per size, fewer when the legs run out.
@@ -35,7 +35,7 @@ JUICE_OF = {'NBA': 6.0}
 RET = {2: (1.50, 1.75), 3: (1.80, 2.10)}   # $10 returns $15 to $17.50 (2 legs) or $18 to $21 (3 legs)
 WINDOW_H, N_SLIPS, MAX_USE, TOP = 30, 5, 2, 45
 SIZES = (2, 3)
-# backup legs (page filters only): DK -150 to -1200, model 55%+, games in the next 7 days (a leg that meets the bar but starts after WINDOW_H isn't marked backup), top BACKUP_N per league
+# backup legs (page filters only): DK -150 to -1200, model 55%+, today's games only, top BACKUP_N per league
 BACKUP_LO, BACKUP_HI, BACKUP_P, BACKUP_H, BACKUP_N = -1200, -150, 0.55, 168, 40
 STAKE = 10
 
@@ -98,15 +98,19 @@ def legs(now=None, backup=False):
             out.append(dict(sport=sport, day=D['day'], id=L['id'], label=L['label'], kind=L['kind'], game=L['game'], book=L.get('book') or 'DraftKings',
                             start=st.get(L['game']), price=int(L['price']), p=L['p'], sid=L.get('sid'), fx=L.get('fx')))
     pool, extra, seen = [], [], set()
+    from zoneinfo import ZoneInfo
+    et = ZoneInfo('America/New_York'); today = now.astimezone(et).date()
     for L in out:
         s = _t(L['start'])
-        if not s or s <= now or s > now + dt.timedelta(hours=BACKUP_H): continue
+        # today's games only (Thomas, 2026-11-25: "only take into account the day's games"), by Eastern date; this also
+        # covers the next-best backup legs, which used to reach 7 days ahead
+        if not s or s <= now or s.astimezone(et).date() != today: continue
         L['key'] = L['sport'] + '|' + L['id'] + ('' if L['book'] == 'DraftKings' else '|' + L['book']) + ('|prev' if L.pop('prev', False) else ''); L['dk'] = round(imp(L['price']), 4); L['edge'] = round((L['p'] - L['dk']) * 100, 1)
         k = (L['sport'], L['label'], L['price'], L['book'])   # the NBA board can list one alt rung twice
         if k in seen: continue
         seen.add(k)
         good = PRICE_LO <= L['price'] <= PRICE_HI and L['p'] >= P_MIN and L['edge'] >= -JUICE_OF.get(L['sport'], JUICE)
-        if good and s <= now + dt.timedelta(hours=WINDOW_H): pool.append(L)
+        if good: pool.append(L)
         elif good or (BACKUP_LO <= L['price'] <= BACKUP_HI and L['p'] >= BACKUP_P): extra.append(dict(L, backup=not good))
     pool.sort(key=lambda L: (-L['p'], -L['edge']))
     if not backup: return pool
