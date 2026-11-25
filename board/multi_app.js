@@ -156,6 +156,50 @@ function recPeriod(bar) {
   }
   return { R: key ? (bp.reports[key] || EMPTY) : R, label: key ? bp.menu[st.kind].find((x) => x.key === key).label : '' };
 }
+// the setting you pick (Thomas, 2026-11-25): the record leads with the slips for one Sports / Legs / Book choice, the same
+// slips the Slips tab showed for it; the all-settings tables follow
+function renderMine(B, R, stake, label) {
+  const box = el('div', 'mx-bar'); B.append(box);
+  box.append(el('h2', 'colhead', 'Your setting'));
+  const r1 = el('div', 'mx-row');
+  const sp = el('label', 'mx-sel'); sp.append(el('span', 'mx-lab', 'Sports'));
+  const ss = el('select'); ss.setAttribute('aria-label', 'Sports');
+  COMBOS.forEach((c, i) => { const o = el('option', null, `${i === 0 ? 'All 3' : '2 of 3'}: ${c.join(' + ')}`); o.value = i; if (i === S.combo) o.selected = true; ss.append(o); });
+  ss.onchange = () => { S.combo = +ss.value; if (S.legs < COMBOS[S.combo].length) S.legs = COMBOS[S.combo].length; save(); render(); };
+  sp.append(ss); r1.append(sp); box.append(r1);
+  const sports = COMBOS[S.combo];
+  if (!S.legs || S.legs < sports.length) S.legs = best(sports);
+  const r2 = el('div', 'mx-row');
+  const lg = el('label', 'mx-sel'); lg.append(el('span', 'mx-lab', 'Legs'));
+  const sel = el('select'); sel.setAttribute('aria-label', 'Number of legs');
+  for (let k = sports.length; k <= MAX_LEGS; k++) { const o = el('option', null, `${k} legs`); o.value = k; if (k === S.legs) o.selected = true; sel.append(o); }
+  sel.onchange = () => { S.legs = +sel.value; save(); render(); };
+  lg.append(sel); r2.append(lg);
+  const bk = el('div', 'seg'); bk.setAttribute('role', 'group'); bk.setAttribute('aria-label', 'Book');
+  BOOKS.forEach((b) => { const x = el('button', null, b); x.type = 'button'; x.setAttribute('aria-pressed', b === S.book); x.onclick = () => { if (S.book !== b) { S.book = b; save(); render(); } }; bk.append(x); });
+  r2.append(bk); box.append(r2);
+  const x = (R.sets || {})[`${sports.join('+')}|${S.legs}|${S.book}`];
+  const n = x ? x.won + x.lost : 0;
+  if (!x || !(n + x.push)) {
+    box.append(el('p', 'mx-note', `No graded ${sports.join(' + ')} ${S.legs}-leg slips at ${S.book}${label ? ' for ' + label : ''} yet${x && x.open ? ` (${x.open} waiting on their games)` : ''}.`));
+    return;
+  }
+  const t = el('div', 'tiles');
+  for (const [k, v, s] of [['Slips', `${x.won}-${x.lost}${x.push ? '-' + x.push : ''}`, n ? `${pct(x.won / n)} hit · expected ${pct(x.exp / n)}` : ''],
+    [`Profit on $${stake} each`, money(x.units * stake), x.open ? `${x.open} still waiting` : '']]) {
+    const d = el('div', 'tile'); d.append(el('span', 'k', k), el('span', 'big', v), el('span', 's', s)); t.append(d);
+  }
+  box.append(t);
+  const l = el('div', 'bk-list');
+  for (const s of x.slips) {
+    const r = el('div', 'bk-row'); r.style.cursor = 'default'; r.style.gridTemplateColumns = 'auto minmax(0, 1fr) auto';
+    r.append(el('span', s.result === 'won' ? 'res-w' : s.result === 'lost' ? 'res-l' : 'count', s.result === 'won' ? 'W' : s.result === 'lost' ? 'L' : 'P'));
+    const nm = el('div'); nm.append(el('b', null, s.legs.map((y) => y.label + (y.result === 'win' ? ' ✓' : y.result === 'loss' ? ' ✗' : '')).join(' + ')));
+    nm.append(el('small', null, `${s.gday} · ${s.top ? 'Likeliest · ' : ''}${fmt(toAm(s.ret))} · said ${pct(s.p)}`)); r.append(nm);
+    r.append(el('span', 'num', s.units == null ? '' : money(s.units * stake))); l.append(r);
+  }
+  box.append(l);
+}
 function renderRecord() {
   const B = $('board'), stake = D.stake || 10;
   const bar = el('div', 'mx-bar'); B.append(bar);
@@ -166,6 +210,9 @@ function renderRecord() {
       + ' Results post after each sport’s grading run (overnight, and after Sunday’s NFL games).'));
     return;
   }
+  renderMine(B, R, stake, label);
+  B.append(el('h2', 'colhead', 'Every saved slip, all settings'));
+  B.append(el('p', 'mx-note', 'All sports choices, leg counts 2 to 9, both books, and Slip 2 to Slip 6 of each set, so most of these are long shots. A slip with an NFL leg counts as lost as soon as one of its other legs loses.'));
   const a = R.groups[0], t = el('div', 'tiles');
   const nl = R.by_sport.reduce((x, s) => x + s.n, 0), wl = R.by_sport.reduce((x, s) => x + s.won, 0);
   for (const [k, v, s] of [['Slips', `${a.won}-${a.lost}`, `${pct(a.hit)} hit · expected ${pct(a.exp_hit)}`], [`Profit on $${stake} each`, money(a.dollars), `${a.roi >= 0 ? '+' : ''}${(a.roi * 100).toFixed(1)}% per slip`],
@@ -175,7 +222,6 @@ function renderRecord() {
   B.append(t);
   const table = (heads, rows) => { const w = el('div', 'tablewrap'), tb = el('table', 'res'), hr = el('tr'); heads.forEach((h, i) => hr.append(el('th', i ? 'num' : null, h))); tb.append(hr); rows.forEach((r) => tb.append(r)); w.append(tb); return w; };
   const row = (cells, cls) => { const r = el('tr', cls); cells.forEach((c, i) => r.append(el('td', i ? 'num' : null, c))); return r; };
-  B.append(el('h2', 'colhead', 'Slips'));
   B.append(table(['Group', 'W-L', 'Hit', 'Expected', `Profit ($${stake})`], R.groups.map((g) => row([g.group, `${g.won}-${g.lost}`, pct(g.hit), pct(g.exp_hit), money(g.dollars)], g.sub ? 'mx-sub' : null))));
   if (R.by_sport.length) {
     B.append(el('h2', 'colhead', 'Legs by sport'));
