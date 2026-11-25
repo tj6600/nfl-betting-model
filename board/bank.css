@@ -39,3 +39,5 @@
 .bk-lg input { width: 22px; height: 22px; accent-color: var(--turf); margin: 0; }
 .bk-warn { margin: 0; padding: 8px 12px; border-radius: 8px; background: var(--gold-soft); color: var(--gold); font-size: 13px; font-weight: 600; }
 .bk-card.weak { border-color: var(--gold); }
+.logpanel td:nth-child(2) { white-space: nowrap; }
+.logpanel .tablewrap { padding: 0 6px 6px; }
