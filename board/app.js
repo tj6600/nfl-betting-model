@@ -191,6 +191,47 @@ function movePanel(L) {
   if (Math.abs(own - m.chg) > 0.3) box.append(el('span', 'dim', own > m.chg ? 'He is getting far more than the offense change explains, so his role in it has grown. The model still counts his old games, so it may underrate him.' : 'He is getting far less than the offense change explains, so his role in it has shrunk. The model still counts his old games, so it may overrate him.'));
   return box;
 }
+// Swap a leg (Thomas, 2026-11-25): "⇄ Swap" on a player leg in the slip lists every line the board has for that player in that
+// game (main Over/Under both sides, alt rungs, TD) and puts the one tapped in that leg's place, keeping the rest of the slip
+const SWAP_MKT = { Recs: 'Receptions', Rec: 'Receiving yards', Rush: 'Rushing yards', Pass: 'Passing yards' };
+const swapMkt = (l) => (l.kind === 'TD' ? 'Anytime TD' : SWAP_MKT[String(l.key).split('-').pop()] || l.kind);
+const swapNum = (l) => { const x = parseFloat(String(l.label).replace(/^[^\d.]+/, '')); return isFinite(x) ? x : 0; };
+function showSwap(l0) {
+  const prev = document.activeElement, inSlip = new Set(slip);
+  const ov = el('div', 'overlay'); const pn = el('div', 'logpanel'); pn.setAttribute('role', 'dialog'); pn.setAttribute('aria-modal', 'true'); pn.setAttribute('aria-label', `Swap ${legName(l0)}`);
+  const close = () => { ov.remove(); document.removeEventListener('keydown', esc); if (prev && prev.isConnected) prev.focus(); };
+  const esc = (e) => { if (e.key === 'Escape') close(); };
+  document.addEventListener('keydown', esc); ov.onclick = (e) => { if (e.target === ov) close(); };
+  const hd = el('div', 'loghead'); const t = el('div');
+  t.append(el('h2', null, l0.who), el('span', 'dim', `Swap ${l0.label} for another of his lines in ${l0.game}. Prices at ${BOOK}; the rest of the slip stays.`));
+  const x = el('button', 'x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.onclick = close; hd.append(t, x); pn.append(hd);
+  const all = LEGS.filter((a) => a.pid === l0.pid && a.game === l0.game && a.kind !== 'Game' && (a.id === l0.id || !inSlip.has(a.id)));
+  const groups = {};
+  for (const a of all) (groups[swapMkt(a)] = groups[swapMkt(a)] || []).push(a);
+  const order = Object.keys(groups).sort((a, b) => (a === swapMkt(l0) ? -1 : b === swapMkt(l0) ? 1 : a.localeCompare(b)));
+  const body = el('div', 'swapl');
+  for (const g of order) {
+    body.append(el('h3', 'swaph', g));
+    // main lines first (Over then Under at each number), then alt rungs from likeliest down
+    const ls = groups[g].sort((a, b) => (!!a.alt - !!b.alt) || (a.alt ? b.p - a.p : swapNum(a) - swapNum(b) || (a.sl === 'Over' ? -1 : 1)));
+    for (const a of ls) {
+      const cur = a.id === l0.id, at = atBook(a);
+      const r = el('button', 'swaprow' + (cur ? ' on' : '')); r.type = 'button'; r.disabled = cur;
+      const nm = el('span'); nm.append(el('b', null, a.label + (a.alt ? ' · alt' : '')));
+      const sub = [at ? `${BOOK} ${fmtOdds(a.offers[BOOK])}` : `Not at ${BOOK}: ${PBOOKS.filter((b) => a.offers[b] != null).map((b) => `${ABBR[b]} ${fmtOdds(a.offers[b])}`).join(' · ')}`];
+      if (a.season) sub.push(`hit ${a.season} games`);
+      if (cur) sub.push('in your slip now');
+      nm.append(el('small', null, sub.join(' · ')));
+      if (a.flag) { const f = el('small', null, '⚠ ' + a.flag); f.style.color = 'var(--gold)'; nm.append(f); }
+      r.append(nm, el('span', 'num ' + (a.ev >= 0 ? 'pos' : 'neg'), `${pct(a.p)} · ${pts(a.edge)}`));
+      if (!cur) r.onclick = () => { slip = slip.map((i) => (i === l0.id ? a.id : i)); SS.idx = -1; PS.price = ''; saveSlip(); close(); renderParlay(); };
+      body.append(r);
+    }
+  }
+  if (all.length < 2) body.append(el('p', 'dim', `The board has no other lines for ${l0.who} in this game yet.`));
+  body.append(el('p', 'dim swapnote', 'Chance · points better (+) or worse (−) than the book\'s price. Hit = how often that line would have hit in his games this season.'));
+  pn.append(body); ov.append(pn); document.body.append(ov); x.focus();
+}
 function showLog(pid, ctx) {
   const L = LOGS[pid]; const prev = document.activeElement;
   const ov = el('div', 'overlay'); const pn = el('div', 'logpanel'); pn.setAttribute('role', 'dialog'); pn.setAttribute('aria-modal', 'true'); pn.setAttribute('aria-label', `${L.name} game log`);
@@ -1216,6 +1257,7 @@ function renderParlay() {
       const right = el('span', 'num ' + (l.ev >= 0 ? 'pos' : 'neg'), `${pct(l.p)} · ${pts(l.edge)} · EV ${l.ev > 0 ? '+' : ''}${(l.ev * 100).toFixed(0)}%`);
       const x = el('button', 'x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Remove ' + legName(l)); x.onclick = () => { slip = slip.filter((i) => i !== l.id); SS.idx = -1; saveSlip(); renderParlay(); };
       left.append(LineEdit.btn(l));
+      if (l.pid && l.kind !== 'Game' && !started(l.game)) { const sw = el('button', 'le-btn swapbtn', '⇄ Swap'); sw.type = 'button'; sw.title = 'Pick another of his lines: alt rungs, Over or Under'; sw.setAttribute('aria-label', 'Swap ' + legName(l)); sw.onclick = () => showSwap(l); left.append(sw); }
       r.append(left, right, x); lsx.append(r);
     }
     sl.append(lsx);

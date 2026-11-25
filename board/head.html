@@ -153,6 +153,16 @@ table.res tr.hl td { background: var(--turf-soft); font-weight: 600; }
 .loghead { display: flex; justify-content: space-between; align-items: flex-start; padding: 14px 14px 6px; }
 .loghead h2 { font-family: var(--display); font-size: 26px; margin: 0; }
 .loghead .dim { font-size: 13px; }
+.swapl { padding: 4px 14px 14px; display: flex; flex-direction: column; gap: 6px; }
+.swaph { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 10px 0 2px; }
+.swaprow { display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: left; width: 100%; background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font: inherit; cursor: pointer; }
+.swaprow:hover:not(:disabled) { border-color: var(--ink); }
+.swaprow.on { border-color: var(--gold); background: var(--gold-soft); cursor: default; }
+.swaprow span:first-child { display: flex; flex-direction: column; min-width: 0; }
+.swaprow small { color: var(--muted); }
+.swaprow .num { white-space: nowrap; }
+.swapbtn { margin-left: 6px; }
+.swapnote { font-size: 12px; margin: 8px 0 0; }
 .move { margin: 0 14px 10px; padding: 10px 12px; border-radius: 8px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; border-left: 4px solid var(--line); background: var(--bg); }
 .move b { font-family: var(--display); font-size: 18px; letter-spacing: .02em; }
 .move.up { border-left-color: var(--pos); } .move.down { border-left-color: var(--neg); } .move.flat { border-left-color: var(--gold); }
