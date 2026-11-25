@@ -65,6 +65,16 @@ def _gday(L):
     return t.astimezone(ZoneInfo('America/New_York')).date().isoformat()
 
 
+def _st(sport, L, D):
+    """Where the player's game log is and which column the leg grades on (multi.py builds both; Thomas, 2026-11-25:
+    tap a player in a Bank Builder slip to see his games). None for game lines."""
+    import multi as MU
+    try:
+        return MU._nfl_stat(L, D.get('logs') or {}) if sport == 'NFL' else MU._stat(sport, L, D)
+    except Exception:
+        return None
+
+
 def legs(now=None, backup=False):
     """Every eligible leg from the three boards, normalized: sport, day (the grader's key), id, label, game, start, price, p, dk, edge, sid."""
     now = now or dt.datetime.now(dt.timezone.utc)
@@ -80,7 +90,7 @@ def legs(now=None, backup=False):
             for bk in BK.ORDER:   # a leg at each book that offers it, so a slip can stay at one book (Fanatics first, 2026-11-23)
                 if bk not in of: continue
                 # a game kept from last week (nflmodel/carryover.py) is logged and graded as last week's bet
-                out.append(dict(sport='NFL', day=f"{D['season']}_wk{int(L['wk']):02d}" if L.get('wk') else day, id=L.get('oid', L['id']), prev=bool(L.get('wk')), label=PZ._name(L), kind=L['kind'], game=L['game'], book=bk,
+                out.append(dict(st=_st('NFL', L, D), sport='NFL', day=f"{D['season']}_wk{int(L['wk']):02d}" if L.get('wk') else day, id=L.get('oid', L['id']), prev=bool(L.get('wk')), label=PZ._name(L), kind=L['kind'], game=L['game'], book=bk,
                                 start=(D.get('starts') or {}).get(L['game']), price=int(of[bk]), p=L['p'],
                                 sid=L.get('sid') if bk == 'DraftKings' else None, fx=L.get('fx') if bk == 'Fanatics' else None))
     D = _data('cfb.html', 'cfb-data')   # college football (added 2026-11-18): one board per football week, game lines only
@@ -95,7 +105,7 @@ def legs(now=None, backup=False):
         st = {g['game']: g.get('start') for g in D.get('games', [])}
         for L in D['legs']:
             if L.get('flags') or L.get('price') is None: continue
-            out.append(dict(sport=sport, day=D['day'], id=L['id'], label=L['label'], kind=L['kind'], game=L['game'], book=L.get('book') or 'DraftKings',
+            out.append(dict(st=_st(sport, L, D), sport=sport, day=D['day'], id=L['id'], label=L['label'], kind=L['kind'], game=L['game'], book=L.get('book') or 'DraftKings',
                             start=st.get(L['game']), price=int(L['price']), p=L['p'], sid=L.get('sid'), fx=L.get('fx')))
     pool, extra, seen = [], [], set()
     from zoneinfo import ZoneInfo
@@ -353,7 +363,7 @@ def build(log_it=True, now=None):
         D = _data(page, tag)
         if D: taken[sport] = D.get(k)
     D = dict(built=stamp, stake=STAKE, rules=dict(lo=PRICE_LO, hi=PRICE_HI, pmin=P_MIN, juice=JUICE, ret={str(k): v for k, v in RET.items()}, window=WINDOW_H),
-             taken=taken, pool=pool, backup=extra, n_slips=N_SLIPS, max_use=MAX_USE, top=TOP, slips={str(k): [[L['key'] for L in s] for s in v] for k, v in S.items()}, record=rec)
+             taken=taken, pool=pool, backup=extra, players=_players(pool + extra), n_slips=N_SLIPS, max_use=MAX_USE, top=TOP, slips={str(k): [[L['key'] for L in s] for s in v] for k, v in S.items()}, record=rec)
     B = os.path.join(ROOT, 'board')
     head = open(os.path.join(B, 'head.html')).read().replace('<title>Player Props Board</title>', '<title>Bank Builder</title>')
     data = json.dumps(D, separators=(',', ':')).replace('</', '<\\/')
@@ -368,6 +378,11 @@ def build(log_it=True, now=None):
     settings_page()
     import multi; multi.safe_build(log_it, now)   # Multi-sport parlays (Thomas, 2026-11-24): rebuilt with every board run
     return D
+
+
+def _players(ls):
+    import multi as MU
+    return {k: MU.PLAYERS[k] for k in {(L.get('st') or {}).get('pk') for L in ls} if k in MU.PLAYERS}
 
 
 def settings_page():

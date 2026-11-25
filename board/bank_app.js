@@ -118,7 +118,9 @@ function trackBtn(legs, title) {
 function legRow(l) {
   const r = el('div', 'bk-leg');
   r.append(el('span', 'sp ' + l.sport, l.sport));
-  const n = el('div', 'nm', l.label); if (l.backup) { n.append(' '); n.append(el('span', 'pill check', 'next-best')); }
+  const n = el('div', 'nm');
+  if (l.st && (D.players || {})[l.st.pk]) { const nb = el('button', 'namebtn', l.label); nb.type = 'button'; nb.title = 'See his games'; nb.onclick = () => showLog(l); n.append(nb); } else n.append(document.createTextNode(l.label));
+  if (l.backup) { n.append(' '); n.append(el('span', 'pill check', 'next-best')); }
   n.append(el('small', null, l.game + ' · ' + when(l.start) + ' · ' + (l.book || 'DraftKings'))); r.append(n);
   const num = el('div', 'num'); num.append(el('b', null, fmt(l.price)));
   const s = el('small', null, 'model ' + pct(l.p) + ' · book ' + pct(l.dk));
@@ -357,3 +359,28 @@ $('lede').textContent = 'Two or three heavy favorites (about -400 at Fanatics or
   + 'Ranked by the model\'s chance that every leg hits. Built ' + new Date(D.built.replace(/T(\d\d)(\d\d)Z/, 'T$1:$2:00Z')).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + '.';
 if (!TABS.some(([k]) => k === tab)) tab = 'slips';
 render();
+// a player's games (Thomas, 2026-11-24): tap the player in a slip; the leg's stat column is marked green when the game clears
+// the leg's line (red when it doesn't), with a hit count on top
+function showLog(l) {
+  const P = D.players[l.st.pk], st = l.st, prev = document.activeElement;
+  const ov = el('div', 'overlay'), pn = el('div', 'logpanel'); pn.setAttribute('role', 'dialog'); pn.setAttribute('aria-modal', 'true'); pn.setAttribute('aria-label', `${P.name} games`);
+  const close = () => { ov.remove(); document.removeEventListener('keydown', esc); if (prev) prev.focus(); };
+  const esc = (e) => { if (e.key === 'Escape') close(); };
+  document.addEventListener('keydown', esc); ov.onclick = (e) => { if (e.target === ov) close(); };
+  const hd = el('div', 'loghead'), t = el('div'); t.append(el('h2', null, P.name), el('span', 'dim', `${l.sport} \u00b7 ${P.sub}`));
+  const x = el('button', 'x', '\u00d7'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.onclick = close; hd.append(t, x); pn.append(hd);
+  const has = st.col != null, played = P.rows.filter((r) => r[2] != null);
+  const ok = (r) => (st.side === 'Under' ? r[st.col] < st.line : r[st.col] > st.line);
+  if (has && played.length) { const h = played.filter(ok).length; pn.append(el('p', 'loghit', `${l.label}: cleared in ${h} of his last ${played.length} games (${Math.round(100 * h / played.length)}%).`)); }
+  const wrap = el('div', 'tablewrap'), tb = el('table', 'res'), hr = el('tr');
+  P.cols.forEach((c, i) => hr.append(el('th', i > 1 ? 'num' : null, c))); tb.append(hr);
+  for (const r of P.rows) {
+    const tr = el('tr');
+    if (r[2] == null) { tr.append(el('td', null, String(r[0])), el('td', null, r[1])); const td = el('td', 'dim', 'Did not play'); td.colSpan = P.cols.length - 2; tr.append(td); }
+    else r.forEach((v, i) => tr.append(el('td', (i > 1 ? 'num' : '') + (has && i === st.col ? (ok(r) ? ' pos' : ' neg') : ''), v == null ? '\u2014' : String(v))));
+    tb.append(tr);
+  }
+  wrap.append(tb); pn.append(wrap);
+  pn.append(el('p', 'note logfoot', `${l.sport === 'NFL' ? 'This season, by week.' : 'His most recent games, newest first.'} Past games show his range, not a forecast: role, injuries and the opponent matter. The chance on the slip is ${'the board\u2019s'}.`));
+  ov.append(pn); document.body.append(ov); x.focus();
+}
