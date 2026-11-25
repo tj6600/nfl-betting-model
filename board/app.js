@@ -232,6 +232,35 @@ function showSwap(l0) {
   body.append(el('p', 'dim swapnote', 'Chance · points better (+) or worse (−) than the book\'s price. Hit = how often that line would have hit in his games this season.'));
   pn.append(body); ov.append(pn); document.body.append(ov); x.focus();
 }
+// "Ask why" (Thomas, 2026-11-25): what the AI gets for a leg or slip = the numbers this page shows (board/site/ask.js, worker/ask.js)
+const r3 = (x) => (x == null ? null : Math.round(x * 1000) / 1000);
+function askLegInfo(l, filled) {
+  const o = { leg: legName(l), game: l.game, market: l.kind, side: l.sl, alt: !!l.alt, chance: r3(l.p), model_alone: r3(l.model), book_chance: r3(l.book_p),
+    edge_pts: l.edge == null ? null : Math.round(l.edge * 1000) / 10, ev_pct: l.ev == null ? null : Math.round(l.ev * 100),
+    price: l.offers[BOOK] != null ? `${BOOK} ${fmtOdds(l.offers[BOOK])}` : `not at ${BOOK}`,
+    other_books: PBOOKS.filter((b) => b !== BOOK && l.offers[b] != null).map((b) => `${b} ${fmtOdds(l.offers[b])}`).join(', ') };
+  if (l.flag) o.flag = l.flag;
+  if (l.season) o.season_hits = l.season;
+  if (filled) o.filled = filled;
+  if (SWAP_OF[l.id]) o.safer_alt_for = `${SWAP_OF[l.id].label} (${pct(SWAP_OF[l.id].p)})`;
+  if (l.edited) o.user_edited_line = true;
+  const L = l.pid && LOGS[l.pid], c = logCtx(l);
+  if (L && c) {
+    const P = (r) => (L.p ? L.p[L.g.indexOf(r)] : null);
+    const v = c.kind === 'td' ? (r) => r[8] : c.kind === 'pass' ? (r) => (P(r) || [])[2] : c.kind === 'rush' ? (r) => r[4] : c.kind === 'recs' ? (r) => r[6] : (r) => r[7];
+    o.player = `${L.name}, ${L.pos}, ${L.team}`;
+    o.recent_games = L.g.slice(-6).map((r) => `wk${r[0]} ${r[2] ? 'vs' : '@'} ${r[1]}: ${r[3] == null ? 'did not play' : `${v(r)} ${c.kind === 'td' ? 'TD' : { pass: 'pass yds', rush: 'rush yds', recs: 'rec', rec: 'rec yds' }[c.kind]}${c.kind === 'pass' ? '' : `, ${r[5]} tgt, ${r[3]} car`}`}`);
+  }
+  return o;
+}
+function askSlipCtx(SG, ids, filledIds, focus) {
+  const m = parlayMath(ids);
+  const ctx = { book: BOOK, mode: PS.mode === 'likely' ? 'Most likely to hit' : 'Best value', slip_from: SS.idx >= 0 ? `suggestion ${SS.idx + 1} of ${SG.slips.length}` : 'built or edited by the user',
+    legs_asked: SG.size, best_size: SG.best, scope: scopeName(), slip_chance: r3(m.p), multiplied_chance: r3(m.pInd), book_odds: fmtOdds(amer(m.dBook)),
+    legs: m.ls.map((l) => askLegInfo(l, filledIds.has(l.id) ? (l.alt ? 'alt line added to fill the slip' : 'next-best leg, below the usual bar') : '')) };
+  if (focus) ctx.asking_about = legName(focus);
+  return ctx;
+}
 function showLog(pid, ctx) {
   const L = LOGS[pid]; const prev = document.activeElement;
   const ov = el('div', 'overlay'); const pn = el('div', 'logpanel'); pn.setAttribute('role', 'dialog'); pn.setAttribute('aria-modal', 'true'); pn.setAttribute('aria-label', `${L.name} game log`);
@@ -1257,6 +1286,8 @@ function renderParlay() {
       const right = el('span', 'num ' + (l.ev >= 0 ? 'pos' : 'neg'), `${pct(l.p)} · ${pts(l.edge)} · EV ${l.ev > 0 ? '+' : ''}${(l.ev * 100).toFixed(0)}%`);
       const x = el('button', 'x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Remove ' + legName(l)); x.onclick = () => { slip = slip.filter((i) => i !== l.id); SS.idx = -1; saveSlip(); renderParlay(); };
       left.append(LineEdit.btn(l));
+      if (window.GGAsk && GGAsk.on()) left.append(GGAsk.btn('? Why', () => ({ page: 'nfl', title: legName(l), sub: `Ask why this leg is in the slip. Answers use the numbers on this page.`,
+        context: askSlipCtx(SG, slip, FL, l), first: `Why is ${legName(l)} in this slip?`, suggest: [] })));
       if (l.pid && l.kind !== 'Game' && !started(l.game)) { const sw = el('button', 'le-btn swapbtn', '⇄ Swap'); sw.type = 'button'; sw.title = 'Pick another of his lines: alt rungs, Over or Under'; sw.setAttribute('aria-label', 'Swap ' + legName(l)); sw.onclick = () => showSwap(l); left.append(sw); }
       r.append(left, right, x); lsx.append(r);
     }
@@ -1278,6 +1309,12 @@ function renderParlay() {
       odds: fmtOdds(amer(m.d)), chance: pct1(m.p), pays: '$' + (GG.unit() * m.d).toFixed(2),
       warn: FL.size ? `⚠ ${fillWords(m.ls.filter((l) => FL.has(l.id)))} added to fill the slip` : '' });
     shr.append(shb, el('span', 'dim', 'A compact card of this slip to screenshot or send to a friend.')); sl.append(shr);
+    if (window.GGAsk && GGAsk.on()) {
+      const ar = el('div', 'dkrow'), ab = el('button', 'lnk sugb', 'Ask about this slip'); ab.type = 'button';
+      ab.onclick = () => GGAsk.open({ page: 'nfl', title: 'Ask about this slip', sub: 'Ask why these legs were picked, what the numbers mean, or how parlays are made here.',
+        context: askSlipCtx(SG, slip, FL), suggest: ['Why were these legs picked?', 'Which leg is the riskiest?', SG.best > 1 ? `Why is ${SG.best} legs the ★ size?` : 'How is the ★ size picked?', 'How is the slip chance worked out?'] });
+      ar.append(ab, el('span', 'dim', 'Chat with an AI that explains how this slip was built, using the numbers on this page.')); sl.append(ar);
+    }
     if (m.book) {
       const pl = el('div', 'placeat'); pl.append(el('b', null, `Place at ${m.book}: ${fmtOdds(amer(m.dBook))}`),
         el('span', null, `Every leg priced at ${m.book}' current number. ${m.book} may boost or trim the payout on its slip; if so, enter what it shows below.`));
