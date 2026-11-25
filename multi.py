@@ -265,7 +265,18 @@ def report(rows):
         x = [v for (s, _, _), v in legs.items() if s == sp]
         if x: by_sport.append(dict(sport=sp, n=len(x), won=sum(w for w, _ in x), exp=sum(p for _, p in x) / len(x)))
     done = [r for r in rows if r['result'] in ('won', 'lost', 'push')]
-    return dict(groups=groups, by_sport=by_sport, recent=[r for r in done if r['top']][-15:][::-1], open=sum(r['result'] == 'open' for r in rows))
+    # each page setting on its own (Thomas, 2026-11-25: "I did NHL and NBA and there were only two bets and it went 1-1"): the
+    # Record tab leads with the slips for the Sports / Legs / Book he picks, the same slips the Slips tab showed for that setting
+    sets = {}
+    for r in rows:
+        x = sets.setdefault(f"{r['combo']}|{r['size']}|{r['book']}", dict(won=0, lost=0, push=0, open=0, exp=0.0, units=0.0, slips=[]))
+        if r['result'] == 'open': x['open'] += 1; continue
+        x[r['result']] += 1; x['units'] += r['units']
+        if r['result'] != 'push': x['exp'] += r['p']
+        x['slips'].append({k: r[k] for k in ('gday', 'top', 'result', 'units', 'p', 'ret', 'legs')})
+    for x in sets.values():
+        x['units'] = round(x['units'], 4); x['exp'] = round(x['exp'], 4); x['slips'] = x['slips'][-12:][::-1]
+    return dict(groups=groups, by_sport=by_sport, recent=[r for r in done if r['top']][-15:][::-1], open=sum(r['result'] == 'open' for r in rows), sets=sets)
 
 
 def build(log_it=True, now=None):
