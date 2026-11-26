@@ -31,8 +31,14 @@ def started(season, week, now=None):
     return set((g.away_team + ' @ ' + g.home_team)[ko.dt.tz_convert('UTC') <= now])
 
 
+# games before Sunday get their own slate (Tuesday/Wednesday added 2026-11-26: week 12's Wednesday GB @ LA had no parlays of its
+# own, and counting it in the Sunday slate made that slate grade Wednesday's board instead of the last one before Sunday)
+EARLY = {1: 'tue', 2: 'wed', 3: 'thu', 4: 'fri', 5: 'sat'}
+EARLY_DAY = {v: k for k, v in EARLY.items()}
+
+
 def early_slates(season, week):
-    """{'thu': {'AWAY @ HOME', ...}, 'fri': ..., 'sat': ...} for this week's games played before Sunday. Each slate gets
+    """{'wed': ..., 'thu': {'AWAY @ HOME', ...}, 'fri': ..., 'sat': ...} for this week's games played Tuesday to Saturday. Each slate gets
     its own parlay log (<season>_wk<NN>thu_*.json) built from those games alone, so a Thursday game's parlays count on
     Thursday in the Model record, the way the Parlay builder offers them that day (the week's log mixes it into
     Sunday slips). Week 10's Thursday log was added by hand; Thomas noticed week 11's was missing (2026-11-20)."""
@@ -40,7 +46,7 @@ def early_slates(season, week):
     g = G[(G.season == season) & (G.week == week)]
     out = {}
     for x in g.itertuples():
-        tag = {3: 'thu', 4: 'fri', 5: 'sat'}.get(pd.Timestamp(x.gameday).weekday())
+        tag = EARLY.get(pd.Timestamp(x.gameday).weekday())
         if tag: out.setdefault(tag, set()).add(f'{x.away_team} @ {x.home_team}')
     return out
 
@@ -74,7 +80,7 @@ def graded_logs():
         s, w = _week(day); tag = day.split('_wk')[1][2:]
         g = G[(G.season == s) & (G.week == w)]
         wd = pd.to_datetime(g.gameday).dt.weekday
-        g = g[wd == {'thu': 3, 'fri': 4, 'sat': 5}[tag]] if tag else g[~wd.isin([3, 4, 5])]
+        g = g[wd == EARLY_DAY[tag]] if tag else g[~wd.isin(list(EARLY))]
         ko = pd.to_datetime(g.gameday.astype(str) + ' ' + g.gametime.fillna('00:00')).dt.tz_localize('America/New_York')
         first = ko.min().tz_convert('UTC') if len(ko) else None
         before = [f for t, f in fs if first is not None and t < first]
@@ -82,7 +88,7 @@ def graded_logs():
     return out
 
 
-def _week(day):   # '2026_wk10', or '2026_wk10thu' (also fri/sat) for a log of one week's Thursday game alone
+def _week(day):   # '2026_wk10', or '2026_wk10thu' (also tue/wed/fri/sat) for a log of one week's Thursday game alone
     s, w = day.split('_wk'); return int(s), int(w[:2])
 
 
