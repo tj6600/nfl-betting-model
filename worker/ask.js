@@ -39,10 +39,14 @@ How the NFL board works:
   in few of his games this season. "trend disagrees" = his last 3 games all went the other way, so the model may lag a role change;
   following the trend with an alt line is safer. Flagged legs are kept out of normal suggestions.
 
-How suggestions are built (mode "likely" = Most likely to hit, "value" = Best value):
+How suggestions are built (mode "likely" = Most likely to hit, "value" = Best value, "high" = High hit, "mix" = 2-leg mix):
 - Most likely to hit: legs 55%+ to hit with at least +1 pt edge (alt lines need 0+), ranked by chance. For 3+ legs, alt lines that
   are 70%+ to hit, at most 3 pts worse than the price and -500 or longer go first.
 - Best value: legs 55%+ with +3 pts edge first, ranked by edge, then near-value legs (52%+, +1.5 pts).
+- High hit: only legs 75%+ to hit, priced -400 or longer, no flags, likeliest first, up to 3 legs, never filled with weaker legs.
+  In past weeks 2-leg slips like these won 18 of 25 at about -180; 3-leg ones lost. Built for hitting, not payout.
+- 2-leg mix: the top 2-leg suggestions of Most likely to hit and Best value together, no leg twice (both 2-leg sets made money).
+- Main-line rushing Unders are left out of every suggestion: they hit 40% when the board said 60% (the model lags a back's growing role).
 - An Over on yards or receptions under 60% is swapped for the same player's alt line that is 60%+ and fairly priced ("safer alt").
 - One leg per player and market in a slip, usually one leg per game, at most half the slip from one market. The 6 suggestions never
   share a leg, a player, a market, or a game's winner, so they don't all win or lose together.
