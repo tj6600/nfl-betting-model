@@ -251,7 +251,7 @@ def record():
                                  units=PZ.dec(l['price']) - 1 if r == 'win' else -1.0, date=day_of(day, l['game'])))
     # the legs the parlay suggestions chose, each as a 1-unit straight bet at its DK price (alt lines included)
     plegs = {}
-    for mode in ('value', 'likely'):
+    for mode in PZ.MODE_NAME:
         star, every = {}, {}
         for day, f in plogs.items():
             m = json.load(open(f)).get(mode)
@@ -304,7 +304,7 @@ def record():
         for mk in dict.fromkeys(MKT.values()): grp(mk, [r for r in rows if r['mkt'] == mk])
         for c in sorted({r['cat'] for r in rows}): grp(f'{c} picks', [r for r in rows if r['cat'] == c])
         pick_groups, groups = groups, []
-        for mode, name in [('value', 'Best value'), ('likely', 'Most likely to hit')]:
+        for mode, name in PZ.MODES:
             star, every = plegs[mode]
             grp(f'{name}: ★ suggestion legs', list(star.values()))
             grp(f'{name}: every suggested leg', list(every.values()))
@@ -367,7 +367,7 @@ def record():
     LGN = 'Every leg the Parlay builder suggested, alt lines included, as its own straight bet.'
     for day, f in plogs.items():
         for mode, m in json.load(open(f)).items():
-            name = {'value': 'Best value', 'likely': 'Most likely to hit'}[mode]
+            name = PZ.MODE_NAME[mode]
             for k, slips in m['slips'].items():
                 for i, sl in enumerate(slips):
                     for L in sl:

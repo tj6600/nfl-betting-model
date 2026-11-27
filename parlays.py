@@ -25,6 +25,34 @@ SIZES = [1, 2, 3, 4, 5, 6, 11]
 SHORT_SIZES = [1, 2, 3]
 MAX_JUICE = -200
 
+# High hit and 2-leg mix (Thomas, 2026-11-27): he cares about slips hitting more than edge. A backtest on every graded board
+# (NFL weeks 10-12, NHL Nov 12-25) had 2-leg slips of 75%+ legs win 18 of 25 at about -180; 3-leg ones lost in both sports.
+# High hit = legs 75%+ to hit, priced -400 or longer, no flags, likeliest first, at most 3 legs, never filled with weaker legs.
+# 2-leg mix = the top 2-leg suggestions of Most likely to hit and Best value together (both 2-leg sets made money), no leg twice.
+HIGH_P, HIGH_MIN_PRICE, HIGH_SIZES = 0.75, -400, [1, 2, 3]
+MODES = [('value', 'Best value'), ('likely', 'Most likely to hit'), ('high', 'High hit'), ('mix', '2-leg mix')]
+MODE_NAME = dict(MODES)
+
+
+def rush_under(L):
+    """NFL main-line rushing Under: hit 40% where the board said 60% (43 graded legs at 55%+, Nov 2026), the one market far off
+    its chance; the yards model lags a back whose role is growing. Kept out of suggested parlays (Thomas, 2026-11-27)."""
+    return L.get('kind') == 'Rush' and not L.get('alt') and L.get('sl', L.get('side')) == 'Under'
+
+
+def _mix(out, n=6):
+    """2-leg mix: Most likely to hit and Best value 2-leg suggestions, alternating, skipping a slip that repeats a leg."""
+    src = [list(zip(out[m]['slips'].get('2', []), out[m]['sp'].get('2', []))) for m in ('likely', 'value') if m in out]
+    seen, slips, sp = set(), [], []
+    for i in range(max((len(x) for x in src), default=0)):
+        for x in src:
+            if i >= len(x): continue
+            s, p = x[i]; ids = {L['id'] for L in s}
+            if ids & seen: continue
+            seen |= ids; slips.append(s); sp.append(p)
+    if slips: out['mix'] = dict(best=2, slips={'2': slips[:n]}, sp={'2': sp[:n]})
+    return out
+
 
 def likely(L):
     """NBA/NHL Most likely to hit pool: 55%+ to hit, -200 or longer, normal juice at most, no flags (NHL adds winner picks)."""
@@ -254,7 +282,7 @@ def _dedupe(xs):
     seen = set(); return [L for L in xs if not (L['id'] in seen or seen.add(L['id']))]
 
 
-def suggest(legs, pool_ids, likely, no_sgp=(), sim=None):
+def suggest(legs, pool_ids, likely, no_sgp=(), sim=None, extra=False):
     """legs: the board's legs; pool_ids: the value pool in order; likely(L) -> bool for the likely pool.
     Same as the page (board/nba_app.js, nhl_app.js): shaky Overs swap to a safer alt line, and Most likely to hit
     slips of 3+ legs lead with alt lines that are 70%+ (up to 3 pts juice, -500 or longer)."""
@@ -268,7 +296,12 @@ def suggest(legs, pool_ids, likely, no_sgp=(), sim=None):
         lk = pool is pools['likely']
         if lk and k >= ALT_FIRST_SIZE: pool = _dedupe(first + pool)
         return build(pool, k, no_sgp=no_sgp, metric=(lambda L: L['p']) if lk else (lambda L: L['edge'] / 100), sim=sim)
-    return _pack(pools, builder, SHORT_SIZES, sim)
+    out = _pack(pools, builder, SHORT_SIZES, sim)
+    if extra:   # NHL page: High hit and 2-leg mix (extra=True from scripts/nhl_board.py)
+        high = sorted([L for L in legs if L['p'] >= HIGH_P and L['price'] >= HIGH_MIN_PRICE and not L.get('flags')], key=lambda L: (-L['p'], -L['edge']))
+        out.update(_pack({'high': high}, lambda pool, k: build(pool, k, no_sgp=no_sgp, metric=lambda L: L['p'], sim=sim), HIGH_SIZES, sim))
+        _mix(out)
+    return out
 
 
 # ---- NBA (Thomas, 2026-11-24): Most likely to hit ranks legs by the book's own chance ----
@@ -334,7 +367,7 @@ def nfl_pools(legs, book=None):
     """book: the one book every slip is placed at (default books.PRIMARY, Fanatics; the Parlay builder's default too)."""
     book = book or BK.PRIMARY
     legs = [_at(L, book) for L in legs if book in L['offers']]
-    ok = lambda L: not L.get('flag')
+    ok = lambda L: not L.get('flag') and not rush_under(L)
     alts = {}
     for L in legs:
         if L.get('alt') and ok(L) and L['p'] >= 0.55 and L['edge'] >= -0.02: alts.setdefault(L['key'], []).append(L)
@@ -351,6 +384,7 @@ def nfl_pools(legs, book=None):
     v = sorted([L for L in legs if ok(L) and L['p'] >= 0.55 and L['edge'] >= 0.03], key=lambda L: -L['edge'])
     nv = sorted([L for L in legs if ok(L) and not (L['p'] >= 0.55 and L['edge'] >= 0.03) and L['p'] >= 0.52 and L['edge'] >= 0.015], key=lambda L: -L['edge'])
     pools = {'value': dedupe([safer(L) for L in v + nv]), 'likely': dedupe(likely)}
+    pools['high'] = sorted([L for L in legs if ok(L) and L['p'] >= HIGH_P and L['price'] >= HIGH_MIN_PRICE], key=lambda L: (-L['p'], -L['edge']))
     # 3+ leg slips lead with alternate lines that are 70%+ (up to 3 pts juice, -500 or longer), likeliest first (Thomas, 2026-11-13: bigger
     # 'Most likely to hit' parlays should be built from alt lines so each leg is likely to hit); the mode's own pool fills in after them
     pools['_alt_first'] = sorted([L for L in legs if L.get('alt') and ok(L) and L['p'] >= ALT_FIRST_P and L['edge'] >= -ALT_JUICE_PTS / 100 and L['price'] >= ALT_MIN_PRICE], key=lambda L: (-L['p'], -L['edge']))
@@ -385,14 +419,16 @@ def nfl_build(pool, size, n=6, metric=lambda L: L['p'], sim=None):
 
 
 def nfl_suggest(legs, pos=None, book=None):
-    pools = nfl_pools(legs, book); alt_first = pools.pop('_alt_first')
+    pools = nfl_pools(legs, book); alt_first = pools.pop('_alt_first'); high = pools.pop('high')
     sim = Sim('nfl', [dict(L, price=L['offers'].get(book or BK.PRIMARY, L['price'])) for L in legs], pos)
     def builder(pool, size, n=6):
         lk = pool is pools['likely']
         if lk and size >= ALT_FIRST_SIZE:   # Most likely to hit only; Best value is unchanged
             seen = set(); pool = [L for L in alt_first + pool if not (L['id'] in seen or seen.add(L['id']))]
         return nfl_build(pool, size, n, metric=(lambda L: L['p']) if lk else (lambda L: L['edge']), sim=sim)
-    return _pack(pools, builder, SIZES, sim)
+    out = _pack(pools, builder, SIZES, sim)
+    out.update(_pack({'high': high}, lambda pool, k: nfl_build(pool, k, 6, metric=lambda L: L['p'], sim=sim), HIGH_SIZES, sim))
+    return _mix(out)
 
 
 def _name(L): return L['label'] if L['kind'] == 'Game' or not L.get('who') else f"{L['who']} {L['label']}"
@@ -433,13 +469,13 @@ def calibration(ps, wins):
     return out
 
 
-def log(dirpath, day, stamp, legs, pool_ids=None, likely=None, no_sgp=(), nfl=False, pos=None, sim=None, nba=False):
+def log(dirpath, day, stamp, legs, pool_ids=None, likely=None, no_sgp=(), nfl=False, pos=None, sim=None, nba=False, extra=False):
     """Write <dirpath>/parlays/<day>_<stamp>.json once per odds snapshot (NFL: day = '2026_wk10'). pos: {pid: position} for
     the game simulation (NFL); sim: a Sim for NBA/NHL boards (None = legs multiplied, as before)."""
     d = os.path.join(dirpath, 'parlays'); os.makedirs(d, exist_ok=True)
     f = os.path.join(d, f'{day}_{stamp}.json')
     if not os.path.exists(f):
-        json.dump(nfl_suggest(legs, pos) if nfl else nba_suggest(legs, pool_ids, sim) if nba else suggest(legs, pool_ids, likely, no_sgp, sim), open(f, 'w'))
+        json.dump(nfl_suggest(legs, pos) if nfl else nba_suggest(legs, pool_ids, sim) if nba else suggest(legs, pool_ids, likely, no_sgp, sim, extra), open(f, 'w'))
     return f
 
 
@@ -481,7 +517,7 @@ def grade(dirpath, results, dates=None, when=None, logs=None):
         w = sum(r['result'] == 'won' for r in x); u = sum(r['units'] for r in x)
         groups.append(dict(group=name, bets=len(x), won=w, lost=len(x) - w, hit=w / len(x), exp_hit=sum(r['p'] for r in x) / len(x),
                            units=round(u, 2), roi=u / len(x)))
-    for mode, name in [('value', 'Best value'), ('likely', 'Most likely to hit')]:
+    for mode, name in MODES:
         grp(f'{name}: ★ suggestion', [r for r in rows if r['mode'] == mode and r['best'] and r['idx'] == 0])
         for k in SIZES:
             grp(f'{name}: {"straight" if k == 1 else f"{k}-leg"} (all suggestions)', [r for r in rows if r['mode'] == mode and r['size'] == k])
@@ -498,7 +534,7 @@ def pending(dirpath, results, PD, leg_key=lambda day, L: f"{day}|{L['id']}", whe
     for day, f in logs.items():
         S = json.load(open(f))
         for mode, m in S.items():
-            name = {'value': 'Best value', 'likely': 'Most likely to hit'}[mode]
+            name = MODE_NAME[mode]
             for k, slips in m['slips'].items():
                 for i, s in enumerate(slips):
                     res = [results.get((day, L['id'])) for L in s]

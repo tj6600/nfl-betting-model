@@ -255,7 +255,7 @@ function askLegInfo(l, filled) {
 }
 function askSlipCtx(SG, ids, filledIds, focus) {
   const m = parlayMath(ids);
-  const ctx = { book: BOOK, mode: PS.mode === 'likely' ? 'Most likely to hit' : 'Best value', slip_from: SS.idx >= 0 ? `suggestion ${SS.idx + 1} of ${SG.slips.length}` : 'built or edited by the user',
+  const ctx = { book: BOOK, mode: MODE_NAME[PS.mode], slip_from: SS.idx >= 0 ? `suggestion ${SS.idx + 1} of ${SG.slips.length}` : 'built or edited by the user',
     legs_asked: SG.size, best_size: SG.best, scope: scopeName(), slip_chance: r3(m.p), multiplied_chance: r3(m.pInd), book_odds: fmtOdds(amer(m.dBook)),
     legs: m.ls.map((l) => askLegInfo(l, filledIds.has(l.id) ? (l.alt ? 'alt line added to fill the slip' : 'next-best leg, below the usual bar') : '')) };
   if (focus) ctx.asking_about = legName(focus);
@@ -738,7 +738,7 @@ LineEdit.setup({ sport: 'nfl', stamp: [D.season, D.week, D.taken, D.yardsTaken, 
 patchYD();
 const PK = 'props-parlay-v2';
 const PS = { lim: 80, open: new Set(), glim: {}, kinds: new Set(), mode: 'value', q: '', plus: true, clean: true, price: '', sort: 'edge', minp: 0.25, note: '', sel: {} };
-try { PS.mode = localStorage.getItem('props-mode') === 'likely' ? 'likely' : 'value'; } catch (e) {}
+try { const m = localStorage.getItem('props-mode'); PS.mode = ['likely', 'high', 'mix'].includes(m) ? m : 'value'; } catch (e) {}
 // market filter: pick any mix of markets (e.g. TDs + Receptions); none picked = every market
 try { PS.kinds = new Set(JSON.parse(localStorage.getItem('props-kinds') || '[]')); } catch (e) {}
 if (PS.kinds.has('Milestone')) { PS.kinds.delete('Milestone'); ['AltRush', 'AltRec', 'AltRecs', 'AltPass'].forEach((k) => PS.kinds.add(k)); }   // old single 'Alt lines' filter
@@ -832,6 +832,7 @@ function warnings(ids) {
   for (const xs of Object.values(byKey)) if (xs.length > 1) w.push(['bad', `${xs.map(legName).join(' and ')} are the same bet market twice. Most books won't allow it, and the chances aren't independent.`]);
   ls.filter((l) => started(l.game)).forEach((l) => w.push(['bad', `${l.game} has kicked off: the books have pulled their pregame lines, so ${legName(l)} won't load. Swap it out.`]));
   ls.filter((l) => l.ev < 0).forEach((l) => w.push(['bad', `${legName(l)} is negative EV on its own (${(l.ev * 100).toFixed(0)}%). It drags the whole parlay down.`]));
+  ls.filter(RUSH_UNDER).forEach((l) => w.push(['warn', `${legName(l)}: main-line rushing Unders have hit 40% when the board said 60% this season (the model is slow to catch a back's growing role), so suggestions leave them out.`]));
   ls.filter((l) => l.flag).forEach((l) => w.push(['warn', `${legName(l)}: ${l.flag === 'Check role' ? 'role flag (missed time, moved down the depth chart, or the model and books disagree a lot)' : l.flag === 'season disagrees' ? `this side has hit only ${l.season} games this season, so the model may be leaning on an old role` : l.flag === 'trend disagrees' ? 'his last 3 games all went the other way, so the model may be behind a role change (an alt line that follows his trend is safer)' : 'small role, so the chance is less reliable'}.`]));
   ls.filter((l) => l.p < 0.25).forEach((l) => w.push(['warn', `${legName(l)} is a long shot (${pct1(l.p)}). Most of its EV rests on the model being right about a rare event, and it cuts the parlay's hit chance a lot.`]));
   if (!PBOOKS.some((b) => ls.every((l) => l.offers[b] != null))) {
@@ -883,8 +884,19 @@ const saveSaved = () => { try { localStorage.setItem('props-saved', JSON.stringi
 // Most likely to hit fell back to main lines. A rung may now cost up to 3 pts of juice, but not shorter than -500, so it still pays.
 const ALT_FIRST_P = 0.7, ALT_FIRST_SIZE = 3, ALT_JUICE = 0.03, ALT_MIN_PRICE = -500;
 const altFirstOk = (l) => l.p >= ALT_FIRST_P && l.edge >= -ALT_JUICE && l.offers[BOOK] >= ALT_MIN_PRICE;
+// High hit and 2-leg mix (Thomas, 2026-11-27: he cares about slips hitting more than edge). A backtest on every graded board had
+// 2-leg slips of 75%+ legs win 18 of 25 at about -180, and 3-leg ones lose. High hit = legs 75%+ to hit, -400 or longer, no flags,
+// likeliest first, up to 3 legs, never filled with weaker legs. 2-leg mix = the top Most likely to hit and Best value suggestions
+// together (both 2-leg sets made money), no leg twice. Same rules as parlays.py (HIGH_P, _mix).
+// Main-line rushing Unders stay out of every suggestion: they hit 40% where the board said 60% (43 graded legs at 55%+).
+const HIGH_P = 0.75, HIGH_MIN_PRICE = -400, HIGH_MAX = 3;
+const RUSH_UNDER = (l) => l.kind === 'Rush' && !l.alt && l.sl === 'Under';
+const MODE_NAME = { value: 'Best value', likely: 'Most likely to hit', high: 'High hit', mix: '2-leg mix' };
+const byChance = () => PS.mode !== 'value';
+function withMode(m, fn) { const o = PS.mode; PS.mode = m; try { return fn(); } finally { PS.mode = o; } }
 function sugPool(size = 1) {
-  const ok = (l) => inScope(l) && !l.flag && atBook(l) && kindOk(l) && !started(l.game) && GG.ok(l);
+  const ok = (l) => inScope(l) && !l.flag && !RUSH_UNDER(l) && atBook(l) && kindOk(l) && !started(l.game) && GG.ok(l);
+  if (PS.mode === 'high') return LEGS.filter((l) => ok(l) && l.p >= HIGH_P && l.offers[BOOK] >= HIGH_MIN_PRICE).sort((a, b) => b.p - a.p || b.edge - a.edge);
   if (PS.mode === 'likely' && size >= ALT_FIRST_SIZE) {
     const first = LEGS.filter((l) => l.alt && ok(l) && altFirstOk(l)).sort((a, b) => b.p - a.p || b.edge - a.edge);
     return dedupe(first.concat(modePool(ok)));
@@ -895,7 +907,7 @@ function modePool(ok) {
   // Most likely to hit: the highest-chance legs that still pay more than they risk on average (edge 1+ pt, 55%+)
   // Alt lines join when fairly priced (edge 0+): a slip holds one leg per player and market, so the likelier of the main line
   // and its alt line wins (e.g. 3+ receptions at 84% over Over 4.5 at 58%)
-  if (PS.mode === 'likely') return dedupe(LEGS.filter((l) => ok(l) && l.p >= 0.55 && (l.alt ? l.edge >= 0 : l.edge >= 0.01)).map(safer).sort((a, b) => b.p - a.p || b.edge - a.edge));
+  if (PS.mode !== 'value') return dedupe(LEGS.filter((l) => ok(l) && l.p >= 0.55 && (l.alt ? l.edge >= 0 : l.edge >= 0.01)).map(safer).sort((a, b) => b.p - a.p || b.edge - a.edge));
   // best value: legs keep their main line's place in the edge ranking when an alt line stands in for them
   const v = LEGS.filter((l) => ok(l) && l.p >= 0.55 && l.edge >= 0.03).sort((a, b) => b.edge - a.edge);
   const nv = LEGS.filter((l) => ok(l) && !(l.p >= 0.55 && l.edge >= 0.03) && l.p >= 0.52 && l.edge >= 0.015).sort((a, b) => b.edge - a.edge);
@@ -947,13 +959,13 @@ function fillWords(ls) {
 }
 const fillHow = () => (HAS_ALT ? 'likely alt lines first (60%+ to hit), then next-best legs' : 'the next-best legs');
 function fillPool() {
-  const by = PS.mode === 'likely' ? (a, b) => b.p - a.p || b.edge - a.edge : (a, b) => b.edge - a.edge || b.p - a.p;
-  const ls = LEGS.filter((l) => inScope(l) && atBook(l) && kindOk(l) && !started(l.game) && GG.ok(l));
+  const by = byChance() ? (a, b) => b.p - a.p || b.edge - a.edge : (a, b) => b.edge - a.edge || b.p - a.p;
+  const ls = LEGS.filter((l) => inScope(l) && atBook(l) && !RUSH_UNDER(l) && kindOk(l) && !started(l.game) && GG.ok(l));
   const ok = (l) => !l.flag && l.offers[BOOK] >= ALT_MIN_PRICE && l.p >= 0.4;
   const alt = ls.filter((l) => l.alt && !l.flag && l.p >= FILL_ALT_P && l.offers[BOOK] >= FILL_ALT_MIN).sort((a, b) => b.p - a.p || b.edge - a.edge);
   const rest = ls.filter((l) => !alt.includes(l));
   // Most likely to hit never fills with longshots (under 40% to hit, e.g. a +360 anytime TD): a shorter slip beats a junk leg (Thomas, 2026-11-24)
-  const junk = (x) => PS.mode === 'likely' && x.p < 0.4;
+  const junk = (x) => byChance() && x.p < 0.4;
   return alt.concat(rest.filter(ok).sort(by), rest.filter((l) => !ok(l) && !junk(l)).sort(by));
 }
 // relax: 0 = usual rules; 1 = next-best legs fill in after the usual ones; 2 = also any number of legs per game, team and market;
@@ -965,7 +977,7 @@ function buildSlips(size, n = 6, relax = 0, used = new Set()) {
   const nG = new Set(pool.map((l) => l.game)).size, one = state.game !== 'all' || nG === 1;   // a window can hold just one game
   // across games: 1 leg per game, more only when the scope has too few games to fill the slip (max 3 per game)
   const perGame = one || relax >= 2 ? size : Math.min(3, Math.max(size > 6 ? 3 : 1, Math.ceil(size / nG)));
-  const metric = PS.mode === 'likely' ? (l) => l.p : (l) => l.edge;
+  const metric = byChance() ? (l) => l.p : (l) => l.edge;
   return many(pool, size, n, (pool, size, allowed, cap) => {
     if (relax >= 2) cap = size;
     const pick = [], g = {}, gl = {}, team = {}, fm = {};
@@ -990,6 +1002,15 @@ function buildSlips(size, n = 6, relax = 0, used = new Set()) {
 // Suggestions share no legs (many()), so when the usual legs run out before 6 slips, more slips are made from the next-best legs
 // (marked ⚠, like any filled slip) so Shuffle still has different slips to flip to. fills: each slip's relax level.
 function slipsFor(k) {
+  if (PS.mode === 'high') { const s = k <= HIGH_MAX ? buildSlips(k, 6, 0) : []; return { slips: s, fill: 0, fills: s.map(() => 0) }; }   // never filled
+  if (PS.mode === 'mix') {   // Most likely to hit and Best value, alternating, skipping a slip that repeats a leg
+    const src = [withMode('likely', () => slipsFor(k)), withMode('value', () => slipsFor(k))], seen = new Set(), slips = [], fills = [];
+    for (let i = 0; i < 6; i++) for (const x of src) {
+      const s = x.slips[i]; if (!s || s.some((id) => seen.has(id))) continue;
+      s.forEach((id) => seen.add(id)); slips.push(s); fills.push(x.fills[i] || 0);
+    }
+    return { slips: slips.slice(0, 6), fill: fills[0] || 0, fills: fills.slice(0, 6) };
+  }
   for (let r = 0; r <= 4; r++) {
     const used = new Set(), s = buildSlips(k, 6, r, used); if (!s.length) continue;
     const fills = s.map(() => r);
@@ -1006,12 +1027,14 @@ function growth(ids) {
   return p * Math.log(1 + f * b) + (1 - p) * Math.log(1 - f);
 }
 function sugState() {
-  const top = {}; SUG_SIZES.forEach((k) => { const t = buildSlips(k, 1)[0]; if (t) top[k] = growth(t); });   // each size's top slip, built once
+  const top = {}; withMode(PS.mode === 'mix' ? 'likely' : PS.mode, () => SUG_SIZES.forEach((k) => { if (PS.mode === 'high' && k > HIGH_MAX) return; const t = buildSlips(k, 1)[0]; if (t) top[k] = growth(t); }));   // each size's top slip, built once
   const sizes = SUG_SIZES.filter((k) => k in top);
   // best parlay size by growth; when no parlay has positive growth (or none can be built), suggest a straight bet
+  // (High hit and 2-leg mix: 2 legs, the size the backtest backed)
   const ps = sizes.filter((k) => k > 1 && top[k] > 0);
-  const best = ps.length ? ps.reduce((a, k) => (top[k] > top[a] ? k : a), ps[0]) : sizes.includes(1) ? 1 : null;
-  const size = SS.size >= 1 && SS.size <= MAX_PICK ? SS.size : best || 1;
+  const best = (PS.mode === 'high' || PS.mode === 'mix') && sizes.includes(2) ? 2 : ps.length ? ps.reduce((a, k) => (top[k] > top[a] ? k : a), ps[0]) : sizes.includes(1) ? 1 : null;
+  let size = SS.size >= 1 && SS.size <= MAX_PICK ? SS.size : best || 1;
+  if (PS.mode === 'high' && size > HIGH_MAX) size = 2;
   const { slips, fills } = slipsFor(size);
   return { sizes, best, size, slips, fills, get fill() { return fills[Math.max(0, SS.idx)] || 0; } };   // fill: the shown slip's relax level
 }
@@ -1188,13 +1211,17 @@ function renderParlay() {
   {
     const md = el('div', 'sugnav'); md.append(el('b', null, 'Build for'));
     const seg = el('div', 'seg');
-    for (const [k, t] of [['value', 'Best value'], ['likely', 'Most likely to hit']]) {
+    for (const [k, t] of Object.entries(MODE_NAME)) {
       const b = el('button', null, t); b.type = 'button'; b.setAttribute('aria-pressed', PS.mode === k);
-      b.onclick = () => { PS.mode = k; try { localStorage.setItem('props-mode', k); } catch (e) {} SS.idx = -1; const g2 = sugState(); if (g2.slips.length) { SS.idx = 0; slip = g2.slips[0].slice(); PS.price = ''; PS.note = ''; saveSlip(); } renderParlay(); };
+      b.onclick = () => { PS.mode = k; try { localStorage.setItem('props-mode', k); } catch (e) {} SS.idx = -1;
+        if (k === 'high' || k === 'mix') { SS.size = 2; try { localStorage.setItem('props-legs', 2); } catch (e) {} } const g2 = sugState(); if (g2.slips.length) { SS.idx = 0; slip = g2.slips[0].slice(); PS.price = ''; PS.note = ''; saveSlip(); } renderParlay(); };
       seg.append(b);
     }
     const mk = !PS.kinds.size ? '' : ` Only ${kindsName()} legs (market filter).`;
-    md.append(seg, el('span', 'dim sugbest', (PS.mode === 'likely' ? 'Highest-chance legs that still pay more than they risk on average (edge 1+ pt, 55%+ chance, no flags). Slips of 3+ legs start with alternate lines that are 70%+ likely, cost at most 3 pts of juice and are priced -500 or longer.' : 'Biggest edge first (edge 3+ pts, 55%+ chance), then near-value legs.') + mk));
+    md.append(seg, el('span', 'dim sugbest', ({ likely: 'Highest-chance legs that still pay more than they risk on average (edge 1+ pt, 55%+ chance, no flags). Slips of 3+ legs start with alternate lines that are 70%+ likely, cost at most 3 pts of juice and are priced -500 or longer.',
+      value: 'Biggest edge first (edge 3+ pts, 55%+ chance), then near-value legs.',
+      high: 'Only legs 75%+ to hit, priced -400 or longer, no flags, likeliest first. Up to 3 legs and never filled with weaker legs. Built for hitting, not payout: in past weeks 2-leg slips like these won 18 of 25 at about -180.',
+      mix: 'The top 2-leg suggestions of Most likely to hit and Best value together, no leg twice. Both 2-leg sets have made money so far.' }[PS.mode]) + ' Main-line rushing Unders are left out (they have hit 40% when the board said 60%).' + mk));
     sl.append(md);
   }
   {
@@ -1244,7 +1271,7 @@ function renderParlay() {
   if (LEGS.length) {
     const lc = el('div', 'sugnav'); lc.append(el('b', null, 'Legs'));
     const sel = el('select', 'legsel'); sel.setAttribute('aria-label', 'Number of legs');
-    for (const k of SUG_SIZES) sel.append(new Option((k === 1 ? '1 · straight bet' : `${k} legs`) + (k === SG.best ? ' ★' : '') + (SG.sizes.includes(k) ? '' : ' ⚠'), k));
+    for (const k of SUG_SIZES.filter((k) => (PS.mode === 'high' ? k <= HIGH_MAX : PS.mode === 'mix' ? k === 2 : true))) sel.append(new Option((k === 1 ? '1 · straight bet' : `${k} legs`) + (k === SG.best ? ' ★' : '') + (SG.sizes.includes(k) ? '' : ' ⚠'), k));
     sel.value = SG.size;
     sel.onchange = () => { const k = +sel.value; SS.size = k; try { localStorage.setItem('props-legs', k); } catch (e) {} SS.idx = -1; const s2 = slipsFor(k).slips; if (s2.length) { SS.idx = 0; slip = s2[0].slice(); PS.price = ''; PS.note = ''; saveSlip(); } renderParlay(); };
     lc.append(sel, el('span', 'dim sugbest', (SG.best == null ? `No leg meets the usual bar for ${scopeName()}` : SG.best === 1 ? `★ No parlay is worth it for ${scopeName()}: take a straight bet` : `★ ${SG.best} legs is best for ${scopeName()}`) + '. ⚠ = needs alt lines or next-best legs.')); sl.append(lc);
@@ -1338,7 +1365,7 @@ function renderParlay() {
     const wl = el('ul', 'warns');
     { const fa = m.ls.filter((l) => FL.has(l.id) && l.alt), fb = m.ls.filter((l) => FL.has(l.id) && !l.alt);
       if (fa.length) wl.append(el('li', 'warn', `Alt lines, added to reach ${nLegs(SG.size)}: ${fa.map(legName).join(', ')}. Likelier to hit, but they pay less and aren't the board's usual picks.`));
-      if (fb.length) wl.append(el('li', 'warn', `Next-best legs, added to reach ${nLegs(SG.size)}: ${fb.map(legName).join(', ')}. They miss the usual bar for ${PS.mode === 'likely' ? 'Most likely to hit' : 'Best value'}.`)); }
+      if (fb.length) wl.append(el('li', 'warn', `Next-best legs, added to reach ${nLegs(SG.size)}: ${fb.map(legName).join(', ')}. They miss the usual bar for ${MODE_NAME[PS.mode]}.`)); }
     for (const [k, t] of warnings(slip)) wl.append(el('li', k, t)); if (wl.children.length) sl.append(wl);
   }
   board.append(pick, sl);
