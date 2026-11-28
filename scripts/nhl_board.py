@@ -349,10 +349,29 @@ if legs and not args.no_log:   # today's legs were just logged: grade again so t
 gr = os.path.join(O.DIR, 'grade_report.json')
 LIVE = json.load(open(gr)) if os.path.exists(gr) else None
 
+# Odds API event ids per game, and the Odds API's team names, for the parlay builder's "Refresh odds" button (board/site/live.js,
+# worker/odds-refresh.js; Thomas 2026-11-28). From the odds files this run already read; the free events list fills any gap (0 credits).
+EVENTS, TEAM_NAMES = {}, {}
+def _take_events(evs):
+    for e in evs or []:
+        h, a = O.NAMES.get(e.get('home_team')), O.NAMES.get(e.get('away_team'))
+        try: on_day = pd.Timestamp(e['commence_time']).tz_convert(ET).date() == day
+        except Exception: on_day = False
+        if h and a and e.get('id') and on_day:
+            EVENTS.setdefault(f'{a} @ {h}', e['id']); TEAM_NAMES.setdefault(h, e['home_team']); TEAM_NAMES.setdefault(a, e['away_team'])
+for _f in [pfile, afile, gfile]:
+    if _f:
+        try: _take_events(json.load(open(_f)))
+        except Exception: pass
+if any(g['game'] not in EVENTS for g in G):
+    try: _take_events(O.slate_events(day))
+    except (Exception, SystemExit) as _e: print('free events list unavailable:', _e)
+
 DATA = dict(day=str(day), dayLabel=pd.Timestamp(day).strftime('%A, %B %-d'), book=BOOK, through=games.game_date.max(),
             propsTaken=os.path.basename(pfile)[len(f'props_{day}_'):-5] if pfile else None, injuries=INJ is not None,
             nb=dict(sog=round(float(sm.r), 4), saves=round(float(vm.r), 4)),   # negative binomial sizes, for the line editor (board/site/lines.js)
-            games=G, players=players, goalies=goalies, legs=legs, pool=[l['id'] for l in pool], backtest=small, live=LIVE, weights=W)
+            games=G, players=players, goalies=goalies, legs=legs, pool=[l['id'] for l in pool], backtest=small, live=LIVE, weights=W,
+            events={g['game']: EVENTS[g['game']] for g in G if g['game'] in EVENTS}, teamNames=TEAM_NAMES)
 
 
 def clean(o):
