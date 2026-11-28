@@ -1,12 +1,13 @@
 # Live odds button: setup (about 10 minutes, free Cloudflare account)
 
-The NFL parlay builder's **↻ Refresh odds** button gets one game's current Fanatics, DraftKings and FanDuel odds on demand.
+The NFL and NHL parlay builders' **↻ Refresh odds** button gets one game's current Fanatics, DraftKings and FanDuel odds on demand.
 The Odds API key must never be in the website, so a small Cloudflare Worker (`worker/odds-refresh.js`) holds it and does
 the pull. The site only knows the Worker's address.
 
 How it spends credits:
 
-- One fresh pull = one game, 12 markets, 3 books = **up to 12 credits** (markets a game doesn't list aren't charged).
+- One fresh pull = one game, 3 books: NFL 12 markets = **up to 12 credits**; NHL 7 markets (moneyline, puck line, total,
+  shots on goal, goalie saves and the two alt ladders) = **up to 7 credits**. Markets a game doesn't list aren't charged.
 - Anyone who taps the same game within **10 minutes** gets the saved copy: **0 credits**.
 - It stops for the day at **200 credits** (about 16 fresh pulls) and resets at midnight ET.
 - It also stops when the account has fewer than **1,500 credits** left, so the scheduled runs always have theirs.
@@ -57,6 +58,12 @@ While the address is empty, the button stays hidden.
 
 From `worker/`: put the KV namespace id in `wrangler.toml`, then `npx wrangler deploy` and
 `npx wrangler secret put ODDS_API_KEY`.
+
+## Adding NHL (2026-11-28)
+
+The NHL button needs the Worker's new code: open the `gooner-odds` Worker, **Edit code**, replace it with all of
+`worker/odds-refresh.js` from the repo, and **Deploy**. Nothing else changes (same key, storage, settings and daily cap,
+which NFL and NHL share). Until then the NHL button shows greyed out with a note saying so.
 
 ## Changing the limits later
 

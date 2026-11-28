@@ -1,11 +1,11 @@
 // GoonerGamble live odds refresh (Thomas, 2026-11-23): a Cloudflare Worker that holds the Odds API key, so the website never
-// sees it. The NFL board's "Live odds" button asks it for one game; the Worker pulls that game's odds from The Odds API at
+// sees it. The NFL and NHL boards' "Live odds" button asks it for one game; the Worker pulls that game's odds from The Odds API at
 // most once per CACHE_MINUTES (every other tap in that window, from anyone, gets the saved copy for 0 credits) and stops
 // pulling for the day once DAILY_CAP credits are spent, or when the account has fewer than MIN_REMAINING credits left
 // (so the scheduled runs always have theirs).
 //
-// Routes:  GET /nfl/<event id>   one game's odds (The Odds API's event-odds JSON) plus { live: { at, cached, spent, cap } }
-//          GET /status[?nfl=<event id>]   { spent, cap, remaining, floor, cacheMinutes[, game: { at, free }] } (no pull, 0 credits)
+// Routes:  GET /nfl/<event id>, GET /nhl/<event id>   one game's odds (The Odds API's event-odds JSON) plus { live: { at, cached, spent, cap } }
+//          GET /status[?nfl=<event id> | ?nhl=<event id>]   { spent, cap, remaining, floor, cacheMinutes[, game: { at, free }] } (no pull, 0 credits)
 // Bindings (worker/wrangler.toml, or the Cloudflare dashboard): KV namespace ODDS_KV; secret ODDS_API_KEY;
 // vars DAILY_CAP (200), CACHE_MINUTES (10), MIN_REMAINING (1500), ALLOWED_ORIGINS (comma-separated site origins).
 const SPORTS = {
@@ -14,6 +14,12 @@ const SPORTS = {
     markets: ['h2h', 'spreads', 'totals', 'player_anytime_td', 'player_rush_yds', 'player_reception_yds', 'player_receptions',
       'player_pass_yds', 'player_rush_yds_alternate', 'player_reception_yds_alternate', 'player_receptions_alternate',
       'player_pass_yds_alternate'],
+  },
+  // NHL (Thomas, 2026-11-28): game lines, shots on goal and goalie saves with their alt ladders (Fanatics lists only the ladders)
+  nhl: {
+    key: 'icehockey_nhl',
+    markets: ['h2h', 'spreads', 'totals', 'player_shots_on_goal', 'player_total_saves', 'player_shots_on_goal_alternate',
+      'player_total_saves_alternate'],
   },
 };
 const BOOKS = 'fanatics,draftkings,fanduel';   // 3 bookmakers = 1 region's cost
