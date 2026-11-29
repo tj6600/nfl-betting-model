@@ -11,6 +11,7 @@ independent, so a slip's chance is its legs' chances multiplied.
   python -c "import multi; multi.build()"      # also run with Bank Builder after every board build
 """
 import json, os
+from timefmt import tf
 import bank as BANK
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -289,7 +290,7 @@ def build(log_it=True, now=None):
         if D: taken[sport] = D.get(k)
     pool = legs()
     if log_it: log(pool, now)
-    D = dict(built=now.strftime('%Y-%m-%dT%H%MZ'), builtET=now.astimezone(ZoneInfo('America/New_York')).strftime('%a %b %-d, %-I:%M %p ET'), taken=taken,
+    D = dict(built=now.strftime('%Y-%m-%dT%H%MZ'), builtET=now.astimezone(ZoneInfo('America/New_York')).strftime(tf('%a %b %-d, %-I:%M %p ET')), taken=taken,
              legs=[{k: v for k, v in L.items() if k not in ('day', 'gid')} for L in pool], players=PLAYERS, stake=STAKE, record=grade())
     B = os.path.join(ROOT, 'board')
     head = open(os.path.join(B, 'head.html')).read().replace('<title>Player Props Board</title>', '<title>Multi-sport parlays</title>')

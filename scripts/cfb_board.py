@@ -15,6 +15,7 @@ DraftKings was better than the model, so the board leans on DraftKings there.
 import sys, os, json, argparse, subprocess, datetime as dt
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 import numpy as np, pandas as pd
+from timefmt import tf
 from cfbmodel import espn as E, model as M
 import parlays as PZ
 
@@ -85,7 +86,7 @@ for r in S.itertuples():
     fcs = [name(r, s) for s, i in (('away', r.away_id), ('home', r.home_id)) if i not in R.fbs]
     row = dict(id=r.espn_id, game=gm, home=r.home, away=r.away, home_name=r.home_name, away_name=r.away_name,
                home_rank=None if not ok(r.home_rank) else int(r.home_rank), away_rank=None if not ok(r.away_rank) else int(r.away_rank),
-               kick=r.ts.tz_convert(ET).strftime('%a %-I:%M %p'), start=r.ts.strftime('%Y-%m-%dT%H:%M:%SZ'), tv=r.tv or '', neutral=bool(r.neutral), note=r.note if isinstance(r.note, str) else '',
+               kick=r.ts.tz_convert(ET).strftime(tf('%a %-I:%M %p')), start=r.ts.strftime('%Y-%m-%dT%H:%M:%SZ'), tv=r.tv or '', neutral=bool(r.neutral), note=r.note if isinstance(r.note, str) else '',
                model_line=round(-m * 2) / 2, model_total=round(t * 2) / 2, p_home=round(float(M.p_win(m)), 3), fcs=fcs, legs=[])
     ex = lambda market, side, line, sid: dict(gid=r.espn_id, market=market, side=side, line=line, sid=sid if isinstance(sid, str) else None, start=row['start'])
     if ok(r.sp_home) and ok(r.sp_home_px) and ok(r.sp_away_px):
@@ -163,7 +164,7 @@ top = sorted(fb, key=lambda t: -R.rating(t))
 RAT = [dict(rank=i + 1, team=names.get(t, (t, t))[1], abbr=names.get(t, (t, t))[0], rating=round(R.rating(t), 1), off=round(R._o(t), 1), dfn=round(R._d(t), 1),
             games=int(R.n_games.get(t, 0))) for i, t in enumerate(top)]
 
-DATA = dict(week=WEEK, weekLabel=(f'Week {int(S.week.mode().iloc[0])}' if stype == 2 and len(S) else 'Bowl season') + f' · {today:%B %-d}', book=BOOK,
+DATA = dict(week=WEEK, weekLabel=(f'Week {int(S.week.mode().iloc[0])}' if stype == 2 and len(S) else 'Bowl season') + f' · {today:{tf("%B %-d")}}', book=BOOK,
             through=str(pd.to_datetime(G[G.home_pts.notna()].start, utc=True).max().tz_convert(ET).date()), built=stamp,
             sd=dict(m=M.SD_MARGIN, t=M.SD_TOTAL),   # margin/total sd, for the page's line editor (board/site/lines.js)
             games=GAMES, legs=legs, pool=[l['id'] for l in pool], live=LIVE, backtest=BT, weights=W, value_pts=VALUE_PTS, hfa=round(float(R.home), 1),

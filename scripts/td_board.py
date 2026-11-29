@@ -5,6 +5,7 @@ Run after scripts/td_picks.py. Publish the output as the Touchdown Board artifac
 import sys, os, glob, json, re; sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 ROOT = os.path.join(os.path.dirname(__file__), '..')
 import numpy as np, pandas as pd
+from timefmt import tf
 from nflmodel.model import G
 from nflmodel.odds import TEAMS
 from nflmodel import touchdowns as T
@@ -67,7 +68,7 @@ try:
     weather = {f'{r.away_team} @ {r.home_team}': dict(desc=r.desc, note=r.note) for r in GW.merge(WXB[['game_id', 'desc', 'note']], on='game_id').itertuples()}
 except Exception as e:
     print('weather unavailable:', e); weather = {}
-D = dict(weather=weather, season=season, week=week, taken=taken.tz_localize('UTC').tz_convert('America/New_York').strftime('%A, %B %-d at %-I:%M %p ET'), players=out)
+D = dict(weather=weather, season=season, week=week, taken=taken.tz_localize('UTC').tz_convert('America/New_York').strftime(tf('%A, %B %-d at %-I:%M %p ET')), players=out)
 # rushing / receiving / passing yards
 MK = {'Rushing yards': 'rush', 'Receiving yards': 'rec', 'Passing yards': 'pass', 'Receptions': 'recs'}
 YKEYS = {'player_rush_yds': 'rush', 'player_reception_yds': 'rec', 'player_pass_yds': 'pass', 'player_receptions': 'recs'}
@@ -112,7 +113,7 @@ if os.path.exists(yf) and yprops:
                           books=sorted(books, key=lambda x: x['b'])))
     yt = pd.Timestamp(os.path.basename(yprops[-1])[6:].split('.')[0].replace('Z', ''))
     D['yards'] = yards
-    D['yardsTaken'] = yt.tz_localize('UTC').tz_convert('America/New_York').strftime('%A, %B %-d at %-I:%M %p ET')
+    D['yardsTaken'] = yt.tz_localize('UTC').tz_convert('America/New_York').strftime(tf('%A, %B %-d at %-I:%M %p ET'))
 
 # alternate-line milestones (scripts/yards_picks.py), one entry per player and market
 mf = os.path.join(ROOT, 'odds_log', 'picks', f'{season}_wk{week:02d}_milestones.csv')
@@ -135,7 +136,7 @@ if os.path.exists(mf):
     D['milestones'] = ms
     if aprops:
         at = pd.Timestamp(os.path.basename(aprops[-1])[9:].split('.')[0].replace('Z', ''))
-        D['altTaken'] = at.tz_localize('UTC').tz_convert('America/New_York').strftime('%A, %B %-d at %-I:%M %p ET')
+        D['altTaken'] = at.tz_localize('UTC').tz_convert('America/New_York').strftime(tf('%A, %B %-d at %-I:%M %p ET'))
 
 # every priced leg for the parlay builder, at the books Thomas uses: Fanatics first, DraftKings as the fallback when Fanatics
 # doesn't offer that bet (2026-11-23; DraftKings only from 2026-11-11). A leg is a market + side + number; it lists its price at
@@ -290,7 +291,7 @@ ALT_AGE = {}
 for _k, _f in [('rush', 'altyards'), ('rec', 'altyards'), ('recs', 'altrecs'), ('pass', 'altpass')]:
     _t = _newest(_f)
     if _t is not None and _main is not None and _main - _t > pd.Timedelta(hours=12):
-        ALT_AGE[_k] = _t.tz_localize('UTC').tz_convert('America/New_York').strftime('%b %-d')
+        ALT_AGE[_k] = _t.tz_localize('UTC').tz_convert('America/New_York').strftime(tf('%b %-d'))
 if os.path.exists(mb):
     Ms = pd.read_csv(mf); Ms['kind'] = Ms.market.map(MK)
     Ms = Ms.set_index(['pid', 'kind', 'milestone'])
