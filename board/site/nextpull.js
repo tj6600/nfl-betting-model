@@ -90,7 +90,7 @@
 
   const css = `.nextpull{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:10px;padding:6px 12px;border:1px solid var(--line);
 border-radius:12px;font-size:13px;color:var(--muted);background:var(--panel)}.nextpull b{color:var(--ink);font-variant-numeric:tabular-nums}
-.nextpull .np-dot{width:8px;height:8px;border-radius:50%;background:var(--turf,#2e7d4f);align-self:center}.nextpull .np-minor{flex-basis:100%;font-size:12px}`;
+.nextpull .np-dot{width:8px;height:8px;border-radius:50%;background:var(--turf,#2e7d4f);align-self:center}.nextpull .np-minor{flex-basis:100%;font-size:12px}.nextpull[hidden]{display:none}`;
   // How late a run may be before the page counts as stale: runs take a few minutes and the host redeploys after the push.
   const GRACE = 75 * 60000;
   const builtMeta = document.querySelector('meta[name="gg-built"]');
@@ -106,7 +106,7 @@ border-radius:12px;font-size:13px;color:var(--muted);background:var(--panel)}.ne
   const staleCss = `.stalebar{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;padding:10px 14px;border:1px solid var(--gold,#a86a00);
 border-radius:12px;background:var(--gold-soft,#fbf0d9);color:var(--ink);font-size:14px;line-height:1.4}.stalebar b{font-weight:600}
 .stalebar .sb-ico{flex:none;width:20px;height:20px;border-radius:50%;background:var(--gold,#a86a00);color:var(--bg,#fff);font:700 14px/20px var(--body,sans-serif);text-align:center}
-.stalebar .sb-sub{display:block;color:var(--muted);font-size:13px;margin-top:2px}`;
+.stalebar .sb-sub{display:block;color:var(--muted);font-size:13px;margin-top:2px}.stalebar[hidden]{display:none}`;
   function mountStale(head) {
     const st = document.createElement('style'); st.textContent = staleCss; document.head.append(st);
     const bar = document.createElement('div'); bar.className = 'stalebar'; bar.setAttribute('role', 'alert'); bar.hidden = true;
