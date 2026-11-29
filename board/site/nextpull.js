@@ -35,7 +35,9 @@
     nfl: NFL.concat(NFL_MINOR), nba: NBA, nhl: NHL, cfb: CFB, tennis: TEN,
     bank: NFL.concat(NFL_MINOR, NBA, NHL, CFB, TEN), multi: NFL.concat(NFL_MINOR, NBA, NHL),
   };
-  const file = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  // Cloudflare Pages serves nhl.html as /nhl (Render keeps the .html), so both spellings map to the same page
+  let file = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  if (file && !file.includes('.')) file += '.html';
   const sport = { 'index.html': 'nfl', '': 'nfl', 'nba.html': 'nba', 'nhl.html': 'nhl', 'cfb.html': 'cfb', 'tennis.html': 'tennis', 'bank.html': 'bank', 'multi.html': 'multi' }[file];
   if (!sport) return;
   const P = PAGES[sport];   // undefined for Multi-sport: stale banner only, no countdown

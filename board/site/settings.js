@@ -179,7 +179,7 @@
     return reload ? 'reload' : 'ok';
   }
   function bgSync() {
-    if (!rd(CLOUD, null) || /friends\.html$/.test(location.pathname) || /settings\.html$/.test(location.pathname)) return;
+    if (!rd(CLOUD, null) || /\/(friends|settings)(\.html)?$/.test(location.pathname)) return;
     sync().then((r) => {
       if (r !== 'reload') return;
       try { if (sessionStorage.getItem('gg-synced')) return; sessionStorage.setItem('gg-synced', '1'); } catch (e) { return; }
