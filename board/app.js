@@ -172,6 +172,20 @@ function tdRow(p) {
 }
 // ---- season game log (opens from any player) ----
 const LOGS = D.logs || {};
+// his own games (Thomas, 2026-11-29: "realistic probability"): how often a line would have hit in his played games this
+// season, next to the board's chance. Display only: on 12,000+ graded 2026 props (weeks 10-12) and 688 DK lines from 2025,
+// mixing this rate into the chance made it less accurate, and legs the board rated well above his rate still hit as often
+// as the board said, so it does not change chances or suggestions.
+function hisGames(pid, kind, line, over) {
+  const L = LOGS[pid]; if (!L || line == null) return null;
+  const P = (r) => (L.p ? L.p[L.g.indexOf(r)] : null);
+  if (kind === 'pass' && !L.p) return null;
+  const v = kind === 'pass' ? (r) => P(r)[2] : kind === 'rush' ? (r) => r[4] : kind === 'recs' ? (r) => r[6] : (r) => r[7];
+  const rows = L.g.filter((r) => r[3] != null); if (!rows.length) return null;
+  const h = rows.filter((r) => (over ? v(r) > line : v(r) < line)).length;
+  return { h, n: rows.length, avg: rows.reduce((a, r) => a + v(r), 0) / rows.length };
+}
+const hisTxt = (x) => (x ? `his games ${x.h}/${x.n}` : '');
 function logButton(pid, ctx) {
   if (!LOGS[pid]) return null;
   const b = el('button', 'logbtn', 'Season game log'); b.type = 'button';
@@ -351,6 +365,7 @@ function ydRow(p) {
   const sd = el('span', 'side ' + p.lean.toLowerCase(), `${p.lean} ${s.line}`);
   pr.append(sd, el('span', 'e', `${fmtOdds(s.price)} · ${pct(s.p)}`),
     el('span', 'e ' + (s.ev >= 0 ? 'pos' : 'neg'), `EV ${s.ev > 0 ? '+' : ''}${(s.ev * 100).toFixed(0)}%`));
+  { const hg = hisGames(p.pid, p.market, s.line, p.lean === 'Over'); if (hg) pr.append(el('span', 'e dim hisg', hisTxt(hg))); }
   if (p.edited) pr.append(el('span', 'le-tag', '✎ your line'));
   return rowShell(p, [who(p), m, pr], ydDetail);
 }
@@ -365,12 +380,14 @@ function ydDetail(p) {
   for (const side of ['Over', 'Under']) {
     const s = p.sides[side]; if (!s) continue;
     const r = el('div', side === p.lean ? 'best' : null);
-    r.append(el('span', null, `${side} ${s.line} (${s.book})`), el('span', null, `model ${pct(s.model)} · books ${pct(s.mkt)} · used ${pct(s.p)}`));
+    const hg = hisGames(p.pid, p.market, s.line, side === 'Over');
+    r.append(el('span', null, `${side} ${s.line} (${s.book})`), el('span', null, `model ${pct(s.model)} · books ${pct(s.mkt)} · used ${pct(s.p)}${hg ? ` · his games ${hg.h}/${hg.n} (${Math.round(100 * hg.h / hg.n)}%)` : ''}`));
     ch.append(r);
     const L = s.leg && LEG[s.leg];
     if (L) { const e = el('div', 'lerow'); e.append(LineEdit.btn(L, true)); const t = LineEdit.tag(L); if (t) e.append(t); ch.append(e); }
   }
   b.append(ch);
+  { const hg = hisGames(p.pid, p.market, p.line, true); if (hg) { const n = el('p', 'note', `His games = how often that side would have hit in the ${hg.n} games he played this season (average ${hg.avg.toFixed(recs ? 1 : 0)}). It is shown for judgment only: in testing it was a worse guide than the chance used, because a handful of games swings a lot.`); n.style.marginTop = '8px'; b.append(n); } }
   if (p.note) { const n = el('p', 'note', p.note); n.style.marginTop = '8px'; b.append(n); }
   const wx = (D.weather || {})[p.game];
   if (wx && wx.note) { const n = el('p', 'note', `Weather (${wx.desc}): projection adjusted for ${wx.note.split(', ').filter((x) => x.startsWith({ rush: 'rush', rec: 'rec', recs: 'catches', pass: 'pass' }[p.market])).join(', ') || 'none for this stat'}.`); n.style.marginTop = '8px'; b.append(n); }
@@ -400,26 +417,28 @@ function msRow(p) {
   const pr = el('div', 'price'); const h = p.head;
   pr.append(el('span', 'side over', mlabel(p, h)), el('span', 'e', `${fmtOdds(h.price)} · ${pct(h.p)}`),
     el('span', 'e ' + (h.ev >= 0 ? 'pos' : 'neg'), `EV ${h.ev > 0 ? '+' : ''}${(h.ev * 100).toFixed(0)}%`));
+  { const hg = hisGames(p.pid, p.market, h.m - 0.5, true); if (hg) pr.append(el('span', 'e dim hisg', hisTxt(hg))); }
   return rowShell(p, [who(p), m, pr], msDetail);
 }
 function msDetail(p) {
   const d = el('div', 'detail one');
   const wrap = el('div', 'tablewrap'); const tb = el('table', 'res');
   const th = el('thead'); const hr = el('tr');
-  for (const [t, c] of [['Milestone'], ['Chance', 'num'], ['Model', 'num opt'], ['Books', 'num opt'], ['Fair price', 'num opt'], ['Best price', 'num'], ['Book', 'opt'], ['EV', 'num'], ['']]) hr.append(el('th', c || null, t));
+  for (const [t, c] of [['Milestone'], ['Chance', 'num'], ['His games', 'num'], ['Model', 'num opt'], ['Books', 'num opt'], ['Fair price', 'num opt'], ['Best price', 'num'], ['Book', 'opt'], ['EV', 'num'], ['']]) hr.append(el('th', c || null, t));
   th.append(hr); tb.append(th);
   const tbody = el('tbody');
   for (const x of p.steps) {
     const tr = el('tr', x === p.head ? 'hl' : null);
     const fair = x.p >= .5 ? -Math.round(100 * x.p / (1 - x.p)) : Math.round(100 * (1 - x.p) / x.p);
-    const cells = [[mlabel(p, x)], [pct(x.p), 'num'], [pct(x.model), 'num dim opt'], [pct(x.book), 'num dim opt'], [fmtOdds(fair), 'num dim opt'], [fmtOdds(x.price), 'num'], [`${x.bk}${x.n > 1 ? ` +${x.n - 1}` : ''}`, 'dim opt'],
+    const hg = hisGames(p.pid, p.market, x.m - 0.5, true);
+    const cells = [[mlabel(p, x)], [pct(x.p), 'num'], [hg ? `${hg.h}/${hg.n}` : '–', 'num dim'], [pct(x.model), 'num dim opt'], [pct(x.book), 'num dim opt'], [fmtOdds(fair), 'num dim opt'], [fmtOdds(x.price), 'num'], [`${x.bk}${x.n > 1 ? ` +${x.n - 1}` : ''}`, 'dim opt'],
       [`${x.ev > 0 ? '+' : ''}${(x.ev * 100).toFixed(0)}%`, 'num ' + (x.ev >= 0 ? 'pos' : 'neg')]];
     for (const [v, c] of cells) tr.append(el('td', c || null, v));
     const td = el('td'); if (x.cat) td.append(el('span', `pill ${PILL[x.cat]}`, x.cat)); tr.append(td);
     tbody.append(tr);
   }
   tb.append(tbody); wrap.append(tb);
-  const n = el('p', 'note', `Model projects ${p.market === 'recs' ? `${p.projection.toFixed(1)} catches on average and ${p.median.toFixed(1)}` : `${p.projection.toFixed(0)} yards on average and ${p.median.toFixed(0)}`} at the median. "Model" is the ${p.market === 'recs' ? 'receptions' : 'yards'} model alone, "Books" is their chance with the margin removed, and "Chance" is the blend used. Fair price is what the blended chance is worth; a best price longer than it is value. On a phone, Model, Books, Fair price and Book are hidden to fit the screen.${p.risky ? ' Role flag: he missed his last game, moved down the depth chart, or the model and books disagree a lot, so he is kept out of Likely hit and Value.' : ''}`);
+  const n = el('p', 'note', `Model projects ${p.market === 'recs' ? `${p.projection.toFixed(1)} catches on average and ${p.median.toFixed(1)}` : `${p.projection.toFixed(0)} yards on average and ${p.median.toFixed(0)}`} at the median. "Model" is the ${p.market === 'recs' ? 'receptions' : 'yards'} model alone, "Books" is their chance with the margin removed, and "Chance" is the blend used. "His games" is how many of the games he played this season reached that milestone, for judgment only (in testing it was a worse guide than Chance, since a handful of games swings a lot). Fair price is what the blended chance is worth; a best price longer than it is value. On a phone, Model, Books, Fair price and Book are hidden to fit the screen.${p.risky ? ' Role flag: he missed his last game, moved down the depth chart, or the model and books disagree a lot, so he is kept out of Likely hit and Value.' : ''}`);
   n.style.marginTop = '8px';
   const lb = logButton(p.pid, { kind: p.market, line: p.head.m - 0.5, side: 'Over' });
   d.append(wrap, n); if (lb) d.append(lb); return d;
