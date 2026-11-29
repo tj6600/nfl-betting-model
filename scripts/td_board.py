@@ -426,12 +426,21 @@ print(len(logs), 'game logs')
 # The recency weights reach back into earlier seasons and old teams, so a player in a new role can be
 # projected off his old usage (e.g. a backup turned starter); his own season is the warning sign.
 for l in legs:
-    if l['kind'] not in ('Rush', 'Rec', 'Recs', 'Milestone') or l.get('pid') not in logs or 'pass' in l['label']: continue
-    rows = [r for r in logs[l['pid']]['g'] if r[3] is not None]
+    if l['kind'] not in ('Rush', 'Rec', 'Recs', 'Pass', 'Milestone') or l.get('pid') not in logs: continue
+    LG_ = logs[l['pid']]; is_pass = 'pass' in l['label']
+    if is_pass and 'p' not in LG_: continue
     num = float(re.search(r'[\d.]+', l['label']).group())
     line = num - 0.5 if l['kind'] == 'Milestone' else num
-    i = 4 if 'rush' in l['label'] else 6 if 'receptions' in l['label'] else 7
     over = l['kind'] == 'Milestone' or l['sl'] == 'Over'
+    if is_pass:
+        # QB passing (Thomas, 2026-11-29, Bo Nix): show "hit X/Y this season" like the other markets. Display only, no
+        # season/trend flag: on graded 2026 props neither flag picked out legs that missed more than the board said.
+        vals = [LG_['p'][j][2] for j, r in enumerate(LG_['g']) if r[3] is not None and LG_['p'][j] is not None]
+        hits = sum((v > line) if over else (v < line) for v in vals)
+        l['season'] = f'{hits}/{len(vals)}'
+        continue
+    rows = [r for r in LG_['g'] if r[3] is not None]
+    i = 4 if 'rush' in l['label'] else 6 if 'receptions' in l['label'] else 7
     hits = sum((r[i] > line) if over else (r[i] < line) for r in rows)
     l['season'] = f'{hits}/{len(rows)}'
     if len(rows) >= 4 and l['p'] >= 0.55 and hits / len(rows) < 0.4 and not l['flag']:
