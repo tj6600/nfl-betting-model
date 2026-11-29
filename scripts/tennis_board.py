@@ -15,6 +15,7 @@ sample): picks right 64.4% of the time and well calibrated (picks the model gave
 import sys, os, json, re, argparse, subprocess, unicodedata, datetime as dt
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 import numpy as np, pandas as pd
+from timefmt import tf
 from tennismodel import espn as E, model as M, odds as O
 import parlays as PZ
 
@@ -131,7 +132,7 @@ for x in S.itertuples() if len(S) else []:
     flags = [f'{nm} has {n} rated match{"es" if n != 1 else ""}' for nm, n in ((x.p1_name, n1), (x.p2_name, n2)) if n < 10]
     gm = f'{x.p1_name} vs {x.p2_name}'
     row = dict(id=x.mid, game=gm, tour=x.tour, event=x.event, round=x.round, rnd=rnd_short(x.round), qual=str(x.round).startswith('Qual'),
-               surface=x.surface, bo5=bo5, start=x.ts.strftime('%Y-%m-%dT%H:%M:%SZ'), time=(x.ts.tz_convert(ET).strftime('%a, time TBA') if x.ts.tz_convert(ET).strftime('%H%M') == '0000' else x.ts.tz_convert(ET).strftime('%a %-I:%M %p')),
+               surface=x.surface, bo5=bo5, start=x.ts.strftime('%Y-%m-%dT%H:%M:%SZ'), time=(x.ts.tz_convert(ET).strftime('%a, time TBA') if x.ts.tz_convert(ET).strftime('%H%M') == '0000' else x.ts.tz_convert(ET).strftime(tf('%a %-I:%M %p'))),
                court=x.court, p1=x.p1_name, p2=x.p2_name, elo1=round(el.rating(x.p1, x.surface)), elo2=round(el.rating(x.p2, x.surface)),
                pm1=round(pm, 3), n1=int(n1), n2=int(n2), legs=[])
     c1, c2 = dk_for(x.tour, x.p1_name, x.p2_name, x.ts), dk_for(x.tour, x.p2_name, x.p1_name, x.ts)
@@ -201,9 +202,9 @@ for t, el in ELO.items():
                    grass=round(el.rating(p, 'Grass')), matches=int(el.n.get(p, 0))) for i, p in enumerate(top)]
 
 events = sorted({(m['tour'], m['event']) for m in MATCHES})
-DATA = dict(day=DAY, dayLabel=f'{today:%A, %B %-d}', book=BOOK, built=stamp, demo=DEMO,
+DATA = dict(day=DAY, dayLabel=f'{today:{tf("%A, %B %-d")}}', book=BOOK, built=stamp, demo=DEMO,
             through=str(H.ts.max().tz_convert(ET).date()) if len(H) else None,
-            priced=SNAP is not None, snap=(str(pd.to_datetime(SNAP.pulled, utc=True).max().tz_convert(ET).strftime('%a %-I:%M %p')) if SNAP is not None else None),
+            priced=SNAP is not None, snap=(str(pd.to_datetime(SNAP.pulled, utc=True).max().tz_convert(ET).strftime(tf('%a %-I:%M %p'))) if SNAP is not None else None),
             matches=MATCHES, legs=legs, pool=[l['id'] for l in pool], events=[dict(tour=t, name=n) for t, n in events],
             live=LIVE, backtest=BT, w_model=W_MODEL, value_ev=VALUE_EV, ratings=RAT)
 

@@ -8,6 +8,7 @@ main over/under props are no longer pulled). Removed on 2026-11-18 and back on 2
 """
 import sys, os, json, glob, argparse, datetime as dt; sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 import numpy as np, pandas as pd
+from timefmt import tf
 from nbamodel import data as D, games as M, props as PR, odds as O, injuries as INJ
 
 ROOT = os.path.join(os.path.dirname(__file__), '..')
@@ -106,7 +107,7 @@ for g in pred.merge(slate[['game_id', 'tip']], on='game_id').itertuples():
     gm = f'{g.away} @ {g.home}'
     q = GR[(GR.home == g.home) & (GR.away == g.away)] if len(GR) else GR
     dk = q[q.bkey == BKEY]
-    row = dict(id=int(g.game_id), game=gm, home=g.home, away=g.away, tip=pd.Timestamp(g.tip).strftime('%-I:%M %p'),
+    row = dict(id=int(g.game_id), game=gm, home=g.home, away=g.away, tip=pd.Timestamp(g.tip).strftime(tf('%-I:%M %p')),
                start=pd.Timestamp(g.tip).tz_localize('America/New_York').tz_convert('UTC').strftime('%Y-%m-%dT%H:%M:%SZ'),
                margin=round(g.margin, 1), total=round(g.total, 1), p_home=round(g.p_home, 1), p_away=round(g.p_away, 1),
                rank_home=int(teams.reset_index(drop=True).index[teams.team.values == g.home][0]) + 1,
@@ -312,7 +313,7 @@ if LOGL and not args.no_log:   # today's legs were just logged: grade again so t
     subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'nba_grade.py')], check=False, stdout=subprocess.DEVNULL)
 gr = os.path.join(O.DIR, 'grade_report.json')
 LIVE = json.load(open(gr)) if os.path.exists(gr) else None
-DATA = dict(live=LIVE, injuries=INJURY is not None, day=day, dayLabel=pd.Timestamp(day).strftime('%A, %B %-d'), taken=taken.strftime('%A %-I:%M %p ET') if taken is not None else None,
+DATA = dict(live=LIVE, injuries=INJURY is not None, day=day, dayLabel=pd.Timestamp(day).strftime(tf('%A, %B %-d')), taken=taken.strftime(tf('%A %-I:%M %p ET')) if taken is not None else None,
             propsTaken=os.path.basename(pfile)[17:-5] if pfile else None, altTaken=os.path.basename(afile)[15:-5] if afile else None, through=G.date.max(), book=BOOK,
             games=games, players=players, legs=legs, suggested=sug, slips=slips, pool=[l['id'] for l in pool], backtest=bt,
             teams=[dict(team=t.team, off=round(t.off, 1), deff=round(t.deff, 1), net=round(t.net, 1)) for t in teams.itertuples()])
