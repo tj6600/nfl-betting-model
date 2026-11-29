@@ -5,15 +5,16 @@
   // [days of week (0 = Sun), hour, minute, what the run does]
   const EVERY = [0, 1, 2, 3, 4, 5, 6];
   const NFL = [
-    [[1], 13, 23, 'DraftKings openers, props and picks'],
-    [[6], 13, 37, 'DraftKings props refresh, injuries and depth charts'],
+    [[1], 13, 23, 'openers, props and picks'],
+    [[6], 13, 37, 'props refresh, injuries and depth charts'],
   ];
   const NFL_MINOR = [   // board updates that don't pull new DraftKings prices
     [[0], 11, 40, 'game-day injury check'],
     [[0], 15, 2, 'late-game injury check'],
     [[0, 1], 18, 57, 'night-game injury check'],
   ];
-  const NHL = [[EVERY, 16, 13, 'DraftKings shots, saves and game lines']];
+  const NHL = [[EVERY, 16, 13, 'shots, saves and game lines']];
+  const NBA = [[EVERY, 14, 47, 'game lines and alt ladders']];
   const CFB = [
     [[1, 2, 3, 4, 5], 14, 38, 'DraftKings lines from ESPN'],
     [[6], 8, 22, 'Saturday DraftKings lines from ESPN'],
@@ -25,12 +26,19 @@
     nhl: { main: NHL },
     cfb: { main: CFB },
     tennis: { main: TEN },
+    nba: { main: NBA },
     bank: { main: NFL.concat(NHL, CFB), label: 'Next board update' },
   };
+  // Stale-page banner (Thomas, 2026-11-28): which runs rebuild each page. Bank Builder and Multi-sport are rebuilt after
+  // every board push, so they're as stale as the newest board run that didn't come through.
+  const STALE = {
+    nfl: NFL.concat(NFL_MINOR), nba: NBA, nhl: NHL, cfb: CFB, tennis: TEN,
+    bank: NFL.concat(NFL_MINOR, NBA, NHL, CFB, TEN), multi: NFL.concat(NFL_MINOR, NBA, NHL),
+  };
   const file = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
-  const sport = { 'index.html': 'nfl', '': 'nfl', 'nhl.html': 'nhl', 'cfb.html': 'cfb', 'tennis.html': 'tennis', 'bank.html': 'bank' }[file];
+  const sport = { 'index.html': 'nfl', '': 'nfl', 'nba.html': 'nba', 'nhl.html': 'nhl', 'cfb.html': 'cfb', 'tennis.html': 'tennis', 'bank.html': 'bank', 'multi.html': 'multi' }[file];
   if (!sport) return;
-  const P = PAGES[sport];
+  const P = PAGES[sport];   // undefined for Multi-sport: stale banner only, no countdown
 
   const TZ = 'America/New_York';
   const parts = (t) => Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: TZ, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', weekday: 'short' })
@@ -55,6 +63,23 @@
     }
     return best;
   }
+  // the most recent scheduled run at or before `now` (looks back up to 8 days)
+  function prev(list, now) {
+    const p = parts(now);
+    for (let k = 0; k <= 8; k++) {
+      let best = null;
+      const base = Date.UTC(+p.year, +p.month - 1, +p.day - k, 12);
+      const q = new Date(base), y = q.getUTCFullYear(), m = q.getUTCMonth() + 1, d = q.getUTCDate();
+      const wd = ((WD[p.weekday] - k) % 7 + 7) % 7;
+      for (const [days, h, mi, what] of list) {
+        if (!days.includes(wd)) continue;
+        const t = etToUtc(y, m, d, h, mi);
+        if (t <= now && (!best || t > best.t)) best = { t, what };
+      }
+      if (best) return best;
+    }
+    return null;
+  }
   const when = (t) => new Date(t).toLocaleString('en-US', { timeZone: TZ, weekday: 'short', hour: 'numeric', minute: '2-digit' }) + ' ET';
   const left = (ms) => {
     const m = Math.max(0, Math.round(ms / 60000)), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mm = m % 60;
@@ -64,9 +89,45 @@
   const css = `.nextpull{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:10px;padding:6px 12px;border:1px solid var(--line);
 border-radius:12px;font-size:13px;color:var(--muted);background:var(--panel)}.nextpull b{color:var(--ink);font-variant-numeric:tabular-nums}
 .nextpull .np-dot{width:8px;height:8px;border-radius:50%;background:var(--turf,#2e7d4f);align-self:center}.nextpull .np-minor{flex-basis:100%;font-size:12px}`;
+  // How late a run may be before the page counts as stale: runs take a few minutes and the host redeploys after the push.
+  const GRACE = 75 * 60000;
+  const builtMeta = document.querySelector('meta[name="gg-built"]');
+  const built = builtMeta ? Date.parse(builtMeta.content) : NaN;
+  const ago = (ms) => { const h = Math.round(ms / 3600000); return h < 1 ? 'under an hour' : h < 48 ? `${h} hour${h === 1 ? '' : 's'}` : `${Math.round(h / 24)} days`; };
+  // null when the page is current; otherwise the scheduled run that should have updated it
+  function staleness(now) {
+    if (!STALE[sport] || isNaN(built)) return null;   // pages built before the stamp existed: no banner
+    const r = prev(STALE[sport], now - GRACE);
+    if (!r || built >= r.t - 120000) return null;     // built at or after that run started (2 min clock slack)
+    return r;
+  }
+  const staleCss = `.stalebar{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;padding:10px 14px;border:1px solid var(--gold,#a86a00);
+border-radius:12px;background:var(--gold-soft,#fbf0d9);color:var(--ink);font-size:14px;line-height:1.4}.stalebar b{font-weight:600}
+.stalebar .sb-ico{flex:none;width:20px;height:20px;border-radius:50%;background:var(--gold,#a86a00);color:var(--bg,#fff);font:700 14px/20px var(--body,sans-serif);text-align:center}
+.stalebar .sb-sub{display:block;color:var(--muted);font-size:13px;margin-top:2px}`;
+  function mountStale(head) {
+    const st = document.createElement('style'); st.textContent = staleCss; document.head.append(st);
+    const bar = document.createElement('div'); bar.className = 'stalebar'; bar.setAttribute('role', 'alert'); bar.hidden = true;
+    head.before(bar);   // first thing under the sport menu
+    const draw = () => {
+      const now = Date.now(), r = staleness(now);
+      if (!r) { bar.hidden = true; return; }
+      bar.replaceChildren();
+      const ico = document.createElement('span'); ico.className = 'sb-ico'; ico.textContent = '!'; ico.setAttribute('aria-hidden', 'true');
+      const txt = document.createElement('div');
+      const b = document.createElement('b'); b.textContent = 'This page isn’t up to date.';
+      const main = document.createTextNode(` It last updated ${when(built)} (${ago(now - built)} ago), and the ${when(r.t)} update (${r.what}) hasn’t come through.`);
+      const sub = document.createElement('span'); sub.className = 'sb-sub';
+      sub.textContent = 'Lines, prices, injuries and picks may have changed since. Check your sportsbook before you bet. The page fixes itself on the next update that goes through.';
+      txt.append(b, main, sub); bar.append(ico, txt); bar.hidden = false;
+    };
+    draw(); setInterval(draw, 60000);
+  }
   function mount() {
     const head = document.querySelector('.wrap > header');
     if (!head) return;
+    mountStale(head);
+    if (!P) return;
     const st = document.createElement('style'); st.textContent = css; document.head.append(st);
     const box = document.createElement('div'); box.className = 'nextpull'; box.setAttribute('role', 'status'); box.setAttribute('aria-live', 'off');
     head.append(box);
@@ -86,5 +147,5 @@ border-radius:12px;font-size:13px;color:var(--muted);background:var(--panel)}.ne
     draw(); setInterval(draw, 30000);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
-  window.NextPull = { next, etToUtc, PAGES };
+  window.NextPull = { next, prev, etToUtc, PAGES, STALE, staleness };
 })();
