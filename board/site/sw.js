@@ -1,7 +1,7 @@
 // Service worker for the installed app (Android, iPhone, Play Store wrapper).
 // Network first: every open shows the newest board the scheduled runs pushed. The cached copy is only used
 // when the phone is offline, so the app never shows a stale board while it has a connection.
-const CACHE = 'gooner-v13';
+const CACHE = 'gooner-v14';
 const SHELL = ['/', '/index.html', '/nba.html', '/nhl.html', '/cfb.html', '/tennis.html', '/bank.html', '/multi.html', '/icons/icon-192.png', '/offline.html', '/alerts.html', '/friends.html', '/share.js', '/sim.js', '/nextpull.js', '/sim_tables.js', '/lines.js', '/settings.js', '/settings.html', '/live.js', '/live-config.js', '/ask.js'];
 
 self.addEventListener('install', e => {
@@ -24,11 +24,12 @@ self.addEventListener('fetch', e => {
     return;
   }
   // same-origin pages and files: network first (bypassing the HTTP cache), fall back to the last good copy
-  const key = url.pathname === '/' ? '/index.html' : url.pathname;
+  // Cloudflare Pages serves /nhl.html as /nhl: cache both under the .html name so offline copies work on either host
+  const key = url.pathname === '/' ? '/index.html' : (url.pathname.split('/').pop().includes('.') ? url.pathname : url.pathname + '.html');
   e.respondWith(fetch(req, {cache: 'no-store'}).then(res => {
     if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(key, copy)); }
     return res;
-  }).catch(() => caches.match(key).then(hit => hit || (req.mode === 'navigate' ? caches.match('/offline.html') : Response.error()))));
+  }).catch(() => caches.match(key).then(hit => (hit && hit.redirected ? new Response(hit.body, hit) : hit) || (req.mode === 'navigate' ? caches.match('/offline.html') : Response.error()))));
 });
 
 // Alerts (scripts/push_alert.py): the scheduled runs send {title, body, url} when a new board posts.
