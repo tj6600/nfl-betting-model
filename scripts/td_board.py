@@ -492,18 +492,7 @@ for _tag, _gs in REC.early_slates(season, week).items():   # Tue-Sat games' own 
 D['record'] = REC.record()
 print('model record:', len(D['record']['picks']), 'pick groups,', len(D['record']['parlays']['groups']), 'parlay groups; graded weeks', D['record']['graded'])
 
-# latest blind test (scripts/props_blind_test.py), shown on its own tab
-bl = sorted(glob.glob(os.path.join(ROOT, 'odds_log', 'blind', '*_summary.csv')))
-if bl:
-    tag = os.path.basename(bl[-1]).replace('_summary.csv', '')
-    bs, bw = tag.split('_'); bweek = int(bw[2:])
-    Sm = pd.read_csv(bl[-1])
-    tdb = pd.read_csv(bl[-1].replace('_summary', '_td')); tdb = tdb[tdb.played & (tdb.p_td >= 0.35)]
-    ydb = pd.read_csv(bl[-1].replace('_summary', '_yards')); ydb = ydb[ydb.p_lean >= 0.57]
-    D['blind'] = dict(season=int(bs), week=bweek, summary=Sm.to_dict('records'),
-                      td=[dict(name=r.full_name, team=r.posteam, pos=r.position, p=round(r.p_td, 3), right=bool(r.scored)) for r in tdb.itertuples()],
-                      yards=[dict(market=r.market, name=r.full_name, team=r.posteam, pos=r.position, line=r.line, proj=round(r.projection, 1),
-                                  lean=r.lean, p=round(r.p_lean, 3), actual=r.actual, right=bool(r.right)) for r in ydb.sort_values('p_lean', ascending=False).itertuples()])
+# (the old one-off week 9 blind test tab was removed 2026-11-29: Model record grades real picks at real lines)
 
 # The Odds API event id per game (from the latest game-line snapshot, 0 credits): the board's "Live odds" button asks the
 # live-odds Worker (worker/odds-refresh.js) for one game by this id
