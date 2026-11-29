@@ -121,7 +121,7 @@ for r in slate.itertuples():
     pr = gm.probs(lh, la)
     tp = gm.total_pmf(lh, la)
     nh, na = NOTES.get((g, r.home), {}), NOTES.get((g, r.away), {})
-    row = dict(id=g, game=gm_, home=r.home, away=r.away, tip=pd.Timestamp(r.start).tz_convert(ET).strftime('%-I:%M %p'), start=pd.Timestamp(r.start).tz_convert('UTC').strftime('%Y-%m-%dT%H:%M:%SZ'),
+    row = dict(id=g, game=gm_, home=r.home, away=r.away, tip=pd.Timestamp(r.start).tz_convert(ET).strftime('%I:%M %p').lstrip('0'), start=pd.Timestamp(r.start).tz_convert('UTC').strftime('%Y-%m-%dT%H:%M:%SZ'),
                xg_home=round(lh, 2), xg_away=round(la, 2), total=round(sum(t * p for t, p in tp.items()), 2),
                p_home=round(pr['home_win'], 3), gk_home=nh.get('goalie'), gk_away=na.get('goalie'),
                gk_home_ok=nh.get('confirmed', False), gk_away_ok=na.get('confirmed', False),
@@ -367,7 +367,7 @@ if any(g['game'] not in EVENTS for g in G):
     try: _take_events(O.slate_events(day))
     except (Exception, SystemExit) as _e: print('free events list unavailable:', _e)
 
-DATA = dict(day=str(day), dayLabel=pd.Timestamp(day).strftime('%A, %B %-d'), book=BOOK, through=games.game_date.max(),
+DATA = dict(day=str(day), dayLabel=f"{pd.Timestamp(day):%A, %B} {pd.Timestamp(day).day}", book=BOOK, through=games.game_date.max(),
             propsTaken=os.path.basename(pfile)[len(f'props_{day}_'):-5] if pfile else None, injuries=INJ is not None,
             nb=dict(sog=round(float(sm.r), 4), saves=round(float(vm.r), 4)),   # negative binomial sizes, for the line editor (board/site/lines.js)
             games=G, players=players, goalies=goalies, legs=legs, pool=[l['id'] for l in pool], backtest=small, live=LIVE, weights=W,

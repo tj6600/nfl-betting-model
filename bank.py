@@ -438,9 +438,12 @@ BELL = '<a class="bell" href="alerts.html" aria-label="Alerts" title="Alerts">&#
 GEAR = '<a class="gear" href="settings.html" aria-label="My settings" title="My settings">&#9881;&#65039;</a>'
 
 
+CUR = ' aria-current="page"'
+
+
 def nav(cur):
     return ('<nav class="sportnav" aria-label="Sport">' + ''.join(
-        f'<a href="{h}"{" aria-current=\"page\"" if k == cur else ""}>{t}</a>' for k, t, h in PAGES) + GEAR + BELL + '</nav>\n')
+        f'<a href="{h}"{CUR if k == cur else ""}>{t}</a>' for k, t, h in PAGES) + GEAR + BELL + '</nav>\n')
 
 
 def safe_build(log_it=True):
