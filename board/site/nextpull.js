@@ -90,7 +90,11 @@
 
   const css = `.nextpull{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:10px;padding:6px 12px;border:1px solid var(--line);
 border-radius:12px;font-size:13px;color:var(--muted);background:var(--panel)}.nextpull b{color:var(--ink);font-variant-numeric:tabular-nums}
-.nextpull .np-dot{width:8px;height:8px;border-radius:50%;background:var(--turf,#2e7d4f);align-self:center}.nextpull .np-minor{flex-basis:100%;font-size:12px}.nextpull[hidden]{display:none}`;
+.nextpull .np-dot{width:8px;height:8px;border-radius:50%;background:var(--turf,#2e7d4f);align-self:center}.nextpull .np-minor{flex-basis:100%;font-size:12px}.nextpull[hidden]{display:none}.nextpull .np-row{display:contents}
+.nextpull.np-has-live{display:flex;max-width:640px}.np-live{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:4px;padding-top:8px;border-top:1px solid var(--line)}
+.np-live[hidden]{display:none}.np-live>b{color:var(--ink);font-size:13px}.np-live select{font:13px var(--body,sans-serif);color:var(--ink);background:var(--bg,#fff);border:1px solid var(--line);border-radius:8px;padding:6px 8px;max-width:100%}
+.np-live button{font:600 13px var(--body,sans-serif);color:var(--ink);background:var(--bg,#fff);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}.np-live button:disabled{opacity:.55;cursor:default}
+.np-live .np-say{flex-basis:100%;font-size:12px;line-height:1.4}.np-live .np-cr{flex-basis:100%;font-size:12px;line-height:1.4;font-weight:600}.np-live .np-cr:empty{display:none}`;
   // How late a run may be before the page counts as stale: runs take a few minutes and the host redeploys after the push.
   const GRACE = 75 * 60000;
   const builtMeta = document.querySelector('meta[name="gg-built"]');
@@ -132,21 +136,28 @@ border-radius:12px;background:var(--gold-soft,#fbf0d9);color:var(--ink);font-siz
     if (!P) return;
     const st = document.createElement('style'); st.textContent = css; document.head.append(st);
     const box = document.createElement('div'); box.className = 'nextpull'; box.setAttribute('role', 'status'); box.setAttribute('aria-live', 'off');
+    // the countdown is redrawn every 30 s in its own row; the live-odds "Refresh odds" section (Thomas, 2026-11-30) sits
+    // under it in the same card, drawn by the board's own script (window.GGLiveTop in board/app.js, board/nhl_app.js)
+    const row = document.createElement('span'); row.className = 'np-row';
+    const live = document.createElement('div'); live.className = 'np-live'; live.id = 'np-live'; live.hidden = true;
+    box.append(row, live);
     head.append(box);
     const draw = () => {
       const now = Date.now(), n = next(P.main, now);
-      if (!n) { box.hidden = true; return; }
-      box.replaceChildren();
+      if (!n) { row.replaceChildren(); row.hidden = true; box.hidden = live.hidden; return; }
+      row.hidden = false; box.hidden = false;
+      row.replaceChildren();
       const dot = document.createElement('span'); dot.className = 'np-dot';
       const lab = document.createElement('span'); lab.textContent = (P.label || 'Next pull') + ' in';
       const b = document.createElement('b'); b.textContent = left(n.t - now);
       const w = document.createElement('span'); w.textContent = `${when(n.t)} · ${n.what}`;
-      box.append(dot, lab, b, w);
+      row.append(dot, lab, b, w);
       const mn = P.minor && next(P.minor, now);
-      if (mn && mn.t < n.t) { const s = document.createElement('span'); s.className = 'np-minor'; s.textContent = `Before that: ${mn.what}, ${when(mn.t)} (no new prices)`; box.append(s); }
-      box.title = 'The page updates a few minutes after this time.';
+      if (mn && mn.t < n.t) { const s = document.createElement('span'); s.className = 'np-minor'; s.textContent = `Before that: ${mn.what}, ${when(mn.t)} (no new prices)`; row.append(s); }
+      row.title = 'The page updates a few minutes after this time.';
     };
     draw(); setInterval(draw, 30000);
+    if (typeof window.GGLiveTop === 'function') window.GGLiveTop();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
   window.NextPull = { next, prev, etToUtc, PAGES, STALE, staleness };
