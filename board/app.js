@@ -703,9 +703,56 @@ async function liveRefresh(games, btn, out) {
   const errs = [];
   for (const [g, id] of ids) { const r = await GGLive.pull('nfl', LIVE_STAMP, id); if (r.error) errs.push(`${g}: ${r.error}`); }
   if (errs.length === ids.length) { btn.disabled = false; btn.textContent = '↻ Refresh odds'; out.textContent = errs.join(' '); return; }
-  try { sessionStorage.setItem('nfl-live-msg', errs.join(' ')); } catch (e) {}
+  try { sessionStorage.setItem('nfl-live-msg', errs.join(' ')); sessionStorage.setItem('nfl-live-game', liveGame || ''); } catch (e) {}
   location.reload();   // every leg, chance and suggestion is rebuilt from the new prices, as the Book switch does
 }
+// "Refresh odds" sits at the top of the page, in the Next pull card (board/site/nextpull.js, Thomas 2026-11-30; it used to be
+// in the parlay builder). A menu picks the game; left on its default it refreshes the game picked on the board, else the
+// games in the parlay slip (up to 3).
+let liveGame = null;
+try { liveGame = sessionStorage.getItem('nfl-live-game') || null; sessionStorage.removeItem('nfl-live-game'); } catch (e) {}
+function liveTop() {
+  const host = document.getElementById('np-live');
+  if (!host || !window.GGLive || !GGLive.on() || !D.events) return;
+  host.hidden = false; host.parentNode.hidden = false; host.parentNode.classList.add('np-has-live');
+  host.replaceChildren(); host.append(el('b', null, 'Refresh odds'));
+  const now = Date.now(), open = (g) => !D.starts || !D.starts[g] || Date.parse(D.starts[g]) > now;
+  const kick = (g) => (D.starts && D.starts[g] ? Date.parse(D.starts[g]) : 0);
+  const openG = Object.keys(D.events).filter(open).sort((a, b) => kick(a) - kick(b));
+  if (liveGame && !openG.includes(liveGame)) liveGame = null;
+  const deflt = (state.game !== 'all' ? [state.game] : [...new Set(slip.map((id) => LEG[id] && LEG[id].game).filter(Boolean))]).filter((g) => openG.includes(g)).slice(0, 3);
+  const gs = liveGame ? [liveGame] : deflt;
+  const out = el('span', 'dim np-say');
+  if (openG.length) {
+    const gsel = el('select'); gsel.setAttribute('aria-label', 'Game to refresh');
+    gsel.append(new Option(deflt.length ? `${state.game !== 'all' ? 'Picked game' : `Slip's game${deflt.length > 1 ? 's' : ''}`} (${deflt.join(', ')})` : 'Pick a game', ''));
+    openG.forEach((g) => gsel.append(new Option(g, g)));
+    gsel.value = liveGame || ''; gsel.onchange = () => { liveGame = gsel.value || null; liveTop(); };
+    host.append(gsel);
+  }
+  if (gs.length) {
+    const b = el('button', null, '↻ Refresh odds'); b.type = 'button'; b.onclick = () => liveRefresh(gs, b, out); host.append(b);
+    const said = gs.filter((g) => LIVE[g] && LIVE[g].at).map((g) => { const S = LIVE[g]; return `${g} live ${GGLive.ago(S.at)}${S.moved ? ` (${S.moved} line${S.moved === 1 ? '' : 's'} moved)` : ''}${S.gone ? ` (${S.gone} bet${S.gone === 1 ? '' : 's'} gone)` : ''}${S.stopped ? `. ${S.stopped}` : ''}`; });
+    out.textContent = (said.length ? said.join('; ') + '. ' : '') + `Gets ${gs.join(', ')}'s current Fanatics, DraftKings and FanDuel odds and re-prices its legs. Odds pulled by anyone in the last 10 minutes are shared, so most taps cost nothing.`;
+  } else out.textContent = openG.length ? 'Pick a game to get its current odds right now (no wait for the next pull).' : 'Every game on this board has kicked off.';
+  try { const m = sessionStorage.getItem('nfl-live-msg'); if (m) { out.textContent = m + ' ' + out.textContent; sessionStorage.removeItem('nfl-live-msg'); } } catch (e) {}
+  host.append(out);
+  if (gs.length) {   // credits left today, and whether this game is free right now (someone pulled it in the last few minutes)
+    const cr = el('span', 'np-cr'); host.append(cr);
+    GGLive.status('nfl', D.events[gs[0]]).then((s) => {
+      if (!s || !cr.isConnected) return;
+      if (s.error) { cr.textContent = s.error; return; }
+      const left = Math.max(0, s.cap - s.spent), pulls = Math.floor(left / 12), low = s.remaining != null && s.remaining < s.floor;
+      const g = s.game || {}, fresh = gs.length === 1 && g.free;
+      const head = low ? 'Live odds are paused: the odds account is saving its credits for the scheduled pulls.'
+        : !left ? `Today's ${s.cap} live-odds credits are used up. They reset at midnight ET.`
+        : fresh ? `Free right now: someone got ${gs[0]}'s odds ${GGLive.ago(g.at)}, so a tap uses that copy (0 credits).`
+        : `A tap now costs up to ${12 * gs.length} credits${g.at ? ` (${gs[0]} was last pulled ${GGLive.ago(g.at)})` : ''}.`;
+      cr.textContent = `${head} Today: ${s.spent} of ${s.cap} live-odds credits used, ${left} left (about ${pulls} fresh game pull${pulls === 1 ? '' : 's'}).${s.remaining != null ? ` Odds account: ${Number(s.remaining).toLocaleString()} credits left this month.` : ''}`;
+    });
+  }
+}
+window.GGLiveTop = liveTop;
 const GRP_LEGS = LEGS.reduce((a, l) => ((a[l.grp] = a[l.grp] || []).push(l), a), {});
 // the board's yards tables show the home book's side of each prop (Fanatics, else DraftKings): follow the legs the user changed
 function patchYD() {
@@ -1256,37 +1303,7 @@ function renderParlay() {
     bk.append(seg, el('span', 'dim sugbest', `Suggestions, prices and the betslip link use ${BOOK}. Numbers are how many bets each book offers on this board${BOOK === 'Fanatics' ? '; Fanatics lists fewer props and alt lines, so switch to DraftKings for the rest' : ''}.`));
     sl.append(bk);
   }
-  if (window.GGLive && GGLive.on() && D.events) {
-    // ↻ Live odds: the picked game, else the games in the slip (up to 3), else ask for a game
-    const lv = el('div', 'sugnav'); lv.append(el('b', null, 'Live odds'));
-    const now = Date.now(), open = (g) => !D.starts || !D.starts[g] || Date.parse(D.starts[g]) > now;
-    let gs = state.game !== 'all' ? [state.game] : [...new Set(slip.map((id) => LEG[id] && LEG[id].game).filter(Boolean))];
-    gs = gs.filter((g) => D.events[g] && open(g)).slice(0, 3);
-    const out = el('span', 'dim sugbest');
-    if (gs.length) {
-      const sg = el('div', 'seg'), b = el('button', null, '↻ Refresh odds'); b.type = 'button'; b.onclick = () => liveRefresh(gs, b, out); sg.append(b); lv.append(sg);
-      const seen = gs.filter((g) => LIVE[g] && LIVE[g].at);
-      const said = seen.map((g) => { const S = LIVE[g]; return `${g} live ${GGLive.ago(S.at)}${S.moved ? ` (${S.moved} line${S.moved === 1 ? '' : 's'} moved)` : ''}${S.gone ? ` (${S.gone} bet${S.gone === 1 ? '' : 's'} gone)` : ''}${S.stopped ? `. ${S.stopped}` : ''}`; });
-      out.textContent = (said.length ? said.join('; ') + '. ' : '') + `Gets ${gs.join(', ')}'s current Fanatics, DraftKings and FanDuel odds and re-prices its legs. Odds pulled by anyone in the last 10 minutes are shared, so most taps cost nothing.`;
-    } else out.textContent = 'Pick a game above, or add legs to the slip, to refresh its odds right now.';
-    try { const m = sessionStorage.getItem('nfl-live-msg'); if (m) { out.textContent = m + ' ' + out.textContent; sessionStorage.removeItem('nfl-live-msg'); } } catch (e) {}
-    lv.append(out); sl.append(lv);
-    if (gs.length) {   // credits left today, and whether this game is free right now (someone pulled it in the last few minutes)
-      const cr = el('span', 'dim sugbest livecr'); lv.append(cr);
-      GGLive.status('nfl', D.events[gs[0]]).then((s) => {
-        if (!s || !cr.isConnected) return;
-        if (s.error) { cr.textContent = s.error; cr.style.display = 'block'; cr.style.marginTop = '4px'; return; }
-        const left = Math.max(0, s.cap - s.spent), pulls = Math.floor(left / 12), low = s.remaining != null && s.remaining < s.floor;
-        const g = s.game || {}, fresh = gs.length === 1 && g.free;
-        const head = low ? 'Live odds are paused: the odds account is saving its credits for the scheduled pulls.'
-          : !left ? `Today's ${s.cap} live-odds credits are used up. They reset at midnight ET.`
-          : fresh ? `Free right now: someone got ${gs[0]}'s odds ${GGLive.ago(g.at)}, so a tap uses that copy (0 credits).`
-          : `A tap now costs up to ${12 * gs.length} credits${g.at ? ` (${gs[0]} was last pulled ${GGLive.ago(g.at)})` : ''}.`;
-        cr.textContent = `${head} Today: ${s.spent} of ${s.cap} live-odds credits used, ${left} left (about ${pulls} fresh game pull${pulls === 1 ? '' : 's'}).${s.remaining != null ? ` Odds account: ${Number(s.remaining).toLocaleString()} credits left this month.` : ''}`;
-        cr.style.display = 'block'; cr.style.marginTop = '4px'; cr.style.fontWeight = '600';
-      });
-    }
-  }
+  liveTop();   // the slip's games are the Refresh odds default (top of the page)
   if (LEGS.length) {
     const lc = el('div', 'sugnav'); lc.append(el('b', null, 'Legs'));
     const sel = el('select', 'legsel'); sel.setAttribute('aria-label', 'Number of legs');
@@ -1429,6 +1446,7 @@ function renderSim() {
   document.getElementById('foot').textContent = 'Chances are not a promise. These are tracking picks, not betting advice.';
 }
 function render() {
+  if (state.tab !== 'parlay') liveTop();   // renderParlay draws it itself
   if (state.tab === 'test') { renderTabs(); renderTest(); return; }
   if (state.tab === 'record') { renderTabs(); renderRecord(); return; }
   if (state.tab === 'parlay') { renderTabs(); renderParlay(); return; }
