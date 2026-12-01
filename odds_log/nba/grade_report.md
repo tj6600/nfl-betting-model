@@ -3,9 +3,9 @@
 | Group | Bets | W-L | Hit | Expected | Units | ROI | CLV checked | Beat close | Lost to close |
 |---|---|---|---|---|---|---|---|---|---|
 | Value legs | 233 | 105-128 | 45.1% | 58.8% | -37.89 | -16.3% | 30 | 63% | 30% |
-| Suggested-parlay legs | 36 | 22-14 | 61.1% | 64.9% | -0.55 | -1.5% | 4 | 50% | 25% |
+| Suggested-parlay legs | 39 | 25-14 | 64.1% | 65.7% | +0.20 | +0.5% | 4 | 50% | 25% |
 | All +edge legs | 1103 | 500-603 | 45.3% | 54.3% | -136.72 | -12.4% | 102 | 51% | 36% |
-| Negative-edge legs (control) | 11714 | 7677-4037 | 65.5% | 63.4% | -490.77 | -4.2% | 356 | 37% | 41% |
+| Negative-edge legs (control) | 12652 | 8353-4299 | 66.0% | 64.1% | -551.07 | -4.4% | 356 | 37% | 41% |
 | Assists | 30 | 20-10 | 66.7% | 59.2% | +7.23 | +24.1% | 2 | 100% | 0% |
 | Points | 70 | 28-42 | 40.0% | 58.3% | -17.52 | -25.0% | 12 | 58% | 42% |
 | Pts+Reb+Ast | 72 | 29-43 | 40.3% | 57.8% | -17.42 | -24.2% | 10 | 50% | 30% |
@@ -26,10 +26,10 @@
 | Best value: 5-leg (all suggestions) | 31 | 0-31 | 0.0% | 7.2% | -31.00 | -100.0% |
 | Best value: 6-leg (all suggestions) | 33 | 0-33 | 0.0% | 4.1% | -33.00 | -100.0% |
 | Best value: 11-leg (all suggestions) | 29 | 0-29 | 0.0% | 0.3% | -29.00 | -100.0% |
-| Most likely to hit: ★ suggestion | 11 | 3-8 | 27.3% | 41.0% | -5.14 | -46.7% |
-| Most likely to hit: straight (all suggestions) | 66 | 38-28 | 57.6% | 68.4% | -12.07 | -18.3% |
-| Most likely to hit: 2-leg (all suggestions) | 66 | 25-41 | 37.9% | 45.8% | -15.09 | -22.9% |
-| Most likely to hit: 3-leg (all suggestions) | 66 | 18-48 | 27.3% | 32.0% | -18.44 | -27.9% |
+| Most likely to hit: ★ suggestion | 12 | 4-8 | 33.3% | 41.2% | -4.19 | -34.9% |
+| Most likely to hit: straight (all suggestions) | 72 | 44-28 | 61.1% | 69.0% | -10.57 | -14.7% |
+| Most likely to hit: 2-leg (all suggestions) | 72 | 30-42 | 41.7% | 46.7% | -13.26 | -18.4% |
+| Most likely to hit: 3-leg (all suggestions) | 72 | 21-51 | 29.2% | 32.9% | -18.58 | -25.8% |
 | Most likely to hit: 4-leg (all suggestions) | 35 | 1-34 | 2.9% | 16.2% | -25.88 | -73.9% |
 | Most likely to hit: 5-leg (all suggestions) | 32 | 1-31 | 3.1% | 10.0% | -15.45 | -48.3% |
 | Most likely to hit: 6-leg (all suggestions) | 34 | 0-34 | 0.0% | 5.8% | -34.00 | -100.0% |
