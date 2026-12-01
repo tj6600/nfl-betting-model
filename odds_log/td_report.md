@@ -3,8 +3,8 @@
 ```
              bets  won  avg_model   units    hit    roi
 category                                               
-Check role     45    3      0.183 -23.000  0.067 -0.511
-Most likely    41   22      0.440   6.234  0.537  0.152
+Check role     46    3      0.183 -24.000  0.065 -0.522
+Most likely    43   24      0.444   8.003  0.558  0.186
 TD value       49   14      0.367 -14.099  0.286 -0.288
 ```
 
@@ -14,7 +14,7 @@ TD value       49   14      0.367 -14.099  0.286 -0.288
                  bets  won  units    hit
 market                                  
 Passing yards       1    1  0.909  1.000
-Receiving yards     7    5  2.410  0.714
+Receiving yards     9    6  2.272  0.667
 Receptions         24   18  7.100  0.750
 Rushing yards      11    5 -1.543  0.455
 ```
