@@ -751,6 +751,8 @@ function liveTop() {
       cr.textContent = `${head} Today: ${s.spent} of ${s.cap} live-odds credits used, ${left} left (about ${pulls} fresh game pull${pulls === 1 ? '' : 's'}).${s.remaining != null ? ` Odds account: ${Number(s.remaining).toLocaleString()} credits left this month.` : ''}`;
     });
   }
+  // every open game at once, after a confirm step that shows the credit cost (Thomas, 2026-12-01)
+  if (openG.length > 1 && GGLive.allControl) host.append(GGLive.allControl('nfl', openG.map((g) => [g, D.events[g]]), 12, liveRefresh));
 }
 window.GGLiveTop = liveTop;
 const GRP_LEGS = LEGS.reduce((a, l) => ((a[l.grp] = a[l.grp] || []).push(l), a), {});

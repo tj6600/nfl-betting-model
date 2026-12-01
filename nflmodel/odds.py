@@ -106,7 +106,11 @@ def props_snapshot(days=8, markets='player_anytime_td', prefix='anytime_td', onl
     else:
         soon = [e for e in evs if dt.datetime.fromisoformat(e['commence_time'].replace('Z', '+00:00')) < now + dt.timedelta(days=days)]
     out, remaining = [], None
+    from livecache import saved   # a Refresh odds pull from the last hour is reused, not pulled again (Thomas, 2026-12-01)
     for e in soon:
+        got = saved('nfl', e['id'], markets)
+        if got:
+            out.append(got); continue
         # includeSids + includeLinks: each outcome's sportsbook id and betslip link (both free), so the board can open a
         # Fanatics or DraftKings betslip with the legs loaded (books.py)
         q = urllib.parse.urlencode({'apiKey': key, 'regions': 'us', 'markets': markets, 'oddsFormat': 'american',

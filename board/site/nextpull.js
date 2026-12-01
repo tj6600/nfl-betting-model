@@ -94,7 +94,8 @@ border-radius:12px;font-size:13px;color:var(--muted);background:var(--panel)}.ne
 .nextpull.np-has-live{display:flex;max-width:640px}.np-live{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:4px;padding-top:8px;border-top:1px solid var(--line)}
 .np-live[hidden]{display:none}.np-live>b{color:var(--ink);font-size:13px}.np-live select{font:13px var(--body,sans-serif);color:var(--ink);background:var(--bg,#fff);border:1px solid var(--line);border-radius:8px;padding:6px 8px;max-width:100%}
 .np-live button{font:600 13px var(--body,sans-serif);color:var(--ink);background:var(--bg,#fff);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}.np-live button:disabled{opacity:.55;cursor:default}
-.np-live .np-say{flex-basis:100%;font-size:12px;line-height:1.4}.np-live .np-cr{flex-basis:100%;font-size:12px;line-height:1.4;font-weight:600}.np-live .np-cr:empty{display:none}`;
+.np-live .np-say{flex-basis:100%;font-size:12px;line-height:1.4}.np-live .np-cr{flex-basis:100%;font-size:12px;line-height:1.4;font-weight:600}.np-live .np-cr:empty{display:none}
+.np-live .np-all{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.np-live .np-ok{display:flex;gap:8px}.np-live .np-yes{background:var(--ink);color:var(--bg,#fff);border-color:var(--ink)}`;
   // How late a run may be before the page counts as stale: runs take a few minutes and the host redeploys after the push.
   const GRACE = 75 * 60000;
   const builtMeta = document.querySelector('meta[name="gg-built"]');

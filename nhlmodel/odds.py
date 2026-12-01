@@ -10,6 +10,7 @@ Snapshots go to odds_log/nhl/. Historical pulls skip files that already exist, s
 """
 import os, sys, json, glob, datetime as dt, urllib.request, urllib.parse
 import pandas as pd
+from livecache import saved
 
 BASE = 'https://api.the-odds-api.com/v4'
 SPORT = 'icehockey_nhl'
@@ -74,7 +75,9 @@ def props(day=None):
     except Exception as ex: print('game lines pull failed:', ex)
     out, left = [], None
     for e in slate_events(day):
-        d, left = _call(f"sports/{SPORT}/events/{e['id']}/odds", markets=','.join(PROP_MARKETS))
+        d = saved('nhl', e['id'], PROP_MARKETS)   # a Refresh odds pull from the last hour: reused, 0 credits (Thomas, 2026-12-01)
+        if not d:
+            d, left = _call(f"sports/{SPORT}/events/{e['id']}/odds", markets=','.join(PROP_MARKETS))
         out.append(d)
     f = os.path.join(DIR, f'props_{day}_{_stamp()}.json'); _save(out, f)
     print(f'{len(out)} games of props saved to {f}; {left} credits left')
@@ -85,7 +88,9 @@ def alt(day=None):
     day = day or dt.datetime.now(ET).date()
     out, left = [], None
     for e in slate_events(day):
-        d, left = _call(f"sports/{SPORT}/events/{e['id']}/odds", markets=','.join(ALT_MARKETS))
+        d = saved('nhl', e['id'], ALT_MARKETS)   # a Refresh odds pull from the last hour: reused, 0 credits (Thomas, 2026-12-01)
+        if not d:
+            d, left = _call(f"sports/{SPORT}/events/{e['id']}/odds", markets=','.join(ALT_MARKETS))
         out.append(d)
     f = os.path.join(DIR, f'alt_{day}_{_stamp()}.json'); _save(out, f)
     print(f'{len(out)} games of alternate lines saved to {f}; {left} credits left')

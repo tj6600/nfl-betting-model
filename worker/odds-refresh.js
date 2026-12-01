@@ -6,6 +6,7 @@
 //
 // Routes:  GET /nfl/<event id>, GET /nhl/<event id>   one game's odds (The Odds API's event-odds JSON) plus { live: { at, cached, spent, cap } }
 //          GET /status[?nfl=<event id> | ?nhl=<event id>]   { spent, cap, remaining, floor, cacheMinutes[, game: { at, free }] } (no pull, 0 credits)
+//          GET /saved/<nfl|nhl>/<event id>   { at, data } the last copy of that game, never pulls (0 credits), for the scheduled runs
 // Bindings (worker/wrangler.toml, or the Cloudflare dashboard): KV namespace ODDS_KV; secret ODDS_API_KEY;
 // vars DAILY_CAP (200), CACHE_MINUTES (10), MIN_REMAINING (1500), ALLOWED_ORIGINS (comma-separated site origins).
 const SPORTS = {
@@ -70,6 +71,14 @@ async function handle(req, env, headers, ok) {
         out.game = { at: s ? s.at : null, free: !!s && Date.now() - s.at < cacheMin * 60e3 };
       }
       return reply(out, 200, headers);
+    }
+
+    // the last saved copy of one game, without pulling (0 credits): the scheduled runs reuse a fresh Refresh odds pull instead
+    // of paying for the same game again (livecache.py, Thomas 2026-12-01)
+    if (parts[0] === 'saved') {
+      if (!SPORTS[parts[1]] || !/^[0-9a-f]{32}$/.test(parts[2] || '')) return reply({ error: 'Unknown game.' }, 404, headers);
+      const s = await env.ODDS_KV.get(`odds:${parts[1]}:${parts[2]}`, 'json');
+      return reply(s ? { at: s.at, data: s.data } : { at: null }, 200, headers);
     }
 
     const sport = SPORTS[parts[0]], id = parts[1] || '';

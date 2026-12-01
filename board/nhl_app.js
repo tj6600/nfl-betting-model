@@ -165,6 +165,8 @@ function liveTop() {
       cr.textContent = `${head} Today: ${st.spent} of ${st.cap} live-odds credits used (shared with the NFL board), ${left} left (about ${pulls} fresh NHL game pull${pulls === 1 ? '' : 's'}).${st.remaining != null ? ` Odds account: ${Number(st.remaining).toLocaleString()} credits left this month.` : ''}`;
     });
   }
+  // every open game at once, after a confirm step that shows the credit cost (Thomas, 2026-12-01)
+  if (openG.length > 1 && GGLive.allControl) host.append(GGLive.allControl('nhl', openG.map((g) => [g, D.events[g]]), 7, liveRefresh));
 }
 window.GGLiveTop = liveTop;
 // the board's book (scripts/nhl_board.py): Fanatics when it prices the slate, else DraftKings (Thomas, 2026-11-23)
