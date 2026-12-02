@@ -687,6 +687,97 @@ function applyLive(game, ev) {
     const d = dec(px); l.book = b; l.price = px; l.ev = Math.round((l.p * d - 1) * 1e4) / 1e4; l.edge = Math.round((l.p - 1 / d) * 1e4) / 1e4;
     if (JSON.stringify(l.offers) !== before) S.repriced++;
   }
+  liveAdd(game, books, S);
+}
+// New legs from a refresh (Thomas, 2026-12-02): the board carries every player's yards/receptions/passing projection and TD
+// chance for the week (scripts/yards_picks.py writes D.proj; D.players has the TD model), so a prop or alt rung the refresh finds
+// that the board doesn't have yet becomes a leg, priced as scripts/td_board.py would: model blended with the books' chance,
+// the same flags (small role, Check role, model far from the line, season/trend disagrees). No extra credits.
+const LIVE_KIND = { rush: 'Rush', rec: 'Rec', recs: 'Recs', pass: 'Pass' };
+const ALT_OK = (kind, pt) => (kind === 'recs' ? pt >= 0.5 && pt <= 14.5 : kind === 'pass' ? (pt + 0.5) % 25 === 0 && pt >= 99.5 && pt <= 449.5 : (pt + 0.5) % 5 === 0 && pt >= 9.5 && pt <= 199.5);
+const median = (xs) => { const a = xs.slice().sort((x, y) => x - y), n = a.length; return n ? (n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2) : null; };
+function liveFlag(l) {   // scripts/td_board.py's season / trend check, from the page's own game logs
+  const LG_ = LOGS[l.pid]; if (!LG_ || l.flag || l.kind === 'TD' || /pass/.test(l.label)) return;
+  const num = Number((String(l.label).match(/[\d.]+/) || [])[0]); if (!isFinite(num)) return;
+  const line = l.kind === 'Milestone' ? num - 0.5 : num, over = l.kind === 'Milestone' || l.sl === 'Over';
+  const rows = (LG_.g || []).filter((r) => r[3] != null), i = /rush/.test(l.label) ? 4 : /receptions/.test(l.label) ? 6 : 7;
+  const hit = (r) => (over ? r[i] > line : r[i] < line), hits = rows.filter(hit).length;
+  l.season = `${hits}/${rows.length}`;
+  if (rows.length >= 4 && l.p >= 0.55 && hits / rows.length < 0.4) { l.flag = 'season disagrees'; return; }
+  const last = rows.slice(-3); if (last.length === 3 && !last.some(hit)) l.flag = 'trend disagrees';
+}
+function liveAdd(game, books, S) {
+  const made = {}, BKS = Object.keys(books);
+  const outs = (B, mk, who) => (((books[B] || {})[mk]) || []).filter((o) => nmKey(o.description) === who);
+  const leg = (id, base) => made[id] || (LEG[id] ? null : (made[id] = Object.assign({ id, offers: {}, bps: [], game, cat: '', live: { added: true } }, base)));
+  const setId = (l, B, o) => { if (B === 'DraftKings' && o.sid) l.sid = o.sid; if (B === 'Fanatics') { const v = fxOf(o.link); if (v) l.fx = v; } if (B === 'FanDuel') { const v = fdOf(o.link); if (v) l.fd = v; } };
+  for (const x of D.proj || []) {
+    if (x.game !== game || !LIVE_KIND[x.kind]) continue;
+    const K = LIVE_KIND[x.kind], who = nmKey(x.name), key = `${x.pid}-${K}`, unit = x.kind === 'recs' ? 'receptions' : `${K.toLowerCase()} yds`;
+    const dist = (D.ydist || {})[x.kind];
+    const pOver = (ln) => (dist ? LineEdit.dist.emp(dist, x.projection, ln) : LineEdit.dist.logn(x.median, x.q25, x.q75, ln));
+    const base = { kind: K, who: x.name, team: x.team, pid: x.pid, key };
+    const role = x.risky ? 'Check role' : x.regular ? '' : 'small role';
+    // main line: each book's own number (skipped when the board already prices this player's main line)
+    if (!LEGS.some((l) => l.key === key && !l.alt && /^y-/.test(l.id))) {
+      for (const B of BKS) for (const o of outs(B, LIVE_MK[K], who)) {
+        if (o.point == null || !['Over', 'Under'].includes(o.name)) continue;
+        const pt = o.point, po = pOver(pt); if (po == null) continue;
+        const far = x.kind === 'recs' ? Math.abs(x.projection - pt) >= 3 : pt > 0 && !(x.projection / pt >= 0.5 && x.projection / pt <= 2);
+        const l = leg(`y-${x.pid}-${K}-${o.name}-${pt}`, Object.assign({}, base, { label: `${o.name} ${pt} ${unit}`, model: o.name === 'Over' ? po : 1 - po,
+          grp: `y-${x.pid}-${K}-${pt}`, gt: `${x.name} ${pt} ${unit}`, sl: o.name, flag: far ? 'Check role' : role, _gap: pt > 0 ? Math.abs(x.projection - pt) / pt : 0 }));
+        if (!l || l.offers[B] != null) continue;
+        l.offers[B] = Math.round(o.price); setId(l, B, o);
+        const oth = outs(B, LIVE_MK[K], who).find((y) => y.name !== o.name && y.point === pt);
+        if (oth && B !== 'FanDuel') l.bps.push(imp1(o.price) / (imp1(o.price) + imp1(oth.price)));
+      }
+    }
+    // alt rungs ("60+ rush yds"): Over only, one number, the books' median price over an estimated 6% margin
+    const main = (LEGS.find((l) => l.key === key && !l.alt && l.sl === 'Over') || {}).label;
+    const rungs = {};
+    for (const B of BKS) for (const o of outs(B, LIVE_MK[K] + '_alternate', who)) if (o.name === 'Over' && o.point != null && ALT_OK(x.kind, o.point)) (rungs[o.point] = rungs[o.point] || []).push([B, o]);
+    for (const [pt0, bo] of Object.entries(rungs)) {
+      const pt = Number(pt0), m = Math.floor(pt + 0.5), po = pOver(pt); if (po == null) continue;
+      const bp = Math.min(median(bo.map(([, o]) => imp1(o.price))) / 1.06, 0.995);
+      if (!(0.5 * po + 0.5 * bp >= 0.05 && 0.5 * po + 0.5 * bp <= 0.97)) continue;   // scripts/td_board.py keeps 5-97%
+      const l = leg(`m-${x.pid}-${K}-${m}`, Object.assign({}, base, { kind: 'Milestone', label: `${m}+ ${unit}`, model: po, alt: true, main: main ? numIn(main) : null,
+        grp: `m-${x.pid}-${K}`, gt: `${x.name} alt ${unit}`, sl: `${m}+`, flag: role }));
+      if (!l) continue;
+      for (const [B, o] of bo) if (l.offers[B] == null) { l.offers[B] = Math.round(o.price); setId(l, B, o); if (B !== 'FanDuel') l.bps.push(bp); }
+    }
+  }
+  // anytime TDs: the TD model's chance (D.players) against the books' median price
+  for (const p of D.players || []) {
+    if (p.game !== game || p.model == null) continue;
+    const who = nmKey(p.name), bo = BKS.map((B) => [B, outs(B, 'player_anytime_td', who).find((o) => (o.name || 'Yes') === 'Yes')]).filter((z) => z[1]);
+    if (!bo.length) continue;
+    const l = leg(`t-${p.id}`, { kind: 'TD', who: p.name, pid: p.id, label: 'anytime TD', grp: `t-${p.id}`, gt: `${p.name} anytime TD`, sl: 'Yes', team: p.team,
+      model: p.model / 100, key: `td-${p.id}`, flag: p.carries + p.targets < 3 ? 'small role' : '' });
+    if (!l) continue;
+    const bp = median(bo.map(([, o]) => imp1(o.price)));
+    for (const [B, o] of bo) { l.offers[B] = Math.round(o.price); setId(l, B, o); if (B !== 'FanDuel') l.bps.push(bp); }
+  }
+  let added = 0;
+  for (const l of Object.values(made)) {
+    if (l.offers.Fanatics == null && l.offers.DraftKings == null) continue;   // FanDuel-only bets stay off the board, as on the server
+    const bps = l.bps; delete l.bps;
+    let pb = Math.min(0.99, Math.max(0.005, bps.length ? bps.reduce((a, b) => a + b, 0) / bps.length : l.model));
+    const b = FALL.find((z) => l.offers[z] != null);
+    if (!l.alt && l.kind !== 'TD') {   // two-sided: the market's chance from that book's own two prices, as for every other leg
+      const sib = Object.values(made).concat(LEGS).find((y) => y !== l && y.grp === l.grp && y.offers && y.offers[b] != null);
+      if (sib) pb = imp1(l.offers[b]) / (imp1(l.offers[b]) + imp1(sib.offers[b]));
+    }
+    const w = LIVE_W(pb);
+    l.model = Math.round(l.model * 1e4) / 1e4; l.book_p = Math.round(pb * 1e4) / 1e4; l.p = Math.round((w * l.model + (1 - w) * pb) * 1e4) / 1e4;
+    const d = dec(l.offers[b]); l.book = b; l.price = l.offers[b]; l.ev = Math.round((l.p * d - 1) * 1e4) / 1e4; l.edge = Math.round((l.p - 1 / d) * 1e4) / 1e4;
+    // yards_picks.py "Check role": a value-looking side (60%+, 5%+ EV) whose projection is 25%+ off the line
+    if (!l.flag && l._gap > 0.25 && l.p >= 0.6 && l.ev >= 0.05) l.flag = 'Check role';
+    delete l._gap;
+    liveFlag(l);
+    LEGS.push(l); LEG[l.id] = l; added++;
+    if (!l.alt && l.kind !== 'TD' && l.grp) (SIBS[l.grp] = SIBS[l.grp] || []).push(l);
+  }
+  if (added) S.added = (S.added || 0) + added;
 }
 if (window.GGLive) {
   const sv = GGLive.saved('nfl', LIVE_STAMP), EV = D.events || {}, now = Date.now();
@@ -732,7 +823,7 @@ function liveTop() {
   }
   if (gs.length) {
     const b = el('button', null, '↻ Refresh odds'); b.type = 'button'; b.onclick = () => liveRefresh(gs, b, out); host.append(b);
-    const said = gs.filter((g) => LIVE[g] && LIVE[g].at).map((g) => { const S = LIVE[g]; return `${g} live ${GGLive.ago(S.at)}${S.moved ? ` (${S.moved} line${S.moved === 1 ? '' : 's'} moved)` : ''}${S.gone ? ` (${S.gone} bet${S.gone === 1 ? '' : 's'} gone)` : ''}${S.stopped ? `. ${S.stopped}` : ''}`; });
+    const said = gs.filter((g) => LIVE[g] && LIVE[g].at).map((g) => { const S = LIVE[g]; return `${g} live ${GGLive.ago(S.at)}${S.moved ? ` (${S.moved} line${S.moved === 1 ? '' : 's'} moved)` : ''}${S.gone ? ` (${S.gone} bet${S.gone === 1 ? '' : 's'} gone)` : ''}${S.added ? ` (${S.added} new leg${S.added === 1 ? '' : 's'} added)` : ''}${S.stopped ? `. ${S.stopped}` : ''}`; });
     out.textContent = (said.length ? said.join('; ') + '. ' : '') + `Gets ${gs.join(', ')}'s current Fanatics, DraftKings and FanDuel odds and re-prices its legs. Odds pulled by anyone in the last 10 minutes are shared, so most taps cost nothing.`;
   } else out.textContent = openG.length ? 'Pick a game to get its current odds right now (no wait for the next pull).' : 'Every game on this board has kicked off.';
   try { const m = sessionStorage.getItem('nfl-live-msg'); if (m) { out.textContent = m + ' ' + out.textContent; sessionStorage.removeItem('nfl-live-msg'); } } catch (e) {}

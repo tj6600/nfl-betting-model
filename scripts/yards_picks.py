@@ -206,6 +206,33 @@ for (home, away, k, kind), grp in O.groupby(['home_team', 'away_team', 'k', 'kin
                         recent_yds=r['h_' + Y.STATS[kind]['y']], imp_pts=r.imp_pts, exp_margin=r.exp_margin, def_yds=r.def_yds,
                         missed_n=r.missed_n, dc_rank=r.dc_rank, dc_prev=r.dc_prev, dc_demoted=r.dc_demoted,
                         volume=r[Y.STATS[kind]['vol']], regular=bool(r[Y.STATS[kind]['vol']] >= MIN_VOL[kind]), wx_mult=round(wxm(r.game_id, kind), 3)))
+# every player's projection for this week, lines posted or not (Thomas, 2026-12-02): the page's Refresh odds turns a prop the
+# books post after this run into a leg, priced with the same model and spread (board/app.js liveAdd). No credits.
+try:   # never stops the board run
+    PROJ = []
+    for kind in Y.STATS:
+        _b, _sp = models[kind]
+        for _, _r in P[P.position.isin(Y.STATS[kind]['pos'])].iterrows():
+            vol = _r[Y.STATS[kind]['vol']]
+            if not vol == vol or vol < Y.STATS[kind]['min_vol']: continue   # no regular role in this market
+            r = _r.copy(); r['def_yds'] = r[f'def_{kind}']
+            try: mu = float(Y.apply(_b, Y.design(pd.DataFrame([r]), kind))[0]) * wxm(r.game_id, kind)
+            except Exception: continue
+            if not mu == mu: continue
+            PROJ.append(dict(pid=r.pid, name=r.full_name, team=r.posteam, opp=r.defteam, game=f'{r.away_team} @ {r.home_team}', pos=r.position, kind=kind,
+                             projection=round(mu, 1), median=round(float(_sp.quantile([mu], .5)[0]), 1), q25=round(float(_sp.quantile([mu], .25)[0]), 1),
+                             q75=round(float(_sp.quantile([mu], .75)[0]), 1), regular=bool(vol >= MIN_VOL[kind]),
+                             risky=bool((r.missed_n == r.missed_n and r.missed_n >= 1) or r.dc_demoted == 1)))
+    for _, r in QB.iterrows():
+        mu = float(r.mu) * wxm(r.game_id, 'pass')
+        if not mu == mu: continue
+        PROJ.append(dict(pid=r.pid, name=r['name'], team=r.posteam, opp=r.defteam, game=f'{r.away_team} @ {r.home_team}', pos='QB', kind='pass',
+                         projection=round(mu, 1), median=round(float(pspread.quantile([mu], .5)[0]), 1), q25=round(float(pspread.quantile([mu], .25)[0]), 1),
+                         q75=round(float(pspread.quantile([mu], .75)[0]), 1), regular=bool(r.h_starts >= 3), risky=False))
+    json.dump(PROJ, open(os.path.join(ROOT, 'odds_log', 'picks', f'{season}_wk{week:02d}_proj.json'), 'w'), separators=(',', ':'))
+    print(f'{len(PROJ)} player projections saved for Refresh odds')
+except Exception as _e:
+    print('player projections for Refresh odds skipped:', _e)
 M = pd.DataFrame(out)
 M['gap'] = (M.projection - M.line) / M.line
 risky = (M.missed_n >= 1) | (M.dc_demoted == 1) | (M.gap.abs() > MAX_GAP)

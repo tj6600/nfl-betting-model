@@ -106,6 +106,79 @@ function applyLive(game, ev) {
     l.fx = b === 'Fanatics' ? l.ids[b] || null : null; l.sid = b === 'DraftKings' ? l.ids[b] || null : null; l.fd = b === 'FanDuel' ? l.ids[b] || null : null;
     if (JSON.stringify(l.offers) !== before) S.repriced++;
   }
+  liveAdd(game, books, S, HAVE, specKey);
+}
+// New legs from a refresh (Thomas, 2026-12-02): every skater and goalie on this board carries the model's projection even
+// before any props are posted, so a shots or saves line (or alt rung) the refresh finds that the board doesn't have yet becomes
+// a leg here, priced and blended exactly as scripts/nhl_board.py would: the board's book first (else Fanatics, DraftKings,
+// FanDuel), main lines need both sides at one number, alt rungs are kept at 50-97% to hit. No extra credits.
+const LIVE_ALT_KIND = { sog: 'Alt shots', saves: 'Alt saves' }, LIVE_KIND = { sog: 'Shots on goal', saves: 'Saves' };
+function isValueLeg(L) {   // scripts/nhl_board.py is_value
+  if (L.flags.length || L.alt || L.price < -200 || L.kind === 'Saves') return false;
+  return L.kind === 'Shots on goal' ? L.ev >= 3 && L.p >= 0.5 : L.edge >= 3 && L.p >= 0.55;
+}
+function liveAdd(game, books, S, HAVE, specKey) {
+  const G = D.games.find((g) => g.game === game); if (!G) return;
+  const w = (k) => (D.weights && D.weights[k] != null ? D.weights[k] : 0.5);
+  const idOf = (B, o) => (B === 'DraftKings' ? o.sid : B === 'Fanatics' ? fxOf(o.link) : fdOf(o.link)) || null;
+  const mkLeg = (x) => {
+    const d = 1 / imp1(x.price), p = x.pb == null ? x.pm : w(x.kind) * x.pm + (1 - w(x.kind)) * x.pb;
+    const L = Object.assign({ game, gid: G.id, flags: (x.pl.flags || []).slice(), pid: x.pl.id, team: x.pl.team, side: 'Over', pick: false, cat: '', live: { added: true } }, x, {
+      p: Math.round(p * 1e4) / 1e4, pm: Math.round(x.pm * 1e4) / 1e4, pb: x.pb == null ? null : Math.round(x.pb * 1e4) / 1e4,
+      edge: Math.round((p - 1 / d) * 1000) / 10, ev: Math.round((p * d - 1) * 1000) / 10 });
+    delete L.pl;
+    L.fx = L.book === 'Fanatics' ? L.ids[L.book] || null : null; L.sid = L.book === 'DraftKings' ? L.ids[L.book] || null : null; L.fd = L.book === 'FanDuel' ? L.ids[L.book] || null : null;
+    if (isValueLeg(L)) L.cat = 'Value';
+    return L;
+  };
+  let added = 0;
+  const push = (L) => { if (D.legs.some((x) => x.id === L.id)) return false; D.legs.push(L); G.legs.push(L.id); added++; return true; };
+  for (const [k, src, short] of [['sog', D.players, 'sog'], ['saves', D.goalies, 'sv']]) {
+    const unit = k === 'sog' ? 'shots' : 'saves', mk = LIVE_MK[k];
+    for (const pl of src) {
+      const pr = pl[k]; if (pl.game !== game || !pr || pr.proj == null) continue;
+      const who = nmKey(pl.name), r = nbSize(k, pr), sub = `${pl.team} vs ${pl.opp} · proj ${Number(pr.proj).toFixed(1)}`;
+      const mine = (o) => nmKey(o.description) === who;
+      // main line: the first book (board's book first) listing both sides at one number
+      if (!D.legs.some((x) => x.pid === pl.id && x.market === k && !x.alt)) {
+        for (const B of LIVE_FALL) {
+          const outs = ((books[B] || {})[mk] || []).filter(mine); if (!outs.length) continue;
+          const cnt = {}; outs.forEach((o) => { if (o.point != null) cnt[o.point] = (cnt[o.point] || 0) + 1; });
+          const ln = Number(Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0]);
+          const ov = outs.find((o) => o.name === 'Over' && o.point === ln), un = outs.find((o) => o.name === 'Under' && o.point === ln);
+          if (!ov || !un) continue;
+          const po = LineEdit.dist.nb(pr.proj, r, ln), b = imp1(ov.price) / (imp1(ov.price) + imp1(un.price));
+          for (const [side, o, pm, pb] of [['Over', ov, po, b], ['Under', un, 1 - po, 1 - b]]) {
+            const offers = {}, ids = {};
+            for (const B2 of Object.keys(books)) { const q = ((books[B2] || {})[mk] || []).find((y) => mine(y) && y.name === side && y.point === ln); if (q) { offers[B2] = Math.round(q.price); const i = idOf(B2, q); if (i) ids[B2] = i; } }
+            const L = mkLeg({ id: `${pl.id}-${short}-${side}`, kind: LIVE_KIND[k], label: `${pl.name} ${side} ${ln} ${unit}`, sub, price: Math.round(o.price), pm, pb,
+              market: k, side, line: ln, book: B, offers, ids, pl });
+            if (push(L)) { pr.line = ln; pr[side.toLowerCase()] = { id: L.id, price: L.price, p: L.p, edge: L.edge, ev: L.ev }; HAVE.add(specKey({ mk, who, name: side }, ln)); }
+          }
+          break;
+        }
+      }
+      // alt rungs ("3+ shots"): Over only, at the first book that lists each rung
+      const seen = new Set(D.legs.filter((x) => x.pid === pl.id && x.market === k && x.alt).map((x) => x.line));
+      for (const B of LIVE_FALL) {
+        for (const o of ((books[B] || {})[mk + '_alternate'] || []).filter((y) => mine(y) && y.name === 'Over' && y.point != null)) {
+          if (seen.has(o.point)) continue;
+          const n = Math.floor(o.point + 0.5), offers = {}, ids = {};
+          for (const B2 of Object.keys(books)) { const q = ((books[B2] || {})[mk + '_alternate'] || []).find((y) => mine(y) && y.name === 'Over' && y.point === o.point); if (q) { offers[B2] = Math.round(q.price); const i = idOf(B2, q); if (i) ids[B2] = i; } }
+          const L = mkLeg({ id: `${pl.id}-${k}-alt${n}`, kind: LIVE_ALT_KIND[k], label: `${pl.name} ${n}+ ${unit}`, sub, price: Math.round(o.price),
+            pm: LineEdit.dist.nb(pr.proj, r, o.point), pb: Math.min(0.995, imp1(o.price) / LIVE_ALT_MARGIN), market: k, line: o.point, alt: true, book: B, offers, ids, pl });
+          seen.add(o.point);
+          if (L.p >= 0.5 && L.p <= 0.97) push(L);
+        }
+      }
+    }
+  }
+  if (!added) return;
+  S.added = (S.added || 0) + added;
+  // Best value list as scripts/nhl_board.py builds it: value legs by EV, then fair legs (edge 1.5+, 52%+) by edge
+  const val = D.legs.filter((l) => l.cat === 'Value').sort((a, b) => b.ev - a.ev);
+  const rest = D.legs.filter((l) => l.cat !== 'Value' && !l.flags.length && !l.alt && l.kind !== 'Saves' && l.kind !== 'Alt saves' && l.edge >= 1.5 && l.p >= 0.52 && l.price >= -200).sort((a, b) => b.edge - a.edge);
+  D.pool = [...new Set([...(D.pool || []), ...val.concat(rest).map((l) => l.id)])].filter((id) => D.legs.some((l) => l.id === id));
 }
 if (window.GGLive && D.events) {
   const sv = GGLive.saved('nhl', LIVE_STAMP), now = Date.now();
@@ -145,7 +218,7 @@ function liveTop() {
   let b = null;
   if (gs.length) {
     b = el('button', null, '↻ Refresh odds'); b.type = 'button'; b.onclick = () => liveRefresh(gs, b, out); host.append(b);
-    const said = gs.filter((g) => LIVE[g] && LIVE[g].at).map((g) => { const S = LIVE[g]; return `${g} live ${GGLive.ago(S.at)}${S.moved ? ` (${S.moved} line${S.moved === 1 ? '' : 's'} moved)` : ''}${S.gone ? ` (${S.gone} bet${S.gone === 1 ? '' : 's'} gone)` : ''}${S.stopped ? `. ${S.stopped}` : ''}`; });
+    const said = gs.filter((g) => LIVE[g] && LIVE[g].at).map((g) => { const S = LIVE[g]; return `${g} live ${GGLive.ago(S.at)}${S.moved ? ` (${S.moved} line${S.moved === 1 ? '' : 's'} moved)` : ''}${S.gone ? ` (${S.gone} bet${S.gone === 1 ? '' : 's'} gone)` : ''}${S.added ? ` (${S.added} new leg${S.added === 1 ? '' : 's'} added)` : ''}${S.stopped ? `. ${S.stopped}` : ''}`; });
     out.textContent = (said.length ? said.join('; ') + '. ' : '') + `Gets ${gs.join(', ')}'s current Fanatics, DraftKings and FanDuel odds (game lines, shots, saves and their alt lines) and re-prices its legs. Odds pulled by anyone in the last 10 minutes are shared, so most taps cost nothing.`;
   } else out.textContent = openG.length ? 'Pick a game to get its current odds right now (no wait for the next pull).' : 'Every game on this slate has started.';
   try { const m = sessionStorage.getItem('nhl-live-msg'); if (m) { out.textContent = m + ' ' + out.textContent; sessionStorage.removeItem('nhl-live-msg'); } } catch (e) {}
