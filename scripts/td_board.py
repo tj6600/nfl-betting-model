@@ -331,6 +331,9 @@ D['legs'] = legs
 D['gsd'] = dict(m=round(SDM, 2), t=round(SDT, 2))
 _ydf = os.path.join(ROOT, 'odds_log', 'picks', 'yard_dists.json')
 if os.path.exists(_ydf): D['ydist'] = json.load(open(_ydf))
+# every player's projection for the week (scripts/yards_picks.py), so Refresh odds can add a prop posted after this run (Thomas, 2026-12-02)
+_pjf = os.path.join(ROOT, 'odds_log', 'picks', f'{season}_wk{week:02d}_proj.json')
+D['proj'] = json.load(open(_pjf)) if os.path.exists(_pjf) else []
 # kickoff (UTC) per game: the page drops legs from games that have started (DraftKings pulls pregame lines at kickoff)
 _wk = G[(G.season == season) & (G.week == week)]
 D['starts'] = {f'{g.away_team} @ {g.home_team}': pd.Timestamp(f'{g.gameday.date()} {g.gametime if isinstance(g.gametime, str) else "00:00"}').tz_localize('America/New_York').tz_convert('UTC').strftime('%Y-%m-%dT%H:%M:%SZ')
@@ -339,7 +342,7 @@ print(sum(1 for l in legs if l.get('fx')), 'of', sum(1 for l in legs if 'Fanatic
       sum(1 for l in legs if l.get('sid')), 'of', sum(1 for l in legs if 'DraftKings' in l['offers']), 'DraftKings legs have a DraftKings one')
 # season game logs for every player on the board (play-by-play derived; weeks his team played without him show as DNP)
 H = T.history(); H = H[H.season == season]
-pids = {l['pid'] for l in legs if l.get('pid')} | {p['id'] for p in out} | {y['pid'] for y in D.get('yards', [])}
+pids = {l['pid'] for l in legs if l.get('pid')} | {p['id'] for p in out} | {y['pid'] for y in D.get('yards', [])} | {x['pid'] for x in D['proj']}
 GS = G[(G.season == season) & (G.game_type == 'REG') & G.result.notna()]
 logs = {}
 for pid, hg in H[H.pid.isin(pids)].groupby('pid'):
@@ -362,7 +365,7 @@ for pid, hg in H[H.pid.isin(pids)].groupby('pid'):
 # props grade on). Thomas, 2026-11-19: a QB passing prop's log showed rushing and graded the line as receiving yds.
 from nflmodel import passing as PS_
 _pass_pids = {l['pid'] for l in legs if l.get('pid') and (l['kind'] == 'Pass' or 'pass yds' in l['label'])} \
-    | {y['pid'] for y in D.get('yards', []) if y.get('market') == 'pass'} | {m['pid'] for m in D.get('milestones', []) if m.get('market') == 'pass'}
+    | {y['pid'] for y in D.get('yards', []) if y.get('market') == 'pass'} | {m['pid'] for m in D.get('milestones', []) if m.get('market') == 'pass'} | {x['pid'] for x in D['proj'] if x['kind'] == 'pass'}
 try:
     _src = os.path.join(PS_.CACHE, f'stats_player_week_{season}.csv')
     QS = pd.read_csv(_src if os.path.exists(_src) else PS_.URL.format(y=season), low_memory=False,
