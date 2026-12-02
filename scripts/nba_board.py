@@ -192,6 +192,28 @@ if INJURY is not None and _ost and day == str(pd.Timestamp.now(tz=ET).date()) ==
             if v['status'] == 'Out' and pid not in _was and v['team'] and pid in _rm.index and _rm.loc[pid].mpg >= 20:
                 LATE.setdefault(v['team'], []).append(v['name'])
     if LATE: print('ruled out after the odds pull:', LATE)
+# AI read (airead.py, SHADOW MODE 2026-12-02): Claude reads ESPN injury notes and team news with each player's last 3 games and
+# suggests bounded minutes changes. Only an extra "AI chance" on each prop; NBA stays shadow-only. Off with no key.
+import airead as AI
+AIR = {'games': {}}
+try:
+    from nbamodel import ai_context as AIC
+    if not args.no_log:
+        AIR = AI.ensure('nba', str(day), AIC.games(games, FU, hist, {t: [o['name'] for o in v] for t, v in outs.items()}))
+    else:
+        AIR = AI.load('nba', str(day))
+except Exception as _e:
+    print('AI read skipped:', _e)
+
+
+def ai_p(k, proj, line, aim, aia, pb, side='Over'):
+    """Shadow AI chance: the props model's own (shrunk) chance with the projection scaled by the AI's minutes change. NBA props use
+    the books' chance (MODEL_W_PROP = 0), so the AI is compared with the model alone (pm), not with the chance used."""
+    if not aia: return {}
+    po = 0.5 + 0.85 * (float(SP.p_over(k, proj * aim, line)[0]) - 0.5)
+    return dict(ai_p=round(po if side == 'Over' else 1 - po, 4))
+
+
 players = []
 for x in FU.itertuples():
     sat = [o['name'] for o in outs.get(x.team, [])]
@@ -209,6 +231,8 @@ for x in FU.itertuples():
              start=bool(x.start_prev) if x.start_prev == x.start_prev else False, flags=flags, log=log,
              avg={k: round(float(season_rows[k].mean()), 1) if len(season_rows) else None for k in PR.STATS}, gp=int(len(season_rows)),
              props={}, boost=getattr(x, 'boost', None) if isinstance(getattr(x, 'boost', None), str) else None)
+    aim, aia = AI.lookup(AIR, gl[x.game_id]['game'], x.name, ['minutes'])
+    if aia: p['ai'] = AI.note_of(aia); p['ai_min'] = round(x.m_ewm * aim, 1)
     for k in PR.STATS:
         proj = getattr(x, f'{k}_proj')
         if not proj == proj or proj <= 0: continue
@@ -228,15 +252,16 @@ for x in FU.itertuples():
                         L = mk_leg(f'{x.pid}-{k}-{side}', p['game'], PR.LABEL[k], f'{x.name} {side} {ln:g} {PR.LABEL[k].lower()}',
                                    f'{x.team} vs {x.opp} · proj {proj:.1f}', pr_, pm, pb, MODEL_W_PROP, flags=flags,
                                    extra=dict(pid=int(x.pid), stat=k, team=x.team, gid=int(x.game_id), market=k, side=side, line=float(ln),
-                                              bid=bet_id((so if side == 'Over' else su).link.iloc[0], (so if side == 'Over' else su).sid.iloc[0])))
-                        e[side.lower()] = dict(id=L['id'], price=pr_, p=L['p'], pm=L['pm'], pb=L['pb'], edge=L['edge'], ev=L['ev'])
+                                              bid=bet_id((so if side == 'Over' else su).link.iloc[0], (so if side == 'Over' else su).sid.iloc[0]))
+                                   | ai_p(k, proj, ln, aim, aia, pb, side))
+                        e[side.lower()] = dict(id=L['id'], price=pr_, p=L['p'], pm=L['pm'], pb=L['pb'], edge=L['edge'], ev=L['ev'], **({'ai': L['ai_p']} if 'ai_p' in L else {}))
         for a in (ALT[(ALT.k == x.k) & (ALT.stat == k)].drop_duplicates('point').itertuples() if len(ALT) else []):   # books can list a rung twice
             n = int(a.point + 0.5)
             pm_ = 0.5 + 0.85 * (float(SP.p_over(k, proj, a.point)[0]) - 0.5)
             L = mk_leg(f'{x.pid}-{k}-alt{n}', p['game'], 'Alt ' + PR.LABEL[k].lower(), f'{x.name} {n}+ {PR.LABEL[k].lower()}',
                        f'{x.team} vs {x.opp} · proj {proj:.1f}', int(a.price), pm_, min(0.995, imp(a.price) / ALT_MARGIN), MODEL_W_PROP, flags=flags,
                        extra=dict(pid=int(x.pid), stat=k, team=x.team, gid=int(x.game_id), market=k, side='Over', line=float(a.point), alt=True,
-                                  bid=bet_id(a.link, a.sid)))
+                                  bid=bet_id(a.link, a.sid)) | ai_p(k, proj, a.point, aim, aia, min(0.995, imp(a.price) / ALT_MARGIN)))
             if not 0.5 <= L['p'] <= 0.97: legs.remove(L)   # keep the rungs worth a parlay leg
         p['props'][k] = e
     players.append(p)
@@ -288,7 +313,7 @@ if LOGL and not args.no_log:
     os.makedirs(os.path.join(O.DIR, 'picks'), exist_ok=True)
     lf = os.path.join(O.DIR, 'picks', f'{day}_{stamp}.csv')
     if not os.path.exists(lf):
-        pl = pd.DataFrame([{k: l.get(k) for k in ['id', 'gid', 'game', 'kind', 'market', 'side', 'line', 'pid', 'team', 'label', 'price', 'p', 'pm', 'pb', 'edge', 'ev', 'cat', 'book']}
+        pl = pd.DataFrame([{k: l.get(k) for k in ['id', 'gid', 'game', 'kind', 'market', 'side', 'line', 'pid', 'team', 'label', 'price', 'p', 'pm', 'pb', 'edge', 'ev', 'cat', 'book', 'ai_p']}
                            | {'alt': bool(l.get('alt')), 'flagged': bool(l['flags']), 'suggested': l['id'] in sug, 'likely': l['likely']} for l in LOGL])
         pl.to_csv(lf, index=False)
     # suggested parlays as the page builds them (every leg count), graded by scripts/nba_grade.py
@@ -316,7 +341,8 @@ LIVE = json.load(open(gr)) if os.path.exists(gr) else None
 DATA = dict(live=LIVE, injuries=INJURY is not None, day=day, dayLabel=pd.Timestamp(day).strftime(tf('%A, %B %-d')), taken=taken.strftime(tf('%A %-I:%M %p ET')) if taken is not None else None,
             propsTaken=os.path.basename(pfile)[17:-5] if pfile else None, altTaken=os.path.basename(afile)[15:-5] if afile else None, through=G.date.max(), book=BOOK,
             games=games, players=players, legs=legs, suggested=sug, slips=slips, pool=[l['id'] for l in pool], backtest=bt,
-            teams=[dict(team=t.team, off=round(t.off, 1), deff=round(t.deff, 1), net=round(t.net, 1)) for t in teams.itertuples()])
+            teams=[dict(team=t.team, off=round(t.off, 1), deff=round(t.deff, 1), net=round(t.net, 1)) for t in teams.itertuples()],
+            aiNotes=AI.game_notes(AIR), aiRecord=AI.record('nba'), aiOn=bool(AIR.get('games')))   # AI read, shadow mode
 B = os.path.join(ROOT, 'board')
 head = open(os.path.join(B, 'head.html')).read().replace('<title>Player Props Board</title>', '<title>NBA Props Board</title>')
 import bank as BANK

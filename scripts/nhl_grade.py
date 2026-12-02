@@ -151,6 +151,11 @@ def main():
     for (d, i), r in results.items(): _lr.setdefault(d, {})[i] = r
     json.dump(_lr, open(os.path.join(O.DIR, 'leg_results.json'), 'w'))
     json.dump(out, open(os.path.join(O.DIR, 'grade_report.json'), 'w'), indent=1)
+    try:   # AI read shadow record (airead.py): plain chance vs AI chance on the legs it changed
+        import airead as AI
+        print('AI read shadow record (NHL):', AI.grade_logs('nhl', logs, _lr)['all'])
+    except Exception as _e:
+        print('AI read record skipped:', _e)
     print(f"graded {len(ALL)} legs over {len(out['days'])} days")
 
 

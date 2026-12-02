@@ -366,6 +366,7 @@ function ydRow(p) {
   pr.append(sd, el('span', 'e', `${fmtOdds(s.price)} · ${pct(s.p)}`),
     el('span', 'e ' + (s.ev >= 0 ? 'pos' : 'neg'), `EV ${s.ev > 0 ? '+' : ''}${(s.ev * 100).toFixed(0)}%`));
   { const hg = hisGames(p.pid, p.market, s.line, p.lean === 'Over'); if (hg) pr.append(el('span', 'e dim hisg', hisTxt(hg))); }
+  if (s.ai != null && window.GGAI) { const t = GGAI.tag(s.ai, s.p); if (t) pr.append(t); }   // AI read, shadow mode
   if (p.edited) pr.append(el('span', 'le-tag', '✎ your line'));
   return rowShell(p, [who(p), m, pr], ydDetail);
 }
@@ -381,7 +382,7 @@ function ydDetail(p) {
     const s = p.sides[side]; if (!s) continue;
     const r = el('div', side === p.lean ? 'best' : null);
     const hg = hisGames(p.pid, p.market, s.line, side === 'Over');
-    r.append(el('span', null, `${side} ${s.line} (${s.book})`), el('span', null, `model ${pct(s.model)} · books ${pct(s.mkt)} · used ${pct(s.p)}${hg ? ` · his games ${hg.h}/${hg.n} (${Math.round(100 * hg.h / hg.n)}%)` : ''}`));
+    r.append(el('span', null, `${side} ${s.line} (${s.book})`), el('span', null, `model ${pct(s.model)} · books ${pct(s.mkt)} · used ${pct(s.p)}${s.ai != null ? ` · AI ${pct(s.ai)}` : ''}${hg ? ` · his games ${hg.h}/${hg.n} (${Math.round(100 * hg.h / hg.n)}%)` : ''}`));
     ch.append(r);
     const L = s.leg && LEG[s.leg];
     if (L) { const e = el('div', 'lerow'); e.append(LineEdit.btn(L, true)); const t = LineEdit.tag(L); if (t) e.append(t); ch.append(e); }
@@ -389,6 +390,7 @@ function ydDetail(p) {
   b.append(ch);
   { const hg = hisGames(p.pid, p.market, p.line, true); if (hg) { const n = el('p', 'note', `His games = how often that side would have hit in the ${hg.n} games he played this season (average ${hg.avg.toFixed(recs ? 1 : 0)}). It is shown for judgment only: in testing it was a worse guide than the chance used, because a handful of games swings a lot.`); n.style.marginTop = '8px'; b.append(n); } }
   if (p.note) { const n = el('p', 'note', p.note); n.style.marginTop = '8px'; b.append(n); }
+  if (window.GGAI) { const n = GGAI.note(p.ai ? `${p.ai} (testing: the AI chance is shown, the chance used is unchanged)` : '', (D.aiNotes || {})[p.game]); if (n) b.append(n); }
   const wx = (D.weather || {})[p.game];
   if (wx && wx.note) { const n = el('p', 'note', `Weather (${wx.desc}): projection adjusted for ${wx.note.split(', ').filter((x) => x.startsWith({ rush: 'rush', rec: 'rec', recs: 'catches', pass: 'pass' }[p.market])).join(', ') || 'none for this stat'}.`); n.style.marginTop = '8px'; b.append(n); }
   const c = el('div'); c.append(el('h3', null, 'Lines by book'));
@@ -440,8 +442,11 @@ function msDetail(p) {
   tb.append(tbody); wrap.append(tb);
   const n = el('p', 'note', `Model projects ${p.market === 'recs' ? `${p.projection.toFixed(1)} catches on average and ${p.median.toFixed(1)}` : `${p.projection.toFixed(0)} yards on average and ${p.median.toFixed(0)}`} at the median. "Model" is the ${p.market === 'recs' ? 'receptions' : 'yards'} model alone, "Books" is their chance with the margin removed, and "Chance" is the blend used. "His games" is how many of the games he played this season reached that milestone, for judgment only (in testing it was a worse guide than Chance, since a handful of games swings a lot). Fair price is what the blended chance is worth; a best price longer than it is value. On a phone, Model, Books, Fair price and Book are hidden to fit the screen.${p.risky ? ' Role flag: he missed his last game, moved down the depth chart, or the model and books disagree a lot, so he is kept out of Likely hit and Value.' : ''}`);
   n.style.marginTop = '8px';
+  const aiS = p.steps.filter((x) => x.ai != null);
   const lb = logButton(p.pid, { kind: p.market, line: p.head.m - 0.5, side: 'Over' });
-  d.append(wrap, n); if (lb) d.append(lb); return d;
+  d.append(wrap, n);
+  if (aiS.length && window.GGAI) { const yd = YD.find((y) => y.pid === p.pid && y.market === p.market); const an = GGAI.note(`${yd && yd.ai ? yd.ai + ' ' : ''}AI chance: ${aiS.map((x) => `${x.m}+ ${pct(x.ai)}`).join(', ')} (testing, not used).`); if (an) d.append(an); }
+  if (lb) d.append(lb); return d;
 }
 function column(title, sub, list) {
   const c = el('section', 'col'); const h = el('div', 'colhead'); h.append(el('h2', null, title), el('span', null, sub)); c.append(h);
@@ -487,6 +492,7 @@ function renderRecord() {
   document.querySelector('.bar').style.display = 'none';
   const board = document.getElementById('board'); board.replaceChildren(); board.className = 'cols'; board.append(M.bar);
   if (M.show('sim') && (M.view === 'sim' || (D.record && (D.record.sim || []).length))) board.append(renderSimRecord((D.record || {}).sim, { sport: 'nfl', period: M.period, label: M.label }));
+  if (window.GGAI && !M.period && (M.view === 'all' || M.view === 'tests')) board.append(GGAI.card(D.aiRecord, D.aiOn));   // AI read shadow record
   const sg = (u) => `${u > 0 ? '+' : ''}${u.toFixed(2)}`;
   const mk = (title, sub, rows) => {
     const c = el('section', 'col'); const h = el('div', 'colhead'); h.append(el('h2', null, title), el('span', null, sub)); c.append(h);

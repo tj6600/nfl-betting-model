@@ -81,3 +81,36 @@ if Ys:
         gy['hit'] = gy.won / gy.bets
         md = '\n# Yards, receptions and passing picks: graded at each pick\'s book (Fanatics, else DraftKings; DraftKings through 2026 week 11)\n\n```\n' + gy.round(3).to_string() + '\n```\n'
         open(os.path.join(ROOT, 'odds_log', 'td_report.md'), 'a').write(md); print(md)
+
+# ---- AI read shadow record (airead.py): every priced side the AI read changed, plain chance vs AI chance ----
+try:
+    import airead as AI
+    rows_ai, by_day = [], {}
+    for f in yf + sorted(glob.glob(os.path.join(ROOT, 'odds_log', 'picks', '*_milestones.csv'))):
+        season, wk = os.path.basename(f).split('_')[:2]
+        y = pd.read_csv(f)
+        if 'ai_prob' not in y or not y.ai_prob.notna().any(): continue
+        y = y[y.ai_prob.notna()].assign(season=int(season), week=int(wk[2:]))
+        if 'milestone' in y:   # alt rung "40+" = Over 39.5
+            y = y.assign(side='Over', line_=y.point, p_=y.prob)
+        else:
+            y = y.assign(line_=y.best_line, p_=y.model_prob)
+        y['kind'] = y.market.map({'Rushing yards': 'rush', 'Receiving yards': 'rec', 'Receptions': 'recs'})
+        rows_ai.append(y[['season', 'week', 'game', 'pid', 'kind', 'side', 'line_', 'p_', 'ai_prob']])
+    if rows_ai:
+        A = pd.concat(rows_ai, ignore_index=True).dropna(subset=['kind'])
+        A = A.merge(played.assign(done=True), on=['season', 'week', 'game'], how='left')
+        A = A[A.done.fillna(False).astype(bool)]
+        st = T._player_games(sorted(A.season.unique()))[['season', 'week', 'pid', 'rush_yds', 'rec_yds', 'receptions']] if len(A) else None
+        if len(A):
+            A = A.merge(st, on=['season', 'week', 'pid'], how='left')
+            A['actual'] = np.select([A.kind == 'rush', A.kind == 'rec'], [A.rush_yds, A.rec_yds], A.receptions)
+            A = A[A.actual.notna() & (A.actual != A.line_)]
+            for x in A.itertuples():
+                d = dict(p=float(x.p_), ai_p=float(x.ai_prob), won=bool((x.side == 'Over') == (x.actual > x.line_)))
+                by_day.setdefault(f'{x.season}_wk{x.week:02d}', []).append(d)
+    allr = [d for v in by_day.values() for d in v]
+    rec = AI.save_record('nfl', allr, by_day)
+    print('AI read shadow record (NFL):', rec['all'])
+except Exception as _e:
+    print('AI read record skipped:', _e)

@@ -59,6 +59,17 @@ for kind in Y.STATS:
     dn = d.sort_values('gameday').groupby(['defteam', 'position']).now.last().rename(f'def_{kind}').reset_index()
     P = P.merge(dn, on=['defteam', 'position'], how='left')
 
+# ---- AI read (airead.py, SHADOW MODE 2026-12-02): Claude reads ESPN injury notes, team news and depth charts with our last-3-game
+# usage and suggests bounded carries/targets changes. Only an extra "AI chance" column; the chance used is unchanged. Off with no key.
+import airead as AI
+AIR = {'games': {}}
+try:
+    from nflmodel import ai_context as AIC
+    AIR = AI.ensure('nfl', f'{season}_wk{week:02d}', AIC.games(P, target, hist, season, week, lines))
+except Exception as _e:
+    print('AI read skipped:', _e)
+AI_STAT = {'rush': ['carries'], 'rec': ['targets'], 'recs': ['targets']}
+
 # odds: one row per player, market, side and book
 # yards come from the newest yards_*.json; receptions from the newest recs_*.json (`python -m nflmodel.odds recs`),
 # keeping only games that haven't started more than a day ago so an old week's file is ignored
@@ -189,6 +200,7 @@ for (home, away, k, kind), grp in O.groupby(['home_team', 'away_team', 'k', 'kin
             mp = pov if side == 'Over' else 1 - pov
             per_book.append(dict(pid=r.pid, kind=kind, book=bkn, side=side, point=pt, price=int(sg.price.iloc[0]), model_only=mp,
                                  book_p=(nv if side == 'Over' else 1 - nv) if nv is not None else np.nan))
+    aim, aia = AI.lookup(AIR, f'{away} @ {home}', r.full_name, AI_STAT[kind])
     for side in ['Over', 'Under']:
         g2 = grp[grp.side == side]
         if g2.empty: continue
@@ -197,6 +209,9 @@ for (home, away, k, kind), grp in O.groupby(['home_team', 'away_team', 'k', 'kin
         model_p = p_over if side == 'Over' else 1 - p_over
         mkt = mkt if mkt == mkt else model_p
         p = W_MODEL * model_p + (1 - W_MODEL) * mkt
+        ai_p = np.nan
+        if aia:   # shadow: the same blend with the projection scaled by the AI's carries/targets change
+            ao = float(spread.p_over([mu * aim], [x.point])[0]); ai_p = W_MODEL * (ao if side == 'Over' else 1 - ao) + (1 - W_MODEL) * mkt
         out.append(dict(game=f'{away} @ {home}', pid=r.pid, team=r.posteam, opp=r.defteam, player=r.full_name, position=r.position,
                         market=MARKET[kind], side=side, line=cons, best_line=x.point,
                         best_price=int(x.price), best_book=x.book, books=g2.book.nunique(), projection=round(mu, 1),
@@ -205,7 +220,8 @@ for (home, away, k, kind), grp in O.groupby(['home_team', 'away_team', 'k', 'kin
                         ev=p * float(dec(x.price)) - 1, carries=r.h_carries, targets=r.h_targets,
                         recent_yds=r['h_' + Y.STATS[kind]['y']], imp_pts=r.imp_pts, exp_margin=r.exp_margin, def_yds=r.def_yds,
                         missed_n=r.missed_n, dc_rank=r.dc_rank, dc_prev=r.dc_prev, dc_demoted=r.dc_demoted,
-                        volume=r[Y.STATS[kind]['vol']], regular=bool(r[Y.STATS[kind]['vol']] >= MIN_VOL[kind]), wx_mult=round(wxm(r.game_id, kind), 3)))
+                        volume=r[Y.STATS[kind]['vol']], regular=bool(r[Y.STATS[kind]['vol']] >= MIN_VOL[kind]), wx_mult=round(wxm(r.game_id, kind), 3),
+                        ai_mult=aim if aia else np.nan, ai_prob=ai_p, ai_note=AI.note_of(aia)))
 # every player's projection for this week, lines posted or not (Thomas, 2026-12-02): the page's Refresh odds turns a prop the
 # books post after this run into a leg, priced with the same model and spread (board/app.js liveAdd). No credits.
 try:   # never stops the board run
@@ -292,6 +308,8 @@ if alt_events:
         model_p = float(spread.p_over([r.projection], [pt])[0])
         book_p = float(np.median(imp(g.price.values))) / ALT_MARGIN
         p = W_MODEL * model_p + (1 - W_MODEL) * min(book_p, 0.995)
+        am = r.get('ai_mult', np.nan)   # AI read (shadow): same rung with the projection scaled by the AI's change
+        ai_p = W_MODEL * float(spread.p_over([r.projection * am], [pt])[0]) + (1 - W_MODEL) * min(book_p, 0.995) if am == am else np.nan
         best = g.sort_values('price', ascending=False).iloc[0]
         for x in g[g.book.isin(PARLAY_BOOKS)].itertuples():
             ms_books.append(dict(pid=r.pid, kind=kind, milestone=int(pt + 0.5), book=x.book, price=int(x.price)))
@@ -299,7 +317,8 @@ if alt_events:
                         milestone=int(pt + 0.5), point=pt, model_only=model_p, book_prob=book_p, prob=p,
                         best_price=int(best.price), best_book=best.book, books=g.book.nunique(),
                         ev=p * float(dec(best.price)) - 1, projection=r.projection, median=r['median'], main_line=r.line,
-                        regular=r.regular, risky=bool((r.missed_n >= 1) or (r.dc_demoted == 1) or (abs(r.gap) > MAX_GAP))))
+                        regular=r.regular, risky=bool((r.missed_n >= 1) or (r.dc_demoted == 1) or (abs(r.gap) > MAX_GAP)),
+                        ai_prob=ai_p))
     MS = pd.DataFrame(out)
     MS['category'] = np.select([(MS.prob >= 0.80) & ~MS.risky & MS.regular,
                                 (MS.ev >= 0.05) & (MS.prob >= 0.25) & (MS.books >= 2) & ~MS.risky & MS.regular],

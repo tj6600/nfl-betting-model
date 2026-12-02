@@ -329,6 +329,7 @@ function boardProps(k) {
       const side = best === pr.over ? 'Over' : 'Under';
       const sd = el('span', 'side ' + side.toLowerCase(), `${side} ${pr.line}`);
       price.append(sd, el('span', 'o', fmt(best.price)), el('span', 'e ' + (best.edge > 0 ? 'pos' : 'neg'), `${pct(best.p)} · edge ${sgn(best.edge)}`));
+      if (best.ai != null && window.GGAI) { const t = GGAI.tag(best.ai, best.pm, 'model alone'); if (t) price.append(t); }   // AI read, shadow mode
       const L = LEG[best.id];
       if (L && L.cat === 'Value') price.append(el('span', 'pill value', 'Value'));
     } else {
@@ -536,6 +537,7 @@ function boardRecord() {
   B.append(M.bar);
   const LV = M.rep;
   if (M.show('sim') && (M.view === 'sim' || (D.live && (D.live.sim || []).length))) B.append(renderSimRecord((D.live || {}).sim, { sport: 'nba', period: M.period, label: M.label }));
+  if (window.GGAI && !M.period && M.view === 'all') B.append(GGAI.card(D.aiRecord, D.aiOn));   // AI read shadow record
   if (LV && (LV.cal_sections || []).length && M.show('chance')) { const cw = renderCalibration(LV.cal_sections); cw.style.marginBottom = '8px'; B.append(cw); }
   const bt = D.backtest;
   const lv = LV;
@@ -604,6 +606,11 @@ function openLog(p, k, leg) {
   STATS.forEach(([s, l]) => { const pr = p.props[s]; if (!pr) return; chips.append(el('span', 'pill likely', `${l}: proj ${pr.proj}${pr.line != null ? ' · line ' + pr.line : ''} · avg ${p.avg[s] ?? '—'}`)); });
   pn.append(chips);
   if (p.flags.length) pn.append(el('div', 'loghit', p.flags.join('; ')));
+  if (window.GGAI) {   // AI read (shadow mode): minutes it would change, and its chances
+    const ai = STATS.map(([s2, l]) => { const pr = p.props[s2]; if (!pr) return ''; const sd = [pr.over && pr.over.ai != null ? `O ${pct(pr.over.ai)} (model ${pct(pr.over.pm)})` : '', pr.under && pr.under.ai != null ? `U ${pct(pr.under.ai)} (model ${pct(pr.under.pm)})` : ''].filter(Boolean).join(', '); return sd ? `${l} ${sd}` : ''; }).filter(Boolean).join(', ');
+    const n = GGAI.note(p.ai ? `${p.ai} Minutes with it: ${p.ai_min}.${ai ? ' AI chance vs the props model alone: ' + ai + '.' : ''} Testing only, the chance used is unchanged.` : '', (D.aiNotes || {})[p.game]);
+    if (n) pn.append(n);
+  }
   const tw = el('div', 'tablewrap'); const tb = el('table', 'res log');
   const hr = el('tr'); ['Date', 'Opp', 'Min', 'Pts', 'Reb', 'Ast', '3PM', 'PRA'].forEach((c, i) => hr.append(el('th', i > 1 ? 'num' : null, c))); tb.append(hr);
   const S = logSide(p.props[k], leg);

@@ -164,15 +164,17 @@ ALT = O.alt_rows(json.load(open(afile)), BKEY) if afile else O.alt_rows([])
 if len(ALT): ALT['k'] = ALT.player.map(norm_name)
 
 
-def alt_legs(x, g, stat, mu, r, kind, unit, flags):
+def alt_legs(x, g, stat, mu, r, kind, unit, flags, ai=(1.0, None)):
     """One leg per alt rung at the board's book for this player (kept when the blended chance is 50-97%)."""
     if not len(ALT): return
     for a in ALT[(ALT.k == norm_name(x.full_name)) & (ALT.stat == stat)].itertuples():
         n = int(a.point + 0.5)
+        pb_ = min(0.995, imp(a.price) / ALT_MARGIN)
         L = mk_leg(f'{x.player_id}-{stat}-alt{n}', g['game'], kind, f'{x.full_name} {n}+ {unit}', f'{x.team} vs {x.opp} · proj {mu:.1f}',
-                   int(a.price), float(p_over(a.point, mu, r)[0]), min(0.995, imp(a.price) / ALT_MARGIN), flags,
+                   int(a.price), float(p_over(a.point, mu, r)[0]), pb_, flags,
                    dict(pid=int(x.player_id), team=x.team, gid=int(x.game_id), market=stat, side='Over', line=float(a.point), alt=True,
-                        sid=a.sid if isinstance(a.sid, str) and BOOK == 'DraftKings' else None, fx=BK.fx(a.link) if BOOK == 'Fanatics' else None))
+                        sid=a.sid if isinstance(a.sid, str) and BOOK == 'DraftKings' else None, fx=BK.fx(a.link) if BOOK == 'Fanatics' else None)
+                   | ai_extra(ai[0], ai[1], a.point, mu, r, W[kind], pb_))
         if not 0.5 <= L['p'] <= 0.97: legs.remove(L)
 
 
@@ -192,6 +194,25 @@ def chances(mu, r, lines):
 hist_sk = skf[skf.sog.notna()]
 players = []
 up = skf[skf.game_id.isin(gl) & (skf.n_prior >= 5)]
+# ---------- AI read (airead.py, SHADOW MODE 2026-12-02): Claude reads ESPN injury notes and team news with goalie confirmations and
+# each skater's last 3 games, and suggests bounded shots / ice time / saves changes. Only an extra "AI chance"; off with no key. ----------
+import airead as AI
+AIR = {'games': {}}
+try:
+    from nhlmodel import ai_context as AIC
+    if not args.no_log:   # the 9 AM grading rebuild never reads (its games are over)
+        AIR = AI.ensure('nhl', str(day), AIC.games(G, up, st[st.game_id.isin(gl)], hist_sk, go2[go2.saves.notna() & (go2.starter == True)], NOTES))
+    else:
+        AIR = AI.load('nhl', str(day))
+except Exception as _e:
+    print('AI read skipped:', _e)
+
+
+def ai_extra(aim, aia, line, mu, r, w, pb, side='Over'):
+    """Shadow AI chance for one leg: the same blend with the projection scaled by the AI read."""
+    if not aia: return {}
+    po = float(p_over(line, mu * aim, r)[0]); pm = po if side == 'Over' else 1 - po
+    return dict(ai_p=round(w * pm + (1 - w) * pb if pb is not None else pm, 4))
 for x in up.itertuples():
     g = gl[x.game_id]
     flags = []
@@ -202,6 +223,7 @@ for x in up.itertuples():
                 blk=int(r.blocked_shots)) for r in lg.iloc[::-1].itertuples()]
     cur = hist_sk[(hist_sk.player_id == x.player_id) & (hist_sk.season == LV.SEASON_CODE)]
     mu = float(x.mu)
+    aim, aia = AI.lookup(AIR, g['game'], x.full_name, ['shots', 'toi'])   # ice time scales shots
     cdf = np.array([float(nb_cdf(k, mu, sm.r)[0]) for k in range(15)])
     lo, hi = int(np.searchsorted(cdf, 0.1)), int(np.searchsorted(cdf, 0.9))
     e = dict(proj=round(mu, 2), lo=lo, hi=hi, ch=chances(mu, sm.r, [2, 3, 4]))
@@ -212,9 +234,11 @@ for x in up.itertuples():
         e['line'] = ln
         for side, price, pmm, pb in [('Over', po, pm, b), ('Under', pu, 1 - pm, 1 - b)]:
             L = mk_leg(f'{x.player_id}-sog-{side}', g['game'], 'Shots on goal', f'{x.full_name} {side} {ln:g} shots', f'{x.team} vs {x.opp} · proj {mu:.1f}',
-                       price, pmm, pb, flags, dict(pid=int(x.player_id), team=x.team, gid=int(x.game_id), market='sog', side=side, line=ln))
-            e[side.lower()] = dict(id=L['id'], price=price, p=L['p'], edge=L['edge'], ev=L['ev'])
-    alt_legs(x, g, 'sog', mu, sm.r, 'Alt shots', 'shots', flags)
+                       price, pmm, pb, flags, dict(pid=int(x.player_id), team=x.team, gid=int(x.game_id), market='sog', side=side, line=ln)
+                       | ai_extra(aim, aia, ln, mu, sm.r, W['Shots on goal'], pb, side))
+            e[side.lower()] = dict(id=L['id'], price=price, p=L['p'], edge=L['edge'], ev=L['ev'], **({'ai': L['ai_p']} if 'ai_p' in L else {}))
+    alt_legs(x, g, 'sog', mu, sm.r, 'Alt shots', 'shots', flags, (aim, aia))
+    if aia: e['ai'] = AI.note_of(aia); e['ai_proj'] = round(mu * aim, 2)
     players.append(dict(id=int(x.player_id), name=x.full_name, team=x.team, opp=x.opp, game=g['game'], pos='D' if x.position == 'D' else 'F',
                         toi=round(float(x.s_toi), 1), pp=round(float(x.l_pp_cf), 2), flags=flags, log=log, gp=int(len(cur)),
                         avg=round(float(cur.sog.mean()), 2) if len(cur) else None, sog=e))
@@ -226,6 +250,7 @@ for x in st[st.game_id.isin(gl)].itertuples():
     conf = NOTES.get((x.game_id, x.team), {}).get('confirmed', False)
     flags = [] if conf else ['Starter not confirmed: projected from recent starts']
     mu = float(x.mu)
+    aim, aia = AI.lookup(AIR, g['game'], x.full_name, ['saves'])
     lg = hist_g[hist_g.player_id == x.player_id].tail(10)
     log = [dict(d=r.game_date[5:], o=('vs ' if r.is_home else '@ ') + r.opp, sa=int(r.shots_against), sv=int(r.saves),
                 pct=round(r.saves / r.shots_against, 3) if r.shots_against else None) for r in lg.iloc[::-1].itertuples()]
@@ -238,9 +263,11 @@ for x in st[st.game_id.isin(gl)].itertuples():
         e['line'] = ln
         for side, price, pmm, pb in [('Over', po, pm, b), ('Under', pu, 1 - pm, 1 - b)]:
             L = mk_leg(f'{x.player_id}-sv-{side}', g['game'], 'Saves', f'{x.full_name} {side} {ln:g} saves', f'{x.team} vs {x.opp} · proj {mu:.1f}',
-                       price, pmm, pb, flags, dict(pid=int(x.player_id), team=x.team, gid=int(x.game_id), market='saves', side=side, line=ln))
-            e[side.lower()] = dict(id=L['id'], price=price, p=L['p'], edge=L['edge'], ev=L['ev'])
-    alt_legs(x, g, 'saves', mu, vm.r, 'Alt saves', 'saves', flags)
+                       price, pmm, pb, flags, dict(pid=int(x.player_id), team=x.team, gid=int(x.game_id), market='saves', side=side, line=ln)
+                       | ai_extra(aim, aia, ln, mu, vm.r, W['Saves'], pb, side))
+            e[side.lower()] = dict(id=L['id'], price=price, p=L['p'], edge=L['edge'], ev=L['ev'], **({'ai': L['ai_p']} if 'ai_p' in L else {}))
+    alt_legs(x, g, 'saves', mu, vm.r, 'Alt saves', 'saves', flags, (aim, aia))
+    if aia: e['ai'] = AI.note_of(aia); e['ai_proj'] = round(mu * aim, 1)
     goalies.append(dict(id=int(x.player_id), name=x.full_name, team=x.team, opp=x.opp, game=g['game'], confirmed=conf, flags=flags, log=log, saves=e))
 
 # ---------- betslip ids so a slip can open at the board's book: DraftKings outcome ids (includeSids) or Fanatics legs (includeLinks) ----------
@@ -321,7 +348,7 @@ stamp = pd.Timestamp.now(tz='UTC').strftime('%Y-%m-%dT%H%MZ')
 if legs and not args.no_log:
     os.makedirs(os.path.join(O.DIR, 'picks'), exist_ok=True)
     lf = os.path.join(O.DIR, 'picks', f'{day}_{stamp}.csv')
-    pd.DataFrame([{k: l.get(k) for k in ['id', 'gid', 'game', 'kind', 'market', 'side', 'line', 'pid', 'team', 'label', 'price', 'p', 'pm', 'pb', 'edge', 'ev', 'cat']}
+    pd.DataFrame([{k: l.get(k) for k in ['id', 'gid', 'game', 'kind', 'market', 'side', 'line', 'pid', 'team', 'label', 'price', 'p', 'pm', 'pb', 'edge', 'ev', 'cat', 'ai_p']}
                   | {'alt': bool(l.get('alt')), 'flagged': bool(l['flags']), 'pick': l['pick']} for l in legs]).to_csv(lf, index=False)
     # suggested parlays as the page builds them (both modes, every leg count), graded by scripts/nhl_grade.py
     PZ.log(O.DIR, day, stamp, legs, [l['id'] for l in pool],
@@ -372,7 +399,8 @@ DATA = dict(day=str(day), dayLabel=pd.Timestamp(day).strftime(tf('%A, %B %-d')),
             propsTaken=os.path.basename(pfile)[len(f'props_{day}_'):-5] if pfile else None, injuries=INJ is not None,
             nb=dict(sog=round(float(sm.r), 4), saves=round(float(vm.r), 4)),   # negative binomial sizes, for the line editor (board/site/lines.js)
             games=G, players=players, goalies=goalies, legs=legs, pool=[l['id'] for l in pool], backtest=small, live=LIVE, weights=W,
-            events={g['game']: EVENTS[g['game']] for g in G if g['game'] in EVENTS}, teamNames=TEAM_NAMES)
+            events={g['game']: EVENTS[g['game']] for g in G if g['game'] in EVENTS}, teamNames=TEAM_NAMES,
+            aiNotes=AI.game_notes(AIR), aiRecord=AI.record('nhl'), aiOn=bool(AIR.get('games')))   # AI read, shadow mode
 
 
 def clean(o):

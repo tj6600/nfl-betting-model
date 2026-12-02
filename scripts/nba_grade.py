@@ -220,6 +220,11 @@ for r in rows:
     if r['result']: _lr.setdefault(r['day'], {})[r['id']] = r['result']
 json.dump(_lr, open(os.path.join(O.DIR, 'leg_results.json'), 'w'))
 json.dump(rep, open(os.path.join(O.DIR, 'grade_report.json'), 'w'), indent=1)
+try:   # AI read shadow record (airead.py): plain chance vs AI chance on the legs it changed
+    import airead as AI
+    print('AI read shadow record (NBA):', AI.grade_logs('nba', logs, _lr, base='pm')['all'])
+except Exception as _e:
+    print('AI read record skipped:', _e)
 md = [f"# NBA pick grading ({', '.join(rep['days'])})", '', '| Group | Bets | W-L | Hit | Expected | Units | ROI | CLV checked | Beat close | Lost to close |', '|---|---|---|---|---|---|---|---|---|---|']
 for s in rep['groups'] + rep.get('by_kind', []):
     md.append(f"| {s['group']} | {s['bets']} | {s['won']}-{s['lost']} | {s['hit']:.1%} | {s['exp_hit'] if s['exp_hit'] is None else format(s['exp_hit'], '.1%')} | {s['units']:+.2f} | {s['roi']:+.1%} | {s['clv_n']} | "
