@@ -1,0 +1,398 @@
+{
+ "games": {
+  "MEM @ DET": {
+   "at": "2026-12-02T23:32",
+   "model": "claude-opus-5-5",
+   "note": "Both teams are short-handed: Memphis without Grant and Boozer, Detroit without Cunningham and Duren. Starters filling those holes, like Kris Murray and Isaiah Joe, have been playing more than the model expects.",
+   "adj": [
+    {
+     "player": "Kris Murray",
+     "k": "krismurray",
+     "team": "MEM",
+     "stat": "minutes",
+     "mult": 1.25,
+     "conf": "medium",
+     "eff": 1.143,
+     "reason": "Starting with Grant and Boozer out; played 29-33 minutes in each of the last three games, well above his 22-minute baseline."
+    },
+    {
+     "player": "Isaiah Joe",
+     "k": "isaiahjoe",
+     "team": "DET",
+     "stat": "minutes",
+     "mult": 1.2,
+     "conf": "medium",
+     "eff": 1.116,
+     "reason": "Starting while Cunningham misses a fifth straight game; has played 27-33 minutes lately, above his 23-minute baseline."
+    },
+    {
+     "player": "Duncan Robinson",
+     "k": "duncanrobinson",
+     "team": "DET",
+     "stat": "minutes",
+     "mult": 0.85,
+     "conf": "low",
+     "eff": 0.952,
+     "reason": "Only 17 and 21 minutes in his last two games, with a gap in between; his 28.5-minute baseline looks high."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-02T23:32",
+     "model": "claude-opus-5-5",
+     "in_tok": 6519,
+     "out_tok": 866,
+     "usd": 0.0434
+    }
+   ]
+  },
+  "DEN @ PHI": {
+   "at": "2026-12-02T23:32",
+   "model": "claude-opus-5-5",
+   "note": "Philadelphia is missing Embiid, James, Brown, Barlow and Wade on the second night of a back-to-back, leaving very few big men. Expect Adem Bona and Jabari Walker to play well above their usual minutes against Jokic.",
+   "adj": [
+    {
+     "player": "Adem Bona",
+     "k": "adembona",
+     "team": "PHI",
+     "stat": "minutes",
+     "mult": 1.45,
+     "conf": "medium",
+     "eff": 1.25,
+     "reason": "Reports say he may spot start at center with Embiid and Barlow out. He played 27 minutes in a similar short-handed game."
+    },
+    {
+     "player": "Jabari Walker",
+     "k": "jabariwalker",
+     "team": "PHI",
+     "stat": "minutes",
+     "mult": 1.25,
+     "conf": "medium",
+     "eff": 1.143,
+     "reason": "Embiid, Barlow and Wade are all out, so reports expect his frontcourt minutes to rise. He played 23 minutes in recent short-handed games."
+    },
+    {
+     "player": "Kentavious Caldwell-Pope",
+     "k": "kentaviouscaldwellpope",
+     "team": "PHI",
+     "stat": "minutes",
+     "mult": 1.12,
+     "conf": "medium",
+     "eff": 1.07,
+     "reason": "Reports say he will start again with LeBron James and Jaylen Brown out."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-02T23:32",
+     "model": "claude-opus-5-5",
+     "in_tok": 6241,
+     "out_tok": 842,
+     "usd": 0.0418
+    }
+   ]
+  },
+  "CHA @ BOS": {
+   "at": "2026-12-02T23:33",
+   "model": "claude-opus-5-5",
+   "note": "Charlotte is without both Schroder and Knueppel for weeks, so Coby White is running the offense. A possible Boston blowout could cut starters' minutes late.",
+   "adj": [
+    {
+     "player": "Coby White",
+     "k": "cobywhite",
+     "team": "CHA",
+     "stat": "minutes",
+     "mult": 1.08,
+     "conf": "low",
+     "eff": 1.023,
+     "reason": "Starting point guard with Schroder out indefinitely; played 31 minutes in each of his last two games, above the model's 25."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-02T23:33",
+     "model": "claude-opus-5-5",
+     "in_tok": 5414,
+     "out_tok": 490,
+     "usd": 0.0315
+    }
+   ]
+  },
+  "ORL @ DAL": {
+   "at": "2026-12-02T23:33",
+   "model": "claude-opus-5-5",
+   "note": "Dallas is again without Caleb Martin, so Max Christie should make another start and see more minutes than the model expects.",
+   "adj": [
+    {
+     "player": "Max Christie",
+     "k": "maxchristie",
+     "team": "DAL",
+     "stat": "minutes",
+     "mult": 1.2,
+     "conf": "medium",
+     "eff": 1.116,
+     "reason": "Caleb Martin is out again, and the beat writer expects another Christie start. He played 20-22 minutes in his recent starts."
+    },
+    {
+     "player": "Walter Clayton Jr.",
+     "k": "walterclayton",
+     "team": "DAL",
+     "stat": "minutes",
+     "mult": 1.05,
+     "conf": "low",
+     "eff": 1.015,
+     "reason": "The beat writer says Clayton gets extra minutes with Martin out, and guard Marcus Sasser is also sidelined."
+    },
+    {
+     "player": "Jase Richardson",
+     "k": "jaserichardson",
+     "team": "ORL",
+     "stat": "minutes",
+     "mult": 0.75,
+     "conf": "low",
+     "eff": 0.917,
+     "reason": "Orlando just signed guard Kevin Porter Jr., which pushes Richardson further down the rotation. He has played 1-6 minutes lately."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-02T23:33",
+     "model": "claude-opus-5-5",
+     "in_tok": 5581,
+     "out_tok": 795,
+     "usd": 0.0382
+    }
+   ]
+  },
+  "NY @ MIL": {
+   "at": "2026-12-02T23:33",
+   "model": "claude-opus-5-5",
+   "note": "Josh Hart is probable to return for New York, which should send Landry Shamet back to the bench and cut his minutes. Milwaukee's Kel'el Ware has played about 30 minutes as the starting center since Myles Turner went down.",
+   "adj": [
+    {
+     "player": "Landry Shamet",
+     "k": "landryshamet",
+     "team": "NY",
+     "stat": "minutes",
+     "mult": 0.7,
+     "conf": "medium",
+     "eff": 0.807,
+     "reason": "Josh Hart was upgraded to probable, and the report says Shamet should return to the bench if Hart plays."
+    },
+    {
+     "player": "Kel'el Ware",
+     "k": "kelelware",
+     "team": "MIL",
+     "stat": "minutes",
+     "mult": 1.15,
+     "conf": "medium",
+     "eff": 1.087,
+     "reason": "Myles Turner is out six weeks. Ware is the lead replacement and played 31 and 29 minutes as a starter."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-02T23:33",
+     "model": "claude-opus-5-5",
+     "in_tok": 6001,
+     "out_tok": 751,
+     "usd": 0.039
+    }
+   ]
+  },
+  "LAL @ NO": {
+   "at": "2026-12-02T23:33",
+   "model": "claude-opus-5-5",
+   "note": "Pelicans center Yves Missi is expected back, which likely pushes DeAndre Jordan out of the rotation. Trey Murphy III's return should also send Trendon Watford back to the bench.",
+   "adj": [
+    {
+     "player": "DeAndre Jordan",
+     "k": "deandrejordan",
+     "team": "NO",
+     "stat": "minutes",
+     "mult": 0.6,
+     "conf": "medium",
+     "eff": 0.736,
+     "reason": "Missi is probable to return, and the beat writer says Jordan could fall out of the rotation entirely."
+    },
+    {
+     "player": "Derik Queen",
+     "k": "derikqueen",
+     "team": "NO",
+     "stat": "minutes",
+     "mult": 1.07,
+     "conf": "low",
+     "eff": 1.021,
+     "reason": "If Jordan drops out of the rotation, some of his backup center minutes likely shift to Queen."
+    },
+    {
+     "player": "Trendon Watford",
+     "k": "trendonwatford",
+     "team": "NO",
+     "stat": "minutes",
+     "mult": 0.9,
+     "conf": "low",
+     "eff": 0.969,
+     "reason": "Murphy is probable to return, and Watford is expected to head back to the bench."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-02T23:33",
+     "model": "claude-opus-5-5",
+     "in_tok": 5736,
+     "out_tok": 601,
+     "usd": 0.035
+    }
+   ]
+  },
+  "BKN @ OKC": {
+   "at": "2026-12-02T23:33",
+   "model": "claude-opus-5-5",
+   "note": "Second straight Nets-Thunder meeting with both injury lists unchanged, so roles should look much like Monday's game. On OKC, watch whether Aday Mara and Josh Dix actually get into the rotation.",
+   "adj": [
+    {
+     "player": "Aday Mara",
+     "k": "adaymara",
+     "team": "OKC",
+     "stat": "minutes",
+     "mult": 0.85,
+     "conf": "low",
+     "eff": 0.952,
+     "reason": "Has not logged a game since Nov 20 and is not on the injury report; his role tonight is unclear despite the frontcourt injuries."
+    },
+    {
+     "player": "Josh Dix",
+     "k": "joshdix",
+     "team": "OKC",
+     "stat": "minutes",
+     "mult": 0.7,
+     "conf": "low",
+     "eff": 0.899,
+     "reason": "Played 5 minutes on Nov 28 and did not appear Monday, with Caruso now playing about 25 minutes."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-02T23:33",
+     "model": "claude-opus-5-5",
+     "in_tok": 6239,
+     "out_tok": 759,
+     "usd": 0.0401
+    }
+   ]
+  },
+  "SAC @ PHX": {
+   "at": "2026-12-02T23:33",
+   "model": "claude-opus-5-5",
+   "note": "Jalen Green is questionable with an illness on the second night of a back-to-back; if he sits, Luke Kennard and Collin Gillespie should pick up his minutes. LaVine's absence is already reflected in Sacramento's recent games.",
+   "adj": [
+    {
+     "player": "Jalen Green",
+     "k": "jalengreen",
+     "team": "PHX",
+     "stat": "minutes",
+     "mult": 0.8,
+     "conf": "medium",
+     "eff": 0.875,
+     "reason": "Questionable with an illness on the second night of a back-to-back, so there is a real chance he sits or plays less."
+    },
+    {
+     "player": "Luke Kennard",
+     "k": "lukekennard",
+     "team": "PHX",
+     "stat": "minutes",
+     "mult": 1.12,
+     "conf": "low",
+     "eff": 1.035,
+     "reason": "Reports name him as a likely beneficiary if Green misses Wednesday's game with an illness."
+    },
+    {
+     "player": "Collin Gillespie",
+     "k": "collingillespie",
+     "team": "PHX",
+     "stat": "minutes",
+     "mult": 1.08,
+     "conf": "low",
+     "eff": 1.023,
+     "reason": "Reports say he would see more playing time if Green sits with his illness."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-02T23:33",
+     "model": "claude-opus-5-5",
+     "in_tok": 5591,
+     "out_tok": 542,
+     "usd": 0.0332
+    }
+   ]
+  },
+  "MIN @ LAC": {
+   "at": "2026-12-02T23:33",
+   "model": "claude-opus-5-5",
+   "note": "Watch Gobert's status: a foot issue on the second night of a back-to-back could open a spot start for Beringer. On the Clippers, Ingram is out and Hachimura is questionable, so Dunn and the bench wings could see more time.",
+   "adj": [
+    {
+     "player": "Rudy Gobert",
+     "k": "rudygobert",
+     "team": "MIN",
+     "stat": "minutes",
+     "mult": 0.88,
+     "conf": "low",
+     "eff": 0.962,
+     "reason": "Questionable with a recurring foot issue on the second night of a road back-to-back."
+    },
+    {
+     "player": "Joan Beringer",
+     "k": "joanberinger",
+     "team": "MIN",
+     "stat": "minutes",
+     "mult": 1.15,
+     "conf": "low",
+     "eff": 1.043,
+     "reason": "Reported as the likely spot starter at center if Gobert sits."
+    },
+    {
+     "player": "Bones Hyland",
+     "k": "boneshyland",
+     "team": "MIN",
+     "stat": "minutes",
+     "mult": 1.1,
+     "conf": "medium",
+     "eff": 1.059,
+     "reason": "Ball, Clark, Edwards and DiVincenzo are all out; Hyland has played 22-28 minutes in that role."
+    },
+    {
+     "player": "Kris Dunn",
+     "k": "krisdunn",
+     "team": "LAC",
+     "stat": "minutes",
+     "mult": 1.1,
+     "conf": "medium",
+     "eff": 1.059,
+     "reason": "Expected to rejoin the starting lineup with Ingram sitting out."
+    },
+    {
+     "player": "Rui Hachimura",
+     "k": "ruihachimura",
+     "team": "LAC",
+     "stat": "minutes",
+     "mult": 0.88,
+     "conf": "low",
+     "eff": 0.962,
+     "reason": "Questionable with a hamstring issue on the second night of a back-to-back."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-02T23:33",
+     "model": "claude-opus-5-5",
+     "in_tok": 6433,
+     "out_tok": 974,
+     "usd": 0.0452
+    }
+   ]
+  }
+ }
+}
