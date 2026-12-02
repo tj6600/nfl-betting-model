@@ -92,7 +92,8 @@ if os.path.exists(yf) and yprops:
         kind = MK[market]
         r = grp.iloc[0]; away, home = r.game.split(' @ '); g = gl[r.game]
         sides = {x.side: dict(line=float(x.best_line), price=int(x.best_price), book=x.best_book, p=round(float(x.model_prob), 4),
-                              model=round(float(x.model_only), 4), mkt=round(float(x.market_prob), 4), ev=round(float(x.ev), 4)) for x in grp.itertuples()}
+                              model=round(float(x.model_only), 4), mkt=round(float(x.market_prob), 4), ev=round(float(x.ev), 4),
+                              **({'ai': round(float(x.ai_prob), 4)} if 'ai_prob' in grp and x.ai_prob == x.ai_prob else {})) for x in grp.itertuples()}
         lean = grp.sort_values('ev', ascending=False).iloc[0]
         cat = grp.category.dropna(); cat = cat.iloc[0] if len(cat) else ''
         note = grp.note.dropna(); note = note.iloc[0] if len(note) else ''
@@ -110,6 +111,7 @@ if os.path.exists(yf) and yprops:
                           imp=float(r.imp_pts), margin=float(r.exp_margin), defyds=float(r.def_yds) if r.def_yds == r.def_yds else 0.0,
                           missed=int(r.missed_n), depth=num(r.dc_rank, int), depthPrev=num(r.dc_prev, int), regular=bool(r.regular),
                           gap=float(r.gap), ev=float(lean.ev), p=float(lean.model_prob), cat=cat, note=note,
+                          ai=r.ai_note if 'ai_note' in grp and isinstance(r.ai_note, str) and r.ai_note else None,
                           books=sorted(books, key=lambda x: x['b'])))
     yt = pd.Timestamp(os.path.basename(yprops[-1])[6:].split('.')[0].replace('Z', ''))
     D['yards'] = yards
@@ -126,7 +128,8 @@ if os.path.exists(mf):
         if g is None: continue
         steps = [dict(m=int(x.milestone), p=round(float(x.prob), 4), model=round(float(x.model_only), 4), book=round(float(x.book_prob), 4),
                       price=int(x.best_price), bk=x.best_book, n=int(x.books), ev=round(float(x.ev), 4),
-                      cat=x.category if isinstance(x.category, str) else '') for x in grp.sort_values('milestone').itertuples()]
+                      cat=x.category if isinstance(x.category, str) else '',
+                      **({'ai': round(float(x.ai_prob), 4)} if 'ai_prob' in grp and x.ai_prob == x.ai_prob else {})) for x in grp.sort_values('milestone').itertuples()]
         cats = set(s['cat'] for s in steps)
         cat = 'Value' if 'Value' in cats else 'Likely hit' if 'Likely hit' in cats else ''
         ms.append(dict(id=f'{pid}-{kind}-m', pid=pid, name=r.player, team=r.team, opp=r.opp, game=r.game, day=str(g.gameday.date()), time=str(g.gametime),
@@ -326,6 +329,13 @@ for l in LEGS.values():
              ev=round(pp * d - 1, 4), edge=round(pp - 1 / d, 4))
     legs.append(l)
 D['legs'] = legs
+# AI read (airead.py, shadow mode): game notes, and the shadow record (plain chance vs AI chance on the props it changed)
+try:
+    import airead as _AI
+    _air = _AI.load('nfl', f'{season}_wk{week:02d}')
+    D['aiNotes'] = _AI.game_notes(_air); D['aiRecord'] = _AI.record('nfl'); D['aiOn'] = bool(_air.get('games'))
+except Exception as _e:
+    print('AI read notes skipped:', _e)
 # for the "line changed?" editor (board/site/lines.js): the game model's spread and total sd, and the yards
 # model's outcome spreads (written by scripts/yards_picks.py), so the page can re-price a line DraftKings moved
 D['gsd'] = dict(m=round(SDM, 2), t=round(SDT, 2))

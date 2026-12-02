@@ -585,6 +585,7 @@ function boardProps(k) {
       const side = best === pr.over ? 'Over' : 'Under';
       const sd = el('span', 'side ' + side.toLowerCase(), `${side} ${pr.line}`);
       price.append(sd, el('span', 'o', fmt(best.price)), el('span', 'e ' + (best.edge > 0 ? 'pos' : 'neg'), `${pct(best.p)} · edge ${sgn(best.edge)}`));
+      if (best.ai != null && window.GGAI) { const t = GGAI.tag(best.ai, best.p); if (t) price.append(t); }   // AI read, shadow mode
       const L = LEG[best.id];
       if (L && L.cat === 'Value') price.append(el('span', 'pill value', 'Value'));
       if (L) { price.append(LineEdit.btn(L)); if (p.edited) price.append(el('span', 'le-tag', '✎ your line')); }
@@ -803,6 +804,7 @@ function boardRecord() {
   B.append(M.bar);
   const LV = M.rep;
   if (M.show('sim') && (M.view === 'sim' || (D.live && (D.live.sim || []).length))) B.append(renderSimRecord((D.live || {}).sim, { sport: 'nhl', period: M.period, label: M.label }));
+  if (window.GGAI && !M.period && M.view === 'all') B.append(GGAI.card(D.aiRecord, D.aiOn));   // AI read shadow record
   if (LV && (LV.cal_sections || []).length && M.show('chance')) { const cw = renderCalibration(LV.cal_sections); cw.style.marginBottom = '8px'; B.append(cw); }
   const bt = D.backtest || {}; const lv = LV;
   const fmtp = (x) => x == null ? '—' : (x * 100).toFixed(1) + '%';
@@ -863,6 +865,11 @@ function openLog(p, k, leg) {
   if (pr.ch) Object.entries(pr.ch).forEach(([c, v]) => chips.append(el('span', 'pill', `${c} shots: ${pct(v)}`)));
   pn.append(chips);
   if (p.flags.length) pn.append(el('div', 'loghit', p.flags.join('; ')));
+  if (window.GGAI) {   // AI read (shadow mode): what it would change, and its chances
+    const ai = [pr.over && pr.over.ai != null ? `Over ${pct(pr.over.ai)} (used ${pct(pr.over.p)})` : '', pr.under && pr.under.ai != null ? `Under ${pct(pr.under.ai)} (used ${pct(pr.under.p)})` : ''].filter(Boolean).join(', ');
+    const n = GGAI.note(pr.ai ? `${pr.ai} Projection with it: ${pr.ai_proj}.${ai ? ' AI chance: ' + ai + '.' : ''} Testing only, the chance used is unchanged.` : '', (D.aiNotes || {})[p.game]);
+    if (n) pn.append(n);
+  }
   const tw = el('div', 'tablewrap'); const tb = el('table', 'res log');
   const cols = gkp ? [['d', 'Date'], ['o', 'Opp'], ['sa', 'Shots'], ['sv', 'Saves'], ['pct', 'SV%']] : [['d', 'Date'], ['o', 'Opp'], ['toi', 'TOI'], ['sog', 'SOG'], ['g', 'G'], ['a', 'A'], ['blk', 'BLK']];
   const key = gkp ? 'sv' : 'sog';
