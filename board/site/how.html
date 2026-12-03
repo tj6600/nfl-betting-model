@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>How it works</title>
+<link rel="icon" href="icons/favicon-32.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root { --bg:#f5f7f4; --panel:#fff; --ink:#18211b; --muted:#5d6b61; --line:#dde3dd; --turf:#1f6b3a; --soft:#e9f2ec; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0f1511; --panel:#161e18; --ink:#e6ece7; --muted:#95a399; --line:#27322a; --turf:#5fc27f; --soft:#1b2a20; color-scheme: dark } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font: 16px/1.55 "Segoe UI", system-ui, sans-serif; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 56px; }
+.back { display:inline-block; margin-bottom: 14px; font-weight:600; text-decoration:none; }
+.eyebrow { font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:13px; color:var(--turf); }
+h1 { font-size: 32px; line-height:1.1; margin: 6px 0 10px; }
+h2 { font-size: 21px; margin: 34px 0 8px; padding-top: 4px; border-top: 1px solid var(--line); padding-top: 18px; }
+h3 { font-size: 17px; margin: 20px 0 6px; }
+p, li { color: var(--ink); } .muted { color: var(--muted); }
+a { color: var(--turf); }
+.steps { counter-reset: s; list-style: none; padding: 0; }
+.steps li { counter-increment: s; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px 10px 48px; margin: 8px 0; position: relative; }
+.steps li::before { content: counter(s); position: absolute; left: 14px; top: 10px; width: 24px; height: 24px; border-radius: 50%; background: var(--turf); color: var(--bg); font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+.ex { background: var(--soft); border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
+.tbl { overflow-x: auto; margin: 10px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 13px; color: var(--muted); font-weight: 700; }
+tr:last-child td { border-bottom: 0; }
+td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+nav.toc { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; margin: 16px 0; }
+nav.toc ol { margin: 4px 0; padding-left: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="index.html">&larr; Back to picks</a>
+<br><span class="eyebrow">GoonerGamble</span>
+<h1>How it works</h1>
+<p class="muted">How every chance on the site is worked out, and how the suggested parlays pick their legs. Numbers as of December 2, 2026.</p>
+
+<nav class="toc" aria-label="On this page"><ol>
+<li><a href="#short">The short version</a></li>
+<li><a href="#book">The book's chance</a></li>
+<li><a href="#ours">Our chance</a></li>
+<li><a href="#edge">Edge and value</a></li>
+<li><a href="#flags">Warning flags</a></li>
+<li><a href="#slips">How parlays are built</a></li>
+<li><a href="#ml">Moneylines, step by step</a></li>
+<li><a href="#accuracy">How accurate it is</a></li>
+<li><a href="#ai">The AI read (testing)</a></li>
+</ol></nav>
+
+<h2 id="short">The short version</h2>
+<p>Every bet on the site goes through the same five steps:</p>
+<ol class="steps">
+<li><b>The book's chance.</b> Take the sportsbook's price and remove its cut.</li>
+<li><b>Our chance.</b> Our stat model makes its own guess, and we blend it with the book's chance. Our model gets more weight in the markets where it has proven itself.</li>
+<li><b>Edge.</b> Compare that chance with the chance the price needs to break even.</li>
+<li><b>Warning flags.</b> Legs with known warning signs (a role change, an injury, a trend against it) stay out of suggestions.</li>
+<li><b>Parlays.</b> Each parlay type (Most likely, Best value, High hit, 2-leg mix, Bank Builder) takes legs from its own list, and no two suggested slips share a leg.</li>
+</ol>
+<p>The percentage you see beside each bet is the chance from step 2.</p>
+
+<h2 id="book">1. The book's chance</h2>
+<p>Every price has a break-even chance:</p>
+<ul>
+<li>Favorite: risk &divide; (risk + 100). <b>-150 &rarr; 150 &divide; 250 = 60.0%</b></li>
+<li>Underdog: 100 &divide; (price + 100). <b>+125 &rarr; 100 &divide; 225 = 44.4%</b></li>
+</ul>
+<p>Those two sides add up to 104.4%. The extra 4.4% is the book's cut. We scale both down so they add to 100%, which gives the book's honest guess:</p>
+<div class="ex">-150 side: 60.0 &divide; 104.4 = <b>57.5%</b> &nbsp;·&nbsp; +125 side: 44.4 &divide; 104.4 = <b>42.5%</b></div>
+<p>Alternate lines like "3+ shots" or "60+ yards" have no other side to compare with, so we take off an estimated 6% cut. Prices are Fanatics' when Fanatics has the bet, otherwise DraftKings'.</p>
+
+<h2 id="ours">2. Our chance</h2>
+<p>Our model's guess is blended with the book's. How much weight it gets depends on how it has done against the books in testing:</p>
+<div class="tbl"><table>
+<tr><th>Market</th><th>Our model</th><th>The book</th><th>Why</th></tr>
+<tr><td>NFL game lines and player props</td><td class="n">50%</td><td class="n">50%</td><td>An even split. On long shots, our share slides down to 20%, because models are weakest there.</td></tr>
+<tr><td>NHL moneyline</td><td class="n">50%</td><td class="n">50%</td><td>The blend was the most accurate in two seasons of testing</td></tr>
+<tr><td>NHL puck line and total</td><td class="n">25%</td><td class="n">75%</td><td>The book was clearly better here</td></tr>
+<tr><td>NHL shots on goal and saves</td><td class="n">50%</td><td class="n">50%</td><td>The blend beat the book in both seasons</td></tr>
+<tr><td>NBA (everything)</td><td class="n">0%</td><td class="n">100%</td><td>Our NBA model was less accurate than the books in live testing, so it shows projections only</td></tr>
+</table></div>
+<div class="ex"><b>Example (NHL shots):</b> our model gives a player a 66% chance to go Under 2.5 shots, and the book's honest chance is 58%. The site shows 0.5 &times; 66 + 0.5 &times; 58 = <b>62%</b>.</div>
+
+<h3>What the models look at</h3>
+<p><b>NFL games.</b> Team strength from every play: offense and defense efficiency on passes and runs, quarterback quality, home field and rest. Another version adds injuries and lineup changes. It predicts a margin and a total. The model was overconfident in testing (games it called 84% were won 78% of the time), so its win chances are shrunk toward 50%.</p>
+<p><b>NFL player props.</b></p>
+<ul>
+<li><b>Recent usage:</b> carries, targets, and red-zone and goal-line looks. A game 6 games ago counts half as much as the last one, and snap counts fade even faster.</li>
+<li><b>The game:</b> how many points the team is expected to score, the expected game script, and how many yards the opponent allows to that position.</li>
+<li><b>Yards are lopsided:</b> a typical day is below the average because of the occasional big game. So chances come from the real spread of past results, not a simple bell curve.</li>
+</ul>
+<p><b>NHL games.</b> Each team's expected goals come from recent scoring chances (expected goals) and goals for and against, the opposing starting goalie's save rate, home ice and back-to-backs. Empty-net goals are added from past games: a one-goal lead became two about 40% of the time, which matters for puck lines.</p>
+<p><b>NHL shots and saves.</b> Each skater's recent shots, shot attempts, ice time and power-play time, using both a short-memory and a long-memory average. Each goalie's recent save rate and the shots the opponent creates.</p>
+<p><b>NBA.</b> The model projects minutes and stats for every player and adjusts for teammates who are out. It shows those projections and raises warnings, but the chance shown is the book's.</p>
+
+<h2 id="edge">3. Edge and value</h2>
+<ul>
+<li><b>Break-even</b> is the chance a price needs: -150 needs 60%, -200 needs 67%, -400 needs 80%, +120 needs 45%.</li>
+<li><b>Edge</b> is our chance minus break-even. At 64% on a -150 bet, the edge is 64 - 60 = <b>+4 points</b>.</li>
+<li><b>Expected value</b> is the average profit per $1 if you made the same bet many times. 64% at -150 returns about <b>+6.7%</b>.</li>
+</ul>
+<p>Heavy favorites can be very likely to hit and still have negative edge, because the book's cut is bigger there. High hit and Bank Builder slips are built to hit, not to beat the price.</p>
+
+<h2 id="flags">4. Warning flags</h2>
+<p>A flagged leg still shows on the board, but it is never put in a suggested parlay:</p>
+<ul>
+<li><b>Trend against it (NFL):</b> the player's last 3 games all went the other way. The page suggests an alternate line that follows the trend instead.</li>
+<li><b>NFL main-line rushing Unders:</b> these hit only 40% when we said 60%, because the model is slow to catch a running back whose role is growing.</li>
+<li><b>Role check (NFL):</b> the player missed his last game, moved down the depth chart, or our projection is more than 25% off the line (the books probably know something).</li>
+<li><b>Injuries:</b> players listed as out or doubtful.</li>
+<li><b>Wind (NFL):</b> no Overs when the forecast wind is 12 mph or more.</li>
+<li><b>Long shots:</b> legs under 40% never go in Most likely slips.</li>
+</ul>
+
+<h2 id="slips">5. How parlays are built</h2>
+<div class="tbl"><table>
+<tr><th>Parlay type</th><th>Which legs qualify</th><th>Ranked by</th></tr>
+<tr><td><b>Most likely</b></td><td>55%+ chance at a fair price. NFL legs also need our chance above break-even. NHL and NBA legs are priced -200 or longer (NBA alternate lines: 60%+, up to -400).</td><td>Chance</td></tr>
+<tr><td><b>Best value</b></td><td>55%+ with our chance at least 3 points above break-even (then 52%+ with 1.5 points)</td><td>Edge</td></tr>
+<tr><td><b>High hit</b></td><td>75%+, priced -400 or longer, no flags, 1 to 3 legs</td><td>Chance</td></tr>
+<tr><td><b>2-leg mix</b></td><td>The top 2-leg slips from Most likely and Best value, taken in turn</td><td></td></tr>
+<tr><td><b>Bank Builder</b></td><td>Today's games only, 2 or 3 safe legs. $10 returns about $15-17.50 (2 legs) or $18-21 (3 legs).</td><td>Chance</td></tr>
+</table></div>
+<p><b>Why High hit exists.</b> On every graded board through late November, 2-leg slips of 75%+ legs won 18 of 25 at about -180. Slips of 3 such legs lost money.</p>
+<p><b>Safer swap.</b> When a player's main Over is under 60%, it's swapped for his likeliest alternate line at 60% or better. For example, "Over 54.5 receiving yards" at 55% becomes "40+ receiving yards" at 70%.</p>
+<h3>Rules for every slip</h3>
+<ul>
+<li>One leg per player, and one per game when the slate is big enough.</li>
+<li>Up to 6 slips for each size, and they never share a leg, a player, or the same game's winner, so you're not betting the same thing twice.</li>
+<li>NHL and NBA slips stop at 3 legs. Bigger NBA parlays went 0 for about 200 in testing.</li>
+<li>Legs from the same game aren't simply multiplied together. Each game is simulated 20,000 times, so linked legs (a quarterback's yards and his receiver's yards) are priced together.</li>
+<li>The &#9733; marks the best slip size: the one that would grow a bankroll fastest. To be safe, every leg's chance is cut by 2 points before working it out.</li>
+</ul>
+
+<h2 id="ml">6. Moneylines, step by step</h2>
+<div class="ex"><b>NHL:</b> our model gives the home team 60% and the book's honest chance is 55%, so the site shows <b>57.5%</b>. At -130 the break-even is 56.5%, so the edge is +1 point. It qualifies for Most likely (55%+, -200 or longer) but not Best value (edge too small).</div>
+<div class="ex"><b>NFL weekly picks:</b> a Secure moneyline needs <b>70%+</b> from both the plain model and the injury-aware model. An Optimal spread needs at least a <b>2-point</b> difference from the opening line, <b>5%+</b> expected value, and three versions of the model agreeing on the side.</div>
+<div class="ex"><b>NBA:</b> the chance is the book's. A favorite at 55%+ priced -200 or longer can go into Most likely.</div>
+
+<h2 id="accuracy">7. How accurate it is</h2>
+<p>If the site says 70%, those bets should hit about 70% of the time. Every NHL and NBA bet graded through December 1, 2026, from the first board each day:</p>
+<div class="tbl"><table>
+<tr><th>Site said</th><th class="n">NHL bets</th><th class="n">NHL hit</th><th class="n">NBA bets</th><th class="n">NBA hit</th></tr>
+<tr><td>Under 50%</td><td class="n">2,372</td><td class="n">43%</td><td class="n">2,753</td><td class="n">48%</td></tr>
+<tr><td>50-55%</td><td class="n">1,440</td><td class="n">53%</td><td class="n">2,398</td><td class="n">52%</td></tr>
+<tr><td>55-60%</td><td class="n">1,177</td><td class="n">60%</td><td class="n">1,752</td><td class="n">56%</td></tr>
+<tr><td>60-65%</td><td class="n">783</td><td class="n">60%</td><td class="n">1,127</td><td class="n">63%</td></tr>
+<tr><td>65-70%</td><td class="n">376</td><td class="n">69%</td><td class="n">880</td><td class="n">68%</td></tr>
+<tr><td>70-75%</td><td class="n">357</td><td class="n">73%</td><td class="n">925</td><td class="n">76%</td></tr>
+<tr><td>75-80%</td><td class="n">479</td><td class="n">79%</td><td class="n">969</td><td class="n">80%</td></tr>
+<tr><td>80-90%</td><td class="n">997</td><td class="n">87%</td><td class="n">2,159</td><td class="n">87%</td></tr>
+<tr><td>90%+</td><td class="n">207</td><td class="n">94%</td><td class="n">385</td><td class="n">93%</td></tr>
+</table></div>
+<p>For NFL, player prop chances track results overall. Picks against the spread do better against the opening line than the closing line, so NFL picks are priced when lines open on Monday. Every page's <b>Model record</b> tab has the full, up-to-date results.</p>
+<p class="muted">These are estimates, not guarantees. A 75% bet still loses one time in four.</p>
+
+<h2 id="ai">8. The AI read (testing)</h2>
+<p>Before each props run, an AI reads the latest injury notes, team news and depth charts, along with each player's last 3 games. It suggests small role changes that the stats only catch weeks later, like a backup running back taking over carries.</p>
+<ul>
+<li><b>What it can change:</b> NFL carries and targets, NHL shots, ice time and saves, and NBA minutes.</li>
+<li><b>Limits:</b> changes are capped and shrunk when the AI is less sure.</li>
+<li><b>Trends alone don't count:</b> it only acts on news, never on a hot or cold streak by itself.</li>
+</ul>
+<p>For now it's in testing. Its chance shows as a small <b>AI xx%</b> tag, and it's graded on the Model record tab, but it doesn't change any chance or parlay. It will be switched on only if it proves more accurate.</p>
+
+<p style="margin-top:36px"><a href="index.html">&larr; Back to picks</a> &nbsp;·&nbsp; <a href="privacy.html">Privacy</a></p>
+</div>
+</body>
+</html>
