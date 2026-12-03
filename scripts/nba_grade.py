@@ -55,6 +55,14 @@ key = lambda s: s.str.lower().str.replace(r'[^a-z]', '', regex=True).str.replace
 logs = O.graded_logs('picks')
 PLOGS = O.graded_logs('parlays')
 rows = []
+
+
+def _gap_of(l):
+    """Our model's chance minus the book's no-vig chance (pm - pb), or None when the log has no model chance."""
+    pm, pb = getattr(l, 'pm', None), getattr(l, 'pb', None)
+    return round(float(pm) - float(pb), 4) if pd.notna(pm) and pd.notna(pb) else None
+
+
 names = P.drop_duplicates('pid').set_index('pid').name
 for day, f in logs.items():
     L = pd.read_csv(f); st = stamp_of(f)
@@ -63,7 +71,8 @@ for day, f in logs.items():
     for l in L.itertuples():
         r = dict(day=day, id=l.id, kind=l.kind, label=l.label, price=l.price, p=l.p, edge=l.edge, cat=l.cat if isinstance(l.cat, str) else '',
                  suggested=bool(l.suggested), flagged=bool(l.flagged), result=None, profit=None, clv=None, nv_move=None, close_line=None,
-                 gid=l.gid, game=l.game, market=l.market, side=l.side, line=l.line, pid=l.pid, alt=bool(getattr(l, 'alt', False) == True), pre=True)
+                 gid=l.gid, game=l.game, market=l.market, side=l.side, line=l.line, pid=l.pid, alt=bool(getattr(l, 'alt', False) == True), pre=True,
+                 gap=_gap_of(l))
         g = G[G.game_id == l.gid]
         if len(g) and isinstance(g.tip.iloc[0], str):   # a log written after tip-off knows how the game started: not a pick
             r['pre'] = pd.Timestamp(g.tip.iloc[0]).tz_localize('America/New_York') > pd.to_datetime(st, format='%Y-%m-%dT%H%MZ', utc=True)
@@ -139,6 +148,12 @@ def summ(d, name):
 
 import parlays as PZ
 import calib as CAL
+# shadow test (Thomas, 2026-12-03): legs where our own model rates the leg 3+ pts above the book's no-vig chance. Logged legs Nov 24-Dec 1:
+# 673 hit 62% (book said 58%), about +1% ROI vs -4.5% for every leg. Record only; suggestions are unchanged until it holds up.
+# Counted from 2026-11-24, when the board switched to the book's chances (before that the model's gaps were anti-signal: Nov 11-17).
+GAP_NAME, GAP_MIN, GAP_SINCE, CMP_NAME = 'Model 3+ pts above book (shadow)', 0.03, '2026-11-24', 'Every unflagged leg since Nov 24 (compare)'
+_cmp = lambda r: r['day'] >= GAP_SINCE and not r['flagged']
+_gap = lambda r: _cmp(r) and r.get('gap') is not None and r['gap'] == r['gap'] and r['gap'] >= GAP_MIN
 _res = {(r['day'], r['id']): r['result'] for r in rows if r['result']}
 
 
@@ -149,7 +164,8 @@ def report(days=None):
     if len(R):
         clean = R[~R.flagged]
         rep['groups'] = [summ(R[R.cat == 'Value'], 'Value legs'), summ(R[R.suggested], 'Suggested-parlay legs'),
-                         summ(clean[clean.edge >= 0], 'All +edge legs'), summ(R[R.edge < 0], 'Negative-edge legs (control)')]
+                         summ(clean[clean.edge >= 0], 'All +edge legs'), summ(R[R.edge < 0], 'Negative-edge legs (control)'),
+                         summ(R[[_gap(r) for r in R.to_dict('records')]], GAP_NAME), summ(R[[_cmp(r) for r in R.to_dict('records')]], CMP_NAME)]
         rep['by_kind'] = [summ(R[(R.cat == 'Value') & (R.kind == k)], k) for k in sorted(R.kind.unique()) if ((R.cat == 'Value') & (R.kind == k)).any()]
     if len(R) and days is None:
         _g = R[R.result.isin(['win', 'loss'])]
@@ -203,6 +219,8 @@ for r in _wait:
     if r['suggested']: g.append(('groups', 'Suggested-parlay legs'))
     if not r['flagged'] and r['edge'] >= 0: g.append(('groups', 'All +edge legs'))
     if r['edge'] < 0: g.append(('groups', 'Negative-edge legs (control)'))
+    if _gap(r): g.append(('groups', GAP_NAME))
+    if _cmp(r): g.append(('groups', CMP_NAME))
     cal = None
     if r['pre'] and r['alt']:
         cal = ('cal_sections', 'Alt lines', False, 'Every alt-line rung offered as a parlay leg (overs only, so chances run the full range).')

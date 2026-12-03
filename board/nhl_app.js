@@ -272,6 +272,8 @@ const fmt = (o) => o == null ? '—' : (o > 0 ? '+' : '') + o;
 const pct = (p) => p == null ? '—' : p < 0.01 ? (p * 100).toFixed(2) + '%' : Math.round(p * 100) + '%';
 const sgn = (x) => (x > 0 ? '+' : '') + x;
 const dec = (a) => a > 0 ? 1 + a / 100 : 1 + 100 / -a;
+// price check (Thomas, 2026-12-03; books.better): another book paying 1+ pt more at the same number (BetMGM, Caesars, BetRivers or a My settings book)
+const shopTxt = (L) => (L.shop && L.shop[0] !== L.book && 1 / dec(L.price) - 1 / dec(L.shop[1]) >= 0.01 ? ` · ${L.shop[0]} ${fmt(L.shop[1])} pays more` : '');
 const toAm = (d) => d >= 2 ? Math.round((d - 1) * 100) : Math.round(-100 / (d - 1));
 const $ = (id) => document.getElementById(id);
 let slip = [];
@@ -297,15 +299,20 @@ const safer = (l) => (l.alt || l.side !== 'Over' || l.p >= SECURE) ? l : ((ALT_B
 const dedupe = (xs) => { const s = new Set(); return xs.filter((l) => !s.has(l.id) && s.add(l.id)); };
 const ALT_FIRST = D.legs.filter((l) => l.alt && !l.flags.length && l.p >= ALT_FIRST_P && l.edge >= -ALT_JUICE && l.price >= ALT_MIN_PRICE).sort((a, b) => b.p - a.p || b.edge - a.edge);
 const capped = (xs) => xs.filter((l) => l.price >= ALT_MIN_PRICE);
-const VALUE_POOL = capped(dedupe((D.pool || []).map((id) => LEG[id]).filter(Boolean).map(safer)));
+// main-line shots and saves Overs stay out of every suggestion (Thomas, 2026-12-03; parlays.py nhl_main_over): graded boards Nov 12-Dec 1
+// had them at -11% to -15% (about 1,900 legs, hit 46% where the board said 48%) while the Unders were near break-even. A shaky Over
+// still swaps to the player's alt line first (safer), which stays in.
+const MAIN_OVER = (l) => !l.alt && l.side === 'Over' && (l.kind === 'Shots on goal' || l.kind === 'Saves');
+const noOver = (xs) => xs.filter((l) => !MAIN_OVER(l));
+const VALUE_POOL = noOver(capped(dedupe((D.pool || []).map((id) => LEG[id]).filter(Boolean).map(safer))));
 // NHL: the board's winner picks count as "likely" even without an edge (Thomas wants correct picks more than edge),
 // but nothing priced shorter than -200, so no leg risks much more than it pays
-const LIKELY_POOL = capped(dedupe(D.legs.filter((l) => (l.edge >= -3 || l.pick) && l.p >= 0.55 && l.price >= ALT_MIN_PRICE && !l.flags.length).sort((a, b) => b.p - a.p || b.edge - a.edge).map(safer)));
+const LIKELY_POOL = noOver(capped(dedupe(D.legs.filter((l) => (l.edge >= -3 || l.pick) && l.p >= 0.55 && l.price >= ALT_MIN_PRICE && !l.flags.length).sort((a, b) => b.p - a.p || b.edge - a.edge).map(safer))));
 // High hit and 2-leg mix (Thomas, 2026-11-27; same as parlays.py suggest(extra=True)): High hit = legs 75%+ to hit, -400 or longer,
 // no flags, likeliest first, up to 3 legs, never filled with weaker legs (2-leg slips like these won 12 of 18 on past NHL boards).
 // 2-leg mix = the top Most likely to hit and Best value suggestions together, no leg twice.
 const HIGH_P = 0.75, HIGH_MIN_PRICE = -400;
-const HIGH_POOL = D.legs.filter((l) => !l.flags.length && l.p >= HIGH_P && l.price >= HIGH_MIN_PRICE).sort((a, b) => b.p - a.p || b.edge - a.edge);
+const HIGH_POOL = D.legs.filter((l) => !l.flags.length && !MAIN_OVER(l) && l.p >= HIGH_P && l.price >= HIGH_MIN_PRICE).sort((a, b) => b.p - a.p || b.edge - a.edge);
 const MODE_NAME = { value: 'Best value', likely: 'Most likely to hit', high: 'High hit', mix: '2-leg mix' };
 const poolOf = (m) => (m === 'value' ? VALUE_POOL : m === 'high' ? HIGH_POOL : LIKELY_POOL);
 let mode = 'value';
@@ -370,7 +377,7 @@ function fillWords(ls) {
 const fillHow = () => (HAS_ALT ? 'likely alt lines first (60%+ to hit), then next-best legs' : 'the next-best legs');
 function fillPool() {
   const by = mode !== 'value' ? (a, b) => b.p - a.p || b.edge - a.edge : (a, b) => b.edge - a.edge || b.p - a.p;
-  const ls = D.legs.filter((L) => kindOk(L) && !started(L.game) && GG.ok(L));
+  const ls = D.legs.filter((L) => kindOk(L) && !started(L.game) && GG.ok(L) && !MAIN_OVER(L));
   const ok = (L) => !L.flags.length && L.price >= ALT_MIN_PRICE && L.p >= 0.4;
   const alt = ls.filter((L) => L.alt && !L.flags.length && L.p >= FILL_ALT_P && L.price >= FILL_ALT_MIN).sort((a, b) => b.p - a.p || b.edge - a.edge);
   const rest = ls.filter((L) => !alt.includes(L));
@@ -670,7 +677,7 @@ function boardParlay() {
     if (!ls.length) pl.append(el('div', 'empty', 'No legs match.'));
     const row = (L) => {
       const r = el('div', 'leg'); const who = el('div', 'who');
-      who.append(legLabel(L, 'n'), el('span', 's', `${L.kind} · ${L.game}${L.flags.length ? ' · ' + L.flags.join('; ') : ''}`));
+      who.append(legLabel(L, 'n'), el('span', 's', `${L.kind} · ${L.game}${L.flags.length ? ' · ' + L.flags.join('; ') : ''}${shopTxt(L)}`));
       const sb = el('div', 'sidebox'); sb.append(el('span', 'o', fmt(L.price)), el('span', 'e ' + (L.edge > 0 ? 'pos' : 'neg'), `${pct(L.p)} · ${sgn(L.edge)}`));
       r.append(who, sb, addBtn(L.id)); return r;
     };
@@ -748,7 +755,7 @@ function boardParlay() {
   const legs = slip.map((id) => LEG[id]).filter(Boolean);
   if (!legs.length) sl.append(el('div', 'empty', SLIPS.length ? 'Add legs, or load a suggested parlay. Use the arrows or Shuffle to flip between suggestions, and Save to keep one.' : mode === 'high' ? 'Add legs from the list. No leg is 75%+ to hit at -400 or longer on this slate.' : mode !== 'value' ? 'Add legs from the list. No leg is 55%+ to hit at -200 or longer on this slate.' : 'Add legs from the list. No leg meets the value rule on this slate.'));
   const box = el('div', 'slipl'), FL = fillers(legs);
-  legs.forEach((L) => { const d = el('div'); const n = el('span'); n.append(legLabel(L), el('small', null, `${L.game} · ${pct(L.p)}${LIVE[L.game] && LIVE[L.game].at ? ` · live ${GGLive.ago(LIVE[L.game].at)}` : ''}${L.live ? ` · line moved from ${L.live.line0}` : ''}`)); if (FL.has(L.id)) { const m = el('small', null, L.alt ? '⚠ Alt line, added to fill the slip' : '⚠ Next-best leg, below the usual bar'); m.style.color = 'var(--gold)'; n.append(m); } { const t = LineEdit.tag(L); if (t) n.append(t); n.append(LineEdit.btn(L)); } const x = el('button', 'x', '×'); x.setAttribute('aria-label', 'Remove'); x.onclick = () => { slip = slip.filter((i) => i !== L.id); sugIdx = -1; saveSlip(); render(); }; d.append(n, el('span', 'num', fmt(L.price)), x); box.append(d); });
+  legs.forEach((L) => { const d = el('div'); const n = el('span'); n.append(legLabel(L), el('small', null, `${L.game} · ${pct(L.p)}${shopTxt(L)}${LIVE[L.game] && LIVE[L.game].at ? ` · live ${GGLive.ago(LIVE[L.game].at)}` : ''}${L.live ? ` · line moved from ${L.live.line0}` : ''}`)); if (FL.has(L.id)) { const m = el('small', null, L.alt ? '⚠ Alt line, added to fill the slip' : '⚠ Next-best leg, below the usual bar'); m.style.color = 'var(--gold)'; n.append(m); } { const t = LineEdit.tag(L); if (t) n.append(t); n.append(LineEdit.btn(L)); } const x = el('button', 'x', '×'); x.setAttribute('aria-label', 'Remove'); x.onclick = () => { slip = slip.filter((i) => i !== L.id); sugIdx = -1; saveSlip(); render(); }; d.append(n, el('span', 'num', fmt(L.price)), x); box.append(d); });
   if (legs.length) {
     sl.append(box);
     { const bn = LineEdit.banner(); if (bn) sl.append(bn); }

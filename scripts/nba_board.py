@@ -271,12 +271,12 @@ for x in FU.itertuples():
 NAME = {x['id']: x['name'] for x in players}
 nk = lambda n: key(pd.Series([n])).iloc[0]
 OFF = {}
-for r in (GR[GR.bkey.isin(BK.ALL)].itertuples() if len(GR) else []):
+for r in (GR[GR.bkey.isin(BK.ALL) | GR.bkey.isin(BK.SHOP)].itertuples() if len(GR) else []):
     mk_ = {'h2h': 'moneyline', 'spreads': 'spread', 'totals': 'total'}.get(r.market)
     OFF[(r.bkey, 'g', f'{r.away} @ {r.home}', mk_, r.side, None if r.market == 'h2h' or r.point != r.point else float(r.point))] = (int(r.price), BK.bet_id(r.bkey, r.link, r.sid))
-for r in (PRW[PRW.bkey.isin(BK.ALL)].itertuples() if len(PRW) else []):
+for r in (PRW[PRW.bkey.isin(BK.ALL) | PRW.bkey.isin(BK.SHOP)].itertuples() if len(PRW) else []):
     OFF[(r.bkey, 'p', r.k, r.stat, r.side, float(r.point))] = (int(r.price), BK.bet_id(r.bkey, r.link, r.sid))
-for _b in BK.ALL:
+for _b in list(BK.ALL) + list(BK.SHOP):
     for r in O.alt_rows(AEV, _b).itertuples():
         OFF[(_b, 'a', nk(r.player), r.stat, float(r.point))] = (int(r.price), BK.bet_id(_b, r.link, r.sid))
 IDK = 'fx' if BOOK == 'Fanatics' else 'sid'
@@ -291,6 +291,8 @@ for L in legs:
         if v: off[_t] = v[0]; ids[_t] = v[1]
     off[BOOK] = L['price']; ids[BOOK] = L.get(IDK)
     L['offers'] = off; L['ids'] = {b: i for b, i in ids.items() if i}
+    shop = {**off, **{_t: OFF[(_b,) + k_][0] for _b, _t in BK.SHOP.items() if (_b,) + k_ in OFF}}
+    L['shop'] = BK.better(L, shop)   # a book paying more at the same number (price check only)
 
 # picks: with the book's own chances nothing has an edge, so no leg counts as Value (the model's edges lost live: props edge 5+
 # hit 36%, model-edge spreads 5-13). Most likely to hit is the board's mode: parlays.nba_likely() (alt rungs 60%+ at -400 or

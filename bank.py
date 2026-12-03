@@ -105,6 +105,7 @@ def legs(now=None, backup=False):
         st = {g['game']: g.get('start') for g in D.get('games', [])}
         for L in D['legs']:
             if L.get('flags') or L.get('price') is None: continue
+            if sport == 'NHL' and __import__('parlays').nhl_main_over(L): continue   # NHL main-line shots/saves Overs ran -11% to -15% (2026-12-03)
             # the board's own book first, then every other book that prices the leg (its price and betslip id), so the page can
             # build every slip at the user's My settings book (Thomas, 2026-11-25); the chance stays the board's
             of, ids, b0 = dict(L.get('offers') or {}), L.get('ids') or {}, L.get('book') or 'DraftKings'

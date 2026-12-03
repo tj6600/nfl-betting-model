@@ -31,6 +31,8 @@ const fmt = (o) => o == null ? '—' : (o > 0 ? '+' : '') + o;
 const pct = (p) => p == null ? '—' : p < 0.01 ? (p * 100).toFixed(2) + '%' : Math.round(p * 100) + '%';
 const sgn = (x) => (x > 0 ? '+' : '') + x;
 const dec = (a) => a > 0 ? 1 + a / 100 : 1 + 100 / -a;
+// price check (Thomas, 2026-12-03; books.better): another book paying 1+ pt more at the same number (BetMGM, Caesars, BetRivers or a My settings book)
+const shopTxt = (L) => (L.shop && L.shop[0] !== L.book && 1 / dec(L.price) - 1 / dec(L.shop[1]) >= 0.01 ? ` · ${L.shop[0]} ${fmt(L.shop[1])} pays more` : '');
 const toAm = (d) => d >= 2 ? Math.round((d - 1) * 100) : Math.round(-100 / (d - 1));
 const $ = (id) => document.getElementById(id);
 let slip = [];
@@ -412,7 +414,7 @@ function boardParlay() {
     if (!ls.length) pl.append(el('div', 'empty', 'No legs match.'));
     const row = (L) => {
       const r = el('div', 'leg'); const who = el('div', 'who');
-      who.append(legLabel(L, 'n'), el('span', 's', `${L.kind} · ${L.game}${L.flags.length ? ' · ' + L.flags.join('; ') : ''}`));
+      who.append(legLabel(L, 'n'), el('span', 's', `${L.kind} · ${L.game}${L.flags.length ? ' · ' + L.flags.join('; ') : ''}${shopTxt(L)}`));
       const sb = el('div', 'sidebox'); sb.append(el('span', 'o', fmt(L.price)), el('span', 'e ' + (L.edge > 0 ? 'pos' : 'neg'), `${pct(L.p)} · ${sgn(L.edge)}`));
       r.append(who, sb, addBtn(L.id)); return r;
     };
@@ -483,7 +485,7 @@ function boardParlay() {
   const legs = slip.map((id) => LEG[id]).filter(Boolean);
   if (!legs.length) sl.append(el('div', 'empty', SLIPS.length ? 'Add legs, or load a suggested parlay. Use the arrows or Shuffle to flip between suggestions, and Save to keep one.' : 'Add legs from the list. No leg meets the Most likely to hit rule on this slate yet (alt lines come with the 2:47 PM ET pull).'));
   const box = el('div', 'slipl'), FL = fillers(legs);
-  legs.forEach((L) => { const d = el('div'); const n = el('span'); n.append(legLabel(L), el('small', null, `${L.game} · ${pct(L.p)}`)); if (FL.has(L.id)) { const m = el('small', null, L.alt ? '⚠ Alt line, added to fill the slip' : '⚠ Next-best leg, below the usual bar'); m.style.color = 'var(--gold)'; n.append(m); } { const t = LineEdit.tag(L); if (t) n.append(t); n.append(LineEdit.btn(L)); } const x = el('button', 'x', '×'); x.setAttribute('aria-label', 'Remove'); x.onclick = () => { slip = slip.filter((i) => i !== L.id); sugIdx = -1; saveSlip(); render(); }; d.append(n, el('span', 'num', fmt(L.price)), x); box.append(d); });
+  legs.forEach((L) => { const d = el('div'); const n = el('span'); n.append(legLabel(L), el('small', null, `${L.game} · ${pct(L.p)}${shopTxt(L)}`)); if (FL.has(L.id)) { const m = el('small', null, L.alt ? '⚠ Alt line, added to fill the slip' : '⚠ Next-best leg, below the usual bar'); m.style.color = 'var(--gold)'; n.append(m); } { const t = LineEdit.tag(L); if (t) n.append(t); n.append(LineEdit.btn(L)); } const x = el('button', 'x', '×'); x.setAttribute('aria-label', 'Remove'); x.onclick = () => { slip = slip.filter((i) => i !== L.id); sugIdx = -1; saveSlip(); render(); }; d.append(n, el('span', 'num', fmt(L.price)), x); box.append(d); });
   if (legs.length) {
     sl.append(box);
     { const bn = LineEdit.banner(); if (bn) sl.append(bn); }
@@ -550,7 +552,7 @@ function boardRecord() {
     liveRows.forEach((g) => { const tr = el('tr'); [g.group, g.bets, `${g.won}-${g.lost}`, g.bets ? fmtp(g.hit) : '—', fmtp(g.exp_hit), g.bets ? sgn(g.units) : '—', g.bets ? sgn(Math.round(g.roi * 1000) / 10) + '%' : '—',
       g.clv_n ? fmtp(g.beat) : '—', g.clv_n ? fmtp(g.lost_clv) : '—'].forEach((x, i) => tr.append(el('td', i ? 'num' : null, String(x)))); t.append(tr); });
     tw.append(t); c.append(tw);
-    c.append(el('p', 'note logfoot', 'Every priced leg is logged when the board is built (2:47 PM ET, and again before tip-off with fresh injury news; the last board before the first tip is graded) at the board\'s price (DraftKings until Nov 18, Fanatics first from Nov 24), 1 unit per leg; players who sit are void. Beat close = DraftKings moved its line toward our side by tip-off, or kept the line and raised our side\'s chance by half a point or more. Beating the close more often than losing to it is the earliest sign of a real edge; results take hundreds of bets to mean much.'));
+    c.append(el('p', 'note logfoot', 'Every priced leg is logged when the board is built (2:47 PM ET, and again before tip-off with fresh injury news; the last board before the first tip is graded) at the board\'s price (DraftKings until Nov 18, Fanatics first from Nov 24), 1 unit per leg; players who sit are void. Beat close = DraftKings moved its line toward our side by tip-off, or kept the line and raised our side\'s chance by half a point or more. Beating the close more often than losing to it is the earliest sign of a real edge; results take hundreds of bets to mean much. Model 3+ pts above book (shadow) = legs where our own model rated the leg at least 3 points above the book\'s no-vig chance, counted from Nov 24 against every unflagged leg since then; a test only, suggestions don\'t use it yet.'));
     c.style.marginBottom = '16px'; B.append(c);
   }
   const pz = lv && lv.parlays && lv.parlays.groups.filter((g) => g.bets);
