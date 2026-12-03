@@ -1,0 +1,362 @@
+{
+ "games": {
+  "FLA @ TOR": {
+   "at": "2026-12-03T21:14",
+   "model": "claude-opus-5-5",
+   "note": "Both starting goalies are confirmed, and the key injuries (Hathaway for Florida, Tanev for Toronto) were already in effect for each team's most recent game, so the baselines already reflect current roles.",
+   "adj": [],
+   "calls": [
+    {
+     "at": "2026-12-03T21:14",
+     "model": "claude-opus-5-5",
+     "in_tok": 8183,
+     "out_tok": 396,
+     "usd": 0.0407
+    }
+   ]
+  },
+  "NJD @ OTT": {
+   "at": "2026-12-03T21:14",
+   "model": "claude-opus-5-5",
+   "note": "Jesper Bratt is out for New Jersey, opening top-six and power-play minutes for other wingers. Both goalies are confirmed, and Ottawa's Eklund absence is already reflected in the baseline.",
+   "adj": [
+    {
+     "player": "Luke Evangelista",
+     "k": "lukeevangelista",
+     "team": "NJD",
+     "stat": "toi",
+     "mult": 1.08,
+     "conf": "medium",
+     "eff": 1.047,
+     "reason": "Bratt is out. Evangelista jumped to 20 minutes after Bratt got hurt Tuesday, so he likely picks up top-six minutes."
+    },
+    {
+     "player": "Evan Rodrigues",
+     "k": "evanrodrigues",
+     "team": "NJD",
+     "stat": "toi",
+     "mult": 1.05,
+     "conf": "low",
+     "eff": 1.015,
+     "reason": "Bratt is out. Rodrigues saw 19 minutes in the game where Bratt was injured, which hints at a bigger role."
+    },
+    {
+     "player": "Jack Hughes",
+     "k": "jackhughes",
+     "team": "NJD",
+     "stat": "shots",
+     "mult": 1.04,
+     "conf": "low",
+     "eff": 1.012,
+     "reason": "With Bratt, a top playmaker, out, Hughes should carry more of the shooting, especially on the power play."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-03T21:14",
+     "model": "claude-opus-5-5",
+     "in_tok": 7515,
+     "out_tok": 724,
+     "usd": 0.0445
+    }
+   ]
+  },
+  "COL @ DET": {
+   "at": "2026-12-03T21:14",
+   "model": "claude-opus-5-5",
+   "note": "Scott Wedgewood starts in goal for Colorado because Mackenzie Blackwood is dealing with an unspecified issue. Nathan MacKinnon and Martin Necas are out for Colorado and Wallinder is out for Detroit. These absences already show in recent games, so no player shares need changing.",
+   "adj": [],
+   "calls": [
+    {
+     "at": "2026-12-03T21:14",
+     "model": "claude-opus-5-5",
+     "in_tok": 8203,
+     "out_tok": 344,
+     "usd": 0.0397
+    }
+   ]
+  },
+  "SJS @ NYR": {
+   "at": "2026-12-03T21:15",
+   "model": "claude-opus-5-5",
+   "note": "Both goalies are confirmed starters, and the key injuries are already in the model's recent games, so there are few clear edges. Chmelar may see a bigger middle-six role with Perreault out.",
+   "adj": [
+    {
+     "player": "Jaroslav Chmelar",
+     "k": "jaroslavchmelar",
+     "team": "NYR",
+     "stat": "toi",
+     "mult": 1.1,
+     "conf": "low",
+     "eff": 1.029,
+     "reason": "With Perreault out 4-6 weeks, a beat writer says Chmelar may move into a middle-six role. He has played 11 minutes in each recent game."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-03T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 8546,
+     "out_tok": 471,
+     "usd": 0.0436
+    }
+   ]
+  },
+  "CBJ @ CAR": {
+   "at": "2026-12-03T21:15",
+   "model": "claude-opus-5-5",
+   "note": "Carolina is a heavy favorite and should control play. Svechnikov and Hall are day-to-day, so check their status before betting their props. Mark Jankowski has moved up to the second line with Stankoven out.",
+   "adj": [
+    {
+     "player": "Mark Jankowski",
+     "k": "markjankowski",
+     "team": "CAR",
+     "stat": "toi",
+     "mult": 1.08,
+     "conf": "low",
+     "eff": 1.023,
+     "reason": "News says he moved into Stankoven's second-line spot with a bigger role; his baseline may not fully reflect the promotion."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-03T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 6900,
+     "out_tok": 561,
+     "usd": 0.0388
+    }
+   ]
+  },
+  "NYI @ PHI": {
+   "at": "2026-12-03T21:15",
+   "model": "claude-opus-5-5",
+   "note": "Islanders are without Duclair (4-6 weeks) and Palmieri (season), which opens more ice time for depth forwards like Calum Ritchie. Michkov returned for Philadelphia's last game, so their lineup looks normal.",
+   "adj": [
+    {
+     "player": "Calum Ritchie",
+     "k": "calumritchie",
+     "team": "NYI",
+     "stat": "toi",
+     "mult": 1.1,
+     "conf": "medium",
+     "eff": 1.059,
+     "reason": "Beat writer expects an elevated role with Duclair out 4-6 weeks; he played 14 minutes in the first game without him."
+    },
+    {
+     "player": "Mitchell Chaffee",
+     "k": "mitchellchaffee",
+     "team": "NYI",
+     "stat": "toi",
+     "mult": 1.1,
+     "conf": "low",
+     "eff": 1.029,
+     "reason": "Back in the lineup after Duclair's injury and played 16 minutes, but he will compete with recalled Engvall for time."
+    },
+    {
+     "player": "Matthew Kessel",
+     "k": "matthewkessel",
+     "team": "NYI",
+     "stat": "toi",
+     "mult": 1.06,
+     "conf": "low",
+     "eff": 1.018,
+     "reason": "Pulock is still out with a shoulder injury; Kessel's minutes have risen to 17-19 in recent games."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-03T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 7770,
+     "out_tok": 764,
+     "usd": 0.0464
+    }
+   ]
+  },
+  "CHI @ NSH": {
+   "at": "2026-12-03T21:15",
+   "model": "claude-opus-5-5",
+   "note": "Chicago is without Bedard (out about four months), Kane and Byram, so its depleted lineup has spread ice time to depth players. Nashville has no injuries and both goalies are confirmed starters.",
+   "adj": [
+    {
+     "player": "Luke Glendening",
+     "k": "lukeglendening",
+     "team": "CHI",
+     "stat": "toi",
+     "mult": 1.1,
+     "conf": "low",
+     "eff": 1.029,
+     "reason": "With Bedard and Kane out, he has played 15-16 minutes in each recent game, above his usual workload."
+    },
+    {
+     "player": "Wyatt Kaiser",
+     "k": "wyattkaiser",
+     "team": "CHI",
+     "stat": "toi",
+     "mult": 1.05,
+     "conf": "low",
+     "eff": 1.015,
+     "reason": "Byram's injury has pushed Kaiser into a bigger defensive role, with 22 and 26 minutes in his last two games."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-03T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 7297,
+     "out_tok": 729,
+     "usd": 0.0438
+    }
+   ]
+  },
+  "BUF @ CGY": {
+   "at": "2026-12-03T21:15",
+   "model": "claude-opus-5-5",
+   "note": "Both starting goalies are confirmed. Buffalo's Zach Benson is a game-time decision; he skated on the top power-play unit this morning, so if he plays he could take some power-play time and shots from Buffalo forwards, but it is unclear whose.",
+   "adj": [],
+   "calls": [
+    {
+     "at": "2026-12-03T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 7624,
+     "out_tok": 557,
+     "usd": 0.0416
+    }
+   ]
+  },
+  "WSH @ EDM": {
+   "at": "2026-12-03T21:15",
+   "model": "claude-opus-5-5",
+   "note": "Washington is without defenseman Jakob Chychrun, which leaves Cole Hutson as the likely top power-play defenseman. Edmonton is missing Zach Hyman and Filip Hallander, which keeps Isaac Howard in a regular role.",
+   "adj": [
+    {
+     "player": "Cole Hutson",
+     "k": "colehutson",
+     "team": "WSH",
+     "stat": "shots",
+     "mult": 1.1,
+     "conf": "medium",
+     "eff": 1.059,
+     "reason": "Chychrun is on injured reserve, and the report says Hutson could get an extended look on the top power-play unit."
+    },
+    {
+     "player": "Isaac Howard",
+     "k": "isaachoward",
+     "team": "EDM",
+     "stat": "toi",
+     "mult": 1.15,
+     "conf": "medium",
+     "eff": 1.087,
+     "reason": "He was recalled because Hallander is out week-to-week. His baseline counts an earlier 0-minute game, but he has played 11-12 minutes lately."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-03T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 8320,
+     "out_tok": 720,
+     "usd": 0.0477
+    }
+   ]
+  },
+  "DAL @ SEA": {
+   "at": "2026-12-03T21:15",
+   "model": "claude-opus-5-5",
+   "note": "Seattle is without Berkly Catton (out five-plus months) and Bobby McMann, so its remaining top forwards like Matty Beniers should keep the bigger minutes they saw last game. Dallas loses depth center Radek Faksa, but his minutes go mostly to unpriced fourth-liners.",
+   "adj": [
+    {
+     "player": "Matty Beniers",
+     "k": "mattybeniers",
+     "team": "SEA",
+     "stat": "toi",
+     "mult": 1.08,
+     "conf": "medium",
+     "eff": 1.047,
+     "reason": "With Catton and McMann out, Beniers has played 23 minutes in each of the last two games, above his 19.5 baseline."
+    },
+    {
+     "player": "Frederick Gaudreau",
+     "k": "frederickgaudreau",
+     "team": "SEA",
+     "stat": "toi",
+     "mult": 1.06,
+     "conf": "low",
+     "eff": 1.018,
+     "reason": "With Catton out, Gaudreau played 20 minutes last game as Seattle's center depth thins, above his 16.8 baseline."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-03T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 8028,
+     "out_tok": 774,
+     "usd": 0.0476
+    }
+   ]
+  },
+  "UTA @ VGK": {
+   "at": "2026-12-03T21:16",
+   "model": "claude-opus-5-5",
+   "note": "Utah is without top defenseman Mikhail Sergachev, so Dmitri Simashev and Zac Jones are getting more ice time than the model assumes. Utah is also on the second night of a back-to-back.",
+   "adj": [
+    {
+     "player": "Dmitri Simashev",
+     "k": "dmitrisimashev",
+     "team": "UTA",
+     "stat": "toi",
+     "mult": 1.12,
+     "conf": "medium",
+     "eff": 1.07,
+     "reason": "With Sergachev on injured reserve, Simashev is projected as a top-pair defenseman and has played 23-25 minutes since."
+    },
+    {
+     "player": "Zac Jones",
+     "k": "zacjones",
+     "team": "UTA",
+     "stat": "toi",
+     "mult": 1.12,
+     "conf": "medium",
+     "eff": 1.07,
+     "reason": "Sergachev and Marino are out, and Jones has played 20-22 minutes, well above his 17.5-minute baseline."
+    },
+    {
+     "player": "Nick DeSimone",
+     "k": "nickdesimone",
+     "team": "UTA",
+     "stat": "toi",
+     "mult": 1.08,
+     "conf": "low",
+     "eff": 1.023,
+     "reason": "Projected as a top-two left-shot defenseman while Sergachev is out, which should mean slightly more minutes."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-03T21:16",
+     "model": "claude-opus-5-5",
+     "in_tok": 7340,
+     "out_tok": 794,
+     "usd": 0.0452
+    }
+   ]
+  },
+  "MIN @ LAK": {
+   "at": "2026-12-03T21:16",
+   "model": "claude-opus-5-5",
+   "note": "Both starting goalies are confirmed and no new injuries change roles; Olli Maatta's possible return for Minnesota is unconfirmed, so no adjustments are made.",
+   "adj": [],
+   "calls": [
+    {
+     "at": "2026-12-03T21:16",
+     "model": "claude-opus-5-5",
+     "in_tok": 7237,
+     "out_tok": 228,
+     "usd": 0.0335
+    }
+   ]
+  }
+ }
+}
