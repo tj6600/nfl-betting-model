@@ -431,6 +431,8 @@ SPORT_CSS = """<style>
 .sportnav a.bell { margin-left: auto; padding: 6px 12px; }
 .sportnav a.gear { margin-left: auto; padding: 6px 12px; }
 .sportnav a.gear + a.bell { margin-left: 0; }
+.sportnav a.help { margin-left: auto; padding: 6px 13px; }
+.sportnav a.help + a.gear { margin-left: 0; }
 </style>"""
 # NBA was removed on 2026-11-18 and came back on 2026-11-24 with book-first chances (scripts/nba_board.py)
 PAGES = [('nfl', 'NFL', 'index.html'), ('cfb', 'College', 'cfb.html'), ('nba', 'NBA', 'nba.html'), ('nhl', 'NHL', 'nhl.html'), ('tennis', 'Tennis', 'tennis.html'), ('bank', 'Bank Builder', 'bank.html'), ('multi', 'Multi-sport', 'multi.html'), ('friends', 'Friends', 'friends.html')]
@@ -442,12 +444,16 @@ BELL = '<a class="bell" href="alerts.html" aria-label="Alerts" title="Alerts">&#
 GEAR = '<a class="gear" href="settings.html" aria-label="My settings" title="My settings">&#9881;&#65039;</a>'
 
 
+# How it works page (board/site/how.html, Thomas 2026-12-02): plain-language explainer of how chances and slips are made
+HELP = '<a class="help" href="how.html" aria-label="How it works" title="How it works">?</a>'
+
+
 CUR = ' aria-current="page"'
 
 
 def nav(cur):
     return ('<nav class="sportnav" aria-label="Sport">' + ''.join(
-        f'<a href="{h}"{CUR if k == cur else ""}>{t}</a>' for k, t, h in PAGES) + GEAR + BELL + '</nav>\n')
+        f'<a href="{h}"{CUR if k == cur else ""}>{t}</a>' for k, t, h in PAGES) + HELP + GEAR + BELL + '</nav>\n')
 
 
 def safe_build(log_it=True):
