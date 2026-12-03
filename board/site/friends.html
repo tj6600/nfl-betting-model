@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="GoonerGamble">
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
-<meta name="gg-built" content="2026-12-02T13:19:53Z">
+<meta name="gg-built" content="2026-12-03T13:19:02Z">
 <title>Friends parlay</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -674,6 +674,7 @@ const REC_STATUS = { text: '', cls: '' };
 <script src="live-config.js"></script>
 <script src="live.js"></script>
 <script src="ask.js"></script>
+<script src="ai.js"></script>
 <style>
 .sportnav { display: flex; gap: 6px; max-width: 1080px; margin: 0 auto; padding: 14px max(16px, env(safe-area-inset-left, 0px)) 0; flex-wrap: wrap; }
 .sportnav a { font: 700 15px var(--display, sans-serif); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px; background: var(--panel); }
@@ -681,6 +682,8 @@ const REC_STATUS = { text: '', cls: '' };
 .sportnav a.bell { margin-left: auto; padding: 6px 12px; }
 .sportnav a.gear { margin-left: auto; padding: 6px 12px; }
 .sportnav a.gear + a.bell { margin-left: 0; }
+.sportnav a.help { margin-left: auto; padding: 6px 13px; }
+.sportnav a.help + a.gear { margin-left: 0; }
 </style>
 <style>
 /* Friends page (friends_app.js): sign-in card, group switcher, this week's group parlay, leaderboard, history */
@@ -730,7 +733,7 @@ table.ftbl .fwho { white-space: nowrap; }
 </style>
 </head>
 <body>
-<nav class="sportnav" aria-label="Sport"><a href="index.html">NFL</a><a href="cfb.html">College</a><a href="nba.html">NBA</a><a href="nhl.html">NHL</a><a href="tennis.html">Tennis</a><a href="bank.html">Bank Builder</a><a href="multi.html">Multi-sport</a><a href="friends.html" aria-current="page">Friends</a><a class="gear" href="settings.html" aria-label="My settings" title="My settings">&#9881;&#65039;</a><a class="bell" href="alerts.html" aria-label="Alerts" title="Alerts">&#128276;</a></nav>
+<nav class="sportnav" aria-label="Sport"><a href="index.html">NFL</a><a href="cfb.html">College</a><a href="nba.html">NBA</a><a href="nhl.html">NHL</a><a href="tennis.html">Tennis</a><a href="bank.html">Bank Builder</a><a href="multi.html">Multi-sport</a><a href="friends.html" aria-current="page">Friends</a><a class="help" href="how.html" aria-label="How it works" title="How it works">?</a><a class="gear" href="settings.html" aria-label="My settings" title="My settings">&#9881;&#65039;</a><a class="bell" href="alerts.html" aria-label="Alerts" title="Alerts">&#128276;</a></nav>
 <div class="wrap">
   <header>
     <span class="eyebrow">NFL · Friends</span>
