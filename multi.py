@@ -47,7 +47,7 @@ def legs():
         st = {g['game']: g.get('start') for g in D.get('games', [])}
         if sport == 'NBA': ok = PZ.nba_likely
         else:
-            ok = lambda L: not L.get('flags') and L.get('price') is not None and (
+            ok = lambda L: not L.get('flags') and L.get('price') is not None and not PZ.nhl_main_over(L) and (
                 (L.get('alt') and L['p'] >= 0.7 and L['edge'] >= -3 and L['price'] >= -500)
                 or ((L['edge'] >= -3 or L.get('pick')) and L['p'] >= 0.55 and L['price'] >= -200))
         seen = set()

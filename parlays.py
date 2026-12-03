@@ -40,6 +40,12 @@ def rush_under(L):
     return L.get('kind') == 'Rush' and not L.get('alt') and L.get('sl', L.get('side')) == 'Under'
 
 
+def nhl_main_over(L):
+    """NHL main-line shots on goal or saves Over: graded boards Nov 12-Dec 1 had them at -11% to -15% (about 1,900 legs) while the
+    Unders were near break-even. Kept out of every NHL suggestion; a shaky Over swaps to the player's alt line first (Thomas, 2026-12-03)."""
+    return not L.get('alt') and L.get('side') == 'Over' and L.get('kind') in ('Shots on goal', 'Saves')
+
+
 def _mix(out, n=6):
     """2-leg mix: Most likely to hit and Best value 2-leg suggestions, alternating, skipping a slip that repeats a leg."""
     src = [list(zip(out[m]['slips'].get('2', []), out[m]['sp'].get('2', []))) for m in ('likely', 'value') if m in out]
@@ -291,6 +297,7 @@ def suggest(legs, pool_ids, likely, no_sgp=(), sim=None, extra=False):
     pools = {'value': _dedupe([safer(by[i]) for i in pool_ids if i in by]),
              'likely': _dedupe([safer(L) for L in sorted([L for L in legs if likely(L)], key=lambda L: (-L['p'], -L['edge']))])}
     pools = {k: [L for L in v if L['price'] >= MAX_JUICE] for k, v in pools.items()}   # no leg heavier than -200
+    if extra: pools = {k: [L for L in v if not nhl_main_over(L)] for k, v in pools.items()}   # NHL: no main-line shots/saves Overs
 
     def builder(pool, k):
         lk = pool is pools['likely']
@@ -298,7 +305,7 @@ def suggest(legs, pool_ids, likely, no_sgp=(), sim=None, extra=False):
         return build(pool, k, no_sgp=no_sgp, metric=(lambda L: L['p']) if lk else (lambda L: L['edge'] / 100), sim=sim)
     out = _pack(pools, builder, SHORT_SIZES, sim)
     if extra:   # NHL page: High hit and 2-leg mix (extra=True from scripts/nhl_board.py)
-        high = sorted([L for L in legs if L['p'] >= HIGH_P and L['price'] >= HIGH_MIN_PRICE and not L.get('flags')], key=lambda L: (-L['p'], -L['edge']))
+        high = sorted([L for L in legs if L['p'] >= HIGH_P and L['price'] >= HIGH_MIN_PRICE and not L.get('flags') and not nhl_main_over(L)], key=lambda L: (-L['p'], -L['edge']))
         out.update(_pack({'high': high}, lambda pool, k: build(pool, k, no_sgp=no_sgp, metric=lambda L: L['p'], sim=sim), HIGH_SIZES, sim))
         _mix(out)
     return out

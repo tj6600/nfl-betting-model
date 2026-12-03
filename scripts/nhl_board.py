@@ -301,14 +301,14 @@ for L in legs:
 OFF = {}
 if gfile:
     _mk = {'h2h': 'moneyline', 'spreads': 'puckline', 'totals': 'total'}
-    for r in gr[gr.book.isin(BK.ALL)].itertuples():
+    for r in gr[gr.book.isin(BK.ALL) | gr.book.isin(BK.SHOP)].itertuples():
         OFF[(r.book, 'g', f'{r.away} @ {r.home}', _mk.get(r.market), r.side, None if r.market == 'h2h' or r.point != r.point else float(r.point))] = (int(r.price), BK.bet_id(r.book, r.link, r.sid))
 if pfile:
-    for r in pr_[pr_.book.isin(BK.ALL)].itertuples():
+    for r in pr_[pr_.book.isin(BK.ALL) | pr_.book.isin(BK.SHOP)].itertuples():
         OFF[(r.book, 'p', norm_name(r.player), r.stat, r.side, float(r.point))] = (int(r.price), BK.bet_id(r.book, r.link, r.sid))
 if afile:
     _aev = json.load(open(afile))
-    for _b in BK.ALL:
+    for _b in list(BK.ALL) + list(BK.SHOP):
         for r in O.alt_rows(_aev, _b).itertuples():
             OFF[(_b, 'a', norm_name(r.player), r.stat, float(r.point))] = (int(r.price), BK.bet_id(_b, r.link, r.sid))
 for L in legs:
@@ -321,6 +321,8 @@ for L in legs:
         if v: off[_t] = v[0]; ids[_t] = v[1]
     off[BOOK] = L['price']; ids[BOOK] = L.get('fx') if BOOK == 'Fanatics' else L.get('sid')
     L['offers'] = off; L['ids'] = {b: i for b, i in ids.items() if i}
+    shop = {**off, **{_t: OFF[(_b,) + k][0] for _b, _t in BK.SHOP.items() if (_b,) + k in OFF}}
+    L['shop'] = BK.better(L, shop)   # a book paying more at the same number (price check only)
 
 # ---------- picks and suggested pool ----------
 import parlays as PZ

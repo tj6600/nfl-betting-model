@@ -11,6 +11,7 @@ Snapshots go to odds_log/nhl/. Historical pulls skip files that already exist, s
 import os, sys, json, glob, datetime as dt, urllib.request, urllib.parse
 import pandas as pd
 from livecache import saved
+import books as BK
 
 BASE = 'https://api.the-odds-api.com/v4'
 SPORT = 'icehockey_nhl'
@@ -38,8 +39,8 @@ def _call(path, **q):
     key = os.environ.get('ODDS_API_KEY')
     if not key:
         raise SystemExit('ODDS_API_KEY is not set.')
-    # Fanatics and DraftKings (books.py, 2026-11-23): up to 10 books bill as one region, so the second book costs no extra credits.
-    q = urllib.parse.urlencode({'apiKey': key, 'regions': 'us', 'bookmakers': 'fanatics,draftkings,fanduel', 'oddsFormat': 'american',
+    # Fanatics, DraftKings, FanDuel + price-check books (books.API_BOOKS): up to 10 books bill as one region, so no extra credits.
+    q = urllib.parse.urlencode({'apiKey': key, 'regions': 'us', 'bookmakers': BK.API_BOOKS, 'oddsFormat': 'american',
                                 'dateFormat': 'iso', 'includeLinks': 'true', 'includeSids': 'true', **q})
     with urllib.request.urlopen(f'{BASE}/{path}?{q}', timeout=60) as r:
         return json.loads(r.read()), r.headers.get('x-requests-remaining')

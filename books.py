@@ -16,10 +16,23 @@ PRIMARY, FALLBACK = 'Fanatics', 'DraftKings'
 ORDER = [PRIMARY, FALLBACK]                       # preference order (titles, as The Odds API spells them)
 KEY = {'Fanatics': 'fanatics', 'DraftKings': 'draftkings'}
 TITLE = {v: k for k, v in KEY.items()}
-API_BOOKS = ','.join(KEY[b] for b in ORDER) + ',fanduel'   # bookmakers= for pulls that filter books (up to 10 books bill as one: same credits)
 ALL = {'fanatics': 'Fanatics', 'draftkings': 'DraftKings', 'fanduel': 'FanDuel'}   # books a user can pick in My settings
+# price-check books (Thomas, 2026-12-03): pulled alongside, never graded or linked; a leg shows "BetMGM -300 pays more" when one of
+# them (or another ALL book) pays more at the same number. Logged legs Nov 24-Dec 1: best of Fanatics/DK/FanDuel would have cut NBA
+# losses from -4.5% to -3.5% per leg. The Odds API bills every 10 bookmakers as one region, so these cost no extra credits.
+SHOP = {'betmgm': 'BetMGM', 'williamhill_us': 'Caesars', 'betrivers': 'BetRivers'}
+API_BOOKS = ','.join(KEY[b] for b in ORDER) + ',fanduel,' + ','.join(SHOP)   # bookmakers= for pulls that filter books (<= 10 books: same credits)
+assert len(API_BOOKS.split(',')) <= 10
 ABBR = {'Fanatics': 'FAN', 'DraftKings': 'DK'}
 SINCE = '2026-11-24'   # games before this (week 11 and earlier, picked at DraftKings) stay graded at DraftKings
+
+
+def better(L, prices):
+    """[book title, price] of the best-paying other book at the same number as leg L, when its break-even is at least 1 pt lower
+    than the leg's own price (-380 vs -375 isn't worth a second account), else None. prices: {title: american price}."""
+    dec = lambda a: 1 + a / 100 if a > 0 else 1 + 100 / -a
+    best = max(((t, p) for t, p in prices.items() if t != L.get('book') and p is not None), key=lambda x: dec(x[1]), default=None)
+    return [best[0], int(best[1])] if best and 1 / dec(L['price']) - 1 / dec(best[1]) >= 0.01 else None
 
 
 def title(b):
