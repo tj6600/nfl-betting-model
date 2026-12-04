@@ -85,6 +85,20 @@
 .gp-zones { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 6px; padding: 4px 6px 8px; }
 .gp-zones div { background: var(--bg); border-radius: 10px; padding: 8px; text-align: center; }
 .gp-zones b { display: block; font: 700 19px/1.1 var(--display); } .gp-zones small { color: var(--muted); font-size: 12px; }
+.gp-old { margin: 8px 6px 4px; padding: 10px 12px; border-radius: 10px; background: var(--gold-soft); border-left: 4px solid var(--gold); font-size: 13px; line-height: 1.35; }
+.gp-old b { font-weight: 600; }
+.gp-vsh { padding: 14px 8px 6px; border-top: 1px solid var(--line); margin-top: 10px; }
+.gp-vsh b { display: block; font: 600 16px var(--display); text-transform: uppercase; letter-spacing: .3px; }
+.gp-vsh small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+.gp-sub { margin: 8px 8px 2px; font-size: 13px; color: var(--muted); }
+.gp-bars { padding: 4px 8px; display: grid; gap: 6px; }
+.gp-bar { display: grid; grid-template-columns: 62px 1fr 40px; align-items: center; gap: 8px; font-size: 13px; }
+.gp-bar .tr { position: relative; height: 12px; background: var(--bg); border-radius: 6px; }
+.gp-bar .tr i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--turf); border-radius: 6px; }
+.gp-bar .tr em { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--ink); opacity: .7; }
+.gp-bar .v { text-align: right; font-variant-numeric: tabular-nums; }
+.gp-body table.gp-vt td, .gp-body table.gp-vt th { padding: 6px 6px; }
+.gp-body table.gp-vt tr.hot td { background: var(--turf-soft); font-weight: 600; }
 .gp-empty { padding: 24px 12px; text-align: center; color: var(--muted); font-size: 14px; }
 .gp-strip { display: flex; align-items: center; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
 .gp-strip svg { flex: none; }
@@ -152,6 +166,8 @@
     if (!SPRAY[k]) SPRAY[k] = fetch(`spray/${sport}/${encodeURIComponent(team)}.json`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
     return SPRAY[k];
   }
+  let DEF = null;
+  const defData = () => (DEF = DEF || fetch('spray/nfl_def.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null));
   const jit = (seed) => { const x = Math.sin(seed * 12.9898) * 43758.5453; return x - Math.floor(x); };   // fixed scatter per point
   const dot = (x, y, kind, r) => { const e = dot0(x, y, kind, r); e.classList.add('k-' + kind); return e; };
   const dot0 = (x, y, kind, r) => {
@@ -240,12 +256,17 @@
 
   // NFL: lanes (left, middle, right) by air yards for throws and targets; gaps for runs
   const LANES = ['Left', 'Middle', 'Right'];
-  function nflField(items, depth) {   // items: [lane, air, kind]
+  function nflField(items, depth, cells) {   // items: [lane, air, kind]; cells: [{lane, lo, hi, fill, label}] drawn underneath
     const W = 360, top = 8, bot = 8, min = -10, max = Math.max(30, Math.min(60, Math.ceil(Math.max(0, ...items.map((i) => i[1])) / 10) * 10 + 5));
     const H = Math.round((max - min) * 5.2) + top + bot;
     const Y = (a) => top + (max - a) / (max - min) * (H - top - bot);
     const svg = sv('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': depth ? 'Pass chart by lane and depth' : 'Chart' });
     svg.append(sv('rect', { x: 0, y: 0, width: W, height: H, rx: 8, style: 'fill:var(--turf-soft)' }));
+    for (const c of cells || []) {
+      const y1 = Y(Math.min(max, c.hi)), y2 = Y(Math.max(min, c.lo));
+      svg.append(sv('rect', { x: c.lane * W / 3 + 1, y: y1 + 1, width: W / 3 - 2, height: y2 - y1 - 2, rx: 4, style: `fill:${c.fill}` }));
+      if (c.label) svg.append(st('text', { x: c.lane * W / 3 + W / 3 - 6, y: y1 + 14, 'font-size': 11, 'font-weight': 600, 'text-anchor': 'end', style: 'fill:var(--ink);opacity:.75' }, c.label));
+    }
     for (let a = 0; a <= max; a += 10) {
       svg.append(sv('line', { x1: 0, x2: W, y1: Y(a), y2: Y(a), 'stroke-width': a === 0 ? 2.5 : 1, style: `stroke:${a === 0 ? '#2f5fb3' : 'var(--line)'}` }));
       svg.append(st('text', { x: 6, y: Y(a) - 4, 'font-size': 11, style: 'fill:var(--muted)' }, a === 0 ? 'LOS' : `${a} yds`));
@@ -306,7 +327,94 @@
     if (d && d.t && d.t.length && !qb) v.push(['Targets', (b, w) => nflPasses(b, win(d.t, w, 4), 'tgt')]);
     if (d && d.r && d.r.length >= (cfg.pos === 'RB' ? 1 : 6)) v.push(['Runs', (b, w) => nflRuns(b, win(d.r, w, 3))]);
     if (cfg.pos === 'RB') v.reverse();
+    const def = cfg.defData, opp = cfg.opp && def && def[cfg.opp];
+    if (opp && d && ((qb && d.p && d.p.length) || (!qb && d.t && d.t.length >= 5))) v.push([`Vs ${cfg.opp}`, (b, w) => nflVs(b, d, opp, def._lg, cfg, win(qb ? d.p : d.t, w, qb ? 3 : 4))]);
     return v;
+  }
+
+  // ---------- NFL: his targets or throws against the opponent's defense (Thomas, 2026-12-04) ----------
+  // A comparison of past results, not a prediction. Lane x depth and blitz are this season; coverage shells, man/zone and
+  // routes are the newest season nflverse has charted (cs), which the view names.
+  const SHELL = { COVER_0: 'Cover 0', COVER_1: 'Cover 1', COVER_2: 'Cover 2', '2_MAN': '2-Man', COVER_3: 'Cover 3', COVER_4: 'Cover 4', COVER_6: 'Cover 6', COVER_9: 'Cover 9' };
+  const MANLIKE = new Set(['COVER_0', 'COVER_1', '2_MAN']);
+  const ROUTE = (r) => r.toLowerCase().replace(/(^|[\s/])\w/g, (c) => c.toUpperCase());
+  const ypt = (x) => (x && x[0] ? (x[2] / x[0]).toFixed(1) : '—');
+  const rate = (x) => (x && x[0] ? Math.round(100 * x[1] / x[0]) + '%' : '—');
+  const sum3 = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+  function vsSec(box, title, sub) { const h = mk('div', 'gp-vsh'); h.append(mk('b', null, title)); if (sub) h.append(mk('small', null, sub)); box.append(h); }
+  function shareBars(box, mine, lg, keys, name) {   // horizontal share bars: this defense vs league
+    const t = mk('div', 'gp-bars');
+    for (const k of keys) {
+      const v = mine[k] || 0, l = (lg || {})[k] || 0, r = mk('div', 'gp-bar');
+      const tr = mk('span', 'tr'); const f = mk('i'); f.style.width = Math.round(v * 100) + '%'; const lm = mk('em'); lm.style.left = Math.round(l * 100) + '%'; lm.title = 'League average'; tr.append(f, lm);
+      r.append(mk('span', 'k', SHELL[k] || (k === 'MAN' ? 'Man' : k === 'ZONE' ? 'Zone' : k)), tr, mk('span', 'v', `${Math.round(v * 100)}%`));
+      t.append(r);
+    }
+    box.append(t, mk('p', 'gp-foot', `Bar = how often ${name} played it. Tick = league average.`));
+  }
+  function statTable(box, cols, rows) {
+    const tw = mk('div', 'gp-tw'), tb = mk('table', 'gp-vt'), hr = mk('tr');
+    cols.forEach((c, i) => hr.append(mk('th', i ? null : 'l', c))); tb.append(hr);
+    for (const r of rows) { const tr = mk('tr'); if (r.hot) tr.className = 'hot'; r.forEach((c, i) => tr.append(mk('td', i ? null : 'l', c))); tb.append(tr); }
+    tw.append(tb); box.append(tw);
+  }
+  function nflVs(box, d, def, lg, cfg, rows) {
+    const qb = cfg.pos === 'QB', O = cfg.opp, nm = cfg.name.split(' ').slice(-1)[0], M = (qb ? d.q : d.m) || {};
+    // coverage, man/zone and routes come from the newest season nflverse has charted; say so plainly when it isn't this one
+    const CS = def.cs || lg.cs, oldCS = CS && cfg.season && CS < cfg.season;
+    const csTag = oldCS ? ` · ${CS} season data` : '';
+    if (oldCS) {
+      const n = mk('div', 'gp-old');
+      n.append(mk('b', null, `Coverage and route sections use ${CS} season data, not ${cfg.season}.`),
+        mk('span', null, ` Man/zone, coverage shells and route names for the current season aren't public until it ends. The field overlay and blitz numbers are from ${cfg.season}.`));
+      box.append(n);
+    }
+    // 1. where the defense gives up yards (this season) under his targets
+    const cellOf = (arr) => { const o = {}; for (const c of arr || []) o[c[0] + '|' + c[1]] = c; return o; };
+    const dc = cellOf(def.cell), lc = cellOf(lg.cell), B = [[-10, 0], [0, 10], [10, 20], [20, 60]];
+    const cells = [];
+    for (let ln = 0; ln < 3; ln++) for (let bk = 0; bk < 4; bk++) {
+      const c = dc[ln + '|' + bk], l = lc[ln + '|' + bk]; if (!c || !l || c[2] < 4) continue;
+      const y = c[4] / c[2], ly = l[4] / l[2], diff = y - ly;
+      const a = Math.min(0.5, Math.abs(diff) / (bk >= 2 ? 10 : 4) * 0.5);
+      cells.push({ lane: ln, lo: B[bk][0], hi: B[bk][1], fill: diff >= 0 ? `rgba(31,140,70,${a})` : `rgba(190,60,45,${a})`, label: `${y.toFixed(1)} y/t` });
+    }
+    vsSec(box, `${nm}'s ${qb ? 'throws' : 'targets'} over where ${O} gives up yards${cfg.season ? ` · ${cfg.season}` : ''}`, `This season (${cfg.season || 'current'}). Shading: green = ${O} allows more yards a target than the league there, red = fewer.`);
+    box.append(nflField(rows.map((r) => [r[0], r[1], RES[r[2]]]), true, cells),
+      legend([['var(--pos)', qb ? 'Complete' : 'Caught', false, 'made'], ['var(--muted)', 'Incomplete', true, 'miss'], ['var(--gold)', 'Touchdown', false, 'gold'], ['var(--neg)', 'Interception', false, 'bad']]));
+    // 2. blitz (this season)
+    if (def.bz != null) {
+      vsSec(box, `Blitz${cfg.season ? ` · ${cfg.season}` : ''}`, 'This season, FTN charting: a blitz is any play where they sent at least one extra rusher (a linebacker or DB).');
+      const z = [[`${Math.round(def.bz * 100)}%`, `${O} blitz rate · league ${Math.round((lg.bz || 0) * 100)}%`], [String(def.rush), `rushers a dropback · league ${lg.rush}`]];
+      box.append(zones(z));
+      if (M.bz) statTable(box, ['', qb ? 'Comp/Att' : 'Catch/Tgt', qb ? 'Comp %' : 'Catch %', qb ? 'Yds/att' : 'Yds/tgt'], [
+        Object.assign([`Vs blitz`, `${M.bz[0][1]}/${M.bz[0][0]}`, rate(M.bz[0]), ypt(M.bz[0])], { hot: def.bz > (lg.bz || 0) }),
+        Object.assign([`No blitz`, `${M.bz[1][1]}/${M.bz[1][0]}`, rate(M.bz[1]), ypt(M.bz[1])], { hot: def.bz <= (lg.bz || 0) })]);
+    }
+    // 3. coverage (newest charted season)
+    if (def.mz) {
+      const cs = def.cs || lg.cs, manTop = (def.mz.MAN || 0) > (lg.mz && lg.mz.MAN || 0);
+      vsSec(box, `Coverage${csTag}`, oldCS ? `${cs} season (last season), not ${cfg.season}: the newest coverage charting nflverse has published. ${O}'s scheme and players may have changed since.` : `${cs} season charting (nflverse).`);
+      shareBars(box, def.mz, lg.mz, ['ZONE', 'MAN'], O);
+      const shells = Object.keys(SHELL).filter((k) => (def.cov || {})[k] >= 0.04).sort((a, b) => def.cov[b] - def.cov[a]);
+      shareBars(box, def.cov || {}, lg.cov, shells, O);
+      if (M.mz) {
+        const r = [['Zone', 'ZONE'], ['Man', 'MAN']].filter(([, k]) => M.mz[k]).map(([l, k]) => Object.assign([l, `${M.mz[k][1]}/${M.mz[k][0]}`, rate(M.mz[k]), ypt(M.mz[k])], { hot: (def.mz[k] || 0) >= 0.5 }));
+        for (const k of shells) if (M.cv && M.cv[k]) r.push(Object.assign([`  ${SHELL[k]}`, `${M.cv[k][1]}/${M.cv[k][0]}`, rate(M.cv[k]), ypt(M.cv[k])], { hot: k === shells[0] }));
+        box.append(mk('p', 'gp-sub', `${cfg.name} by coverage in the ${M.cs || cs} season${oldCS ? ' (last season)' : ''}. Highlighted = what ${O} played most.`));
+        statTable(box, ['', qb ? 'Comp/Att' : 'Catch/Tgt', qb ? 'Comp %' : 'Catch %', qb ? 'Yds/att' : 'Yds/tgt'], r);
+      } else box.append(mk('p', 'gp-foot', `No ${cs} coverage charting for ${cfg.name} (he may not have played that season).`));
+      // 4. routes vs man and zone (receivers)
+      if (M.rt && !qb) {
+        const rs = Object.entries(M.rt).map(([k, [mn, zn]]) => [k, mn, zn, sum3(mn, zn)]).filter((x) => x[3][0] >= 2).sort((a, b) => b[3][0] - a[3][0]).slice(0, 10);
+        if (rs.length) {
+          vsSec(box, `His routes vs ${manTop ? 'man' : 'zone'}-heavy ${O}${csTag}`, `${M.cs} season${oldCS ? ' (last season)' : ''}: targets on each route, split by the coverage he saw. ${O} played zone ${Math.round((def.mz.ZONE || 0) * 100)}% of the time.`);
+          statTable(box, ['Route', 'Vs zone', 'Yds/tgt', 'Vs man', 'Yds/tgt'], rs.map(([k, mn, zn]) => Object.assign([ROUTE(k), `${zn[1]}/${zn[0]}`, ypt(zn), `${mn[1]}/${mn[0]}`, ypt(mn)], { hot: (manTop ? mn : zn)[0] >= 3 && (manTop ? mn : zn)[2] / (manTop ? mn : zn)[0] >= 9 })));
+          box.append(mk('p', 'gp-foot', `Catches/targets on throws to him on that route. Highlighted = 3+ targets and 9+ yards a target against ${manTop ? 'man' : 'zone'}, the coverage ${O} leans on.`));
+        }
+      }
+    }
+    box.append(mk('p', 'gp-foot', 'A side-by-side of past results, not a prediction. Lane and depth come from play-by-play; nflverse has no exact field spot.'));
   }
   // window: 'all' or the last N games, by the game key at index k of each row
   function win(rows, w, k) {
@@ -317,7 +425,8 @@
   }
   function renderSpray(box, cfg) {
     box.innerHTML = ''; box.append(mk('div', 'gp-empty', 'Loading…'));
-    sprayData(cfg.sport, cfg.spray.team).then((all) => {
+    Promise.all([sprayData(cfg.sport, cfg.spray.team), cfg.sport === 'nfl' && cfg.opp ? defData() : null]).then(([all, def]) => {
+      cfg.defData = def;
       const views = sprayViews(cfg, all[String(cfg.spray.id)]);
       box.innerHTML = '';
       if (!views.length) { box.append(mk('div', 'gp-empty', 'No charted plays for him this season yet.')); return; }

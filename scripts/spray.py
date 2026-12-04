@@ -145,7 +145,7 @@ GAP = {('left', 'end'): 0, ('left', 'tackle'): 1, ('left', 'guard'): 2, ('middle
 def nfl():
     season = int(os.environ.get('NFL_SEASON', 0)) or _nfl_season()
     url = f'https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_{season}.csv.gz'
-    cols = ['week', 'season_type', 'posteam', 'defteam', 'play_type', 'two_point_attempt', 'passer_player_id', 'rusher_player_id',
+    cols = ['game_id', 'play_id', 'week', 'season_type', 'posteam', 'defteam', 'play_type', 'two_point_attempt', 'passer_player_id', 'rusher_player_id',
             'receiver_player_id', 'pass_location', 'air_yards', 'complete_pass', 'interception', 'pass_touchdown', 'run_location',
             'run_gap', 'rushing_yards', 'receiving_yards', 'rush_touchdown', 'qb_scramble', 'sack']
     df = pd.read_csv(io.BytesIO(_get(url, 240)), compression='gzip', usecols=cols, low_memory=False)
@@ -176,7 +176,92 @@ def nfl():
         if gap is None:
             continue
         put(r.rusher_player_id, team_of[r.rusher_player_id], 'r', [gap, int(r.rushing_yards) if r.rushing_yards == r.rushing_yards else 0, int(r.rush_touchdown == 1), int(r.week)])
+    try:
+        nfl_matchup(df, season, by, team_of)
+    except Exception as e:   # noqa: BLE001  (the spray charts still ship without the defense overlay)
+        print(f'nfl matchup: skipped ({type(e).__name__}: {e})')
     _write('nfl', by)
+
+
+# ---------------- NFL: receiver/QB vs the opponent's defense (Thomas, 2026-12-04) ----------------
+# A comparison, not a prediction. This season: where each defense gives up catches (lane x depth, from pbp) and how often
+# it blitzes (FTN charting, free on nflverse). Coverage (man/zone, Cover 0-6 shells) and route names come from nflverse
+# pbp_participation, which is only published for finished seasons, so they use the newest season that has it (2025 for
+# now) and the page says which. Writes board/site/spray/nfl_def.json and adds 'm' splits to each player entry.
+FTN = 'https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_{}.csv'
+PART = 'https://github.com/nflverse/nflverse-data/releases/download/pbp_participation/pbp_participation_{}.parquet'
+PBP = 'https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_{}.csv.gz'
+
+
+def _bucket(a):
+    return 0 if a < 0 else 1 if a < 10 else 2 if a < 20 else 3
+
+
+def _tcy(g, c='complete_pass', y='receiving_yards'):
+    return [int(len(g)), int(g[c].fillna(0).sum()), int(g[y].fillna(0).sum())]
+
+
+def nfl_matchup(df, season, by, team_of):
+    pas = df[(df.play_type == 'pass') & df.pass_location.notna() & df.air_yards.notna()].copy()
+    pas['lane'] = pas.pass_location.map(LANE); pas['bk'] = pas.air_yards.map(_bucket)
+    D = {}
+    lg = pas.groupby(['lane', 'bk']).apply(lambda g: _tcy(g)).to_dict()
+    D['_lg'] = {'cell': [[int(l), int(b)] + v for (l, b), v in lg.items()]}
+    for t, g in pas.groupby('defteam'):
+        D[t] = {'cell': [[int(l), int(b)] + _tcy(x) for (l, b), x in g.groupby(['lane', 'bk'])], 'tg': int(len(g))}
+    # blitz (this season, FTN)
+    try:
+        f = pd.read_csv(io.BytesIO(_get(FTN.format(season), 180)), usecols=['nflverse_game_id', 'nflverse_play_id', 'n_blitzers', 'n_pass_rushers'])
+        f = f.rename(columns={'nflverse_game_id': 'game_id', 'nflverse_play_id': 'play_id'})
+        f['blitz'] = (f.n_blitzers.clip(0, 8) > 0)
+        m = df[df.play_type == 'pass'].merge(f, on=['game_id', 'play_id'])
+        m = m[m.n_pass_rushers.between(1, 9)]
+        D['_lg'].update(bz=round(float(m.blitz.mean()), 3), rush=round(float(m.n_pass_rushers.mean()), 2))
+        for t, g in m.groupby('defteam'):
+            D.setdefault(t, {}).update(bz=round(float(g.blitz.mean()), 3), rush=round(float(g.n_pass_rushers.mean()), 2), db=int(len(g)))
+        for role, col in (('rec', 'receiver_player_id'), ('qb', 'passer_player_id')):
+            for pid, g in m[m[col].notna() & m.pass_location.notna()].groupby(col):
+                tm = team_of.get(pid)
+                if tm is None or pid not in by.get(tm, {}): continue
+                by[tm][pid].setdefault('m' if role == 'rec' else 'q', {})['bz'] = [_tcy(g[g.blitz]), _tcy(g[~g.blitz])]
+    except Exception as e:   # noqa: BLE001
+        print(f'nfl matchup: no FTN blitz data ({type(e).__name__}: {e})')
+    # coverage and routes: newest season with participation data
+    for cs in (season, season - 1):
+        try:
+            part = pd.read_parquet(io.BytesIO(_get(PART.format(cs), 240)), columns=['nflverse_game_id', 'play_id', 'route', 'defense_man_zone_type', 'defense_coverage_type'])
+        except Exception:
+            continue
+        part = part.rename(columns={'nflverse_game_id': 'game_id'})
+        pb = df if cs == season else pd.read_csv(io.BytesIO(_get(PBP.format(cs), 240)), compression='gzip', low_memory=False,
+                                                usecols=['game_id', 'play_id', 'season_type', 'play_type', 'two_point_attempt', 'defteam', 'passer_player_id',
+                                                         'receiver_player_id', 'complete_pass', 'receiving_yards', 'pass_location', 'air_yards'])
+        pb = pb[(pb.season_type == 'REG') & (pb.play_type == 'pass') & (pb.two_point_attempt != 1)]
+        m = pb.merge(part, on=['game_id', 'play_id'])
+        m['mz'] = m.defense_man_zone_type.map({'MAN_COVERAGE': 'MAN', 'ZONE_COVERAGE': 'ZONE'})
+        m['cv'] = m.defense_coverage_type.where(m.defense_coverage_type.isin(['COVER_0', 'COVER_1', 'COVER_2', 'COVER_3', 'COVER_4', 'COVER_6', 'COVER_9', '2_MAN']))
+        c = m[m.mz.notna()]
+        D['_lg'].update(cs=int(cs), mz=c.mz.value_counts(normalize=True).round(3).to_dict(), cov=m.cv.value_counts(normalize=True).round(3).to_dict())
+        for t, g in c.groupby('defteam'):
+            D.setdefault(t, {}).update(cs=int(cs), mz=g.mz.value_counts(normalize=True).round(3).to_dict(),
+                                       cov=g.cv.value_counts(normalize=True).round(3).to_dict(), cn=int(len(g)))
+        # route: the targeted receiver's route on that play
+        c = c.copy(); c['route'] = c.route.where(c.route.fillna('').str.strip() != '')
+        for role, col in (('rec', 'receiver_player_id'), ('qb', 'passer_player_id')):
+            for pid, g in c[c[col].notna()].groupby(col):
+                tm = team_of.get(pid)
+                if tm is None or pid not in by.get(tm, {}): continue
+                o = by[tm][pid].setdefault('m' if role == 'rec' else 'q', {})   # as a target (m) or as the passer (q)
+                o['cs'] = int(cs)
+                o['mz'] = {k: _tcy(x) for k, x in g.groupby('mz')}
+                o['cv'] = {k: _tcy(x) for k, x in g[g.cv.notna()].groupby('cv')}
+                if role == 'rec':
+                    o['rt'] = {k: [_tcy(x[x.mz == 'MAN']), _tcy(x[x.mz == 'ZONE'])] for k, x in g[g.route.notna()].groupby('route')}
+        break
+    path = os.path.join(OUT, 'nfl_def.json'); os.makedirs(OUT, exist_ok=True)
+    with open(path, 'w') as fh:
+        json.dump(D, fh, separators=(',', ':'))
+    print(f'nfl matchup: {len(D) - 1} defenses, coverage season {D["_lg"].get("cs")}')
 
 
 def _nfl_season():

@@ -1321,6 +1321,8 @@ function nflCard(pid, ctx) {
     extra: [L.move ? movePanel(L) : null], markets: mkts, cur, line: ctx && ctx.kind === 'td' ? 0.5 : ctx ? ctx.line : null, side: ctx && ctx.side,
     lines: (k) => cardLines(pid, k), book: BOOK, table: { cols, rows }, allLbl: 'Season',
     split: split > 0 ? split : null, splitLbl: L.move ? `with ${L.move.to}` : '', spray: { id: pid, team: L.team },
+    season: Number(D.season),   // the "Vs" view flags coverage data from an older season
+    opp: (() => { const g = leg ? leg.game : Object.keys(D.starts || {}).find((k) => k.split(' @ ').includes(L.team)); return g ? g.split(' @ ').find((t) => t !== L.team) || null : null; })(),   // the spray tab's "Vs <opponent>" defense view
     foot: `Bars: green = that game would have hit the chosen side. ${qb ? 'Passing from nflverse weekly stats (gross passing yards, what props grade on). ' : ''}Board chance is what the page uses; his own hit rate is for judgment only, since in testing it was a worse guide (a handful of games swings a lot).`,
   });
 }
