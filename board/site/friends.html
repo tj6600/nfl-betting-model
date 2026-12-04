@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="betting-model">
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
-<meta name="gg-built" content="2026-12-04T16:44:19Z">
+<meta name="gg-built" content="2026-12-04T16:46:38Z">
 <title>Friends parlay</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -732,12 +732,10 @@ table.ftbl .fwho { white-space: nowrap; }
 @media (max-width: 560px) { table.ftbl td, table.ftbl th { padding-left: 8px; padding-right: 8px; } }
 /* leg finder (2026-12-04): games -> players -> one horizontal row of lines per stat; dashed = placeholder */
 .finder h3 { margin: 4px 0 -8px; }
-.glist, .plist { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
-.glist .grow-btn, .prow { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 0; border-bottom: 1px solid var(--line); background: var(--panel); color: var(--ink); text-align: left; font: inherit; cursor: pointer; }
-.glist .grow-btn:last-child, .plist > :last-child { border-bottom: 0; }
-.glist .grow-btn b { font: 700 18px var(--display); flex: 1 1 auto; }
-.glist .grow-btn span { color: var(--muted); font-size: 13px; }
-.glist .grow-btn:hover, .prow:hover { background: var(--turf-soft); }
+.plist { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.prow { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 0; border-bottom: 1px solid var(--line); background: var(--panel); color: var(--ink); text-align: left; font: inherit; cursor: pointer; }
+.plist > :last-child { border-bottom: 0; }
+.prow:hover { background: var(--turf-soft); }
 .prow .t { flex: 1 1 auto; font-weight: 600; display: flex; flex-direction: column; }
 .prow .t small { color: var(--muted); font-weight: 400; font-size: 12px; }
 .prow .hint { color: var(--muted); font-size: 13px; }
@@ -764,6 +762,17 @@ table.ftbl .fwho { white-space: nowrap; }
 .mypick.isph { border-color: var(--gold); background: var(--gold-soft); }
 .lc .phtag { align-self: flex-start; margin-top: 3px; }
 .phtag { font: 600 10px var(--body); text-transform: uppercase; letter-spacing: .04em; padding: 2px 6px; border-radius: 999px; border: 1px dashed var(--gold); color: var(--gold); white-space: nowrap; }
+/* game list: split matchup cards in team colors (Thomas picked, 2026-12-04) */
+.glist { display: flex; flex-direction: column; gap: 8px; }
+.mu { position: relative; min-height: 58px; padding: 0 16px; border: 0; border-radius: 12px; overflow: hidden; cursor: pointer; font: inherit;
+  display: flex; align-items: center; justify-content: space-between; box-shadow: 0 1px 2px rgba(0, 0, 0, .15);
+  background: linear-gradient(105deg, var(--ca) 0 calc(50% - 1px), var(--line) calc(50% - 1px) calc(50% + 1px), var(--ch) calc(50% + 1px)); }
+.mu .tm { font: 700 24px var(--display); letter-spacing: .04em; }
+.mu .mid { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center;
+  padding: 4px 12px; border-radius: 999px; background: var(--panel); color: var(--muted); font-size: 11px; line-height: 1.15; white-space: nowrap; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); }
+.mu .mid b { font: 700 13px var(--display); color: var(--ink); }
+.mu:hover { filter: brightness(1.08); }
+.mu:focus-visible { outline: 2px solid var(--turf); outline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -789,6 +798,15 @@ const APP = document.getElementById('app');
 const STATS = [['Pass', 'Pass yards', 'pass yds', 'pass'], ['Rush', 'Rush yards', 'rush yds', 'rush'], ['Rec', 'Rec yards', 'rec yds', 'rec'], ['Recs', 'Receptions', 'receptions', 'recs']];
 const WORD = Object.fromEntries(STATS.map(([k, , w]) => [k, w]));
 const POS = { QB: 0, RB: 1, FB: 1, WR: 2, TE: 3 };
+// team colors for the matchup cards in the game list (Thomas, 2026-12-04): [background, text]. Colors only, no logos.
+const TEAM = { ARI: ['#97233F', '#FFFFFF'], ATL: ['#A71930', '#FFFFFF'], BAL: ['#241773', '#FFFFFF'], BUF: ['#00338D', '#FFFFFF'], CAR: ['#0085CA', '#101820'],
+  CHI: ['#0B162A', '#FFFFFF'], CIN: ['#FB4F14', '#000000'], CLE: ['#311D00', '#FF3C00'], DAL: ['#003594', '#FFFFFF'], DEN: ['#FB4F14', '#002244'],
+  DET: ['#0076B6', '#FFFFFF'], GB: ['#203731', '#FFB612'], HOU: ['#03202F', '#FFFFFF'], IND: ['#002C5F', '#FFFFFF'], JAX: ['#006778', '#D7A22A'],
+  KC: ['#E31837', '#FFB81C'], LV: ['#000000', '#A5ACAF'], LAC: ['#0080C6', '#FFC20E'], LA: ['#003594', '#FFA300'], MIA: ['#008E97', '#FFFFFF'],
+  MIN: ['#4F2683', '#FFC62F'], NE: ['#002244', '#FFFFFF'], NO: ['#101820', '#D3BC8D'], NYG: ['#0B2265', '#FFFFFF'], NYJ: ['#125740', '#FFFFFF'],
+  PHI: ['#004C54', '#FFFFFF'], PIT: ['#101820', '#FFB612'], SF: ['#AA0000', '#FFFFFF'], SEA: ['#002244', '#69BE28'], TB: ['#D50A0A', '#FFFFFF'],
+  TEN: ['#0C2340', '#4B92DB'], WAS: ['#5A1414', '#FFB612'] };
+const teamC = (t) => TEAM[t] || ['#5b6660', '#FFFFFF'];
 const S = { user: null, profile: null, groups: [], gid: null, group: null, picks: [], names: {}, weeks: {}, index: null,
   tab: 'week', pick: { game: null, player: null, sel: null, q: '', open: false }, msg: '', unsub: [] };
 let F = null;   // Firebase modules once loaded
@@ -1172,8 +1190,13 @@ function picker(key, W, cur) {
       if (hits.length) out.append(h('div', { class: 'plist' }, hits.map((x) => playerBtn(x, true))));
     }
     const gl = games.filter(([g]) => !q || g.toLowerCase().includes(q));
-    out.append(gl.length ? h('div', { class: 'glist' }, gl.map(([g, k]) => h('button', { class: 'grow-btn', onclick: () => { P.game = g; P.player = null; P.sel = null; P.q = ''; render(); } },
-      h('b', null, g), h('span', null, kickLabel(k)))))
+    out.append(gl.length ? h('div', { class: 'glist' }, gl.map(([g, k]) => {
+      const [a, hm] = g.split(' @ '), A = teamC(a), H = teamC(hm), [day, ...time] = kickLabel(k).split(' ');
+      return h('button', { class: 'mu', style: `--ca:${A[0]};--ch:${H[0]}`, 'aria-label': `${a} at ${hm}, ${kickLabel(k)}`,
+        onclick: () => { P.game = g; P.player = null; P.sel = null; P.q = ''; render(); } },
+      h('span', { class: 'tm', style: `color:${A[1]}` }, a), h('span', { class: 'mid' }, h('b', null, day), time.join(' ')),
+      h('span', { class: 'tm', style: `color:${H[1]}` }, hm));
+    }))
       : h('p', { class: 'empty' }, games.length ? (q ? '' : 'No games match.') : 'Every game this week has kicked off.'));
     out.append(h('p', { class: 'note' }, 'Pick a game, then a player. Dashed lines are placeholders until the book\'s player lines are pulled on Saturday.' + daysNote));
     return out;

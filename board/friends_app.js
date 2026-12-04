@@ -8,6 +8,15 @@ const APP = document.getElementById('app');
 const STATS = [['Pass', 'Pass yards', 'pass yds', 'pass'], ['Rush', 'Rush yards', 'rush yds', 'rush'], ['Rec', 'Rec yards', 'rec yds', 'rec'], ['Recs', 'Receptions', 'receptions', 'recs']];
 const WORD = Object.fromEntries(STATS.map(([k, , w]) => [k, w]));
 const POS = { QB: 0, RB: 1, FB: 1, WR: 2, TE: 3 };
+// team colors for the matchup cards in the game list (Thomas, 2026-12-04): [background, text]. Colors only, no logos.
+const TEAM = { ARI: ['#97233F', '#FFFFFF'], ATL: ['#A71930', '#FFFFFF'], BAL: ['#241773', '#FFFFFF'], BUF: ['#00338D', '#FFFFFF'], CAR: ['#0085CA', '#101820'],
+  CHI: ['#0B162A', '#FFFFFF'], CIN: ['#FB4F14', '#000000'], CLE: ['#311D00', '#FF3C00'], DAL: ['#003594', '#FFFFFF'], DEN: ['#FB4F14', '#002244'],
+  DET: ['#0076B6', '#FFFFFF'], GB: ['#203731', '#FFB612'], HOU: ['#03202F', '#FFFFFF'], IND: ['#002C5F', '#FFFFFF'], JAX: ['#006778', '#D7A22A'],
+  KC: ['#E31837', '#FFB81C'], LV: ['#000000', '#A5ACAF'], LAC: ['#0080C6', '#FFC20E'], LA: ['#003594', '#FFA300'], MIA: ['#008E97', '#FFFFFF'],
+  MIN: ['#4F2683', '#FFC62F'], NE: ['#002244', '#FFFFFF'], NO: ['#101820', '#D3BC8D'], NYG: ['#0B2265', '#FFFFFF'], NYJ: ['#125740', '#FFFFFF'],
+  PHI: ['#004C54', '#FFFFFF'], PIT: ['#101820', '#FFB612'], SF: ['#AA0000', '#FFFFFF'], SEA: ['#002244', '#69BE28'], TB: ['#D50A0A', '#FFFFFF'],
+  TEN: ['#0C2340', '#4B92DB'], WAS: ['#5A1414', '#FFB612'] };
+const teamC = (t) => TEAM[t] || ['#5b6660', '#FFFFFF'];
 const S = { user: null, profile: null, groups: [], gid: null, group: null, picks: [], names: {}, weeks: {}, index: null,
   tab: 'week', pick: { game: null, player: null, sel: null, q: '', open: false }, msg: '', unsub: [] };
 let F = null;   // Firebase modules once loaded
@@ -391,8 +400,13 @@ function picker(key, W, cur) {
       if (hits.length) out.append(h('div', { class: 'plist' }, hits.map((x) => playerBtn(x, true))));
     }
     const gl = games.filter(([g]) => !q || g.toLowerCase().includes(q));
-    out.append(gl.length ? h('div', { class: 'glist' }, gl.map(([g, k]) => h('button', { class: 'grow-btn', onclick: () => { P.game = g; P.player = null; P.sel = null; P.q = ''; render(); } },
-      h('b', null, g), h('span', null, kickLabel(k)))))
+    out.append(gl.length ? h('div', { class: 'glist' }, gl.map(([g, k]) => {
+      const [a, hm] = g.split(' @ '), A = teamC(a), H = teamC(hm), [day, ...time] = kickLabel(k).split(' ');
+      return h('button', { class: 'mu', style: `--ca:${A[0]};--ch:${H[0]}`, 'aria-label': `${a} at ${hm}, ${kickLabel(k)}`,
+        onclick: () => { P.game = g; P.player = null; P.sel = null; P.q = ''; render(); } },
+      h('span', { class: 'tm', style: `color:${A[1]}` }, a), h('span', { class: 'mid' }, h('b', null, day), time.join(' ')),
+      h('span', { class: 'tm', style: `color:${H[1]}` }, hm));
+    }))
       : h('p', { class: 'empty' }, games.length ? (q ? '' : 'No games match.') : 'Every game this week has kicked off.'));
     out.append(h('p', { class: 'note' }, 'Pick a game, then a player. Dashed lines are placeholders until the book\'s player lines are pulled on Saturday.' + daysNote));
     return out;
