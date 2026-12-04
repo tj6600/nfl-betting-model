@@ -32,6 +32,9 @@ LineEdit.setup({ sport: 'cfb', stamp: [D.week, D.built].join('|'), legs: D.legs,
   onChange: () => { patchCfb(); render(); } });
 patchCfb();
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+// team colors (Thomas, 2026-12-04; board/site/teams.js): a game's teams shown in their colors; plain text if teams.js didn't load
+const tg = (g) => (window.GGT ? GGT.pill('cfb', g) : document.createTextNode(g));
+const tx = (tag, cls, pre, g, post) => { const e = el(tag, cls); e.append(pre || '', tg(g), post || ''); return e; };
 const fmt = (o) => o == null ? '—' : (o > 0 ? '+' : '') + o;
 const pct = (p) => p == null ? '—' : p < 0.01 ? (p * 100).toFixed(2) + '%' : Math.round(p * 100) + '%';
 const sgn = (x) => (x > 0 ? '+' : '') + x;
@@ -238,7 +241,7 @@ function boardParlay() {
     if (!ls.length) pl.append(el('div', 'empty', 'No legs match.'));
     const row = (L) => {
       const r = el('div', 'leg'); const who = el('div', 'who');
-      who.append(legLabel(L, 'n'), el('span', 's', `${L.kind} · ${L.game}${L.flags.length ? ' · ' + L.flags.join('; ') : ''}`));
+      who.append(legLabel(L, 'n'), tx('span', 's', `${L.kind} · `, L.game, `${L.flags.length ? ' · ' + L.flags.join('; ') : ''}`));
       const sb = el('div', 'sidebox'); sb.append(el('span', 'o', fmt(L.price)), el('span', 'e ' + (L.edge > 0 ? 'pos' : 'neg'), `${pct(L.p)} · ${sgn(L.edge)}`));
       r.append(who, sb, addBtn(L.id)); return r;
     };
@@ -312,7 +315,7 @@ function boardParlay() {
   const legs = slip.map((id) => LEG[id]).filter(Boolean);
   if (!legs.length) sl.append(el('div', 'empty', SLIPS.length ? 'Add legs, or load a suggested parlay. Use the arrows or Shuffle to flip between suggestions, and Save to keep one.' : mode === 'likely' ? 'Add legs from the list. No leg is 55%+ to hit at -200 or longer on this slate.' : 'Add legs from the list. No leg meets the value rule on this slate.'));
   const box = el('div', 'slipl'), FL = fillers(legs);
-  legs.forEach((L) => { const d = el('div'); const n = el('span'); n.append(legLabel(L), el('small', null, `${L.game} · ${pct(L.p)}`)); if (FL.has(L.id)) { const m = el('small', null, L.alt ? '⚠ Alt line, added to fill the slip' : '⚠ Next-best leg, below the usual bar'); m.style.color = 'var(--gold)'; n.append(m); } { const t = LineEdit.tag(L); if (t) n.append(t); n.append(LineEdit.btn(L)); } const x = el('button', 'x', '×'); x.setAttribute('aria-label', 'Remove'); x.onclick = () => { slip = slip.filter((i) => i !== L.id); sugIdx = -1; saveSlip(); render(); }; d.append(n, el('span', 'num', fmt(L.price)), x); box.append(d); });
+  legs.forEach((L) => { const d = el('div'); const n = el('span'); n.append(legLabel(L), tx('small', null, '', L.game, ` · ${pct(L.p)}`)); if (FL.has(L.id)) { const m = el('small', null, L.alt ? '⚠ Alt line, added to fill the slip' : '⚠ Next-best leg, below the usual bar'); m.style.color = 'var(--gold)'; n.append(m); } { const t = LineEdit.tag(L); if (t) n.append(t); n.append(LineEdit.btn(L)); } const x = el('button', 'x', '×'); x.setAttribute('aria-label', 'Remove'); x.onclick = () => { slip = slip.filter((i) => i !== L.id); sugIdx = -1; saveSlip(); render(); }; d.append(n, el('span', 'num', fmt(L.price)), x); box.append(d); });
   if (legs.length) {
     sl.append(box);
     { const bn = LineEdit.banner(); if (bn) sl.append(bn); }
@@ -413,7 +416,10 @@ function boardGames() {
   if (!gs.length) wrap.append(el('div', 'empty', D.games.length ? 'No games match.' : 'No games with DraftKings lines this week yet.'));
   gs.forEach((g) => {
     const c = el('div', 'col gcard');
-    const h = el('div', 'colhead'); h.append(el('h2', null, `${tname(g, 'away')} at ${tname(g, 'home')}`), el('span', null, `${g.kick}${g.tv ? ' · ' + g.tv : ''}${g.neutral ? ' · neutral site' : ''}`)); c.append(h);
+    if (window.GGT) {
+      c.append(GGT.mu('cfb', g.away, g.home, { mid: GGT.when(g.kick), names: [tname(g, 'away'), tname(g, 'home')] }));
+      const sub = [g.tv, g.neutral ? 'neutral site' : ''].filter(Boolean).join(' · '); if (sub) c.append(el('div', 'gsub', sub));
+    } else { const h = el('div', 'colhead'); h.append(el('h2', null, `${tname(g, 'away')} at ${tname(g, 'home')}`), el('span', null, `${g.kick}${g.tv ? ' · ' + g.tv : ''}${g.neutral ? ' · neutral site' : ''}`)); c.append(h); }
     if (g.note) c.append(el('div', 'outs', g.note));
     const pj = el('div', 'proj');
     const pickName = g.pick ? g[g.pick + '_name'] : null;

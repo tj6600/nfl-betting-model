@@ -22,7 +22,7 @@
 :root {
   --bg: #f5f7f4; --panel: #ffffff; --ink: #18211b; --muted: #5d6b61; --line: #dde3dd;
   --turf: #1f6b3a; --turf-soft: #e3efe6; --gold: #a86a00; --gold-soft: #fbf0d9; --risk: #8a5a9e; --risk-soft: #f1e8f5;
-  --bar: #cfe3d5; --tick: #18211b; --pos: #1f6b3a; --neg: #b03a2e;
+  --bar: #cfe3d5; --tick: #18211b; --pos: #1f6b3a; --neg: #b03a2e; --mu-div: #dde3dd;
   --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
   --body: "Barlow", "Segoe UI", system-ui, sans-serif;
   --r: 10px;
@@ -30,11 +30,11 @@
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #0f1511; --panel: #161e18; --ink: #e6ece7; --muted: #95a399; --line: #27322a;
   --turf: #5fc27f; --turf-soft: #1c3324; --gold: #e3ac4a; --gold-soft: #33280f; --risk: #c79bdb; --risk-soft: #2b2032;
-  --bar: #24412d; --tick: #e6ece7; --pos: #5fc27f; --neg: #ef8a7d; color-scheme: dark } }
+  --bar: #24412d; --tick: #e6ece7; --pos: #5fc27f; --neg: #ef8a7d; --mu-div: #c9d1cb; color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #0f1511; --panel: #161e18; --ink: #e6ece7; --muted: #95a399; --line: #27322a;
   --turf: #5fc27f; --turf-soft: #1c3324; --gold: #e3ac4a; --gold-soft: #33280f; --risk: #c79bdb; --risk-soft: #2b2032;
-  --bar: #24412d; --tick: #e6ece7; --pos: #5fc27f; --neg: #ef8a7d; color-scheme: dark }
+  --bar: #24412d; --tick: #e6ece7; --pos: #5fc27f; --neg: #ef8a7d; --mu-div: #c9d1cb; color-scheme: dark }
 * { box-sizing: border-box; }
 body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.45; }
 .wrap { max-width: 1080px; margin: 0 auto; padding-block: 24px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 20px; }
@@ -76,6 +76,32 @@ table.res tr > th.stuck:first-child { z-index: 4; }
 .game .m { font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: .02em; }
 .game .t { font-size: 12px; color: var(--muted); }
 .game[aria-pressed="true"] { border-color: var(--turf); box-shadow: inset 0 0 0 1px var(--turf); background: var(--turf-soft); }
+/* Team colors (Thomas, 2026-12-04): the split matchup look from the Friends game list on every team sport.
+   Away color left, home color right, slanted divider; colors come from board/site/teams.js (GGT). */
+.tmu { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 58px; padding: 6px 16px;
+  border-radius: 10px; overflow: hidden; box-shadow: 0 1px 2px rgba(0, 0, 0, .15);
+  background: linear-gradient(105deg, var(--ca) 0 calc(50% - 1px), var(--mu-div) calc(50% - 1px) calc(50% + 1px), var(--ch) calc(50% + 1px)); }
+.tmu .a, .tmu .h { font: 700 24px/1.05 var(--display); letter-spacing: .04em; }
+.tmu .a { color: var(--cat); } .tmu .h { color: var(--cht); text-align: right; }
+.tmu .mid { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center;
+  padding: 4px 12px; border-radius: 999px; background: var(--panel); color: var(--muted); font-size: 11px; line-height: 1.15; white-space: nowrap; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); }
+.tmu .mid b { font: 700 13px var(--display); color: var(--ink); }
+.tmu.long .a, .tmu.long .h { font-size: 17px; letter-spacing: .02em; max-width: calc(50% - 46px); overflow-wrap: anywhere; }
+.gcard > .tmu { margin: 10px 10px 0; }
+.gsub { padding: 6px 14px 0; color: var(--muted); font-size: 13px; }
+.game.tg { padding: 0; gap: 0; overflow: hidden; }
+.game.tg .tband { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 6px 10px; min-height: 34px;
+  background: linear-gradient(105deg, var(--ca) 0 calc(50% - 1px), var(--mu-div) calc(50% - 1px) calc(50% + 1px), var(--ch) calc(50% + 1px)); }
+.game.tg .tband .a, .game.tg .tband .h { font: 700 17px/1 var(--display); letter-spacing: .04em; white-space: nowrap; }
+.game.tg .tband .a { color: var(--cat); } .game.tg .tband .h { color: var(--cht); }
+.game.tg .t { padding: 4px 10px 0; } .game.tg .t:last-child { padding-bottom: 6px; }
+.game.tg[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--turf); }
+.tpill { display: inline-grid; grid-template-columns: 1fr 1fr; vertical-align: 1px; border-radius: 5px; overflow: hidden; margin-right: 1px;
+  background: linear-gradient(105deg, var(--ca) 0 calc(50% - .5px), var(--mu-div) calc(50% - .5px) calc(50% + .5px), var(--ch) calc(50% + .5px)); }
+.tpill .a, .tpill .h { font: 700 11px/1 var(--display); letter-spacing: .05em; padding: 3px 6px 2px; text-align: center; white-space: nowrap; }
+.tpill .a { color: var(--cat); } .tpill .h { color: var(--cht); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tmu, :root:not([data-theme="light"]) .game.tg .tband, :root:not([data-theme="light"]) .tpill { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); } }
+:root[data-theme="dark"] .tmu, :root[data-theme="dark"] .game.tg .tband, :root[data-theme="dark"] .tpill { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); }
 .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .bar input[type="search"] { flex: 1 1 220px; min-width: 0; font: inherit; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--panel); }
@@ -665,6 +691,7 @@ function refreshButton(o, bar) {
 })();
 const REC_STATUS = { text: '', cls: '' };
 </script>
+<script src="teams.js"></script>
 <script src="settings.js"></script>
 <script src="share.js"></script>
 <script src="sim_tables.js"></script>
@@ -779,6 +806,9 @@ LineEdit.setup({ sport: 'cfb', stamp: [D.week, D.built].join('|'), legs: D.legs,
   onChange: () => { patchCfb(); render(); } });
 patchCfb();
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+// team colors (Thomas, 2026-12-04; board/site/teams.js): a game's teams shown in their colors; plain text if teams.js didn't load
+const tg = (g) => (window.GGT ? GGT.pill('cfb', g) : document.createTextNode(g));
+const tx = (tag, cls, pre, g, post) => { const e = el(tag, cls); e.append(pre || '', tg(g), post || ''); return e; };
 const fmt = (o) => o == null ? '—' : (o > 0 ? '+' : '') + o;
 const pct = (p) => p == null ? '—' : p < 0.01 ? (p * 100).toFixed(2) + '%' : Math.round(p * 100) + '%';
 const sgn = (x) => (x > 0 ? '+' : '') + x;
@@ -985,7 +1015,7 @@ function boardParlay() {
     if (!ls.length) pl.append(el('div', 'empty', 'No legs match.'));
     const row = (L) => {
       const r = el('div', 'leg'); const who = el('div', 'who');
-      who.append(legLabel(L, 'n'), el('span', 's', `${L.kind} · ${L.game}${L.flags.length ? ' · ' + L.flags.join('; ') : ''}`));
+      who.append(legLabel(L, 'n'), tx('span', 's', `${L.kind} · `, L.game, `${L.flags.length ? ' · ' + L.flags.join('; ') : ''}`));
       const sb = el('div', 'sidebox'); sb.append(el('span', 'o', fmt(L.price)), el('span', 'e ' + (L.edge > 0 ? 'pos' : 'neg'), `${pct(L.p)} · ${sgn(L.edge)}`));
       r.append(who, sb, addBtn(L.id)); return r;
     };
@@ -1059,7 +1089,7 @@ function boardParlay() {
   const legs = slip.map((id) => LEG[id]).filter(Boolean);
   if (!legs.length) sl.append(el('div', 'empty', SLIPS.length ? 'Add legs, or load a suggested parlay. Use the arrows or Shuffle to flip between suggestions, and Save to keep one.' : mode === 'likely' ? 'Add legs from the list. No leg is 55%+ to hit at -200 or longer on this slate.' : 'Add legs from the list. No leg meets the value rule on this slate.'));
   const box = el('div', 'slipl'), FL = fillers(legs);
-  legs.forEach((L) => { const d = el('div'); const n = el('span'); n.append(legLabel(L), el('small', null, `${L.game} · ${pct(L.p)}`)); if (FL.has(L.id)) { const m = el('small', null, L.alt ? '⚠ Alt line, added to fill the slip' : '⚠ Next-best leg, below the usual bar'); m.style.color = 'var(--gold)'; n.append(m); } { const t = LineEdit.tag(L); if (t) n.append(t); n.append(LineEdit.btn(L)); } const x = el('button', 'x', '×'); x.setAttribute('aria-label', 'Remove'); x.onclick = () => { slip = slip.filter((i) => i !== L.id); sugIdx = -1; saveSlip(); render(); }; d.append(n, el('span', 'num', fmt(L.price)), x); box.append(d); });
+  legs.forEach((L) => { const d = el('div'); const n = el('span'); n.append(legLabel(L), tx('small', null, '', L.game, ` · ${pct(L.p)}`)); if (FL.has(L.id)) { const m = el('small', null, L.alt ? '⚠ Alt line, added to fill the slip' : '⚠ Next-best leg, below the usual bar'); m.style.color = 'var(--gold)'; n.append(m); } { const t = LineEdit.tag(L); if (t) n.append(t); n.append(LineEdit.btn(L)); } const x = el('button', 'x', '×'); x.setAttribute('aria-label', 'Remove'); x.onclick = () => { slip = slip.filter((i) => i !== L.id); sugIdx = -1; saveSlip(); render(); }; d.append(n, el('span', 'num', fmt(L.price)), x); box.append(d); });
   if (legs.length) {
     sl.append(box);
     { const bn = LineEdit.banner(); if (bn) sl.append(bn); }
@@ -1160,7 +1190,10 @@ function boardGames() {
   if (!gs.length) wrap.append(el('div', 'empty', D.games.length ? 'No games match.' : 'No games with DraftKings lines this week yet.'));
   gs.forEach((g) => {
     const c = el('div', 'col gcard');
-    const h = el('div', 'colhead'); h.append(el('h2', null, `${tname(g, 'away')} at ${tname(g, 'home')}`), el('span', null, `${g.kick}${g.tv ? ' · ' + g.tv : ''}${g.neutral ? ' · neutral site' : ''}`)); c.append(h);
+    if (window.GGT) {
+      c.append(GGT.mu('cfb', g.away, g.home, { mid: GGT.when(g.kick), names: [tname(g, 'away'), tname(g, 'home')] }));
+      const sub = [g.tv, g.neutral ? 'neutral site' : ''].filter(Boolean).join(' · '); if (sub) c.append(el('div', 'gsub', sub));
+    } else { const h = el('div', 'colhead'); h.append(el('h2', null, `${tname(g, 'away')} at ${tname(g, 'home')}`), el('span', null, `${g.kick}${g.tv ? ' · ' + g.tv : ''}${g.neutral ? ' · neutral site' : ''}`)); c.append(h); }
     if (g.note) c.append(el('div', 'outs', g.note));
     const pj = el('div', 'proj');
     const pickName = g.pick ? g[g.pick + '_name'] : null;
