@@ -223,7 +223,24 @@ async function deleteGroup() {
   await F.deleteDoc(F.doc(F.db, 'groups', S.gid)); S.gid = null; say('Group deleted.');
 }
 
+// one friend per player stat each week (Thomas, 2026-12-04): once someone in the group has a player's rush yards (any
+// line, alt rung or placeholder), nobody else can pick that player's rush yards. Same for rec yds, pass yds, receptions, TD.
+const STAT_NAME = { TD: 'TD', Rush: 'rush yards', Rec: 'rec yards', Pass: 'pass yards', Recs: 'receptions' };
+function statKey(id) {
+  const pid = pidOf(id); if (!pid) return null;
+  if (id === 't-' + pid) return pid + '|TD';
+  const m = /-(Rush|Rec|Recs|Pass)-/.exec(id.slice(2 + pid.length));
+  return m ? pid + '|' + m[1] : null;
+}
+function takenBy(key, id) {   // the other member who already has this player stat this week, else null
+  const k = statKey(id); if (!k) return null;
+  const p = S.picks.find((x) => x.week === key && x.uid !== S.user.uid && statKey(x.leg) === k);
+  return p ? p.uid : null;
+}
+
 async function savePick(key, id, L) {
+  const t = takenBy(key, id);
+  if (t) return say(`${nameOf(t)} already has ${L.who}'s ${STAT_NAME[statKey(id).split('|')[1]]} this week. Pick something else.`);
   const ref = F.doc(F.db, 'groups', S.gid, 'picks', `${key}_${S.user.uid}`);
   await F.setDoc(ref, { uid: S.user.uid, week: key, leg: id, label: L.label, who: L.kind === 'Game' ? null : (L.who || null), game: L.game,
     kind: L.kind, price: L.price || 0, kick: F.Timestamp.fromMillis(Date.parse(L.kick)), at: F.serverTimestamp() });   // a placeholder is saved with price 0
@@ -439,7 +456,8 @@ function picker(key, W, cur) {
   function playerPanel(x) {
     const warn = h('div', { class: 'phslot' });
     const panel = h('div', { class: 'ppanel' });
-    const chip = (id, L, top) => h('button', { class: 'rung' + (L.ph ? ' ph' : ''), 'aria-pressed': pressed(id), 'data-id': id,
+    const chip = (id, L, top) => { const tk = takenBy(key, id); return h('button', { class: 'rung' + (L.ph ? ' ph' : '') + (tk ? ' taken' : ''), 'aria-pressed': pressed(id), 'data-id': id,
+      disabled: !!tk, title: tk ? `${nameOf(tk)} has this` : null,
       onclick: (ev) => {
         if (!L.ph) return pick(id, L);
         P.sel = id;   // a placeholder: say so before saving (updates in place, so the row keeps its scroll)
@@ -448,8 +466,12 @@ function picker(key, W, cur) {
           h('button', { class: 'fbtn', onclick: () => pick(id, L) }, `Use ${L.label} as a placeholder`),
           h('button', { class: 'fbtn ghost', onclick: () => { P.sel = null; warn.replaceChildren(); ev.target.closest('.rung').setAttribute('aria-pressed', 'false'); } }, 'Cancel'))));
       } },
-    h('b', null, top), h('span', null, L.ph ? 'est.' : am(L.price)), h('small', null, `${Math.round(L.p * 100)}%`));
-    const row = (title, chips) => (chips.length ? h('div', { class: 'statrow' }, h('span', { class: 'st' }, title), h('div', { class: 'hscroll' }, chips)) : null);
+    h('b', null, top), h('span', null, tk ? nameOf(tk).split(' ')[0] : L.ph ? 'est.' : am(L.price)), h('small', null, tk ? 'taken' : `${Math.round(L.p * 100)}%`)); };
+    const row = (title, chips) => {
+      if (!chips.length) return null;
+      const tk = takenBy(key, chips[0].dataset.id);
+      return h('div', { class: 'statrow' }, h('span', { class: 'st' }, title, tk ? h('span', { class: 'tk' }, ` · ${nameOf(tk)} has this`) : null), h('div', { class: 'hscroll' }, chips));
+    };
     const real = (pred) => x.legs.filter(([id, L]) => pred(id, L));
     // anytime TD
     const td = real((id) => id === 't-' + x.pid);
