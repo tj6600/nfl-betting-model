@@ -894,7 +894,7 @@ function nhlCard(p, k, leg) {
   const mkts = (gkp ? [['saves', 'Saves', 'saves', 'sv', 2], ['sa', 'Shots against', 'shots against', 'sa', 2]]
     : [['sog', 'Shots on goal', 'shots', 'sog', 1], ['g', 'Goals', 'goals', 'g', 1], ['a', 'Assists', 'assists', 'a', 1], ['pts', 'Points', 'points', null, 1], ['blk', 'Blocks', 'blocks', 'blk', 1], ['toi', 'Ice time', 'minutes', 'toi', 1]])
     .map(([key, label, unit, f, step]) => ({ key, label, unit, step, line: key === k && pr ? pr.line : null,
-      games: g.map((x) => ({ lbl: oppAbbr(x.o), v: f ? (x[f] ?? null) : (x.g == null ? null : x.g + x.a) })) }));
+      games: g.map((x) => ({ lbl: oppAbbr(x.o), key: x.d, v: f ? (x[f] ?? null) : (x.g == null ? null : x.g + x.a) })) }));
   const S = logSide(pr, leg), extra = [];
   if (pr && pr.ch) { const c = el('div', 'lchips'); c.style.padding = '0'; Object.entries(pr.ch).forEach(([n, v]) => c.append(el('span', 'pill', `${n} shots: ${pct(v)}`))); extra.push(c); }
   if (p.flags.length) extra.push(el('div', 'loghit', p.flags.join('; ')));

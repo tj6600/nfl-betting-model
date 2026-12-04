@@ -630,7 +630,7 @@ const oppAbbr = (o) => String(o || '').replace(/^(vs|@)\s*/, '');
 function nbaCard(p, k, leg) {
   const g = p.log.slice().reverse();
   const mkts = [['pts', 'Points', 'points'], ['reb', 'Rebounds', 'rebounds'], ['ast', 'Assists', 'assists'], ['fg3m', 'Threes', 'threes'], ['pra', 'Pts+Reb+Ast', 'pts+reb+ast'], ['m', 'Minutes', 'minutes']]
-    .map(([key, label, unit]) => ({ key, label, unit, step: key === 'pra' || key === 'pts' || key === 'm' ? 2 : 1, line: p.props[key] && p.props[key].line, games: g.map((x) => ({ lbl: oppAbbr(x.o), v: x[key] ?? null })) }));
+    .map(([key, label, unit]) => ({ key, label, unit, step: key === 'pra' || key === 'pts' || key === 'm' ? 2 : 1, line: p.props[key] && p.props[key].line, games: g.map((x) => ({ lbl: oppAbbr(x.o), key: x.d, v: x[key] ?? null })) }));
   const S = logSide(p.props[k], leg);
   const extra = [];
   if (p.flags.length) extra.push(el('div', 'loghit', p.flags.join('; ')));

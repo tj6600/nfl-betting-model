@@ -134,7 +134,15 @@
         svg.append(sv('rect', { x, y: H - bot - hgt, width: w, height: hgt, rx: Math.min(3, w / 3), style: `fill:var(${line == null ? '--turf' : ok ? '--pos' : '--neg'});opacity:${ok ? 1 : 0.72}` }));
         if (lab && n <= 20) svg.append(st('text', { x: cx, y: H - bot - hgt - 4, 'font-size': n > 14 ? 9 : 11, 'text-anchor': 'middle', style: 'fill:var(--ink)' }, String(g.v)));
       }
-      if (lab) svg.append(st('text', { x: cx, y: H - 4, 'font-size': n > 14 ? 8 : 10, 'text-anchor': 'middle', style: 'fill:var(--muted)' }, g.lbl));
+      if (lab) svg.append(st('text', { x: cx, y: H - 4, 'font-size': n > 14 ? 8 : 10, 'text-anchor': 'middle', style: `fill:var(${opt.sel === i ? '--ink' : '--muted'});font-weight:${opt.sel === i ? 700 : 400}` }, g.lbl));
+      if (opt.sel === i) svg.append(sv('rect', { x: i * bw + 1, y: 1, width: bw - 2, height: H - 2, rx: 5, 'stroke-width': 1.5, style: 'fill:none;stroke:var(--ink);opacity:.55' }));
+      if (opt.onPick && g.v != null && g.key != null) {   // tap a game's bar: its spray chart (Thomas, 2026-12-04)
+        const hit = sv('rect', { x: i * bw, y: 0, width: bw, height: H, style: 'fill:transparent;cursor:pointer' });
+        hit.setAttribute('role', 'button'); hit.setAttribute('tabindex', '0'); hit.setAttribute('aria-label', `${g.lbl}: ${g.v}. Show this game's chart`);
+        hit.addEventListener('click', () => opt.onPick(i));
+        hit.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); opt.onPick(i); } });
+        svg.append(hit);
+      }
     });
     if (line != null) {
       svg.append(sv('line', { x1: 0, x2: W, y1: y(line), y2: y(line), 'stroke-dasharray': '4 3', 'stroke-width': lab ? 1.5 : 1.2, style: 'stroke:var(--ink)' }));
@@ -321,7 +329,7 @@
   // which spray views a player has: [[label, render(box, data, win)]]
   function sprayViews(cfg, d) {
     if (cfg.sport === 'nba') return d && d.length ? [['Shot chart', (b, w) => nbaSpray(b, win(d, w, 4))]] : [];
-    if (cfg.sport === 'nhl') return d && d.length ? [['Shot map', (b, w) => nhlSpray(b, win(d, w, 3), w === 'all' ? new Set(d.map((s) => s[3])).size : Math.min(+w, new Set(d.map((s) => s[3])).size))]] : [];
+    if (cfg.sport === 'nhl') return d && d.length ? [['Shot map', (b, w) => nhlSpray(b, win(d, w, 3), w === 'all' ? new Set(d.map((s) => s[3])).size : String(w).startsWith('g:') ? 1 : Math.min(+w, new Set(d.map((s) => s[3])).size))]] : [];
     const v = [], qb = cfg.pos === 'QB';
     if (d && d.p && d.p.length && qb) v.push(['Throws', (b, w) => nflPasses(b, win(d.p, w, 3), 'qb')]);
     if (d && d.t && d.t.length && !qb) v.push(['Targets', (b, w) => nflPasses(b, win(d.t, w, 4), 'tgt')]);
@@ -419,6 +427,7 @@
   // window: 'all' or the last N games, by the game key at index k of each row
   function win(rows, w, k) {
     if (w === 'all') return rows;
+    if (String(w).startsWith('g:')) return rows.filter((r) => String(r[k]) === w.slice(2));   // one game
     const keys = [...new Set(rows.map((r) => r[k]))];
     const keep = new Set(keys.slice(-Number(w)));
     return rows.filter((r) => keep.has(r[k]));
@@ -430,12 +439,14 @@
       const views = sprayViews(cfg, all[String(cfg.spray.id)]);
       box.innerHTML = '';
       if (!views.length) { box.append(mk('div', 'gp-empty', 'No charted plays for him this season yet.')); return; }
-      let vi = 0, w = 'all';
+      let vi = 0, w = cfg.pick ? 'g:' + cfg.pick.key : 'all';
       const seg = mk('div', 'gp-seg'), out = mk('div');
       const draw = () => {
         seg.innerHTML = '';
         if (views.length > 1) views.forEach(([l], i) => { const b = mk('button', i === vi ? 'on' : '', l); b.type = 'button'; b.onclick = () => { vi = i; draw(); }; seg.append(b); });
-        [['all', 'Season'], ['10', 'Last 10'], ['5', 'Last 5']].forEach(([k, l]) => { const b = mk('button', k === w ? 'on' : '', l); b.type = 'button'; b.onclick = () => { w = k; draw(); }; seg.append(b); });
+        if (cfg.pick) { const b = mk('button', w === 'g:' + cfg.pick.key ? 'on' : '', cfg.pick.label); b.type = 'button'; b.title = 'One game (tap a bar above to change)'; b.onclick = () => { w = 'g:' + cfg.pick.key; draw(); }; seg.append(b); }
+        [['all', 'Season'], ['10', 'Last 10'], ['5', 'Last 5']].forEach(([k, l]) => { const b = mk('button', k === w ? 'on' : '', l); b.type = 'button'; b.onclick = () => { w = k; if (cfg.pick && cfg.onUnpick) cfg.onUnpick(); draw(); }; seg.append(b); });
+        requestAnimationFrame(() => { const on = [...seg.querySelectorAll('.on')].pop(); if (on) seg.scrollLeft = Math.max(0, on.offsetLeft - seg.offsetLeft - 40); });
         out.innerHTML = ''; SP_BOX = box; views[vi][1](out, w); SP_BOX = null;
       };
       box.append(seg, out); draw();
@@ -485,7 +496,7 @@
     if (M.length) pn.append(seg, ctl, lines, chart, kpi, board);
     else pn.append(mk('div', 'gp-empty', 'No games for him this season yet.'));
 
-    let refreshLog = null;   // the game log's hit colors follow the chosen stat, line and side
+    let refreshLog = null, pickTab = null;   // the game log's hit colors follow the chosen stat, line and side
     function draw() {
       const m = M[mi]; seg.innerHTML = '';
       M.forEach((mm, i) => { const b = mk('button', i === mi ? 'on' : '', mm.label); b.type = 'button'; b.onclick = () => { if (i !== mi) { mi = i; line = defLine(M[mi]); } draw(); }; seg.append(b); });
@@ -501,7 +512,10 @@
         });
       }
       chart.innerHTML = '';
-      chart.append(bars(m.games, line, side, { split: cfg.split, splitLbl: cfg.splitLbl, aria: `${m.label} by game against ${side} ${line}` }));
+      const pickI = cfg.pick ? m.games.findIndex((g) => String(g.key) === String(cfg.pick.key)) : -1;
+      chart.append(bars(m.games, line, side, { split: cfg.split, splitLbl: cfg.splitLbl, aria: `${m.label} by game against ${side} ${line}`, sel: pickI >= 0 ? pickI : null,
+        onPick: cfg.spray ? (i) => { const g = m.games[i]; cfg.pick = { key: g.key, label: `${cfg.keyLbl ? cfg.keyLbl(g.key) : String(g.key).replace('-', '/')} ${g.lbl}` }; draw(); if (pickTab) pickTab(); } : null }));
+      if (cfg.spray && m.games.some((g) => g.key != null)) chart.title = 'Tap a bar to see that game in the spray chart';
       const v = m.games.map((g) => g.v).filter((q) => q != null);
       const cnt = (xs) => `${xs.filter((q) => hitOf(q, line, side)).length}/${xs.length}`;
       const l5 = v.slice(-5), r5 = l5.filter((q) => hitOf(q, line, side)).length / (l5.length || 1);
@@ -526,6 +540,9 @@
     let ti = cfg.tab === 'spray' && cfg.spray ? 1 : 0;
     const showTab = () => { tabs.innerHTML = ''; T.forEach(([l], i) => { const b = mk('button', i === ti ? 'on' : '', l); b.type = 'button'; b.onclick = () => { ti = i; showTab(); }; tabs.append(b); }); body.innerHTML = ''; T[ti][1](); };
     refreshLog = () => { if (ti === 0) { body.innerHTML = ''; T[0][1](); } };
+    // a tapped bar opens that game's spray chart; Season / Last 10 / Last 5 there clear the pick
+    pickTab = () => { if (T[1]) { ti = 1; showTab(); tabs.scrollIntoView({ behavior: 'smooth', block: 'start' }); } };
+    cfg.onUnpick = () => { cfg.pick = null; draw(); };
     pn.append(tabs, body); showTab();
     if (cfg.foot) pn.append(mk('p', 'gp-foot', cfg.foot));
     ov.append(pn); document.body.append(ov); x.focus();
