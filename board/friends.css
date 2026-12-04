@@ -44,12 +44,10 @@ table.ftbl .fwho { white-space: nowrap; }
 @media (max-width: 560px) { table.ftbl td, table.ftbl th { padding-left: 8px; padding-right: 8px; } }
 /* leg finder (2026-12-04): games -> players -> one horizontal row of lines per stat; dashed = placeholder */
 .finder h3 { margin: 4px 0 -8px; }
-.glist, .plist { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
-.glist .grow-btn, .prow { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 0; border-bottom: 1px solid var(--line); background: var(--panel); color: var(--ink); text-align: left; font: inherit; cursor: pointer; }
-.glist .grow-btn:last-child, .plist > :last-child { border-bottom: 0; }
-.glist .grow-btn b { font: 700 18px var(--display); flex: 1 1 auto; }
-.glist .grow-btn span { color: var(--muted); font-size: 13px; }
-.glist .grow-btn:hover, .prow:hover { background: var(--turf-soft); }
+.plist { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.prow { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 0; border-bottom: 1px solid var(--line); background: var(--panel); color: var(--ink); text-align: left; font: inherit; cursor: pointer; }
+.plist > :last-child { border-bottom: 0; }
+.prow:hover { background: var(--turf-soft); }
 .prow .t { flex: 1 1 auto; font-weight: 600; display: flex; flex-direction: column; }
 .prow .t small { color: var(--muted); font-weight: 400; font-size: 12px; }
 .prow .hint { color: var(--muted); font-size: 13px; }
@@ -76,3 +74,14 @@ table.ftbl .fwho { white-space: nowrap; }
 .mypick.isph { border-color: var(--gold); background: var(--gold-soft); }
 .lc .phtag { align-self: flex-start; margin-top: 3px; }
 .phtag { font: 600 10px var(--body); text-transform: uppercase; letter-spacing: .04em; padding: 2px 6px; border-radius: 999px; border: 1px dashed var(--gold); color: var(--gold); white-space: nowrap; }
+/* game list: split matchup cards in team colors (Thomas picked, 2026-12-04) */
+.glist { display: flex; flex-direction: column; gap: 8px; }
+.mu { position: relative; min-height: 58px; padding: 0 16px; border: 0; border-radius: 12px; overflow: hidden; cursor: pointer; font: inherit;
+  display: flex; align-items: center; justify-content: space-between; box-shadow: 0 1px 2px rgba(0, 0, 0, .15);
+  background: linear-gradient(105deg, var(--ca) 0 calc(50% - 1px), var(--line) calc(50% - 1px) calc(50% + 1px), var(--ch) calc(50% + 1px)); }
+.mu .tm { font: 700 24px var(--display); letter-spacing: .04em; }
+.mu .mid { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center;
+  padding: 4px 12px; border-radius: 999px; background: var(--panel); color: var(--muted); font-size: 11px; line-height: 1.15; white-space: nowrap; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); }
+.mu .mid b { font: 700 13px var(--display); color: var(--ink); }
+.mu:hover { filter: brightness(1.08); }
+.mu:focus-visible { outline: 2px solid var(--turf); outline-offset: 2px; }
