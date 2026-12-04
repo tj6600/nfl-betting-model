@@ -7,14 +7,15 @@ ladder (Thomas's pick), and the rest keeps climbing.
 Picking a rung: the likeliest bet of 1 or 2 legs paying about 1.4x to 1.6x from any NFL, NBA or NHL game in the next 7 days
 (same day is fine). The ladder replay of 2026-12-04 found every heavy favorite we log hits about 5 points less often than the
 book's price says, so nothing beats the price; going for the highest real chance is the best a rung can do.
-- Real legs come from the built boards (bank.legs(raw=True, days=7)): Fanatics first, DraftKings otherwise, one book per
+- Real legs come from the built boards (bank.legs(raw=True, days=7)): each book's own prices (one ladder per book), one book per
   rung, player props only (game lines and NHL moneylines graded worst), no flagged legs, no two legs from one game.
 - Projected legs (ladder_proj.py) cover games whose lines aren't posted yet. A projected pick is shown with a
   "wait for lines" marker and is re-picked on every build; once a pick uses only real lines it is "Ready to bet" and frozen.
 - A rung whose first game has started counts as placed, and it is graded with the sport graders' leg results
   (bank.results(); NFL legs are graded by nflmodel/record.py through bank.nfl_wanted, which reads this log too).
 
-State: odds_log/ladder/ladders.json (every ladder and rung, with the time each pick was made). No Odds API credits.
+State: odds_log/ladder/ladders.json, one set of ladders per book (Fanatics, DraftKings, FanDuel): the page shows the user's
+My settings book (Thomas, 2026-12-04), and each book's rungs use only that book's lines and prices. No Odds API credits.
 """
 import os, json, math, itertools, html
 import datetime as dt
@@ -41,10 +42,20 @@ def _t(s): return dt.datetime.fromisoformat(s.replace('Z', '+00:00')) if s else 
 def _now(): return dt.datetime.now(dt.timezone.utc)
 
 
+BOOKS = ('Fanatics', 'DraftKings', 'FanDuel')   # one ladder per book; the page shows the user's My settings book (Thomas, 2026-12-04)
+
+
 def load():
-    if os.path.exists(STATE):
-        return json.load(open(STATE))
-    return dict(ladders=[])
+    T = json.load(open(STATE)) if os.path.exists(STATE) else {}
+    if 'ladders' in T:   # first format (one Fanatics-first ladder, any book): it becomes the Fanatics ladder, and a pick
+        for lad in T['ladders']:   # not placed yet is dropped so it is re-picked at Fanatics' own prices
+            if lad['rungs'] and lad['rungs'][-1]['status'] in ('ready', 'projected') and lad['rungs'][-1].get('book') != 'Fanatics' \
+                    and min(_t(x['start']) for x in lad['rungs'][-1]['legs']) > _now():
+                lad['rungs'].pop()
+        T = dict(books={'Fanatics': T})
+    T.setdefault('books', {})
+    for bk in BOOKS: T['books'].setdefault(bk, dict(ladders=[]))
+    return T
 
 
 def save(S):
@@ -57,7 +68,7 @@ def real_legs(now):
     import bank
     out = []
     for L in bank.legs(now, raw=True, days=7):
-        if L['sport'] not in SPORTS or L['book'] not in ('Fanatics', 'DraftKings'): continue
+        if L['sport'] not in SPORTS or L['book'] not in BOOKS: continue
         if L['kind'] in GAME_KINDS or L.get('flag') or L.get('flags'): continue
         if not (PRICE_LO <= L['price'] <= PRICE_HI) or L['p'] < P_MIN: continue
         w = bank._who(L)
@@ -99,12 +110,11 @@ def pick(cands, now):
 
 
 # ---------------- state machine
-def _rung_from(ls, n, stake, stamp):
+def _rung_from(ls, n, stake, stamp, book):
     proj = any(L['projected'] for L in ls)
-    book = next((L['book'] for L in ls if not L['projected']), 'Fanatics')
     return dict(n=n, stake=round(stake, 2), status='projected' if proj else 'ready', picked=stamp, book=book,
                 p=round(math.prod(L['p'] for L in ls), 4), ret=round(math.prod(dec(L['price']) for L in ls), 4),
-                legs=[{k: L.get(k) for k in ('sport', 'day', 'id', 'label', 'kind', 'game', 'start', 'price', 'p', 'book', 'projected', 'note', 'sid', 'fx')} for L in ls])
+                legs=[{k: (book if k == 'book' else L.get(k)) for k in ('sport', 'day', 'id', 'label', 'kind', 'game', 'start', 'price', 'p', 'book', 'projected', 'note', 'sid', 'fx')} for L in ls])
 
 
 def _grade_rung(R, res):
@@ -117,7 +127,7 @@ def _grade_rung(R, res):
     return 'won' if live else 'push'
 
 
-def step(S, now, cands_fn=None, results=None):
+def step(S, now, cands_fn=None, results=None, book='Fanatics'):
     """Advance the ladders: grade a placed rung, start a new ladder after a bust or a top, (re)pick the open rung."""
     import bank
     res = results if results is not None else bank.results()
@@ -143,11 +153,11 @@ def step(S, now, cands_fn=None, results=None):
                 lad.update(status='topped', ended=stamp); continue
             continue   # pick the next rung on the next pass
         # open rung: none yet, or a projection we can improve on
-        cands = cands_fn(now) if cands_fn else candidates(now)
+        cands = [c for c in (cands_fn(now) if cands_fn else candidates(now)) if c['projected'] or c['book'] == book]
         ls = pick(cands, now)
         n = sum(r['status'] == 'won' for r in lad['rungs']) + 1
         if R: lad['rungs'].pop()
-        if ls: lad['rungs'].append(_rung_from(ls, n, lad['balance'], stamp))
+        if ls: lad['rungs'].append(_rung_from(ls, n, lad['balance'], stamp, book))
         break
     return S
 
@@ -205,7 +215,7 @@ def _bar(lad, live=False):
 def _cur_n(lad): return sum(r['status'] in ('won',) for r in lad['rungs']) + 1
 
 
-def page(S, now):
+def page(S, now, book='Fanatics'):
     e = html.escape
     lad = S['ladders'][-1]
     R = lad['rungs'][-1] if lad['rungs'] and lad['rungs'][-1]['status'] in ('projected', 'ready', 'placed') else None
@@ -270,12 +280,11 @@ def page(S, now):
               f'<div class="tile"><div class="tl">Best climb</div><div class="tv gold">Rung {rec["best"]}</div></div></div>'
               f'<div class="rule">Money in: {_money(STAKE * rec["ladders"])} ({rec["ladders"]} buy-in{"s" if rec["ladders"] != 1 else ""}). Money out: {_money(rec["cashed"])}.</div>'
               f'<div class="rule"><b>Cash-out rule:</b> once a ladder wins rung {CASH_RUNG} (about $30), take {_money(CASH_AMT)} out for the next ladder. The rest keeps climbing.</div>')
-    body = (f'<main class="lad"><div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-t="climb">Ladder</button>'
-            f'<button type="button" role="tab" aria-selected="false" data-t="rec">Record</button></div>'
-            f'<div id="t-climb">{tiles}{cash}{climb}{card}<p class="foot muted">Each rung is the likeliest bet of 1 or 2 legs paying about 1.4x to 1.6x from any NFL, NBA or NHL game in the next 7 days. '
+    body = (f'<section class="bk" data-book="{book}"{"" if book == "Fanatics" else " hidden"}>'
+            f'<div class="t-climb"><p class="bkline muted">Your book: <b>{book}</b>. Change it in <a href="settings.html">My settings</a>.</p>{tiles}{cash}{climb}{card}<p class="foot muted">Each rung is the likeliest bet of 1 or 2 legs paying about 1.4x to 1.6x from any NFL, NBA or NHL game in the next 7 days. '
             f'"Projected" picks use our own numbers before the books post lines. Updated {_et(now.strftime("%Y-%m-%dT%H:%M:%SZ"), "%a %b %-d, %-I:%M %p")} ET. '
             f'<a href="bank_old.html">Old Bank Builder record</a></p></div>'
-            f'<div id="t-rec" hidden><h1>Ladder record</h1>{rtiles}<h2>Ladders</h2>{"".join(cards)}</div></main>')
+            f'<div class="t-rec" hidden><h1>Ladder record · {book}</h1>{rtiles}<h2>Ladders</h2>{"".join(cards)}</div></section>')
     return body
 
 
@@ -308,7 +317,7 @@ CSS = """
 .wait { font-size: 13px; color: var(--gold); font-weight: 600; } .go { font-size: 13px; color: var(--pos); font-weight: 600; }
 .cash, .rule { background: var(--turf-soft); border: 1px solid var(--turf); border-radius: 10px; padding: 10px 12px; font-size: 13px; margin-bottom: 12px; line-height: 1.4; }
 .foot { font-size: 12px; margin-top: 14px; line-height: 1.5; }
-#t-rec h1 { margin-bottom: 12px; } #t-rec h2 { margin: 8px 0; }
+.t-rec h1 { margin-bottom: 12px; } .t-rec h2 { margin: 8px 0; } .bkline { font-size: 13px; margin: 0 0 10px; }
 .lcard { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 8px; }
 .lcard.live { border-color: var(--gold); }
 .lhead { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; flex-wrap: wrap; }
@@ -320,27 +329,40 @@ CSS = """
 JS = """
 document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b ? 'true' : 'false'));
-  document.getElementById('t-climb').hidden = b.dataset.t !== 'climb';
-  document.getElementById('t-rec').hidden = b.dataset.t !== 'rec';
+  document.querySelectorAll('.t-climb').forEach(x => { x.hidden = b.dataset.t !== 'climb'; });
+  document.querySelectorAll('.t-rec').forEach(x => { x.hidden = b.dataset.t !== 'rec'; });
 }));
+(() => {   // the user's My settings book (default Fanatics) picks which book's ladder shows
+  let ub = 'Fanatics';
+  try { if (window.GGS && GGS.get && GGS.get().at) ub = GGS.book() || ub; } catch (e) {}
+  const secs = document.querySelectorAll('section.bk');
+  if (![...secs].some(x => x.dataset.book === ub)) ub = 'Fanatics';
+  secs.forEach(x => { x.hidden = x.dataset.book !== ub; });
+})();
 """
 
 
 def build(now=None, cands_fn=None, results=None):
     import bank
     now = now or _now()
-    S = step(load(), now, cands_fn, results)
-    save(S)
+    T = load()
+    for bk in BOOKS: step(T['books'][bk], now, cands_fn, results, bk)
+    save(T)
+    tabs = ('<main class="lad"><div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-t="climb">Ladder</button>'
+            '<button type="button" role="tab" aria-selected="false" data-t="rec">Record</button></div>'
+            + ''.join(page(T['books'][bk], now, bk) for bk in BOOKS) + '</main>')
     B = os.path.join(ROOT, 'board')
     head = open(os.path.join(B, 'head.html')).read().replace('<title>Player Props Board</title>', '<title>Ladder Challenge</title>')
     doc = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
            '<meta name="robots" content="noindex, nofollow">\n' + bank.APP_HEAD + head + bank.SPORT_CSS + '\n<style>' + CSS + '</style>\n</head>\n<body>\n'
-           + bank.nav('bank') + page(S, now) + '\n<script>' + JS + '</script>\n</body>\n</html>\n')
+           + bank.nav('bank') + tabs + '\n<script>' + JS + '</script>\n</body>\n</html>\n')
     os.makedirs(SITE, exist_ok=True)
     open(os.path.join(SITE, 'bank.html'), 'w').write(doc)
-    lad = S['ladders'][-1]
-    print(f"Ladder: #{lad['id']} rung {_cur_n(lad)}, balance {_money(lad['balance'])} -> board/site/bank.html")
-    return S
+    for bk in BOOKS:
+        lad = T['books'][bk]['ladders'][-1]
+        print(f"Ladder {bk}: #{lad['id']} rung {_cur_n(lad)}, balance {_money(lad['balance'])}")
+    print('-> board/site/bank.html')
+    return T
 
 
 def safe_build(now=None):
