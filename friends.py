@@ -27,6 +27,16 @@ GRADE_AFTER_H = 4      # a leg is graded once its game kicked off this long ago 
 # Which days' games friends may pick, by week (Eastern kickoff day). Weeks not listed allow every game.
 # Thomas, 2026-11-21: week 12 Sunday and Monday games only (no Thanksgiving Thursday or Black Friday).
 PICK_DAYS = {'2026_wk12': {'Sun', 'Mon'}}
+# Placeholder picks (Thomas, 2026-12-04): player props and alt lines are pulled on Saturday, so until then a friend can pick
+# a player's alt rung or anytime TD that isn't on the board yet. It's saved with price 0 and shown as a placeholder, not
+# a pulled leg. Its id is the board's own id (m-<pid>-<Kind>-<N>, t-<pid>), so once the real leg is pulled the pick shows
+# its real price, and either way it's graded on the player's final stats like any other leg.
+RUNGS = {'Rush': [10, 15, 20, 25, 30, 40, 50, 60, 70, 75, 80, 90, 100, 110, 120, 125, 130, 140, 150],
+         'Rec': [10, 15, 20, 25, 30, 40, 50, 60, 70, 75, 80, 90, 100, 110, 120, 125, 130, 140, 150],
+         'Recs': [2, 3, 4, 5, 6, 7, 8, 9, 10],
+         'Pass': [150, 175, 200, 225, 250, 275, 300, 325, 350]}
+PH_LO, PH_HI, PH_MAX = 0.08, 0.97, 8    # rungs offered: model chance in this range, at most PH_MAX per stat
+PROJ_KIND = {'rush': 'Rush', 'rec': 'Rec', 'recs': 'Recs', 'pass': 'Pass'}
 
 
 def pick_ok(key, kick):
@@ -86,11 +96,55 @@ def snapshot(D=None, now=None):
         W['legs'][L['id']] = dict(kind=L['kind'], who=L.get('who'), label=L.get('label'), game=L['game'], team=L.get('team'),
                                   price=int(price), p=round(float(L.get('p') or 0), 4), kick=kick, x=x)
         added += 1
+    ph = placeholders(D, W, now)
     W['updated'] = now.strftime('%Y-%m-%dT%H:%MZ')
     os.makedirs(LOG, exist_ok=True)
     json.dump(W, open(f, 'w'), separators=(',', ':'))
-    print(f'Friends: {season} week {week}: {len(W["legs"])} legs ({added} new)')
+    print(f'Friends: {season} week {week}: {len(W["legs"])} legs ({added} new), {ph} placeholder players')
     return W
+
+
+def placeholders(D, W, now):
+    """Add or refresh W['ph'] {pid: {name, team, pos, game, kick, td, r: {Kind: [[N, p], ...]}}} from the board's
+    projections (D.proj, D.ydist) and TD model (D.players), for games not kicked off. Rungs once offered are kept, so a
+    pick on one is always graded; their chances are refreshed while the game is open."""
+    from ladder_proj import _p_over
+    season, week = int(D['season']), int(D['week'])
+    key = f'{season}_wk{week:02d}'
+    starts, dist = D.get('starts') or {}, D.get('ydist') or {}
+    PH = W.setdefault('ph', {})
+    seen = set()
+    def entry(x):
+        kick = starts.get(x.get('game'))
+        if not kick or _t(kick) <= now or not pick_ok(key, kick): return None
+        pid = x.get('pid') or x.get('id')
+        e = PH.setdefault(pid, dict(name=x['name'], team=x.get('team'), pos=x.get('pos'), game=x['game'], kick=kick, td=None, r={}))
+        e.update(kick=kick, pos=x.get('pos') or e.get('pos')); seen.add(pid)
+        return e
+    for x in D.get('proj') or []:
+        K = PROJ_KIND.get(x.get('kind')); mu = float(x.get('projection') or 0)
+        if not K or mu <= 0 or x['kind'] not in dist: continue
+        e = entry(x)
+        if e is None: continue
+        ps = [(n, _p_over(dist[x['kind']], mu, n - 0.5)) for n in RUNGS[K]]
+        ok = [(n, p) for n, p in ps if PH_LO <= p <= PH_HI]
+        if len(ok) > PH_MAX:   # keep the rungs nearest a coin flip
+            ok = sorted(sorted(ok, key=lambda t: abs(t[1] - 0.55))[:PH_MAX])
+        want = {n for n, _ in ok} | {n for n, _ in e['r'].get(K, [])}
+        if want: e['r'][K] = [[n, round(p, 3)] for n, p in ps if n in want]
+    for x in D.get('players') or []:
+        if x.get('model') is None: continue
+        e = entry(x)
+        if e is not None: e['td'] = round(float(x['model']) / 100, 3)
+    for pid in [k for k, e in PH.items() if not e['r'] and e['td'] is None]: del PH[pid]
+    return len(seen)
+
+
+def ph_ids(e, pid):
+    """Every leg id a placeholder player offers: {id: result key}."""
+    out = {f'm-{pid}-{K}-{n}': f'{K}-{n}' for K, rs in e['r'].items() for n, _ in rs}
+    if e.get('td') is not None: out[f't-{pid}'] = 'TD'
+    return out
 
 
 def grade(now=None):
@@ -101,8 +155,10 @@ def grade(now=None):
     want, by = {}, {}
     for f in files:
         W = json.load(open(f)); by[f] = W
-        ids = {i: L['game'] for i, L in W['legs'].items()
-               if not L.get('r') and (now - _t(L['kick'])).total_seconds() > GRADE_AFTER_H * 3600}
+        late = lambda k: (now - _t(k)).total_seconds() > GRADE_AFTER_H * 3600
+        ids = {i: L['game'] for i, L in W['legs'].items() if not L.get('r') and late(L['kick'])}
+        for pid, e in (W.get('ph') or {}).items():
+            if not e.get('res') and late(e['kick']): ids.update({i: e['game'] for i in ph_ids(e, pid)})
         if ids: want[(W['season'], W['week'])] = ids
     if not want: print('Friends: nothing to grade'); return 0
     try:
@@ -116,6 +172,10 @@ def grade(now=None):
         for i, L in W['legs'].items():
             r = res.get((day, i))
             if r and not L.get('r'): L['r'] = r; n += 1; hit = True
+        for pid, e in (W.get('ph') or {}).items():
+            if e.get('res'): continue
+            got = {k: res.get((day, i)) for i, k in ph_ids(e, pid).items()}
+            if got and all(got.values()): e['res'] = got; n += len(got); hit = True
         if hit: json.dump(W, open(f, 'w'), separators=(',', ':'))
     print(f'Friends: graded {n} legs')
     return n
@@ -128,11 +188,12 @@ def build():
     for f in sorted(glob.glob(os.path.join(LOG, '*.json'))):
         W = json.load(open(f)); key = f'{W["season"]}_wk{W["week"]:02d}'
         W['legs'] = {i: L for i, L in W['legs'].items() if pick_ok(key, L['kick'])}
+        ph = {pid: e for pid, e in (W.get('ph') or {}).items() if pick_ok(key, e['kick'])}
         weeks.append(dict(key=key, season=W['season'], week=W['week'], n=len(W['legs']),
                           first=min((L['kick'] for L in W['legs'].values()), default=None),
                           last=max((L['kick'] for L in W['legs'].values()), default=None)))
         days = sorted(PICK_DAYS.get(key, ()), key=['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].index)
-        json.dump(dict(key=key, season=W['season'], week=W['week'], updated=W.get('updated'), legs=W['legs'], days=days),
+        json.dump(dict(key=key, season=W['season'], week=W['week'], updated=W.get('updated'), legs=W['legs'], ph=ph, days=days),
                   open(os.path.join(OUT, key + '.json'), 'w'), separators=(',', ':'))
     D = _board() or {}
     cur = f'{int(D["season"])}_wk{int(D["week"]):02d}' if D.get('season') else (weeks[-1]['key'] if weeks else None)
