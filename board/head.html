@@ -212,6 +212,10 @@ table.res tr.hl td { background: var(--turf-soft); font-weight: 600; }
 /* the leg list scrolls inside its box only on wide screens; on phones and tablets the page itself scrolls */
 @media (max-width: 1024px) { .pllist { max-height: none; overflow: visible; } }
 .mgrp { border-bottom: 1px solid var(--line); }
+/* market dropdown on phones (Thomas, 2026-12-04): one select instead of a list of markets; the chosen market's players show below */
+.mpick { position: sticky; top: 0; z-index: 2; padding: 10px 14px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.mselect { width: 100%; min-height: 44px; padding: 10px 12px; font: 600 15px var(--body); color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+.mhint { padding: 18px 14px; }
 .mgrp > summary { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px; cursor: pointer; list-style: none; font-weight: 600; min-height: 44px; }
 .mgrp > summary::-webkit-details-marker { display: none; }
 .mgrp > summary::after { content: '▾'; margin-left: 4px; transition: transform .15s; }
@@ -677,6 +681,7 @@ function refreshButton(o, bar) {
 const REC_STATUS = { text: '', cls: '' };
 </script>
 <script src="teams.js"></script>
+<script src="gamedrop.js"></script>
 <script src="settings.js"></script>
 <script src="share.js"></script>
 <script src="sim_tables.js"></script>
