@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>GoonerGamble alerts</title>
+<title>betting-model alerts</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1f6b3a">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="GoonerGamble">
+<meta name="apple-mobile-web-app-title" content="betting-model">
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
 <script src="settings.js"></script>
 <style>
@@ -38,7 +38,7 @@ ol li { margin-bottom: 6px; }
 </head>
 <body>
 <div class="wrap">
-<span class="eyebrow">GoonerGamble</span>
+<span class="eyebrow">betting-model</span>
 <h1>Alerts</h1>
 <p class="muted">Get a notification on this phone when new picks and parlays post. Alerts are sent by the scheduled runs, so they cost no extra Odds API credits.</p>
 
@@ -64,7 +64,7 @@ ol li { margin-bottom: 6px; }
 <p class="muted">This code lets the runs send alerts to this phone only. Treat it like a password: keep it in that GitHub secret, not in chats, emails or the repository. If you turn alerts on again, a new code replaces this one.</p>
 </div>
 
-<p class="muted" id="ios" hidden>On iPhone, alerts only work from the installed app: open this site in Safari, tap Share, then Add to Home Screen, and open this page from the GoonerGamble icon.</p>
+<p class="muted" id="ios" hidden>On iPhone, alerts only work from the installed app: open this site in Safari, tap Share, then Add to Home Screen, and open this page from the betting-model icon.</p>
 <p><a href="/">Back to the board</a></p>
 </div>
 <script>
@@ -82,7 +82,7 @@ try { const c = localStorage.getItem('gg-alert-code'); if (c) { show(c); say('Al
 $('#on').onclick = async () => {
   try {
     if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window))
-      return say(ios ? 'Add GoonerGamble to your Home Screen first, then open this page from the icon.' : 'This browser cannot get alerts. Use Chrome, or the installed app.', true);
+      return say(ios ? 'Add betting-model to your Home Screen first, then open this page from the icon.' : 'This browser cannot get alerts. Use Chrome, or the installed app.', true);
     const sports = [...document.querySelectorAll('.chk input:checked')].map(i => i.value);
     if (!sports.length) return say('Pick at least one sport.', true);
     if (window.GGS) GGS.set({alerts: sports});
@@ -102,7 +102,7 @@ $('#on').onclick = async () => {
 };
 $('#test').onclick = async () => {
   const reg = await navigator.serviceWorker.ready;
-  reg.showNotification('GoonerGamble', {body: 'Alerts work on this phone.', icon: 'icons/icon-192.png', badge: 'icons/icon-192.png'});
+  reg.showNotification('betting-model', {body: 'Alerts work on this phone.', icon: 'icons/icon-192.png', badge: 'icons/icon-192.png'});
 };
 $('#copy').onclick = async () => {
   try { await navigator.clipboard.writeText($('#code').value); $('#copy').textContent = 'Copied'; }

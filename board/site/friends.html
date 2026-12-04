@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="GoonerGamble">
+<meta name="apple-mobile-web-app-title" content="betting-model">
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 <meta name="gg-built" content="2026-12-04T13:20:13Z">
 <title>Friends parlay</title>
@@ -1152,7 +1152,7 @@ function membersView() {
   const g = S.group, owner = g.owner === S.user.uid;
   const link = location.origin + location.pathname + '?join=' + g.id;
   const copy = h('button', { class: 'fbtn', onclick: async () => {
-    try { if (navigator.share) await navigator.share({ title: `Join ${g.name} on GoonerGamble`, url: link }); else { await navigator.clipboard.writeText(link); say('Invite link copied.'); } }
+    try { if (navigator.share) await navigator.share({ title: `Join ${g.name} on betting-model`, url: link }); else { await navigator.clipboard.writeText(link); say('Invite link copied.'); } }
     catch (e) { /* share sheet closed */ }
   } }, navigator.share ? 'Share invite link' : 'Copy invite link');
   const tb = h('tbody', null, g.members.map((uid) => h('tr', null,
