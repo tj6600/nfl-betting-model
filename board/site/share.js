@@ -31,7 +31,7 @@
     ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = C.turf; ctx.fillRect(0, 0, W, 4);
     // header
-    ctx.fillStyle = C.turf; ctx.font = font(600, 12, DISP); ctx.fillText('GOONERGAMBLE', PAD, 26);
+    ctx.fillStyle = C.turf; ctx.font = font(600, 12, DISP); ctx.fillText('BETTING-MODEL', PAD, 26);
     ctx.fillStyle = C.muted; ctx.font = font(400, 12); ctx.textAlign = 'right';
     ctx.fillText(new Date().toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' }), W - PAD, 26); ctx.textAlign = 'left';
     ctx.fillStyle = C.ink; ctx.font = font(700, 26, DISP); ctx.fillText(d.title, PAD, 56);

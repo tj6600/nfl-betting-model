@@ -429,7 +429,7 @@ APP_HEAD = ('<link rel="manifest" href="manifest.webmanifest">\n'
             '<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">\n'
             '<meta name="mobile-web-app-capable" content="yes">\n'
             '<meta name="apple-mobile-web-app-capable" content="yes">\n'
-            '<meta name="apple-mobile-web-app-title" content="GoonerGamble">\n'
+            '<meta name="apple-mobile-web-app-title" content="betting-model">\n'
             "<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>\n"
             # Build stamp (Thomas, 2026-11-28): the time this page was built, read by board/site/nextpull.js. When the newest
             # page on the site is older than the last scheduled update for that sport (GitHub locked or down, a run or a

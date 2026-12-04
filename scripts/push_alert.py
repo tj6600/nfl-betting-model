@@ -1,4 +1,4 @@
-"""Send a GoonerGamble alert (Web Push) to every phone set up on board/site/alerts.html.
+"""Send a betting-model alert (Web Push) to every phone set up on board/site/alerts.html.
 
 Runs from GitHub Actions (.github/workflows/alerts.yml) on each push to epa-model that changes a board page:
     python scripts/push_alert.py --from-commit "$COMMIT_MESSAGE"   # picks the sport from the run's commit message
@@ -125,7 +125,7 @@ def main(argv=None):
     codes = [c for c in codes if a.sport == 'bank' or a.sport in c.get('s', 'nfl,nba,nhl').split(',')]
     if not codes:
         print(f'push_alert: no phone has {a.sport.upper()} alerts on'); return 0
-    msg = {'title': a.title or 'GoonerGamble: ' + TITLES[a.sport], 'body': a.body or 'Tap to see the board.',
+    msg = {'title': a.title or 'betting-model: ' + TITLES[a.sport], 'body': a.body or 'Tap to see the board.',
            'url': PAGES[a.sport], 'tag': a.sport}
     if a.delay > 0: time.sleep(a.delay)
     ok = 0

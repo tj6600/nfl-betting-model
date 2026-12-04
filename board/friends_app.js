@@ -405,7 +405,7 @@ function membersView() {
   const g = S.group, owner = g.owner === S.user.uid;
   const link = location.origin + location.pathname + '?join=' + g.id;
   const copy = h('button', { class: 'fbtn', onclick: async () => {
-    try { if (navigator.share) await navigator.share({ title: `Join ${g.name} on GoonerGamble`, url: link }); else { await navigator.clipboard.writeText(link); say('Invite link copied.'); } }
+    try { if (navigator.share) await navigator.share({ title: `Join ${g.name} on betting-model`, url: link }); else { await navigator.clipboard.writeText(link); say('Invite link copied.'); } }
     catch (e) { /* share sheet closed */ }
   } }, navigator.share ? 'Share invite link' : 'Copy invite link');
   const tb = h('tbody', null, g.members.map((uid) => h('tr', null,
