@@ -76,6 +76,10 @@
 .gp-sp svg { display: block; width: 100%; height: auto; max-width: 460px; margin: 0 auto; }
 .gp-sp .gp-seg { padding: 4px 6px 8px; }
 .gp-leg { display: flex; flex-wrap: wrap; gap: 4px 14px; justify-content: center; font-size: 12px; color: var(--muted); padding: 6px 4px; }
+.gp-leg button { background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; font: inherit; color: var(--ink); cursor: pointer; }
+.gp-leg button.off { opacity: .45; text-decoration: line-through; }
+.gp-legtip { width: 100%; text-align: center; font-size: 11px; }
+.gp-sp.hide-made .k-made, .gp-sp.hide-miss .k-miss, .gp-sp.hide-gold .k-gold, .gp-sp.hide-bad .k-bad { display: none; }
 .gp-leg i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
 .gp-zones { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 6px; padding: 4px 6px 8px; }
 .gp-zones div { background: var(--bg); border-radius: 10px; padding: 8px; text-align: center; }
@@ -148,7 +152,8 @@
     return SPRAY[k];
   }
   const jit = (seed) => { const x = Math.sin(seed * 12.9898) * 43758.5453; return x - Math.floor(x); };   // fixed scatter per point
-  const dot = (x, y, kind, r) => {
+  const dot = (x, y, kind, r) => { const e = dot0(x, y, kind, r); e.classList.add('k-' + kind); return e; };
+  const dot0 = (x, y, kind, r) => {
     const R = r || 3.4;
     if (kind === 'made') return sv('circle', { cx: x, cy: y, r: R, style: 'fill:var(--pos);opacity:.85' });
     if (kind === 'miss') return sv('circle', { cx: x, cy: y, r: R - 0.6, 'stroke-width': 1.3, style: 'fill:none;stroke:var(--neg);opacity:.7' });
@@ -156,7 +161,22 @@
     if (kind === 'bad') { const g = sv('g', { style: 'stroke:var(--neg)', 'stroke-width': 1.8 }); g.append(sv('line', { x1: x - R, y1: y - R, x2: x + R, y2: y + R }), sv('line', { x1: x - R, y1: y + R, x2: x + R, y2: y - R })); return g; }
     return sv('circle', { cx: x, cy: y, r: R - 0.6, 'stroke-width': 1.2, style: 'fill:none;stroke:var(--muted);opacity:.75' });
   };
-  const legend = (items) => { const l = mk('div', 'gp-leg'); for (const [c, t, hollow] of items) { const s = mk('span'); const i = mk('i'); i.style.background = hollow ? 'transparent' : c; if (hollow) i.style.border = `1.5px solid ${c}`; s.append(i, t); l.append(s); } return l; };
+  // legend = filter (Thomas, 2026-12-04): tap a dot type to hide or show it; the choice stays while the card is open
+  let SP_BOX = null;
+  const legend = (items) => {
+    const l = mk('div', 'gp-leg'), box = SP_BOX;
+    for (const [c, t, hollow, k] of items) {
+      const s = mk(k ? 'button' : 'span'); const i = mk('i'); i.style.background = hollow ? 'transparent' : c; if (hollow) i.style.border = `1.5px solid ${c}`; s.append(i, t);
+      if (k && box) {
+        s.type = 'button'; const on = () => !box.classList.contains('hide-' + k);
+        const sync = () => { s.setAttribute('aria-pressed', String(on())); s.classList.toggle('off', !on()); };
+        s.onclick = () => { box.classList.toggle('hide-' + k); sync(); }; sync();
+      }
+      l.append(s);
+    }
+    if (box && items.some((x) => x[3])) l.append(mk('span', 'gp-legtip', 'Tap to hide or show'));
+    return l;
+  };
   const zones = (items) => { const z = mk('div', 'gp-zones'); z.style.setProperty('--n', items.length); for (const [b, s] of items) { const d = mk('div'); d.append(mk('b', null, b), mk('small', null, s)); z.append(d); } return z; };
   const pctOf = (a, b) => (b ? Math.round(100 * a / b) + '%' : '—');
 
@@ -183,7 +203,7 @@
     const zone = (s) => (s[3] ? 'three' : Math.hypot(s[0] - 25, s[1]) <= 8 ? 'paint' : 'mid');
     const z = { paint: [0, 0], mid: [0, 0], three: [0, 0] };
     for (const s of shots) { z[zone(s)][1]++; if (s[2]) z[zone(s)][0]++; }
-    box.append(nbaCourt(shots), legend([['var(--pos)', 'Made'], ['var(--neg)', 'Missed', true]]),
+    box.append(nbaCourt(shots), legend([['var(--pos)', 'Made', false, 'made'], ['var(--neg)', 'Missed', true, 'miss']]),
       zones([[`${z.paint[0]}/${z.paint[1]}`, `At the rim · ${pctOf(...z.paint)}`], [`${z.mid[0]}/${z.mid[1]}`, `Mid-range · ${pctOf(...z.mid)}`], [`${z.three[0]}/${z.three[1]}`, `Threes · ${pctOf(...z.three)}`]]));
   }
 
@@ -208,7 +228,7 @@
   function nhlSpray(box, shots, games) {
     const c = { G: 0, S: 0, M: 0, B: 0 }; for (const s of shots) c[s[2]]++;
     const n = Math.max(1, games);
-    box.append(nhlRink(shots), legend([['var(--gold)', 'Goal'], ['var(--pos)', 'On goal'], ['var(--muted)', 'Missed', true], ['var(--neg)', 'Blocked']]),
+    box.append(nhlRink(shots), legend([['var(--gold)', 'Goal', false, 'gold'], ['var(--pos)', 'On goal', false, 'made'], ['var(--muted)', 'Missed', true, 'miss'], ['var(--neg)', 'Blocked', false, 'bad']]),
       zones([[String(c.S + c.G), `on goal · ${((c.S + c.G) / n).toFixed(1)} a game`], [String(c.G), 'goals'], [String(c.M + c.B), 'missed or blocked']]));
     const back = shots.filter((s) => s[0] < 25).length;
     if (back) box.append(mk('p', 'gp-foot', `${back} attempt${back === 1 ? '' : 's'} from outside the zone not drawn.`));
@@ -239,7 +259,7 @@
   function nflPasses(box, rows, who) {   // rows [lane, air, res, (yds), week]
     const t = who === 'qb';
     box.append(nflField(rows.map((r) => [r[0], r[1], RES[r[2]]]), true),
-      legend([['var(--pos)', t ? 'Complete' : 'Caught'], ['var(--muted)', 'Incomplete', true], ['var(--gold)', 'Touchdown'], ['var(--neg)', 'Interception']]));
+      legend([['var(--pos)', t ? 'Complete' : 'Caught', false, 'made'], ['var(--muted)', 'Incomplete', true, 'miss'], ['var(--gold)', 'Touchdown', false, 'gold'], ['var(--neg)', 'Interception', false, 'bad']]));
     const by = LANES.map((_, i) => rows.filter((r) => r[0] === i));
     const done = (rs) => rs.filter((r) => r[2] === 'C' || r[2] === 'T').length;
     box.append(zones(by.map((rs, i) => [`${done(rs)}/${rs.length}`, `${LANES[i]} · ${pctOf(done(rs), rs.length)}${t ? '' : ` · ${rs.reduce((a, r) => a + (r[3] || 0), 0)} yds`}`])));
@@ -266,7 +286,7 @@
       svg.append(st('text', { x: cx, y: H - 15, 'font-size': 10, 'text-anchor': 'middle', 'font-weight': 600, style: 'fill:var(--muted)' }, g));
       svg.append(st('text', { x: cx, y: H - 3, 'font-size': 10, 'text-anchor': 'middle', style: 'fill:var(--muted)' }, rs.length ? `${rs.length} · ${(rs.reduce((a, r) => a + r[1], 0) / rs.length).toFixed(1)}` : '—'));
     });
-    box.append(svg, legend([['var(--pos)', '4+ yards'], ['var(--muted)', 'Under 4', true], ['var(--gold)', 'Touchdown'], ['var(--ink)', 'Bar = average']]));
+    box.append(svg, legend([['var(--pos)', '4+ yards', false, 'made'], ['var(--muted)', 'Under 4', true, 'miss'], ['var(--gold)', 'Touchdown', false, 'gold'], ['var(--ink)', 'Bar = average']]));
     const L = rows.filter((r) => r[0] < 3), M = rows.filter((r) => r[0] === 3), R = rows.filter((r) => r[0] > 3);
     const ypc = (rs) => (rs.length ? (rs.reduce((a, r) => a + r[1], 0) / rs.length).toFixed(1) : '—');
     box.append(zones([[ypc(L), `left · ${L.length} carries`], [ypc(M), `middle · ${M.length}`], [ypc(R), `right · ${R.length}`]]));
@@ -303,7 +323,7 @@
         seg.innerHTML = '';
         if (views.length > 1) views.forEach(([l], i) => { const b = mk('button', i === vi ? 'on' : '', l); b.type = 'button'; b.onclick = () => { vi = i; draw(); }; seg.append(b); });
         [['all', 'Season'], ['10', 'Last 10'], ['5', 'Last 5']].forEach(([k, l]) => { const b = mk('button', k === w ? 'on' : '', l); b.type = 'button'; b.onclick = () => { w = k; draw(); }; seg.append(b); });
-        out.innerHTML = ''; views[vi][1](out, w);
+        out.innerHTML = ''; SP_BOX = box; views[vi][1](out, w); SP_BOX = null;
       };
       box.append(seg, out); draw();
     });
