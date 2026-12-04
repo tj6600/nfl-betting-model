@@ -10,7 +10,8 @@ const headStep = (p) => {
   return p.steps.reduce((a, b) => (Math.abs(b.p - 0.5) < Math.abs(a.p - 0.5) ? b : a));
 };
 const MS = (D.milestones || []).map((p) => { const h = headStep(p); return { ...p, head: h, p: h.p, ev: Math.max(...p.steps.map((x) => x.ev)) }; });
-const state = { tab: 'td', cat: 'all', game: 'all', win: 'all', pos: 'all', q: '', sort: null, small: true, open: null };
+// picked games (Thomas, 2026-12-04): any mix of games and windows; empty = the whole week. state.game is the one picked game, else 'all'.
+const state = { tab: 'td', cat: 'all', game: 'all', picked: new Set(), pos: 'all', q: '', sort: null, small: true, open: null };
 const TABS = [['td', 'Touchdowns'], ['rush', 'Rushing yards'], ['rec', 'Receiving yards']].concat(YD.some((p) => p.market === 'recs') ? [['recs', 'Receptions']] : []).concat(YD.some((p) => p.market === 'pass') ? [['pass', 'Passing yards']] : []).concat(MS.length ? [['ms', 'Milestones']] : []).concat(D.legs ? [['parlay', 'Parlay builder'], ['sim', 'Simulation']] : []).concat(D.record ? [['record', 'Model record']] : []).concat(D.blind ? [['test', `Week ${D.blind.week} test`]] : []);
 const PILL = { 'TD value': 'value', 'Value': 'value', 'Most likely': 'likely', 'Check role': 'check', 'Likely hit': 'likely' };
 const fmtOdds = (o) => o == null ? '—' : (o > 0 ? '+' : '') + o;
@@ -80,10 +81,13 @@ function renderTabs() {
     box.append(b);
   }
 }
+function setPicked(gs) { state.picked = new Set(gs); state.game = state.picked.size === 1 ? [...state.picked][0] : 'all'; }
+const picked = (g) => !state.picked.size || state.picked.has(g);
 function renderGames() {
   const box = document.getElementById('games'); box.replaceChildren();
   const all = el('button', 'game'); all.type = 'button'; all.append(el('span', 'm', 'All games'), el('span', 't', `${games.length} games`));
-  all.setAttribute('aria-pressed', state.game === 'all'); all.onclick = () => { state.game = 'all'; state.win = 'all'; state.open = null; render(); };
+  all.setAttribute('aria-pressed', !state.picked.size); all.onclick = () => { setPicked([]); state.open = null; render(); };
+  box.dataset.multi = '1';   // gamedrop.js: the list stays open while games are ticked
   box.append(all);
   for (const g of games) {
     const b = el('button', 'game'); b.type = 'button';
@@ -92,8 +96,8 @@ function renderGames() {
     else b.append(el('span', 'm', `${g.away} @ ${g.home}`), el('span', 't', kick));
     const wx = (D.weather || {})[g.game];
     if (wx && wx.desc !== 'Indoors' && wx.desc !== 'No forecast yet') { const t = el('span', 't' + (wx.note ? ' wxbad' : ''), wx.desc); t.title = wx.note ? `Projections adjusted: ${wx.note}` : 'No weather adjustment'; b.append(t); if (b.hasAttribute('aria-label')) b.setAttribute('aria-label', `${b.getAttribute('aria-label')}, ${wx.desc}`); }
-    b.setAttribute('aria-pressed', state.game === g.game);
-    b.onclick = () => { state.game = state.game === g.game ? 'all' : g.game; state.win = 'all'; state.open = null; render(); };
+    b.setAttribute('aria-pressed', state.picked.has(g.game));
+    b.onclick = () => { const s = new Set(state.picked); if (s.has(g.game)) s.delete(g.game); else s.add(g.game); setPicked(s); state.open = null; if (typeof PS !== 'undefined') PS.note = ''; render(); };
     box.append(b);
   }
 }
@@ -137,7 +141,7 @@ function filtered() {
   // touchdowns for one game: list every active QB/RB/WR/TE (depth chart included), small roles too
   const allTd = state.tab === 'td' && state.game !== 'all';
   const sm = document.getElementById('small'); sm.disabled = allTd; sm.parentElement.title = allTd ? 'Picking a game shows every player' : '';
-  const base = src.filter((p) => (state.game === 'all' || p.game === state.game)
+  const base = src.filter((p) => picked(p.game)
     && (state.pos === 'all' || (state.tab === 'ms' ? p.market : p.pos) === state.pos)
     && (!state.small || allTd || p.cat || (state.tab === 'td' ? p.opps >= 3 : p.regular))
     && (!q || p.name.toLowerCase().includes(q) || p.team.toLowerCase() === q || p.opp.toLowerCase() === q));
@@ -822,12 +826,12 @@ function liveTop() {
   const kick = (g) => (D.starts && D.starts[g] ? Date.parse(D.starts[g]) : 0);
   const openG = Object.keys(D.events).filter(open).sort((a, b) => kick(a) - kick(b));
   if (liveGame && !openG.includes(liveGame)) liveGame = null;
-  const deflt = (state.game !== 'all' ? [state.game] : [...new Set(slip.map((id) => LEG[id] && LEG[id].game).filter(Boolean))]).filter((g) => openG.includes(g)).slice(0, 3);
+  const deflt = (state.picked.size ? [...state.picked] : [...new Set(slip.map((id) => LEG[id] && LEG[id].game).filter(Boolean))]).filter((g) => openG.includes(g)).slice(0, 3);
   const gs = liveGame ? [liveGame] : deflt;
   const out = el('span', 'dim np-say');
   if (openG.length) {
     const gsel = el('select'); gsel.setAttribute('aria-label', 'Game to refresh');
-    gsel.append(new Option(deflt.length ? `${state.game !== 'all' ? 'Picked game' : `Slip's game${deflt.length > 1 ? 's' : ''}`} (${deflt.join(', ')})` : 'Pick a game', ''));
+    gsel.append(new Option(deflt.length ? `${state.picked.size ? `Picked game${deflt.length > 1 ? 's' : ''}` : `Slip's game${deflt.length > 1 ? 's' : ''}`} (${deflt.join(', ')})` : 'Pick a game', ''));
     openG.forEach((g) => gsel.append(new Option(g, g)));
     gsel.value = liveGame || ''; gsel.onchange = () => { liveGame = gsel.value || null; liveTop(); };
     host.append(gsel);
@@ -907,7 +911,7 @@ LineEdit.setup({ sport: 'nfl', stamp: [D.season, D.week, D.taken, D.yardsTaken, 
   onChange: () => { patchYD(); GROUPS.forEach((g) => { g.title = g.sides[0].gt; g.text = (g.title + ' ' + g.sides[0].game + ' ' + (g.sides[0].team || '')).toLowerCase(); }); render(); } });
 patchYD();
 const PK = 'props-parlay-v2';
-const PS = { lim: 80, open: new Set(), glim: {}, kinds: new Set(), mode: 'value', q: '', plus: true, clean: true, price: '', sort: 'edge', minp: 0.25, note: '', sel: {} };
+const PS = { lim: 80, mkt: '', glim: {}, kinds: new Set(), mode: 'value', q: '', plus: true, clean: true, price: '', sort: 'edge', minp: 0.25, note: '', sel: {} };
 try { const m = localStorage.getItem('props-mode'); PS.mode = ['likely', 'high', 'mix'].includes(m) ? m : 'value'; } catch (e) {}
 // market filter: pick any mix of markets (e.g. TDs + Receptions); none picked = every market
 try { PS.kinds = new Set(JSON.parse(localStorage.getItem('props-kinds') || '[]')); } catch (e) {}
@@ -1028,8 +1032,16 @@ const winOf = (g) => {
 };
 const GWIN = Object.fromEntries(games.map((g) => [g.game, winOf(g)]));
 const WINS = [...new Set(games.map(winOf))];
-const inScope = (l) => (state.game === 'all' || l.game === state.game) && (state.win === 'all' || GWIN[l.game] === state.win);
-const scopeName = () => (state.game !== 'all' ? state.game : state.win !== 'all' ? state.win : 'the whole week');
+const inScope = (l) => picked(l.game);
+const winGames = (w) => games.filter((g) => winOf(g) === w).map((g) => g.game);
+const winOn = (w) => state.picked.size > 0 && winGames(w).every((g) => state.picked.has(g));
+const scopeName = () => {
+  if (!state.picked.size) return 'the whole week';
+  if (state.game !== 'all') return state.game;
+  const ws = WINS.filter(winOn);   // the pick is exactly some windows: name them
+  if (ws.reduce((n, w) => n + winGames(w).length, 0) === state.picked.size) return ws.join(' + ');
+  return `${state.picked.size} games`;
+};
 // suggested parlay for the chosen game or window: clean, likely (55%+), underpriced (edge 3+ pts) legs at DraftKings.
 // One game: up to 3 legs, one per player or market, at most 2 per team and 1 game line.
 // Several games: the best leg from each game, up to 4.
@@ -1213,8 +1225,11 @@ function renderWins() {
   for (const k of ['all', ...WINS]) {
     const n = k === 'all' ? games.length : games.filter((g) => winOf(g) === k).length;
     const b = el('button', 'chip'); b.type = 'button'; b.append(el('span', null, k === 'all' ? 'Whole week' : k), el('b', null, String(n)));
-    b.setAttribute('aria-pressed', state.game === 'all' && state.win === k);
-    b.onclick = () => { state.win = k; state.game = 'all'; PS.note = ''; render(); };
+    b.setAttribute('aria-pressed', k === 'all' ? !state.picked.size : winOn(k));
+    b.onclick = () => {   // windows toggle: several can be on at once
+      if (k === 'all') setPicked([]);
+      else { const s = new Set(state.picked), gs = winGames(k); if (winOn(k)) gs.forEach((g) => s.delete(g)); else gs.forEach((g) => s.add(g)); setPicked(s); }
+      PS.note = ''; render(); };
     box.append(b);
   }
 }
@@ -1272,27 +1287,30 @@ function renderParlay() {
       const per = Math.ceil(PS.lim / PS.kinds.size), seen = {};
       top = all.filter((x) => { const k = x.g.mkt; seen[k] = (seen[k] || 0) + 1; return seen[k] <= per; });
     }
-    // phones and tablets: one tap-to-open section per market, so you can jump between markets without scrolling past every leg
-    if (matchMedia('(max-width: 1024px)').matches) {
+    // phones and tablets (Thomas, 2026-12-04): one market dropdown; picking a market opens its players. A search lists every match.
+    if (matchMedia('(max-width: 1024px)').matches && !qq) {
       const by = {}; for (const x of all) (by[x.g.mkt] = by[x.g.mkt] || []).push(x.g);
       const keys = MKTS.map(([k]) => k).filter((k) => by[k]);
+      const mname = (k) => MKTS.find((m) => m[0] === k)[1];
       ph.lastChild.textContent = `${all.length} bets`;
       list.replaceChildren();
-      if (!keys.length) list.append(el('div', 'empty', 'Nothing matches. Try another search or turn off Positive EV only.'));
+      if (!keys.length) { list.append(el('div', 'empty', 'Nothing matches. Try another search or turn off Positive EV only.')); return; }
+      if (!keys.includes(PS.mkt)) PS.mkt = keys.length === 1 ? keys[0] : '';
+      const mrow = el('div', 'mpick');
+      const ms = el('select', 'mselect'); ms.setAttribute('aria-label', 'Market');
+      ms.append(new Option(`Pick a market (${keys.length} markets)`, ''));
       for (const k of keys) {
-        const gl = by[k], lim = PS.glim[k] || 25;
-        const d = el('details', 'mgrp'); d.open = PS.open.has(k) || keys.length === 1 || !!qq;
-        const best = Math.max(...(gl.find((g) => !g.flag) || gl[0]).sides.map(metric));
-        const sm = el('summary'); sm.append(el('span', 'mname', MKTS.find((m) => m[0] === k)[1]),
-          el('span', 'dim', `${gl.length} bet${gl.length > 1 ? 's' : ''} · best ${PS.sort === 'p' ? pct(best) : PS.sort === 'ev' ? `EV ${best > 0 ? '+' : ''}${(best * 100).toFixed(0)}%` : `edge ${pts(best)}`}`));
-        d.append(sm);
-        d.ontoggle = () => { if (d.open) PS.open.add(k); else PS.open.delete(k); };
-        for (const g of gl.slice(0, lim)) d.append(groupRow(g));
-        if (gl.length > lim) {
-          const more = el('button', 'lnk more', `Show more ${MKTS.find((m) => m[0] === k)[1]} (${gl.length - lim} left)`); more.type = 'button';
-          more.onclick = () => { PS.glim[k] = lim + 25; PS.open.add(k); drawList(); }; d.append(more);
-        }
-        list.append(d);
+        const gl = by[k], best = Math.max(...(gl.find((g) => !g.flag) || gl[0]).sides.map(metric));
+        ms.append(new Option(`${mname(k)} · ${gl.length} bet${gl.length > 1 ? 's' : ''} · best ${PS.sort === 'p' ? pct(best) : PS.sort === 'ev' ? `EV ${best > 0 ? '+' : ''}${(best * 100).toFixed(0)}%` : `edge ${pts(best)}`}`, k));
+      }
+      ms.value = PS.mkt; ms.onchange = () => { PS.mkt = ms.value; drawList(); };
+      mrow.append(ms); list.append(mrow);
+      if (!PS.mkt) { list.append(el('div', 'empty mhint', 'Pick a market to see its players and lines.')); return; }
+      const k = PS.mkt, gl = by[k], lim = PS.glim[k] || 25;
+      for (const g of gl.slice(0, lim)) list.append(groupRow(g));
+      if (gl.length > lim) {
+        const more = el('button', 'lnk more', `Show more ${mname(k)} (${gl.length - lim} left)`); more.type = 'button';
+        more.onclick = () => { PS.glim[k] = lim + 25; drawList(); }; list.append(more);
       }
       return;
     }
