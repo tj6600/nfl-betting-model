@@ -42,3 +42,37 @@ table.ftbl td.num { white-space: nowrap; }
 table.ftbl .fwho { white-space: nowrap; }
 .lc { display: inline-flex; flex-direction: column; } .lc small { color: var(--muted); font-size: 12px; font-weight: 400; }
 @media (max-width: 560px) { table.ftbl td, table.ftbl th { padding-left: 8px; padding-right: 8px; } }
+/* leg finder (2026-12-04): games -> players -> one horizontal row of lines per stat; dashed = placeholder */
+.finder h3 { margin: 4px 0 -8px; }
+.glist, .plist { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.glist .grow-btn, .prow { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 0; border-bottom: 1px solid var(--line); background: var(--panel); color: var(--ink); text-align: left; font: inherit; cursor: pointer; }
+.glist .grow-btn:last-child, .plist > :last-child { border-bottom: 0; }
+.glist .grow-btn b { font: 700 18px var(--display); flex: 1 1 auto; }
+.glist .grow-btn span { color: var(--muted); font-size: 13px; }
+.glist .grow-btn:hover, .prow:hover { background: var(--turf-soft); }
+.prow .t { flex: 1 1 auto; font-weight: 600; display: flex; flex-direction: column; }
+.prow .t small { color: var(--muted); font-weight: 400; font-size: 12px; }
+.prow .hint { color: var(--muted); font-size: 13px; }
+.prow .chev { color: var(--muted); font-size: 20px; transition: transform .15s; }
+.prow[aria-expanded="true"] { background: var(--turf-soft); }
+.prow[aria-expanded="true"] .chev { transform: rotate(90deg); }
+.ppanel { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--bg); }
+.statrow { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.statrow .st { font: 600 12px var(--body); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.hscroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+.rung { flex: 0 0 auto; min-width: 54px; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; gap: 0; padding: 4px 7px; line-height: 1.15; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); font: inherit; cursor: pointer; }
+.rung.wide { min-width: 76px; }
+.rung b { font: 700 15px var(--display); white-space: nowrap; }
+.rung span { font-size: 12px; font-weight: 600; }
+.rung small { font-size: 10px; color: var(--muted); }
+.rung.ph { border-style: dashed; border-color: var(--gold); }
+.rung.ph span { color: var(--gold); font-weight: 500; font-style: italic; }
+.rung:hover { background: var(--turf-soft); }
+.rung[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); border-style: solid; }
+.rung[aria-pressed="true"] small, .rung[aria-pressed="true"] span { color: var(--bg); }
+.phconfirm { border: 1px dashed var(--gold); border-radius: var(--r); background: var(--gold-soft); padding: 10px 12px; display: flex; flex-direction: column; gap: 10px; }
+.phnote { margin: 6px 0 0; font-size: 13px; line-height: 1.4; }
+.phconfirm .phnote { margin: 0; }
+.mypick.isph { border-color: var(--gold); background: var(--gold-soft); }
+.lc .phtag { align-self: flex-start; margin-top: 3px; }
+.phtag { font: 600 10px var(--body); text-transform: uppercase; letter-spacing: .04em; padding: 2px 6px; border-radius: 999px; border: 1px dashed var(--gold); color: var(--gold); white-space: nowrap; }

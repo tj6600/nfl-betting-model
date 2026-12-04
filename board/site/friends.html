@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="betting-model">
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
-<meta name="gg-built" content="2026-12-04T16:08:51Z">
+<meta name="gg-built" content="2026-12-04T16:42:13Z">
 <title>Friends parlay</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -730,6 +730,40 @@ table.ftbl td.num { white-space: nowrap; }
 table.ftbl .fwho { white-space: nowrap; }
 .lc { display: inline-flex; flex-direction: column; } .lc small { color: var(--muted); font-size: 12px; font-weight: 400; }
 @media (max-width: 560px) { table.ftbl td, table.ftbl th { padding-left: 8px; padding-right: 8px; } }
+/* leg finder (2026-12-04): games -> players -> one horizontal row of lines per stat; dashed = placeholder */
+.finder h3 { margin: 4px 0 -8px; }
+.glist, .plist { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.glist .grow-btn, .prow { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 0; border-bottom: 1px solid var(--line); background: var(--panel); color: var(--ink); text-align: left; font: inherit; cursor: pointer; }
+.glist .grow-btn:last-child, .plist > :last-child { border-bottom: 0; }
+.glist .grow-btn b { font: 700 18px var(--display); flex: 1 1 auto; }
+.glist .grow-btn span { color: var(--muted); font-size: 13px; }
+.glist .grow-btn:hover, .prow:hover { background: var(--turf-soft); }
+.prow .t { flex: 1 1 auto; font-weight: 600; display: flex; flex-direction: column; }
+.prow .t small { color: var(--muted); font-weight: 400; font-size: 12px; }
+.prow .hint { color: var(--muted); font-size: 13px; }
+.prow .chev { color: var(--muted); font-size: 20px; transition: transform .15s; }
+.prow[aria-expanded="true"] { background: var(--turf-soft); }
+.prow[aria-expanded="true"] .chev { transform: rotate(90deg); }
+.ppanel { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--bg); }
+.statrow { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.statrow .st { font: 600 12px var(--body); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.hscroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+.rung { flex: 0 0 auto; min-width: 54px; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; gap: 0; padding: 4px 7px; line-height: 1.15; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); font: inherit; cursor: pointer; }
+.rung.wide { min-width: 76px; }
+.rung b { font: 700 15px var(--display); white-space: nowrap; }
+.rung span { font-size: 12px; font-weight: 600; }
+.rung small { font-size: 10px; color: var(--muted); }
+.rung.ph { border-style: dashed; border-color: var(--gold); }
+.rung.ph span { color: var(--gold); font-weight: 500; font-style: italic; }
+.rung:hover { background: var(--turf-soft); }
+.rung[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); border-style: solid; }
+.rung[aria-pressed="true"] small, .rung[aria-pressed="true"] span { color: var(--bg); }
+.phconfirm { border: 1px dashed var(--gold); border-radius: var(--r); background: var(--gold-soft); padding: 10px 12px; display: flex; flex-direction: column; gap: 10px; }
+.phnote { margin: 6px 0 0; font-size: 13px; line-height: 1.4; }
+.phconfirm .phnote { margin: 0; }
+.mypick.isph { border-color: var(--gold); background: var(--gold-soft); }
+.lc .phtag { align-self: flex-start; margin-top: 3px; }
+.phtag { font: 600 10px var(--body); text-transform: uppercase; letter-spacing: .04em; padding: 2px 6px; border-radius: 999px; border: 1px dashed var(--gold); color: var(--gold); white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -751,10 +785,12 @@ table.ftbl .fwho { white-space: nowrap; }
 // firestore.rules is what keeps each group's data private; the config in firebase-config.js is public by design.
 const SDK = 'https://www.gstatic.com/firebasejs/10.14.1/';
 const APP = document.getElementById('app');
-const KIND = [['all', 'All'], ['Game', 'Game lines'], ['TD', 'Anytime TD'], ['yds', 'Yards'], ['Recs', 'Receptions'], ['Milestone', 'Alt yards']];
-const KIND_OF = (k) => (k === 'Rush' || k === 'Rec' || k === 'Pass' ? 'yds' : k);
+// player stats in the finder, in this order: [leg kind, row title, label word, ESPN stat]
+const STATS = [['Pass', 'Pass yards', 'pass yds', 'pass'], ['Rush', 'Rush yards', 'rush yds', 'rush'], ['Rec', 'Rec yards', 'rec yds', 'rec'], ['Recs', 'Receptions', 'receptions', 'recs']];
+const WORD = Object.fromEntries(STATS.map(([k, , w]) => [k, w]));
+const POS = { QB: 0, RB: 1, FB: 1, WR: 2, TE: 3 };
 const S = { user: null, profile: null, groups: [], gid: null, group: null, picks: [], names: {}, weeks: {}, index: null,
-  tab: 'week', pick: { kind: 'all', game: 'all', q: '', open: false }, msg: '', unsub: [] };
+  tab: 'week', pick: { game: null, player: null, sel: null, q: '', open: false }, msg: '', unsub: [] };
 let F = null;   // Firebase modules once loaded
 
 const h = (tag, attrs, ...kids) => {
@@ -788,7 +824,27 @@ async function week(key) {
 
 // ---------- results: the grader's final result, else what Refresh read from ESPN on this phone ----------
 function liveRes() { const st = liveLoad('friends'); return (st && st.res) || {}; }
-function legOf(p) { const W = S.weeks[p.week]; return W && W.then ? null : W && W.legs[p.leg]; }
+function legOf(p) { const W = S.weeks[p.week]; return W && W.then ? null : W && (W.legs[p.leg] || phLeg(W, p.leg)); }
+// a placeholder (friends.py placeholders()): a player's alt rung or anytime TD before the book's lines are pulled.
+// Same id as the board's leg, so the real leg (with its price) wins once it's in the week's file.
+const pidOf = (id) => { const m = /^(?:t|m|y)-(\d\d-\d{7})/.exec(id); return m && m[1]; };
+function phLeg(W, id) {
+  const pid = pidOf(id), e = pid && W.ph && W.ph[pid];
+  if (!e) return null;
+  const [away, home] = e.game.split(' @ '), wk = [W.season, W.week, away, home];
+  if (id === 't-' + pid) {
+    if (e.td == null) return null;
+    return { kind: 'TD', who: e.name, label: 'anytime TD', game: e.game, team: e.team, price: null, p: e.td, kick: e.kick, ph: true,
+      x: [null, 'stat', 'td', 'Over', 0.5, e.name, wk], r: e.res && e.res.TD };
+  }
+  const m = /-(Rush|Rec|Recs|Pass)-(\d+)$/.exec(id); if (!m) return null;
+  const rung = (e.r[m[1]] || []).find(([n]) => n === Number(m[2])); if (!rung) return null;
+  return { kind: 'Milestone', who: e.name, label: `${rung[0]}+ ${WORD[m[1]]}`, game: e.game, team: e.team, price: null, p: rung[1], kick: e.kick, ph: true,
+    x: [null, 'stat', STATS.find((s) => s[0] === m[1])[3], 'Over', rung[0] - 0.5, e.name, wk], r: e.res && e.res[`${m[1]}-${m[2]}`] };
+}
+const isPh = (p, L) => !!(L && L.ph) || (p && p.price === 0 && !(L && L.price));
+// the odds a pick shows: the board's price once the leg is pulled, else "Placeholder"
+const priceText = (p, L) => (L && L.price ? am(L.price) : p && p.price ? am(p.price) : 'Placeholder');
 function pickState(p, live) {
   const L = legOf(p);
   if (!L) return { st: 'unknown' };
@@ -804,12 +860,12 @@ const mark = (st) => h('span', { class: MARK[st][1] }, MARK[st][0]);
 function parlay(rows) {   // rows: [{st, L}] of counted legs
   const legs = rows.filter((r) => r.L && r.st !== 'late' && r.st !== 'unknown');
   if (!legs.length) return { n: 0 };
-  const dec = legs.reduce((a, r) => a * (r.st === 'push' || r.st === 'void' ? 1 : recDec(r.L.price)), 1);
+  const dec = legs.reduce((a, r) => a * (r.st === 'push' || r.st === 'void' || !r.L.price ? 1 : recDec(r.L.price)), 1);
   let st = 'waiting';
   if (legs.some((r) => r.st === 'loss')) st = 'loss';
   else if (legs.every((r) => ['win', 'push', 'void'].includes(r.st)) && legs.some((r) => r.st === 'win')) st = 'win';
   else if (legs.every((r) => r.st === 'open')) st = 'open';
-  return { n: legs.length, dec, st, lost: legs.filter((r) => r.st === 'loss').length };
+  return { n: legs.length, dec, st, lost: legs.filter((r) => r.st === 'loss').length, ph: legs.filter((r) => !r.L.price).length };
 }
 
 // ---------- Firebase ----------
@@ -942,8 +998,9 @@ async function deleteGroup() {
 async function savePick(key, id, L) {
   const ref = F.doc(F.db, 'groups', S.gid, 'picks', `${key}_${S.user.uid}`);
   await F.setDoc(ref, { uid: S.user.uid, week: key, leg: id, label: L.label, who: L.kind === 'Game' ? null : (L.who || null), game: L.game,
-    kind: L.kind, price: L.price, kick: F.Timestamp.fromMillis(Date.parse(L.kick)), at: F.serverTimestamp() });
-  S.pick.open = false; say('Pick saved. You can change it until that game kicks off.');
+    kind: L.kind, price: L.price || 0, kick: F.Timestamp.fromMillis(Date.parse(L.kick)), at: F.serverTimestamp() });   // a placeholder is saved with price 0
+  S.pick.open = false; S.pick.sel = null;
+  say(L.ph ? 'Placeholder saved. Lines are pulled Saturday; check back then and swap it if the book skips this exact line.' : 'Pick saved. You can change it until that game kicks off.');
 }
 async function clearPick(key) {
   await F.deleteDoc(F.doc(F.db, 'groups', S.gid, 'picks', `${key}_${S.user.uid}`)); say('Pick removed.');
@@ -962,7 +1019,7 @@ async function refresh(btn, status) {
   for (const p of S.picks) {
     const L = legOf(p); const k = p.week + '|' + p.leg;
     if (!L || L.r || live[k] || Date.parse(L.kick) > Date.now()) continue;
-    legs.push([k, etDay(L.kick), L.x, L.price, L.p, [], []]);
+    legs.push([k, etDay(L.kick), L.x, L.price || 100, L.p, [], []]);
   }
   btn.setAttribute('aria-busy', 'true');
   const tell = (t, c) => { status.textContent = t; status.className = 'refstatus ' + (c || ''); };
@@ -1038,8 +1095,10 @@ function weekView() {
   // your pick
   if (mine.p && mine.L) {
     const locked = Date.parse(mine.L.kick) <= Date.now();
-    card.append(h('div', { class: 'mypick' }, h('div', { class: 'grow' }, h('div', { class: 'note' }, 'Your leg'),
-      h('div', { class: 'big' }, legTitle(mine.L)), h('div', { class: 'note' }, `${mine.L.game} · ${kickLabel(mine.L.kick)} · ${am(mine.p.price)}`)),
+    const ph = isPh(mine.p, mine.L);
+    card.append(h('div', { class: 'mypick' + (ph ? ' isph' : '') }, h('div', { class: 'grow' }, h('div', { class: 'note' }, 'Your leg'),
+      h('div', { class: 'big' }, legTitle(mine.L)), h('div', { class: 'note' }, `${mine.L.game} · ${kickLabel(mine.L.kick)} · ${priceText(mine.p, mine.L)}`),
+      ph ? phWarn(mine.L) : mine.p.price === 0 ? h('p', { class: 'phnote ok' }, `This line is on the board now at ${am(mine.L.price)} (DraftKings).`) : null),
     locked ? mark(mine.st) : h('div', { class: 'frow' }, h('button', { class: 'fbtn ghost', onclick: () => { S.pick.open = !S.pick.open; render(); } }, S.pick.open ? 'Close' : 'Change'),
       h('button', { class: 'fbtn danger', onclick: () => clearPick(key).catch((e) => say(errText(e))) }, 'Remove'))));
   } else if (!S.pick.open) card.append(h('div', { class: 'frow' }, h('button', { class: 'fbtn', onclick: () => { S.pick.open = true; render(); } }, 'Pick your leg')));
@@ -1050,8 +1109,8 @@ function weekView() {
     const take = owner && r.p && r.uid !== S.user.uid
       ? h('button', { class: 'fbtn danger small', onclick: () => takeAway(key, r.uid).catch((e) => say(errText(e))) }, 'Take away') : null;
     tb.append(h('tr', { class: r.uid === S.user.uid ? 'hl' : null }, h('td', null, h('span', { class: 'fwho' }, avatar(r.uid, true), nameOf(r.uid))),
-      h('td', null, r.L ? legCell(r.L) : r.p ? r.p.label : h('span', { class: 'wait' }, 'No pick yet')),
-      h('td', { class: 'num' }, r.p ? am(r.p.price) : ''),
+      h('td', null, r.L ? legCell(r.L, isPh(r.p, r.L)) : r.p ? r.p.label : h('span', { class: 'wait' }, 'No pick yet')),
+      h('td', { class: 'num' }, r.p ? (isPh(r.p, r.L) ? '—' : priceText(r.p, r.L)) : ''),
       h('td', null, r.p ? mark(r.st) : ''), owner ? h('td', { class: 'num' }, take || '') : null));
   }
   const tbl = h('div', { class: 'tablewrap' }, h('table', { class: 'res ftbl' }, h('thead', null, h('tr', null,
@@ -1061,39 +1120,122 @@ function weekView() {
   btn.onclick = () => refresh(btn, status);
   const tiles = h('div', { class: 'sum' },
     tile(`${pz.n || 0} / ${S.group.members.length}`, 'legs picked'),
-    tile(pz.n ? am(decToAm(pz.dec)) : '—', 'parlay odds'),
+    tile(pz.n && pz.dec > 1 ? am(decToAm(pz.dec)) : '—', pz.ph ? `parlay odds, ${pz.ph} not priced` : 'parlay odds'),
     tile(pz.n ? { win: 'Hit', loss: 'Missed', open: 'Not started', waiting: 'In play' }[pz.st] : '—', pz.st === 'loss' ? `${pz.lost} leg${pz.lost === 1 ? '' : 's'} missed` : 'parlay'));
   return h('div', { class: 'fstack' }, card, h('div', { class: 'fcard' }, h('div', { class: 'frow' }, h('h3', { class: 'grow' }, 'The group parlay'), btn), status, tiles, tbl));
 }
 const tile = (b, s) => h('div', { class: 'tile' }, h('b', null, b), h('span', null, s));
 const legTitle = (L) => (L.kind === 'Game' ? L.label : `${L.who} ${L.label}`);
-const legCell = (L) => h('span', { class: 'lc' }, legTitle(L), h('small', null, L.game));
+const legCell = (L, ph) => h('span', { class: 'lc' }, legTitle(L), h('small', null, L.game), ph ? h('span', { class: 'phtag' }, 'Placeholder') : null);
+
+// The leg finder (Thomas, 2026-12-04): pick a game, then a player, then a line. Each stat is one horizontal row of
+// rungs. Before Saturday's pull a player's alt rungs and TD are placeholders (dashed), picked with a warning.
+const phWarn = (L) => h('p', { class: 'phnote' }, h('b', null, 'Placeholder, not a pulled leg. '),
+  `Player lines are pulled on Saturday${L ? `, so ${L.label} is the model's estimate (${Math.round(L.p * 100)}%)` : ''}. `
+  + 'If the book posts this exact line, your pick takes its price. If not, it still counts and is graded on his final stats, but swap it for a real leg if you want a bet you can place.');
 
 function picker(key, W, cur) {
-  const now = Date.now();
-  const all = Object.entries(W.legs).filter(([, L]) => Date.parse(L.kick) > now);
-  const games = [...new Set(all.map(([, L]) => L.game))].sort((a, b) => Date.parse(W.legs[all.find(([, L]) => L.game === a)[0]].kick) - Date.parse(W.legs[all.find(([, L]) => L.game === b)[0]].kick));
-  const P = S.pick;
-  const q = P.q.trim().toLowerCase();
-  const list = all.filter(([, L]) => (P.kind === 'all' || KIND_OF(L.kind) === P.kind) && (P.game === 'all' || L.game === P.game)
-    && (!q || legTitle(L).toLowerCase().includes(q) || L.game.toLowerCase().includes(q)))
-    .sort(([, a], [, b]) => Date.parse(a.kick) - Date.parse(b.kick) || a.game.localeCompare(b.game) || b.p - a.p);
-  const box = h('div', { class: 'legs', role: 'list' });
-  for (const [id, L] of list.slice(0, 250)) {
-    box.append(h('button', { class: 'leg', role: 'listitem', 'aria-pressed': String(cur && cur.leg === id), onclick: () => savePick(key, id, L).catch((e) => say(errText(e))) },
-      h('span', { class: 't' }, legTitle(L)), h('span', { class: 's' }, `${L.game} · ${kickLabel(L.kick)}`),
-      h('span', { class: 'pr' }, am(L.price), h('small', null, `model ${Math.round(L.p * 100)}%`))));
+  const now = Date.now(), P = S.pick;
+  const legs = Object.entries(W.legs).filter(([, L]) => Date.parse(L.kick) > now);
+  const phs = Object.entries(W.ph || {}).filter(([, e]) => Date.parse(e.kick) > now);
+  const G = new Map();
+  for (const [, L] of legs) if (!G.has(L.game)) G.set(L.game, L.kick);
+  for (const [, e] of phs) if (!G.has(e.game)) G.set(e.game, e.kick);
+  const games = [...G].sort((a, b) => Date.parse(a[1]) - Date.parse(b[1]) || a[0].localeCompare(b[0]));
+  if (P.game && !G.has(P.game)) { P.game = null; P.player = null; }
+  // every player with a real leg or a placeholder: {pid, name, team, pos, game, legs: [[id, L]], e}
+  const players = new Map();
+  const pl = (pid, base) => { if (!players.has(pid)) players.set(pid, { pid, legs: [], e: null, ...base }); return players.get(pid); };
+  for (const [pid, e] of phs) pl(pid, { name: e.name, team: e.team, pos: e.pos, game: e.game }).e = e;
+  for (const [id, L] of legs) {
+    const pid = L.kind !== 'Game' && pidOf(id);
+    if (pid) pl(pid, { name: L.who, team: L.team, pos: null, game: L.game }).legs.push([id, L]);
   }
-  if (!list.length) box.append(h('p', { class: 'empty' }, all.length ? 'No legs match.' : 'Every game this week has kicked off.'));
-  const search = h('input', { class: 'fin grow', type: 'search', placeholder: 'Search a player or team', value: P.q, 'aria-label': 'Search legs' });
+  const q = P.q.trim().toLowerCase();
+  const pick = (id, L) => savePick(key, id, L).catch((e) => say(errText(e)));
+  const pressed = (id) => String(!!(cur && cur.leg === id) || P.sel === id);
+
+  const search = h('input', { class: 'fin grow', type: 'search', placeholder: P.game ? 'Find a player' : 'Search a team or player', value: P.q, 'aria-label': 'Search' });
   search.addEventListener('input', () => { P.q = search.value; const pos = search.selectionStart; render(); const s = APP.querySelector('input[type=search]'); if (s) { s.focus(); s.setSelectionRange(pos, pos); } });
-  const gs = h('select', { 'aria-label': 'Game', onchange: (e) => { P.game = e.target.value; render(); } },
-    h('option', { value: 'all' }, 'All games'), games.map((g) => h('option', { value: g, selected: P.game === g }, g)));
-  return h('div', { class: 'fstack' },
-    h('div', { class: 'chips' }, KIND.map(([k, t]) => h('button', { class: 'chip', 'aria-pressed': String(P.kind === k), onclick: () => { P.kind = k; render(); } }, t))),
-    h('div', { class: 'frow' }, gs, search),
-    h('p', { class: 'note' }, 'Tap a leg to lock it in. DraftKings odds and the model\'s chance are from the latest board.'
-      + ((W.days || []).length ? ` This week only ${W.days.map((d) => ({ Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' }[d])).join(' and ')} games can be picked.` : '')), box);
+  const daysNote = (W.days || []).length ? ` This week only ${W.days.map((d) => ({ Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' }[d])).join(' and ')} games can be picked.` : '';
+  const out = h('div', { class: 'fstack finder' });
+
+  const playerBtn = (x, showGame) => h('button', { class: 'prow', 'aria-expanded': String(P.player === x.pid),
+    onclick: () => { P.game = x.game; P.player = P.player === x.pid ? null : x.pid; P.sel = null; if (showGame) P.q = ''; render(); } },
+  h('span', { class: 't' }, x.name, h('small', null, [x.pos, x.team, showGame ? x.game : null].filter(Boolean).join(' · '))),
+  h('span', { class: 'hint' }, x.e && x.e.td != null ? `TD ${Math.round(x.e.td * 100)}%` : ''), h('span', { class: 'chev', 'aria-hidden': 'true' }, '›'));
+
+  if (!P.game) {   // 1. choose a game (or search straight to a player)
+    out.append(h('div', { class: 'frow' }, search));
+    if (q) {
+      const hits = [...players.values()].filter((x) => x.name && x.name.toLowerCase().includes(q)).slice(0, 25);
+      if (hits.length) out.append(h('div', { class: 'plist' }, hits.map((x) => playerBtn(x, true))));
+    }
+    const gl = games.filter(([g]) => !q || g.toLowerCase().includes(q));
+    out.append(gl.length ? h('div', { class: 'glist' }, gl.map(([g, k]) => h('button', { class: 'grow-btn', onclick: () => { P.game = g; P.player = null; P.sel = null; P.q = ''; render(); } },
+      h('b', null, g), h('span', null, kickLabel(k)))))
+      : h('p', { class: 'empty' }, games.length ? (q ? '' : 'No games match.') : 'Every game this week has kicked off.'));
+    out.append(h('p', { class: 'note' }, 'Pick a game, then a player. Dashed lines are placeholders until the book\'s player lines are pulled on Saturday.' + daysNote));
+    return out;
+  }
+
+  // 2. a game: its game lines, then its players by team
+  const [away, home] = P.game.split(' @ ');
+  out.append(h('div', { class: 'frow' }, h('button', { class: 'fbtn ghost small', onclick: () => { P.game = null; P.player = null; P.sel = null; P.q = ''; render(); } }, '‹ All games'),
+    h('b', { class: 'grow' }, P.game, h('span', { class: 'note' }, ' · ' + kickLabel(G.get(P.game))))));
+  const gl = legs.filter(([, L]) => L.kind === 'Game' && L.game === P.game)
+    .sort(([a], [b]) => (a.includes('-ml-') ? 0 : a.includes('-sp-') ? 1 : 2) - (b.includes('-ml-') ? 0 : b.includes('-sp-') ? 1 : 2) || a.localeCompare(b));
+  if (gl.length) out.append(h('div', { class: 'statrow' }, h('span', { class: 'st' }, 'Game lines'),
+    h('div', { class: 'hscroll' }, gl.map(([id, L]) => h('button', { class: 'rung wide', 'aria-pressed': pressed(id), onclick: () => pick(id, L) },
+      h('b', null, L.label.replace(' moneyline', ' ML')), h('span', null, am(L.price)), h('small', null, `${Math.round(L.p * 100)}%`))))));
+  out.append(h('div', { class: 'frow' }, search));
+  const inGame = [...players.values()].filter((x) => x.game === P.game && (!q || x.name.toLowerCase().includes(q)))
+    .sort((a, b) => (POS[a.pos] ?? 4) - (POS[b.pos] ?? 4) || ((b.e && b.e.td) || 0) - ((a.e && a.e.td) || 0) || a.name.localeCompare(b.name));
+  for (const team of [away, home]) {
+    const tp = inGame.filter((x) => x.team === team);
+    if (!tp.length) continue;
+    out.append(h('h3', null, team), h('div', { class: 'plist' }, tp.flatMap((x) => [playerBtn(x), P.player === x.pid ? playerPanel(x) : null])));
+  }
+  const other = inGame.filter((x) => x.team !== away && x.team !== home);
+  if (other.length) out.append(h('div', { class: 'plist' }, other.flatMap((x) => [playerBtn(x), P.player === x.pid ? playerPanel(x) : null])));
+  if (!inGame.length) out.append(h('p', { class: 'empty' }, q ? 'No players match.' : 'No player lines for this game yet.'));
+  out.append(h('p', { class: 'note' }, 'Tap a line to pick it. DraftKings odds and the model\'s chance are from the latest board. Dashed lines are placeholders until Saturday\'s pull.' + daysNote));
+  return out;
+
+  // 3. a player: anytime TD, then one row per stat (real lines first; placeholders only where the book has no alt rungs yet)
+  function playerPanel(x) {
+    const warn = h('div', { class: 'phslot' });
+    const panel = h('div', { class: 'ppanel' });
+    const chip = (id, L, top) => h('button', { class: 'rung' + (L.ph ? ' ph' : ''), 'aria-pressed': pressed(id), 'data-id': id,
+      onclick: (ev) => {
+        if (!L.ph) return pick(id, L);
+        P.sel = id;   // a placeholder: say so before saving (updates in place, so the row keeps its scroll)
+        panel.querySelectorAll('.rung').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === id || !!(cur && cur.leg === b.dataset.id))));
+        warn.replaceChildren(h('div', { class: 'phconfirm' }, phWarn(L), h('div', { class: 'frow' },
+          h('button', { class: 'fbtn', onclick: () => pick(id, L) }, `Use ${L.label} as a placeholder`),
+          h('button', { class: 'fbtn ghost', onclick: () => { P.sel = null; warn.replaceChildren(); ev.target.closest('.rung').setAttribute('aria-pressed', 'false'); } }, 'Cancel'))));
+      } },
+    h('b', null, top), h('span', null, L.ph ? 'est.' : am(L.price)), h('small', null, `${Math.round(L.p * 100)}%`));
+    const row = (title, chips) => (chips.length ? h('div', { class: 'statrow' }, h('span', { class: 'st' }, title), h('div', { class: 'hscroll' }, chips)) : null);
+    const real = (pred) => x.legs.filter(([id, L]) => pred(id, L));
+    // anytime TD
+    const td = real((id) => id === 't-' + x.pid);
+    const tdL = td.length ? td : (x.e && x.e.td != null ? [['t-' + x.pid, phLeg(W, 't-' + x.pid)]] : []);
+    panel.append(row('Anytime TD', tdL.map(([id, L]) => chip(id, L, 'Yes'))) || '');
+    for (const [K, title] of STATS) {
+      const ou = real((id) => new RegExp(`^y-.+-${K}-(Over|Under)-`).test(id))
+        .sort(([a], [b]) => Number(a.split('-').pop()) - Number(b.split('-').pop()) || (a.includes('-Over-') ? -1 : 1)).map(([id, L]) => chip(id, L, (id.includes('-Over-') ? 'O ' : 'U ') + id.split('-').pop()));
+      let alts = real((id, L) => L.kind === 'Milestone' && new RegExp(`-${K}-\\d+$`).test(id)).map(([id, L]) => [Number(id.split('-').pop()), id, L]);
+      if (!alts.length && x.e && x.e.r[K]) alts = x.e.r[K].map(([n]) => { const id = `m-${x.pid}-${K}-${n}`; return [n, id, phLeg(W, id)]; });
+      const r = row(title, ou.concat(alts.sort((a, b) => a[0] - b[0]).map(([n, id, L]) => chip(id, L, `${n}+`))));
+      if (r) panel.append(r);
+    }
+    if (!panel.children.length) panel.append(h('p', { class: 'empty' }, 'No lines for him yet.'));
+    panel.append(warn);
+    const again = P.sel && panel.querySelector(`[data-id="${P.sel}"]`);   // keep a placeholder's warning open across re-renders
+    if (again) setTimeout(() => { if (again.isConnected && P.sel === again.dataset.id) again.click(); }, 0);
+    return panel;
+  }
 }
 
 function stats() {
@@ -1141,10 +1283,10 @@ function historyView() {
   return h('div', { class: 'fcard' }, h('h3', null, 'Every week'), keys.map((k) => {
     const rows = weekRows(k).filter((r) => r.p), pz = parlay(rows);
     return h('div', { class: 'wk' }, h('div', { class: 'frow' }, h('b', { class: 'grow' }, weekLabel(k)),
-      pz.n ? h('span', null, `${pz.n} legs · ${am(decToAm(pz.dec))} · `, mark(pz.st)) : null),
+      pz.n ? h('span', null, `${pz.n} legs · ${pz.dec > 1 ? am(decToAm(pz.dec)) : '—'} · `, mark(pz.st)) : null),
     h('div', { class: 'tablewrap' }, h('table', { class: 'res ftbl' }, h('tbody', null, rows.map((r) => h('tr', null,
-      h('td', null, h('span', { class: 'fwho' }, avatar(r.uid, true), nameOf(r.uid))), h('td', null, r.L ? legCell(r.L) : r.p.label),
-      h('td', { class: 'num' }, am(r.p.price)), h('td', null, mark(r.st))))))));
+      h('td', null, h('span', { class: 'fwho' }, avatar(r.uid, true), nameOf(r.uid))), h('td', null, r.L ? legCell(r.L, isPh(r.p, r.L)) : r.p.label),
+      h('td', { class: 'num' }, isPh(r.p, r.L) ? '—' : priceText(r.p, r.L)), h('td', null, mark(r.st))))))));
   }));
 }
 
