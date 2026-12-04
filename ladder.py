@@ -189,7 +189,7 @@ def _leg_html(L):
     mark = {'win': '<span class="lw">✓</span>', 'loss': '<span class="ll">✗</span>', 'push': '<span class="lp">push</span>'}.get(res, '')
     price = ('~ ' if L.get('projected') else '') + (f"{L['price']:+d}" if L['price'] > 0 else str(L['price']))
     note = f'<div class="lnote">{e(L["note"])}</div>' if L.get('note') else ''
-    return (f'<div class="leg"><div><b>{e(L["label"])}</b> {mark}<div class="lmeta">{e(L["sport"])} · {e(L["game"])} · {_et(L["start"])}'
+    return (f'<div class="leg"><div><b>{e(L["label"])}</b> {mark}<div class="lmeta">{e(L["sport"])} · <span data-tm="{e(str(L["sport"]).lower())}|{e(L["game"])}">{e(L["game"])}</span> · {_et(L["start"])}'
             f'</div>{note}</div><span class="lprice">{price}</span></div>')
 
 

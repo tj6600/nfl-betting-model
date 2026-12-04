@@ -105,7 +105,8 @@ function renderSlips() {
       const r = el('div', 'bk-leg'), nm = el('span', 'nm');
       if (l.st && D.players[l.st.pk]) { const nb = el('button', 'namebtn', l.label); nb.type = 'button'; nb.title = 'See his games'; nb.onclick = () => showLog(l); nm.append(nb); }
       else nm.append(document.createTextNode(l.label));
-      nm.append(el('small', null, `${l.game} \u00b7 ${when(l.start)}`));
+      // team colors (Thomas, 2026-12-04; board/site/teams.js): the game's teams in their colors
+      const sm = el('small'); sm.append(window.GGT ? GGT.pill(String(l.sport).toLowerCase(), l.game) : l.game, ` \u00b7 ${when(l.start)}`); nm.append(sm);
       const num = el('span', 'num'); num.append(document.createTextNode(fmt(l.price))); num.append(el('small', null, pct(l.p)));
       r.append(el('span', 'sp ' + l.sport, l.sport), nm, num); c.append(r);
     }

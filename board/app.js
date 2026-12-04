@@ -15,6 +15,9 @@ const TABS = [['td', 'Touchdowns'], ['rush', 'Rushing yards'], ['rec', 'Receivin
 const PILL = { 'TD value': 'value', 'Value': 'value', 'Most likely': 'likely', 'Check role': 'check', 'Likely hit': 'likely' };
 const fmtOdds = (o) => o == null ? '—' : (o > 0 ? '+' : '') + o;
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+// team colors (Thomas, 2026-12-04; board/site/teams.js): a game's teams shown in their colors; plain text if teams.js didn't load
+const tg = (g) => (window.GGT ? GGT.pill('nfl', g) : document.createTextNode(g));
+const tx = (tag, cls, pre, g, post) => { const e = el(tag, cls); e.append(pre || '', tg(g), post || ''); return e; };
 const DAY = { Thursday: 'Thu', Sunday: 'Sun', Monday: 'Mon', Saturday: 'Sat', Friday: 'Fri' };
 const clock = (t) => { const [h, m] = t.split(':').map(Number); return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h >= 12 ? 'PM' : 'AM'}`; };
 const pct = (v) => (v * 100).toFixed(0) + '%';
@@ -84,9 +87,11 @@ function renderGames() {
   box.append(all);
   for (const g of games) {
     const b = el('button', 'game'); b.type = 'button';
-    b.append(el('span', 'm', `${g.away} @ ${g.home}`), el('span', 't', `${DAY[g.weekday] || g.weekday} ${clock(g.time)} ET`));
+    const kick = `${DAY[g.weekday] || g.weekday} ${clock(g.time)} ET`;
+    if (window.GGT) { b.classList.add('tg'); b.setAttribute('aria-label', `${g.away} at ${g.home}, ${kick}`); b.append(GGT.chip('nfl', g.away, g.home), el('span', 't', kick)); }
+    else b.append(el('span', 'm', `${g.away} @ ${g.home}`), el('span', 't', kick));
     const wx = (D.weather || {})[g.game];
-    if (wx && wx.desc !== 'Indoors' && wx.desc !== 'No forecast yet') { const t = el('span', 't' + (wx.note ? ' wxbad' : ''), wx.desc); t.title = wx.note ? `Projections adjusted: ${wx.note}` : 'No weather adjustment'; b.append(t); }
+    if (wx && wx.desc !== 'Indoors' && wx.desc !== 'No forecast yet') { const t = el('span', 't' + (wx.note ? ' wxbad' : ''), wx.desc); t.title = wx.note ? `Projections adjusted: ${wx.note}` : 'No weather adjustment'; b.append(t); if (b.hasAttribute('aria-label')) b.setAttribute('aria-label', `${b.getAttribute('aria-label')}, ${wx.desc}`); }
     b.setAttribute('aria-pressed', state.game === g.game);
     b.onclick = () => { state.game = state.game === g.game ? 'all' : g.game; state.win = 'all'; state.open = null; render(); };
     box.append(b);
@@ -1318,7 +1323,7 @@ function renderParlay() {
         showLog(l0.pid, l0.kind === 'TD' ? { kind: 'td' } : l0.kind === 'Game' ? null : { kind: /pass/.test(c.label) ? 'pass' : /rush/.test(c.label) ? 'rush' : /receptions/.test(c.label) ? 'recs' : 'rec', line: l0.kind === 'Milestone' ? num - 0.5 : num, side: l0.kind === 'Milestone' ? 'Over' : c.sl }); };
     }
     const mv = l0.pid && LOGS[l0.pid] && LOGS[l0.pid].move;
-    w.append(nm, el('span', 's', `${kindName} · ${l0.game}${cat ? ' · ' + cat : ''}${g.flag ? ' · ' + g.flag : ''}${mv ? ` · new team (from ${mv.frm})` : ''}`));
+    w.append(nm, tx('span', 's', `${kindName} · `, l0.game, `${cat ? ' · ' + cat : ''}${g.flag ? ' · ' + g.flag : ''}${mv ? ` · new team (from ${mv.frm})` : ''}`));
     const inSlip = g.sides.find((x) => slip.includes(x.id));
     const cur = g.sides.find((x) => x.id === PS.sel[g.grp]) || inSlip || (isAlt ? likely || g.sides.filter((x) => x.edge >= -0.03).reduce((a, b) => (!a || b.p > a.p ? b : a), null) || bestEv : lean);
     const box = el('div', 'sidebox');
@@ -1441,7 +1446,7 @@ function renderParlay() {
       const r = el('div'); const left = el('span');
       const nm = l.pid && LOGS[l.pid] ? el('button', 'namebtn', legName(l)) : el('b', null, legName(l));
       if (nm.tagName === 'BUTTON') { nm.type = 'button'; nm.title = 'Season game log'; nm.onclick = () => showLog(l.pid, logCtx(l)); }
-      left.append(nm, el('small', null, `${l.game} · ${PBOOKS.filter((b) => l.offers[b] != null).map((b) => `${ABBR[b]} ${fmtOdds(l.offers[b])}`).join(' · ')}${LIVE[l.game] && LIVE[l.game].at ? ` · live ${GGLive.ago(LIVE[l.game].at)}` : ''}${l.live ? ` · line moved from ${isSpread(l) && l.live.line0 > 0 ? '+' : ''}${l.live.line0}` : ''}`));
+      left.append(nm, tx('small', null, '', l.game, ` · ${PBOOKS.filter((b) => l.offers[b] != null).map((b) => `${ABBR[b]} ${fmtOdds(l.offers[b])}`).join(' · ')}${LIVE[l.game] && LIVE[l.game].at ? ` · live ${GGLive.ago(LIVE[l.game].at)}` : ''}${l.live ? ` · line moved from ${isSpread(l) && l.live.line0 > 0 ? '+' : ''}${l.live.line0}` : ''}`));
       if (FL.has(l.id)) { const fm = el('small', null, l.alt ? '⚠ Alt line, added to fill the slip' : '⚠ Next-best leg, below the usual bar'); fm.style.color = 'var(--gold)'; left.append(fm); }
       { const t = LineEdit.tag(l); if (t) left.append(t); }
       if (SWAP_OF[l.id]) left.append(el('small', 'dim', `Safer alt for ${SWAP_OF[l.id].label} (${pct(SWAP_OF[l.id].p)}, under 60%)`));

@@ -268,6 +268,9 @@ const state = { tab: 'games', game: 'all', liveGame: null, pos: 'all', q: '', so
 // back where you were after a live-odds refresh reloads the page (liveRefresh)
 try { const r = JSON.parse(sessionStorage.getItem('nhl-live-back') || 'null'); if (r) { state.tab = r.tab || state.tab; state.liveGame = r.liveGame || null; sessionStorage.removeItem('nhl-live-back'); } } catch (e) {}
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+// team colors (Thomas, 2026-12-04; board/site/teams.js): a game's teams shown in their colors; plain text if teams.js didn't load
+const tg = (g) => (window.GGT ? GGT.pill('nhl', g) : document.createTextNode(g));
+const tx = (tag, cls, pre, g, post) => { const e = el(tag, cls); e.append(pre || '', tg(g), post || ''); return e; };
 const fmt = (o) => o == null ? '—' : (o > 0 ? '+' : '') + o;
 const pct = (p) => p == null ? '—' : p < 0.01 ? (p * 100).toFixed(2) + '%' : Math.round(p * 100) + '%';
 const sgn = (x) => (x > 0 ? '+' : '') + x;
@@ -518,9 +521,14 @@ function header() {
 function strip() {
   const s = $('games'); s.innerHTML = '';
   s.style.display = state.tab === 'record' || state.tab === 'parlay' || state.tab === 'sim' ? 'none' : '';
-  const mk = (id, m, sub) => { const b = el('button', 'game'); b.setAttribute('aria-pressed', state.game === id); b.append(el('span', 'm', m), el('span', 't', sub)); b.onclick = () => { state.game = id; render(); }; s.append(b); };
+  const mk = (id, m, sub, g) => {
+    const b = el('button', 'game'); b.setAttribute('aria-pressed', state.game === id);
+    if (g && window.GGT) { b.classList.add('tg'); b.setAttribute('aria-label', `${g.away} at ${g.home}, ${sub}`); b.append(GGT.chip('nhl', g.away, g.home), el('span', 't', sub)); }
+    else b.append(el('span', 'm', m), el('span', 't', sub));
+    b.onclick = () => { state.game = id; render(); }; s.append(b);
+  };
   mk('all', 'All games', `${D.games.length} tonight`);
-  D.games.forEach((g) => mk(g.game, g.game, g.tip));
+  D.games.forEach((g) => mk(g.game, g.game, g.tip, g));
 }
 
 function bar() {
@@ -613,7 +621,8 @@ function boardGames() {
   if (!gs.length) wrap.append(el('div', 'empty', 'No games on this slate.'));
   gs.forEach((g) => {
     const c = el('div', 'col gcard');
-    const h = el('div', 'colhead'); h.append(el('h2', null, g.game), el('span', null, g.tip)); c.append(h);
+    if (window.GGT) c.append(GGT.mu('nhl', g.away, g.home, { mid: GGT.when(g.tip) }));
+    else { const h = el('div', 'colhead'); h.append(el('h2', null, g.game), el('span', null, g.tip)); c.append(h); }
     const pj = el('div', 'proj');
     const gk = (n, okk) => n ? `${n}${okk ? '' : ' (projected)'}` : 'unknown';
     [[g.pick ? `${g.pick} ${pct(g.pick_p)}` : '—', 'Pick to win'], [`${g.xg_away.toFixed(1)} – ${g.xg_home.toFixed(1)}`, 'Model goals, away – home'], [g.total.toFixed(1), 'Model total'],
@@ -677,7 +686,7 @@ function boardParlay() {
     if (!ls.length) pl.append(el('div', 'empty', 'No legs match.'));
     const row = (L) => {
       const r = el('div', 'leg'); const who = el('div', 'who');
-      who.append(legLabel(L, 'n'), el('span', 's', `${L.kind} · ${L.game}${L.flags.length ? ' · ' + L.flags.join('; ') : ''}${shopTxt(L)}`));
+      who.append(legLabel(L, 'n'), tx('span', 's', `${L.kind} · `, L.game, `${L.flags.length ? ' · ' + L.flags.join('; ') : ''}${shopTxt(L)}`));
       const sb = el('div', 'sidebox'); sb.append(el('span', 'o', fmt(L.price)), el('span', 'e ' + (L.edge > 0 ? 'pos' : 'neg'), `${pct(L.p)} · ${sgn(L.edge)}`));
       r.append(who, sb, addBtn(L.id)); return r;
     };
@@ -755,7 +764,7 @@ function boardParlay() {
   const legs = slip.map((id) => LEG[id]).filter(Boolean);
   if (!legs.length) sl.append(el('div', 'empty', SLIPS.length ? 'Add legs, or load a suggested parlay. Use the arrows or Shuffle to flip between suggestions, and Save to keep one.' : mode === 'high' ? 'Add legs from the list. No leg is 75%+ to hit at -400 or longer on this slate.' : mode !== 'value' ? 'Add legs from the list. No leg is 55%+ to hit at -200 or longer on this slate.' : 'Add legs from the list. No leg meets the value rule on this slate.'));
   const box = el('div', 'slipl'), FL = fillers(legs);
-  legs.forEach((L) => { const d = el('div'); const n = el('span'); n.append(legLabel(L), el('small', null, `${L.game} · ${pct(L.p)}${shopTxt(L)}${LIVE[L.game] && LIVE[L.game].at ? ` · live ${GGLive.ago(LIVE[L.game].at)}` : ''}${L.live ? ` · line moved from ${L.live.line0}` : ''}`)); if (FL.has(L.id)) { const m = el('small', null, L.alt ? '⚠ Alt line, added to fill the slip' : '⚠ Next-best leg, below the usual bar'); m.style.color = 'var(--gold)'; n.append(m); } { const t = LineEdit.tag(L); if (t) n.append(t); n.append(LineEdit.btn(L)); } const x = el('button', 'x', '×'); x.setAttribute('aria-label', 'Remove'); x.onclick = () => { slip = slip.filter((i) => i !== L.id); sugIdx = -1; saveSlip(); render(); }; d.append(n, el('span', 'num', fmt(L.price)), x); box.append(d); });
+  legs.forEach((L) => { const d = el('div'); const n = el('span'); n.append(legLabel(L), tx('small', null, '', L.game, ` · ${pct(L.p)}${shopTxt(L)}${LIVE[L.game] && LIVE[L.game].at ? ` · live ${GGLive.ago(LIVE[L.game].at)}` : ''}${L.live ? ` · line moved from ${L.live.line0}` : ''}`)); if (FL.has(L.id)) { const m = el('small', null, L.alt ? '⚠ Alt line, added to fill the slip' : '⚠ Next-best leg, below the usual bar'); m.style.color = 'var(--gold)'; n.append(m); } { const t = LineEdit.tag(L); if (t) n.append(t); n.append(LineEdit.btn(L)); } const x = el('button', 'x', '×'); x.setAttribute('aria-label', 'Remove'); x.onclick = () => { slip = slip.filter((i) => i !== L.id); sugIdx = -1; saveSlip(); render(); }; d.append(n, el('span', 'num', fmt(L.price)), x); box.append(d); });
   if (legs.length) {
     sl.append(box);
     { const bn = LineEdit.banner(); if (bn) sl.append(bn); }
