@@ -356,6 +356,7 @@
     function draw() {
       const m = M[mi]; seg.innerHTML = '';
       M.forEach((mm, i) => { const b = mk('button', i === mi ? 'on' : '', mm.label); b.type = 'button'; b.onclick = () => { if (i !== mi) { mi = i; line = defLine(M[mi]); } draw(); }; seg.append(b); });
+      requestAnimationFrame(() => { const on = seg.querySelector('.on'); if (on) seg.scrollLeft = Math.max(0, on.offsetLeft - seg.offsetLeft - 14); });
       out.textContent = String(line); sideB.forEach((b) => b.classList.toggle('on', b.textContent === side));
       const bl = cfg.lines ? cfg.lines(m.key) : [];
       lines.innerHTML = '';
