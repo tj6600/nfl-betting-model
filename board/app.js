@@ -191,6 +191,16 @@ function hisGames(pid, kind, line, over) {
   return { h, n: rows.length, avg: rows.reduce((a, r) => a + v(r), 0) / rows.length };
 }
 const hisTxt = (x) => (x ? `his games ${x.h}/${x.n}` : '');
+// his season by game for one stat, oldest first (null = did not play), for the row strips and the player card
+function statVals(pid, kind) {
+  const L = LOGS[pid]; if (!L || (kind === 'pass' && !L.p)) return null;
+  return L.g.map((r, i) => (r[3] == null ? null : kind === 'pass' ? L.p[i][2] : kind === 'rush' ? r[4] : kind === 'recs' ? r[6] : r[7]));
+}
+// board-row strip (Thomas, 2026-12-04): last 8 games against the line, L5 and season hit counts; replaces "his games x/y"
+function rowStrip(pid, kind, line, side) {
+  const v = window.GGP && statVals(pid, kind);
+  return v ? GGP.strip(v, line, side) : null;
+}
 function logButton(pid, ctx) {
   if (!LOGS[pid]) return null;
   const b = el('button', 'logbtn', 'Season game log'); b.type = 'button';
@@ -280,7 +290,51 @@ function askSlipCtx(SG, ids, filledIds, focus) {
   if (focus) ctx.asking_about = legName(focus);
   return ctx;
 }
+// Player card (board/site/player.js, Thomas 2026-12-04): bars by game against a line he can change, tonight's board lines,
+// game log and spray chart. The old panel below stays as the fallback if player.js did not load.
+const CARD_MK = {   // [key, label, unit, step, value of a played row]; QBs use L.p (completions, attempts, pass yds, pass TDs, INTs)
+  qb: [['pass', 'Pass yds', 'pass yds', 5, (r, P) => P[2]], ['comp', 'Completions', 'completions', 1, (r, P) => P[0]], ['att', 'Attempts', 'attempts', 1, (r, P) => P[1]],
+    ['ptd', 'Pass TDs', 'pass TDs', 1, (r, P) => P[3]], ['rush', 'Rush yds', 'rush yds', 5, (r) => r[4]]],
+  sk: [['rec', 'Rec yds', 'rec yds', 5, (r) => r[7]], ['recs', 'Receptions', 'receptions', 1, (r) => r[6]], ['tgt', 'Targets', 'targets', 1, (r) => r[5]],
+    ['rush', 'Rush yds', 'rush yds', 5, (r) => r[4]], ['car', 'Carries', 'carries', 1, (r) => r[3]], ['td', 'TDs', 'TDs', 1, (r) => r[8]]],
+};
+function cardLines(pid, key) {
+  const out = [];
+  for (const l of LEGS) {
+    if (l.pid !== pid || l.kind === 'Game') continue;
+    const c = logCtx(l); if (!c || c.kind !== key) continue;
+    out.push({ line: c.kind === 'td' ? 0.5 : c.line, side: c.kind === 'td' ? 'Over' : c.side, p: l.p, price: l.offers[BOOK] ?? null, alt: !!l.alt && c.kind !== 'td' });
+  }
+  return out.sort((a, b) => (a.alt - b.alt) || a.line - b.line || (a.side === 'Over' ? -1 : 1));
+}
+function nflCard(pid, ctx) {
+  const L = LOGS[pid], qb = !!L.p, P = (i) => (L.p ? L.p[i] : null);
+  const ord = L.g.map((r, i) => [r, P(i)]);
+  const run = (fn) => ord.reduce((a, [r, p]) => a + (r[3] == null ? 0 : fn(r, p) || 0), 0);
+  const keep = ([k, , , , fn]) => (ctx && ctx.kind === k) || ['rec', 'recs', 'pass', 'td'].includes(k)
+    || (k === 'rush' ? run(fn) >= (L.pos === 'WR' || L.pos === 'TE' ? 20 : 1) : k === 'car' ? L.pos === 'RB' && run(fn) > 0 : run(fn) > 0);
+  let mkts = CARD_MK[qb ? 'qb' : 'sk'].filter(keep)
+    .map(([key, label, unit, step, fn]) => ({ key, label, unit, step, games: ord.map(([r, p]) => ({ lbl: r[1], v: r[3] == null ? null : fn(r, p) })) }));
+  if (L.pos === 'RB') mkts = mkts.sort((a, b) => ['rush', 'car', 'recs', 'rec', 'tgt', 'td'].indexOf(a.key) - ['rush', 'car', 'recs', 'rec', 'tgt', 'td'].indexOf(b.key));
+  const cur = ctx && ctx.kind ? ctx.kind : (cardLines(pid, mkts[0].key).length ? mkts[0].key : (mkts.find((m) => cardLines(pid, m.key).length) || mkts[0]).key);
+  const leg = LEGS.find((l) => l.pid === pid), split = L.move ? L.g.findIndex((r) => r[0] >= L.move.week) : null;
+  const cols = qb ? [['Wk'], ['Opp'], ['C/Att', 'comp'], ['Pass yds', 'pass'], ['TD', 'ptd'], ['Int'], ['Rush yds', 'rush']]
+    : [['Wk'], ['Opp'], ['Car', 'car'], ['Rush yds', 'rush'], ['Tgt', 'tgt'], ['Rec', 'recs'], ['Rec yds', 'rec'], ['TD', 'td']];
+  const rows = ord.slice().reverse().map(([r, p]) => {
+    const a = [String(r[0]), `${r[2] ? '@' : 'vs'} ${r[1]}`];
+    if (r[3] == null) { a.dnp = 'Did not play'; return a; }
+    return a.concat(qb ? [`${p[0]}/${p[1]}`, p[2], p[3], p[4], r[4]] : [r[3], r[4], r[5], r[6], r[7], r[8]]);
+  });
+  GGP.open({
+    sport: 'nfl', name: L.name, team: L.team, pos: L.pos, sub: `${L.pos} · ${leg ? leg.game : L.team} · ${D.season} season`,
+    extra: [L.move ? movePanel(L) : null], markets: mkts, cur, line: ctx && ctx.kind === 'td' ? 0.5 : ctx ? ctx.line : null, side: ctx && ctx.side,
+    lines: (k) => cardLines(pid, k), book: BOOK, table: { cols, rows }, allLbl: 'Season',
+    split: split > 0 ? split : null, splitLbl: L.move ? `with ${L.move.to}` : '', spray: { id: pid, team: L.team },
+    foot: `Bars: green = that game would have hit the chosen side. ${qb ? 'Passing from nflverse weekly stats (gross passing yards, what props grade on). ' : ''}Board chance is what the page uses; his own hit rate is for judgment only, since in testing it was a worse guide (a handful of games swings a lot).`,
+  });
+}
 function showLog(pid, ctx) {
+  if (window.GGP && LOGS[pid]) return nflCard(pid, ctx);
   const L = LOGS[pid]; const prev = document.activeElement;
   const ov = el('div', 'overlay'); const pn = el('div', 'logpanel'); pn.setAttribute('role', 'dialog'); pn.setAttribute('aria-modal', 'true'); pn.setAttribute('aria-label', `${L.name} game log`);
   const close = () => { ov.remove(); document.removeEventListener('keydown', esc); if (prev) prev.focus(); };
@@ -367,10 +421,11 @@ function ydRow(p) {
   const l = el('div', 'l'); const lm = el('span'); lm.append(el('b', null, p.median.toFixed(dp)), document.createTextNode(` median · ${p.projection.toFixed(dp)} avg`));
   l.append(lm, el('span', null, `line ${p.line}`)); m.append(tr, l);
   const pr = el('div', 'price'); const s = p.sides[p.lean];
+  const sp = rowStrip(p.pid, p.market, s.line, p.lean); if (sp) m.append(sp);
   const sd = el('span', 'side ' + p.lean.toLowerCase(), `${p.lean} ${s.line}`);
   pr.append(sd, el('span', 'e', `${fmtOdds(s.price)} · ${pct(s.p)}`),
     el('span', 'e ' + (s.ev >= 0 ? 'pos' : 'neg'), `EV ${s.ev > 0 ? '+' : ''}${(s.ev * 100).toFixed(0)}%`));
-  { const hg = hisGames(p.pid, p.market, s.line, p.lean === 'Over'); if (hg) pr.append(el('span', 'e dim hisg', hisTxt(hg))); }
+  if (!sp) { const hg = hisGames(p.pid, p.market, s.line, p.lean === 'Over'); if (hg) pr.append(el('span', 'e dim hisg', hisTxt(hg))); }
   if (s.ai != null && window.GGAI) { const t = GGAI.tag(s.ai, s.p); if (t) pr.append(t); }   // AI read, shadow mode
   if (p.edited) pr.append(el('span', 'le-tag', '✎ your line'));
   return rowShell(p, [who(p), m, pr], ydDetail);
@@ -424,7 +479,8 @@ function msRow(p) {
   const pr = el('div', 'price'); const h = p.head;
   pr.append(el('span', 'side over', mlabel(p, h)), el('span', 'e', `${fmtOdds(h.price)} · ${pct(h.p)}`),
     el('span', 'e ' + (h.ev >= 0 ? 'pos' : 'neg'), `EV ${h.ev > 0 ? '+' : ''}${(h.ev * 100).toFixed(0)}%`));
-  { const hg = hisGames(p.pid, p.market, h.m - 0.5, true); if (hg) pr.append(el('span', 'e dim hisg', hisTxt(hg))); }
+  const sp = rowStrip(p.pid, p.market, h.m - 0.5, 'Over'); if (sp) m.append(sp);
+  else { const hg = hisGames(p.pid, p.market, h.m - 0.5, true); if (hg) pr.append(el('span', 'e dim hisg', hisTxt(hg))); }
   return rowShell(p, [who(p), m, pr], msDetail);
 }
 function msDetail(p) {

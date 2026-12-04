@@ -702,6 +702,7 @@ const REC_STATUS = { text: '', cls: '' };
 <script src="live.js"></script>
 <script src="ask.js"></script>
 <script src="ai.js"></script>
+<script src="player.js"></script>
 <style>
 .sportnav { display: flex; flex-wrap: wrap; gap: 6px; max-width: 1080px; margin: 0 auto; padding: 14px max(16px, env(safe-area-inset-left, 0px)) 0; }
 .sportnav a { font: 700 15px var(--display, sans-serif); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px; background: var(--panel); }
@@ -1370,7 +1371,14 @@ function boardProps(k) {
     } else {
       price.append(el('span', 'o dim', pr.proj.toFixed(1)), el('span', 'e dim', pr.ch ? `3+ shots ${pct(pr.ch['3+'])}` : `proj saves`));
     }
-    row.append(who, meter(pr), price); col.append(row);
+    const mt = meter(pr);
+    if (window.GGP && p.log && p.log.length) {   // last 8 games against the shown line (Thomas, 2026-12-04)
+      const sl = best ? { line: pr.line, side: best === pr.over ? 'Over' : 'Under' } : { line: k === 'sog' ? 2.5 : Math.round(pr.proj) - 0.5, side: 'Over' };   // no main line: the 3+ shots chance shown, or his projection
+      const f = k === 'saves' ? 'sv' : k;
+      const sp = sl && GGP.strip(p.log.slice().reverse().map((x) => x[f] ?? null), sl.line, sl.side, { allLbl: `Last ${p.log.length}` });
+      if (sp) mt.append(sp);
+    }
+    row.append(who, mt, price); col.append(row);
   });
   B.append(col);
   $('foot').textContent = hasLines(k) ? `Props from ${BK}, pulled ${D.propsTaken || ''}. Chance = half model, half ${BK} no-vig. Edge = chance minus the price's break-even, in points. Value = edge 3+ and chance 55%+ with no flag. In testing, shots-on-goal edges came almost all from Unders.` :
@@ -1633,7 +1641,42 @@ function logSide(pr, leg) {
 }
 const sideHit = (v, s) => (s.side === 'Under' ? v < s.line : v > s.line);
 const sideNote = (s, stat) => (s.side ? `Green marks games that would have hit tonight's ${s.side} ${s.line}${stat ? ' ' + stat : ''}.` : `Green marks games over tonight's ${stat ? stat + ' ' : ''}line of ${s.line}.`);
+
+// tonight's board lines for one of his stats (main over/under and alt rungs), for the player card
+function cardLines(pid, mk) {
+  return D.legs.filter((l) => l.pid === pid && (l.stat || l.market) === mk && l.line != null && l.side)
+    .map((l) => ({ line: Number(l.line), side: l.side, p: l.p, price: (l.offers && l.offers[BK] != null ? l.offers[BK] : l.book === BK ? l.price : null), alt: !!l.alt }))
+    .sort((a, b) => (a.alt - b.alt) || a.line - b.line || (a.side === 'Over' ? -1 : 1));
+}
+const oppAbbr = (o) => String(o || '').replace(/^(vs|@)\s*/, '');
+// Player card (board/site/player.js, Thomas 2026-12-04): bars by game, his lines tonight, game log and shot map.
+// The old panel below is the fallback if player.js did not load.
+function nhlCard(p, k, leg) {
+  const gkp = k === 'saves', g = p.log.slice().reverse(), pr = p[k];
+  const mkts = (gkp ? [['saves', 'Saves', 'saves', 'sv', 2], ['sa', 'Shots against', 'shots against', 'sa', 2]]
+    : [['sog', 'Shots on goal', 'shots', 'sog', 1], ['g', 'Goals', 'goals', 'g', 1], ['a', 'Assists', 'assists', 'a', 1], ['pts', 'Points', 'points', null, 1], ['blk', 'Blocks', 'blocks', 'blk', 1], ['toi', 'Ice time', 'minutes', 'toi', 1]])
+    .map(([key, label, unit, f, step]) => ({ key, label, unit, step, line: key === k && pr ? pr.line : null,
+      games: g.map((x) => ({ lbl: oppAbbr(x.o), v: f ? (x[f] ?? null) : (x.g == null ? null : x.g + x.a) })) }));
+  const S = logSide(pr, leg), extra = [];
+  if (pr && pr.ch) { const c = el('div', 'lchips'); c.style.padding = '0'; Object.entries(pr.ch).forEach(([n, v]) => c.append(el('span', 'pill', `${n} shots: ${pct(v)}`))); extra.push(c); }
+  if (p.flags.length) extra.push(el('div', 'loghit', p.flags.join('; ')));
+  if (window.GGAI && pr) {   // AI read (shadow mode): what it would change, and its chances
+    const ai = [pr.over && pr.over.ai != null ? `Over ${pct(pr.over.ai)} (used ${pct(pr.over.p)})` : '', pr.under && pr.under.ai != null ? `Under ${pct(pr.under.ai)} (used ${pct(pr.under.p)})` : ''].filter(Boolean).join(', ');
+    const n = GGAI.note(pr.ai ? `${pr.ai} Projection with it: ${pr.ai_proj}.${ai ? ' AI chance: ' + ai + '.' : ''} Testing only, the chance used is unchanged.` : '', (D.aiNotes || {})[p.game]);
+    if (n) extra.push(n);
+  }
+  const cols = gkp ? [['Date'], ['Opp'], ['Shots', 'sa'], ['Saves', 'saves'], ['SV%']] : [['Date'], ['Opp'], ['TOI', 'toi'], ['SOG', 'sog'], ['G', 'g'], ['A', 'a'], ['BLK', 'blk']];
+  GGP.open({
+    sport: 'nhl', name: p.name, team: p.team, pos: gkp ? 'G' : p.pos,
+    sub: gkp ? `Goalie · ${p.game} · ${p.confirmed ? 'confirmed' : 'projected'} starter${pr ? ` · proj ${Math.round(pr.proj)} saves` : ''}` : `${p.pos} · ${p.game} · ${p.gp} games · ${p.toi} min lately${pr ? ` · proj ${pr.proj} shots` : ''}`,
+    extra, markets: mkts, cur: k, line: S.line, side: S.side || 'Over', lines: (mk) => cardLines(p.id, mk), book: BK,
+    table: { cols, rows: p.log.map((x) => (gkp ? [x.d, x.o, x.sa, x.sv, x.pct != null ? x.pct.toFixed(3).slice(1) : null] : [x.d, x.o, x.toi, x.sog, x.g, x.a, x.blk])) },
+    allLbl: `Last ${g.length}`, spray: gkp ? null : { id: p.id, team: p.team }, sprayLbl: 'Shot map',
+    foot: `Bars: his last ${g.length} games; green = that game would have hit the chosen side.${gkp ? '' : ' Shot map from NHL play-by-play, turned so he always shoots at the net on the right.'}`,
+  });
+}
 function openLog(p, k, leg) {
+  if (window.GGP) return nhlCard(p, k, leg);
   const ov = el('div', 'overlay'); ov.onclick = (e) => { if (e.target === ov) ov.remove(); };
   const pn = el('div', 'logpanel'); pn.setAttribute('role', 'dialog'); pn.setAttribute('aria-label', p.name + ' game log');
   const gkp = k === 'saves';
