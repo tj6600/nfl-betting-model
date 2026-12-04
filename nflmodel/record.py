@@ -344,6 +344,9 @@ def record():
     # the Simulation tab's predicted final scores from the last odds snapshot before each kickoff (simscore.py; Thomas, 2026-11-24)
     import simscore as SS
     out['sim'] = SS.nfl_rows(_G, lambda d: CAL.period_keys(d, week_of) if d in wk_of else [])
+    # every suggested slip leg by leg, for the Model record's Parlays view (parlays.history; Thomas, 2026-12-04)
+    out['parlay_hist'] = PZ.history(LOG, graded, leg_key=lambda day, L: '%d_wk%02d|%s' % (_week(day) + (L['id'],)), when=slip_day,
+                                    period_keys=lambda d: CAL.period_keys(d, week_of) if d in wk_of else [], logs=plogs)
     # bets still waiting on a final score, for the page's Refresh results button (calib.Pending; graded from ESPN box scores)
     since = (pd.Timestamp.now(tz='America/New_York').normalize() - pd.Timedelta(days=3)).strftime('%Y-%m-%d')
     PD = CAL.Pending(push_counts=False)

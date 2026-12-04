@@ -832,7 +832,9 @@ function boardRecord() {
        `${lv.days.length} slate${lv.days.length > 1 ? 's' : ''} graded. Every priced leg is logged when the board is built and graded at the price the board showed (DraftKings, or Fanatics from Nov 23 when it priced the slate), 1 unit per leg.`);
   }
   const pz = lv && lv.parlays && lv.parlays.groups.filter((g) => g.bets);
-  if (pz && pz.length && M.show('parlays')) mk('Suggested parlays', ['Parlays', 'Count', 'W-L', 'Hit', 'Expected', 'Units', 'ROI'], pz.map((g) => [g.group, g.bets, `${g.won}-${g.lost}`, fmtp(g.hit), fmtp(g.exp_hit), sgn(g.units), roi(g.roi)]),
+  const PH = D.live && D.live.parlay_hist;   // the Parlays view: every past slip leg by leg (head.html renderParlayHist; Thomas, 2026-12-04)
+  if (PH && M.show('parlays')) { const w = renderParlayHist(PH, { sport: 'nhl', period: M.period, label: M.label }); w.style.marginTop = '16px'; B.append(w); }
+  else if (pz && pz.length && M.show('parlays')) mk('Suggested parlays', ['Parlays', 'Count', 'W-L', 'Hit', 'Expected', 'Units', 'ROI'], pz.map((g) => [g.group, g.bets, `${g.won}-${g.lost}`, fmtp(g.hit), fmtp(g.exp_hit), sgn(g.units), roi(g.roi)]),
      'Each day\'s suggested parlays are saved when the board is built, for both Best value and Most likely to hit and every leg count (up to 6 suggestions each a day; fewer on a slate without enough qualifying legs, and from Nov 15 a leg can repeat in up to 3 suggestions so the 6 fill more often), and graded as whole parlays at the board\'s prices, 1 unit each. A parlay loses if any leg loses; pushed or voided legs drop out. Expected is the chance the board gave the parlays.');
   if (!M.show('tests')) { $('foot').textContent = 'Every priced leg is graded at the price the board showed, 1 unit per leg. Grading uses free box scores, so it costs no odds credits.'; return; }
   if (bt.winners) {

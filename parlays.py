@@ -531,6 +531,32 @@ def grade(dirpath, results, dates=None, when=None, logs=None):
     return dict(days=sorted({r['day'] for r in rows}) if dates is not None else sorted(logs), groups=groups)
 
 
+def history(dirpath, results, leg_key=lambda day, L: f"{day}|{L['id']}", when=None, period_keys=None, logs=None):
+    """Every graded log's suggested slips, leg by leg, for the Model record's Parlays view (Thomas, 2026-12-04: "show previous
+    parlays that missed/hit"). The page works out each slip's result, profit at the user's stake and the hit rate needed to
+    profit from this, and adds the Refresh results button's live results (keyed like calib.Pending's legs, leg_key).
+    Same logs as grade(), so the totals match the record's tables. Compact for page size:
+      legs: {key: [label, game, result or None]}
+      slips: [[date, mode, size, idx, star 0/1, chance, [[key, price, leg chance], ...]], ...]
+      per: {date: [day, week, month menu keys]} (period_keys(date) -> [[key, label], ...])"""
+    logs = earliest_logs(dirpath) if logs is None else logs
+    legs, slips, per = {}, [], {}
+    for day, f in sorted(logs.items()):
+        S = json.load(open(f))
+        for mode, m in S.items():
+            for k, sl in m['slips'].items():
+                for i, s in enumerate(sl):
+                    ks = []
+                    for L in s:
+                        key = leg_key(day, L)
+                        legs[key] = [L['label'], L['game'], results.get((day, L['id']))]
+                        ks.append([key, int(L['price']), round(float(L['p']), 3)])
+                    d = (when(day, s) if when else day) or day
+                    if period_keys and d not in per: per[d] = [x[0] for x in period_keys(d)]
+                    slips.append([d, mode, int(k), i, int(int(k) == m['best'] and i == 0), round(_slip_p(m, k, i, s), 4), ks])
+    return dict(legs=legs, slips=slips, per=per, modes=[[k, n] for k, n in MODES])
+
+
 def pending(dirpath, results, PD, leg_key=lambda day, L: f"{day}|{L['id']}", when=None, add_leg=None, week_of=None, since=None,
             logs=None):
     """Add each suggested parlay that is still waiting on a leg to PD (calib.Pending), with the record groups grade() puts
