@@ -57,7 +57,10 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && wrap.classList.contains('open')) { set(false); btn.focus(); } });
     const draw = () => {
       const gs = [...box.querySelectorAll(':scope > .game')];
-      wrap.hidden = !gs.length; if (!gs.length) return;
+      // pages that hide the game strip on some tabs (NHL/NBA parlay, record and sim; College and Tennis always) hide it inline:
+      // hide the whole dropdown then, or its button would open nothing
+      const off = !gs.length || box.style.display === 'none';
+      wrap.hidden = off; if (off) { set(false); return; }
       const on = gs.filter((b) => b.getAttribute('aria-pressed') === 'true');
       const isAll = (b) => /^all\b/i.test(b.textContent.trim());
       const n = gs.filter((b) => !isAll(b)).length;
@@ -85,7 +88,7 @@
       btn.replaceChildren(face, more);
       btn.setAttribute('aria-label', `Game: ${cur.getAttribute('aria-label') || cur.textContent.trim()}. Change game`);
     };
-    new MutationObserver(draw).observe(box, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-pressed'] });
+    new MutationObserver(draw).observe(box, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-pressed', 'style'] });
     draw();
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
