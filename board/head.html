@@ -295,6 +295,65 @@ table.res tr.hl td { background: var(--turf-soft); font-weight: 600; }
 .calrow .val small { display: block; color: var(--muted); font-size: 11.5px; }
 .calaxis { display: grid; grid-template-columns: 62px 1fr 92px; gap: 10px; padding: 0 14px 4px; font-size: 11px; color: var(--muted); }
 .calaxis span { display: flex; justify-content: space-between; }
+/* Model record Parlays view (renderParlayHist; Thomas, 2026-12-04) */
+.ph { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+.ph .col { padding: 14px; }
+.ph h2 { font-family: var(--display); font-weight: 700; font-size: 22px; margin: 0; }
+.ph .phead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 8px; margin-bottom: 8px; }
+.ph .phead span, .ph .dim { color: var(--muted); font-size: 13px; }
+.ph .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ph .chip { font-size: 13px; padding: 5px 11px; }
+.ph .eyebrow { font-size: 12.5px; }
+.ph .hero { display: flex; justify-content: space-between; gap: 12px; margin-top: 4px; }
+.ph .hero .r { text-align: right; flex: 0 0 auto; }
+.ph .hero > div:first-child { min-width: 0; }
+.ph .big { font-family: var(--display); font-weight: 700; font-size: 36px; line-height: 1.05; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ph .pos { color: var(--pos); } .ph .neg { color: var(--neg); }
+.ph svg.spark { width: 100%; height: 84px; margin-top: 6px; display: block; }
+.ph .spark .ln { fill: none; stroke: var(--turf); stroke-width: 2.5; stroke-linejoin: round; }
+.ph .spark .zero { stroke: var(--line); stroke-dasharray: 4 3; }
+.ph .spark .dot { fill: var(--turf); }
+.ph .key { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; color: var(--muted); margin: 0 0 4px; }
+.ph .key span { display: inline-flex; align-items: center; gap: 6px; }
+.ph .key .k-bar { width: 18px; height: 9px; background: var(--turf); border-radius: 3px; }
+.ph .key .k-dash { height: 13px; border-left: 2px dashed var(--ink); }
+.ph .key .k-need { height: 13px; border-left: 2px solid var(--neg); }
+.ph .srow { padding: 10px 0 8px; border-top: 1px solid var(--line); }
+.ph .srow.few { opacity: .6; }
+.ph .sh { display: flex; align-items: baseline; gap: 10px; }
+.ph .sh b { font-family: var(--display); font-weight: 700; font-size: 18px; flex: 0 0 66px; }
+.ph .sh .rec { font-family: var(--display); font-weight: 600; font-size: 16px; flex: 1; font-variant-numeric: tabular-nums; }
+.ph .money { font-family: var(--display); font-weight: 700; font-size: 17px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ph .track { position: relative; height: 12px; margin: 7px 0 5px; background: var(--bg); border-radius: 4px; box-shadow: inset 0 0 0 1px var(--line); }
+.ph .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--bar); min-width: 2px; }
+.ph .fill.good { background: var(--turf); }
+.ph .tick { position: absolute; top: -4px; bottom: -4px; width: 0; margin-left: -1px; }
+.ph .tick.said { border-left: 2px dashed var(--ink); }
+.ph .tick.need { border-left: 2px solid var(--neg); }
+.ph .snote { font-size: 13px; color: var(--muted); }
+.ph .snote b { color: var(--ink); }
+.ph .opts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 2px 0 6px; }
+.ph .dayh { display: flex; justify-content: space-between; font-family: var(--display); font-weight: 700; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 14px 0 6px; }
+.ph .slip { border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 10px; padding: 9px 10px; margin-bottom: 8px; }
+.ph .slip.W { border-left-color: var(--pos); } .ph .slip.L { border-left-color: var(--neg); }
+.ph .sth { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.ph .sth b { font-family: var(--display); font-size: 17px; }
+.ph .sth .money { margin-left: auto; }
+.ph .sth .dim { font-size: 12.5px; }
+.ph .bd { font: 700 11.5px var(--body); text-transform: uppercase; letter-spacing: .03em; padding: 2px 7px; border-radius: 6px; background: var(--bg); color: var(--muted); }
+.ph .bd.W { background: var(--turf-soft); color: var(--pos); }
+.ph .bd.L { background: rgba(176, 58, 46, .12); color: var(--neg); }
+.ph .slip ul { list-style: none; margin: 7px 0 0; padding: 0; }
+.ph .slip li { display: flex; gap: 8px; align-items: baseline; padding: 3px 0; font-size: 14px; }
+.ph .slip li .mk { width: 14px; flex: 0 0 14px; font-weight: 700; color: var(--muted); }
+.ph .slip li.win .mk { color: var(--pos); }
+.ph .slip li.loss .mk, .ph .slip li.loss .lb { color: var(--neg); }
+.ph .slip li.void .lb { text-decoration: line-through; color: var(--muted); }
+.ph .slip li .lb { flex: 1; min-width: 0; }
+.ph .slip li small { display: block; color: var(--muted); font-size: 12px; }
+.ph .slip li .pr { color: var(--muted); font-variant-numeric: tabular-nums; }
+.ph .more { display: block; width: 100%; font: 600 14px var(--body); color: var(--turf); background: none; border: 0; padding: 8px; cursor: pointer; }
+.ph .note { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
 .calsec .calnote { padding: 4px 14px 12px; margin: 0; font-size: 12.5px; color: var(--muted); }
 @media (max-width: 560px) { .calgrid { grid-template-columns: 1fr; } .calrow, .calaxis { grid-template-columns: 54px 1fr 84px; gap: 8px; } }
 
@@ -392,6 +451,184 @@ function renderCalibration(secs, title) {
     grid.append(c);
   }
   wrap.append(grid); return wrap;
+}
+
+// ---- Model record Parlays view (Thomas, 2026-12-04: "show previous parlays that missed/hit", stats "more intuitive and more
+// detail"). H = record.parlay_hist (parlays.history): every slip the graded logs saved, leg by leg. For the chosen Build for
+// mode it shows the ★ slip's record and running profit, each leg count's hit rate against the chance the board gave and the
+// hit rate needed to profit at those prices, and every past slip with ✓/✗ per leg. Money is at the user's stake (My settings
+// unit, $10 by default); "My filters" keeps only slips whose every leg passes the user's max juice, minimum chance and hidden
+// teams/players/markets. Prices are the logged ones (the board's book), as the rest of the record.
+function renderParlayHist(H, o) {
+  const mk = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const wrap = mk('div', 'ph');
+  if (!H || !H.slips || !H.slips.length) return wrap;
+  const G = window.GGS, S = G && G.get().at ? G.get() : null;
+  const stake = G ? G.unit() : 10;
+  const KEY = 'gg-ph-' + o.sport;
+  let st = {}; try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { st = {}; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* storage unavailable */ } };
+  const modes = (H.modes || []).filter(([k]) => H.slips.some((s) => s[1] === k));
+  if (!modes.some(([k]) => k === st.mode)) st.mode = (S && S.mode && modes.some(([k]) => k === S.mode)) ? S.mode : modes.some(([k]) => k === 'likely') ? 'likely' : modes[0][0];
+  const hasMine = !!(S && (S.maxJuice != null || S.minP != null || (S.hides || []).length || (S.hideMkts || []).length));
+  if (st.mine == null) st.mine = hasMine;
+  if (!hasMine) st.mine = false;
+  const SIZES = [['all', 'All sizes'], ['1', '1 leg'], ['2', '2 legs'], ['3', '3 legs'], ['4', '4+ legs']];
+  if (st.size == null) st.size = S && S.legs ? String(Math.min(4, S.legs)) : 'all';
+  st.filt = st.filt || 'all'; save();
+  const rerender = () => { save(); wrap.replaceWith(renderParlayHist(H, o)); };
+  const live = ((typeof liveLoad === 'function' && liveLoad(o.sport)) || {}).res || {};
+  const dec = (a) => (a > 0 ? 1 + a / 100 : 1 + 100 / -a);
+  const amer = (d) => (d >= 2 ? '+' + Math.round((d - 1) * 100) : String(-Math.round(100 / (d - 1))));
+  const money = (x) => `${x >= 0 ? '+' : '−'}$${Math.abs(x).toFixed(2)}`;
+  const pc = (x) => `${Math.round(x * 100)}%`;
+  const usd = (x) => '$' + (Number.isInteger(x) ? x : x.toFixed(2));
+  const mineOk = (s) => s[6].every(([k, pr, p]) => {
+    const L = H.legs[k] || []; const l = { label: L[0], game: L[1], price: pr, p, kind: /anytime TD/i.test(L[0] || '') ? 'TD' : '' };
+    return G.juiceOk(l) && (S.minP == null || !(p < S.minP)) && G.shown(l);
+  });
+  // every slip of the mode in the chosen period, graded
+  const rows = [];
+  for (const s of H.slips) {
+    if (s[1] !== st.mode) continue;
+    if (o.period && !((H.per || {})[s[0]] || []).includes(o.period)) continue;
+    if (st.mine && !mineOk(s)) continue;
+    const legs = s[6].map(([k, pr, p]) => { const L = H.legs[k] || ['?', '', null]; return { label: L[0], game: L[1], price: pr, p, r: L[2] || live[k] || null }; });
+    const rs = legs.map((l) => l.r);
+    let out;
+    if (rs.includes('loss')) out = 'L'; else if (rs.includes(null)) out = 'P'; else out = rs.includes('win') ? 'W' : 'V';
+    const full = legs.reduce((a, l) => a * dec(l.price), 1);
+    const won = legs.filter((l) => l.r === 'win').reduce((a, l) => a * dec(l.price), 1);
+    rows.push({ d: s[0], size: s[2], i: s[3], star: !!s[4], p: s[5], legs, out, full, profit: out === 'W' ? stake * (won - 1) : out === 'L' ? -stake : 0 });
+  }
+  const summ = (xs) => {
+    xs = xs.filter((r) => r.out === 'W' || r.out === 'L'); if (!xs.length) return null;
+    const w = xs.filter((r) => r.out === 'W').length;
+    return { n: xs.length, w, l: xs.length - w, hit: w / xs.length, said: xs.reduce((a, r) => a + r.p, 0) / xs.length,
+      need: xs.reduce((a, r) => a + 1 / r.full, 0) / xs.length, profit: xs.reduce((a, r) => a + r.profit, 0) };
+  };
+  const bar = (s) => {
+    const t = mk('div', 'track'); const f = mk('div', 'fill' + (s.hit >= s.need ? ' good' : '')); f.style.width = `${Math.min(100, s.hit * 100)}%`;
+    const a = mk('i', 'tick said'); a.style.left = `${Math.min(100, s.said * 100)}%`; const b = mk('i', 'tick need'); b.style.left = `${Math.min(100, s.need * 100)}%`;
+    t.append(f, a, b); return t;
+  };
+  // controls: Build for mode, My filters
+  const ctl = mk('div', 'chips'); ctl.setAttribute('role', 'group'); ctl.setAttribute('aria-label', 'Build for');
+  for (const [k, lab] of modes) {
+    const b = mk('button', 'chip', lab.replace(' to hit', '')); b.type = 'button'; b.setAttribute('aria-pressed', st.mode === k);
+    b.onclick = () => { if (st.mode !== k) { st.mode = k; rerender(); } }; ctl.append(b);
+  }
+  wrap.append(ctl);
+  if (hasMine) {
+    const m = mk('div', 'chips'); m.setAttribute('role', 'group'); m.setAttribute('aria-label', 'Which slips');
+    [[true, 'My filters'], [false, 'Every slip']].forEach(([v, lab]) => {
+      const b = mk('button', 'chip', lab); b.type = 'button'; b.setAttribute('aria-pressed', st.mine === v);
+      b.onclick = () => { if (st.mine !== v) { st.mine = v; rerender(); } }; m.append(b);
+    });
+    wrap.append(m);
+  }
+  if (!rows.length) { wrap.append(mk('div', 'empty', `No ${o.period ? '' : 'saved '}slips${o.period ? ' for ' + o.label : ''}${st.mine ? ' pass your filters' : ''} yet.`)); return wrap; }
+  // ★ slip: record, profit, running profit by day
+  const star = rows.filter((r) => r.star), ss = summ(star);
+  if (ss) {
+    const c = mk('section', 'col');
+    c.append(mk('div', 'eyebrow', `★ Suggested slip · ${usd(stake)} each`));
+    const h = mk('div', 'hero');
+    const l = mk('div'); l.append(mk('div', 'big', `${ss.w}–${ss.l}`), mk('div', 'dim', `${pc(ss.hit)} hit · needed ${pc(ss.need)}`));
+    const r = mk('div', 'r'); r.append(mk('div', 'big ' + (ss.profit >= 0 ? 'pos' : 'neg'), money(ss.profit)), mk('div', 'dim', `profit, ${ss.n} slip${ss.n === 1 ? '' : 's'}`));
+    h.append(l, r); c.append(h);
+    const days = [...new Set(star.map((x) => x.d))].sort();
+    if (days.length > 1) {
+      let cum = 0; const pts = days.map((d) => (cum += star.filter((x) => x.d === d).reduce((a, x) => a + x.profit, 0)));
+      const W = 320, Hh = 84, lo = Math.min(0, ...pts), hi = Math.max(0, ...pts);
+      const sx = (i) => 6 + i * (W - 12) / (pts.length - 1), sy = (v) => Hh - 8 - (v - lo) * (Hh - 16) / Math.max(1e-9, hi - lo);
+      const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'); svg.setAttribute('viewBox', `0 0 ${W} ${Hh}`); svg.setAttribute('class', 'spark');
+      svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', `Running profit by day, ending at ${money(pts.at(-1))}`);
+      const z = document.createElementNS(ns, 'line'); z.setAttribute('class', 'zero'); z.setAttribute('x1', 6); z.setAttribute('x2', W - 6); z.setAttribute('y1', sy(0)); z.setAttribute('y2', sy(0));
+      const p = document.createElementNS(ns, 'path'); p.setAttribute('class', 'ln'); p.setAttribute('d', pts.map((v, i) => `${i ? 'L' : 'M'}${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(' '));
+      const dt = document.createElementNS(ns, 'circle'); dt.setAttribute('class', 'dot'); dt.setAttribute('r', 3.5); dt.setAttribute('cx', sx(pts.length - 1)); dt.setAttribute('cy', sy(pts.at(-1)));
+      svg.append(z, p, dt); c.append(svg);
+      c.append(mk('div', 'dim', `Running profit by day since ${fmtDay(days[0])}. The dashed line is break-even.`));
+    }
+    wrap.append(c);
+  }
+  // by leg count
+  const bc = mk('section', 'col');
+  const bh = mk('div', 'phead'); bh.append(mk('h2', null, 'By number of legs'), mk('span', null, 'every suggested slip')); bc.append(bh);
+  const key = mk('p', 'key');
+  [['k-bar', 'How often it hit'], ['k-dash', 'Board said'], ['k-need', 'Needed to profit']].forEach(([c, t]) => { const s = mk('span'); s.append(mk('i', c), t); key.append(s); });
+  bc.append(key);
+  for (const [k, lab] of SIZES.slice(1)) {
+    const s = summ(rows.filter((r) => (k === '4' ? r.size >= 4 : r.size === +k))); if (!s) continue;
+    const row = mk('div', 'srow' + (s.n < 20 ? ' few' : ''));
+    const h = mk('div', 'sh'); h.append(mk('b', null, lab), mk('span', 'rec', `${s.w}–${s.l}`), mk('span', 'money ' + (s.profit >= 0 ? 'pos' : 'neg'), money(s.profit)));
+    const n = mk('div', 'snote'); n.append('Hit ', mk('b', null, pc(s.hit)), ` · board said ${pc(s.said)} · needed ${pc(s.need)} to profit`);
+    row.append(h, bar(s), n); bc.append(row);
+  }
+  // the legs inside these slips, each counted once
+  const seen = new Map(); for (const r of rows) for (const l of r.legs) if (l.r === 'win' || l.r === 'loss') seen.set(r.d + '|' + l.label + '|' + l.game, l);
+  if (seen.size) {
+    const ls = [...seen.values()], w = ls.filter((l) => l.r === 'win').length;
+    const n = mk('p', 'note'); n.append(mk('b', null, `Legs in these slips: ${w}–${ls.length - w}`), ` (${pc(w / ls.length)} hit, board said ${pc(ls.reduce((a, l) => a + l.p, 0) / ls.length)}), each leg counted once.`);
+    bc.append(n);
+  }
+  bc.append(mk('p', 'note', 'Faded rows have under 20 slips, so they are mostly luck. Needed to profit is the break-even hit rate at those slips\' prices.'));
+  wrap.append(bc);
+  // past slips
+  const pc2 = mk('section', 'col');
+  const ph = mk('div', 'phead'); ph.append(mk('h2', null, 'Past slips'), mk('span', null, `${usd(stake)} a slip`)); pc2.append(ph);
+  const op = mk('div', 'opts');
+  const fl = mk('div', 'chips'); fl.setAttribute('role', 'group'); fl.setAttribute('aria-label', 'Show');
+  [['all', 'All'], ['won', 'Won'], ['lost', 'Lost'], ['star', '★ only']].forEach(([k, lab]) => {
+    const b = mk('button', 'chip', lab); b.type = 'button'; b.setAttribute('aria-pressed', st.filt === k);
+    b.onclick = () => { if (st.filt !== k) { st.filt = k; rerender(); } }; fl.append(b);
+  });
+  const sel = mk('select'); sel.setAttribute('aria-label', 'Legs');
+  SIZES.forEach(([k, lab]) => { const x = mk('option', null, lab); x.value = k; if (st.size === k) x.selected = true; sel.append(x); });
+  sel.onchange = () => { st.size = sel.value; rerender(); };
+  op.append(fl, sel); pc2.append(op);
+  const show = rows.filter((r) => (st.size === 'all' || (st.size === '4' ? r.size >= 4 : r.size === +st.size))
+    && (st.filt === 'all' || (st.filt === 'won' && r.out === 'W') || (st.filt === 'lost' && r.out === 'L') || (st.filt === 'star' && r.star)));
+  const days = [...new Set(show.map((r) => r.d))].sort().reverse();
+  const nDays = o._days || 3;
+  const MARK = { win: '✓', loss: '✗', void: '–', push: '–' }, BADGE = { W: 'Won', L: 'Lost', V: 'Push', P: 'Waiting' };
+  for (const d of days.slice(0, nDays)) {
+    const xs = show.filter((r) => r.d === d).sort((a, b) => (b.star - a.star) || (a.size - b.size) || (a.i - b.i));
+    const dh = mk('div', 'dayh'); const g = summ(xs);
+    dh.append(mk('span', null, fmtDay(d)), mk('span', null, g ? `${g.w}–${g.l} · ${money(g.profit)}` : 'waiting')); pc2.append(dh);
+    const cap = o._open && o._open[d] ? xs.length : 4;
+    for (const r of xs.slice(0, cap)) {
+      const c = mk('div', 'slip ' + r.out);
+      const h = mk('div', 'sth'); h.append(mk('span', 'bd ' + r.out, BADGE[r.out]), mk('b', null, `${r.size}-leg${r.star ? ' ★' : ''}`),
+        mk('span', 'dim', `${amer(r.full)} · said ${pc(r.p)}`), mk('span', 'money ' + (r.out === 'W' ? 'pos' : r.out === 'L' ? 'neg' : ''), r.out === 'P' ? '—' : money(r.profit)));
+      c.append(h);
+      const ul = mk('ul');
+      for (const l of r.legs) {
+        const li = mk('li', l.r || 'wait'); li.append(mk('span', 'mk', MARK[l.r] || '•'));
+        const lb = mk('span', 'lb', l.label); lb.append(mk('small', null, l.game)); li.append(lb, mk('span', 'pr', l.price > 0 ? '+' + l.price : String(l.price)));
+        ul.append(li);
+      }
+      c.append(ul); pc2.append(c);
+    }
+    if (xs.length > cap) {
+      const b = mk('button', 'more', `Show all ${xs.length} slips from ${fmtDay(d)}`); b.type = 'button';
+      b.onclick = () => { wrap.replaceWith(renderParlayHist(H, Object.assign({}, o, { _open: Object.assign({}, o._open, { [d]: 1 }) }))); };
+      pc2.append(b);
+    }
+  }
+  if (!days.length) pc2.append(mk('div', 'empty', 'No slips match.'));
+  if (days.length > nDays) {
+    const b = mk('button', 'more', 'Show earlier days'); b.type = 'button';
+    b.onclick = () => { wrap.replaceWith(renderParlayHist(H, Object.assign({}, o, { _days: nDays + 5 }))); };
+    pc2.append(b);
+  }
+  pc2.append(mk('p', 'note', `Every slip the Parlay builder showed (before Shuffle) is saved when the board is built and graded at its saved price once the games are final. A slip loses if any leg loses; push and void legs drop out, as at the books. Money is at ${usd(stake)} a slip${G && G.get().at ? ', your stake in My settings' : ''}.`));
+  wrap.append(pc2);
+  return wrap;
+}
+function fmtDay(d) {   // '2026-12-03' -> 'Thu Dec 3'
+  const x = new Date(String(d).slice(0, 10) + 'T12:00:00');
+  return isNaN(x) ? String(d) : x.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
 }
 
 // ---- Model record menus (Thomas, 2026-11-18): pick all time, a day, a week or a month, and which sections to show ----

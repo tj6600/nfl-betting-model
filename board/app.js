@@ -514,7 +514,8 @@ function renderRecord() {
   };
   const nBets = R.picks.length + R.parlays.groups.length + (R.legs || []).length + (R.cal || []).length;
   if (M.period && !nBets) board.append(el('div', 'empty', `Nothing graded for ${M.label} yet.`));
-  const tileRows = (M.show('bets') ? R.picks.slice(0, 1) : []).concat(M.show('parlays') ? R.parlays.groups.filter((g) => /★/.test(g.group)).concat((R.legs || []).filter((g) => /★/.test(g.group))) : []);
+  const PH = D.record && D.record.parlay_hist;   // the Parlays view: every past slip leg by leg (head.html renderParlayHist; Thomas, 2026-12-04)
+  const tileRows = (M.show('bets') ? R.picks.slice(0, 1) : []).concat(M.show('parlays') && !PH ? R.parlays.groups.filter((g) => /★/.test(g.group)).concat((R.legs || []).filter((g) => /★/.test(g.group))) : []);
   if (tileRows.length) {
     const tiles = el('div', 'tiles');
     for (const r of tileRows) {
@@ -526,8 +527,9 @@ function renderRecord() {
   }
   if ((R.cal || []).length && M.show('chance')) board.append(renderCalibration(R.cal));
   if (R.picks.length && M.show('bets')) board.append(mk('Board picks', '1 unit each at the logged price', R.picks));
-  if (R.parlays.groups.length && M.show('parlays')) board.append(mk('Suggested parlays', 'every suggestion at each size (up to 6 a week), 1 unit each', R.parlays.groups));
-  if ((R.legs || []).length && M.show('parlays')) board.append(mk('Legs in suggested parlays', 'each leg the suggestions chose, as a 1-unit straight bet at its logged price', R.legs));
+  if (PH && M.show('parlays')) board.append(renderParlayHist(PH, { sport: 'nfl', period: M.period, label: M.label }));
+  else if (R.parlays.groups.length && M.show('parlays')) board.append(mk('Suggested parlays', 'every suggestion at each size (up to 6 a week), 1 unit each', R.parlays.groups));
+  if (!PH && (R.legs || []).length && M.show('parlays')) board.append(mk('Legs in suggested parlays', 'each leg the suggestions chose, as a 1-unit straight bet at its logged price', R.legs));
   if (M.show('tests')) {
   const bt = el('section', 'col'); const bh = el('div', 'colhead'); bh.append(el('h2', null, 'Backtests'), el('span', null, 'before live tracking')); bt.append(bh);
   const ul = el('ul', 'notes');

@@ -114,6 +114,8 @@ def main():
     # the Simulation tab's predicted final scores from each graded log's lines, against the finals (simscore.py; Thomas, 2026-11-24)
     import simscore as SS
     out['sim'] = SS.nhl_rows(logs, games, CAL.period_keys)
+    # every suggested slip leg by leg, for the Model record's Parlays view (parlays.history; Thomas, 2026-12-04)
+    out['parlay_hist'] = PZ.history(O.DIR, results, period_keys=CAL.period_keys)
     # bets still waiting on a result, for the page's Refresh results button (calib.Pending; graded from ESPN box scores)
     since = (pd.Timestamp.now(tz='America/New_York').normalize() - pd.Timedelta(days=3)).strftime('%Y-%m-%d')
     PD = CAL.Pending(push_counts=False)

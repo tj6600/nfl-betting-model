@@ -566,7 +566,9 @@ function boardRecord() {
   }
   const pz = lv && lv.parlays && lv.parlays.groups.filter((g) => g.bets);
   if (M.period && !liveRows.length && !(pz && pz.length)) B.append(el('div', 'empty', `Nothing graded for ${M.label} yet.`));
-  if (pz && pz.length && M.show('parlays')) {
+  const PH = D.live && D.live.parlay_hist;   // the Parlays view: every past slip leg by leg (head.html renderParlayHist; Thomas, 2026-12-04)
+  if (PH && M.show('parlays')) B.append(renderParlayHist(PH, { sport: 'nba', period: M.period, label: M.label }));
+  else if (pz && pz.length && M.show('parlays')) {
     const c = el('div', 'col'); const h = el('div', 'colhead'); h.append(el('h2', null, 'Suggested parlays'), el('span', null, `${lv.parlays.days.length} slate${lv.parlays.days.length > 1 ? 's' : ''} logged`)); c.append(h);
     const tw = el('div', 'tablewrap'); const t = el('table', 'res'); const hr = el('tr');
     ['Parlays', 'Count', 'W-L', 'Hit', 'Expected', 'Units', 'ROI'].forEach((x, i) => hr.append(el('th', i ? 'num' : null, x))); t.append(hr);
