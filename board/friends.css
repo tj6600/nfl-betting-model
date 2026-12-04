@@ -85,3 +85,6 @@ table.ftbl .fwho { white-space: nowrap; }
 .mu .mid b { font: 700 13px var(--display); color: var(--ink); }
 .mu:hover { filter: brightness(1.08); }
 .mu:focus-visible { outline: 2px solid var(--turf); outline-offset: 2px; }
+.rung.taken, .rung:disabled { opacity: .45; cursor: not-allowed; border-style: solid; border-color: var(--line); background: var(--bg); }
+.rung.taken span { color: var(--muted); font-style: normal; }
+.statrow .st .tk { text-transform: none; letter-spacing: 0; color: var(--neg); font-weight: 600; }
