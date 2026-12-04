@@ -80,6 +80,7 @@
 .gp-leg button.off { opacity: .45; text-decoration: line-through; }
 .gp-legtip { width: 100%; text-align: center; font-size: 11px; }
 .gp-sp.hide-made .k-made, .gp-sp.hide-miss .k-miss, .gp-sp.hide-gold .k-gold, .gp-sp.hide-bad .k-bad { display: none; }
+.gp-leg .gp-key { display: inline-block; width: 14px; height: 14px; max-width: none; margin: 0 5px 0 0; vertical-align: -2px; }
 .gp-leg i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
 .gp-zones { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 6px; padding: 4px 6px 8px; }
 .gp-zones div { background: var(--bg); border-radius: 10px; padding: 8px; text-align: center; }
@@ -166,7 +167,10 @@
   const legend = (items) => {
     const l = mk('div', 'gp-leg'), box = SP_BOX;
     for (const [c, t, hollow, k] of items) {
-      const s = mk(k ? 'button' : 'span'); const i = mk('i'); i.style.background = hollow ? 'transparent' : c; if (hollow) i.style.border = `1.5px solid ${c}`; s.append(i, t);
+      // the key is drawn with the chart's own mark (an X for blocked shots and interceptions, a ring for misses)
+      const s = mk(k ? 'button' : 'span'), ic = sv('svg', { viewBox: '0 0 14 14', width: 14, height: 14, class: 'gp-key', 'aria-hidden': 'true' });
+      if (k) ic.append(dot0(7, 7, k, 4.6)); else ic.append(sv('line', { x1: 1, x2: 13, y1: 7, y2: 7, 'stroke-width': 2.5, style: `stroke:${c}` }));
+      void hollow; s.append(ic, t);
       if (k && box) {
         s.type = 'button'; const on = () => !box.classList.contains('hide-' + k);
         const sync = () => { s.setAttribute('aria-pressed', String(on())); s.classList.toggle('off', !on()); };
