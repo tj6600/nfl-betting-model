@@ -1,0 +1,350 @@
+"""Ladder Challenge (Thomas, 2026-12-04): replaces Bank Builder on board/site/bank.html.
+
+Start with $10 and try to win 10 bets in a row, each rung riding the whole balance. A loss busts the ladder and a new
+one starts right away at $10. Once a ladder is won through rung 3 (about $30), the page says to take $10 out for the next
+ladder (Thomas's pick), and the rest keeps climbing.
+
+Picking a rung: the likeliest bet of 1 or 2 legs paying about 1.4x to 1.6x from any NFL, NBA or NHL game in the next 7 days
+(same day is fine). The ladder replay of 2026-12-04 found every heavy favorite we log hits about 5 points less often than the
+book's price says, so nothing beats the price; going for the highest real chance is the best a rung can do.
+- Real legs come from the built boards (bank.legs(raw=True, days=7)): Fanatics first, DraftKings otherwise, one book per
+  rung, player props only (game lines and NHL moneylines graded worst), no flagged legs, no two legs from one game.
+- Projected legs (ladder_proj.py) cover games whose lines aren't posted yet. A projected pick is shown with a
+  "wait for lines" marker and is re-picked on every build; once a pick uses only real lines it is "Ready to bet" and frozen.
+- A rung whose first game has started counts as placed, and it is graded with the sport graders' leg results
+  (bank.results(); NFL legs are graded by nflmodel/record.py through bank.nfl_wanted, which reads this log too).
+
+State: odds_log/ladder/ladders.json (every ladder and rung, with the time each pick was made). No Odds API credits.
+"""
+import os, json, math, itertools, html
+import datetime as dt
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+LOG = os.path.join(ROOT, 'odds_log', 'ladder')
+STATE = os.path.join(LOG, 'ladders.json')
+SITE = os.path.join(ROOT, 'board', 'site')
+STAKE, RUNGS = 10.0, 10
+RET_LO, RET_HI = 1.38, 1.62          # a rung pays about 1.4x to 1.6x (1 or 2 legs)
+PRICE_LO, PRICE_HI = -700, -150
+P_MIN = 0.60
+CASH_RUNG, CASH_AMT = 3, 10.0        # take $10 out once rung 3 is won (Thomas, 2026-12-04: "At about $30 (rung 3)")
+PROJ_SHRINK = 0.975                  # a projection must beat a real line by 2.5% to be picked over it
+DAY_PENALTY = 0.003                  # 0.3 points a day: a later game has to be that much likelier to wait for it
+LEAD_MIN = 20                        # no leg whose game starts within 20 minutes
+SPORTS = ('NFL', 'NBA', 'NHL')       # Thomas: NFL, NBA and NHL only
+GAME_KINDS = ('Game', 'Moneyline', 'Spread', 'Total', 'Puck line')
+TOP_RET = 1.45                       # what a future rung is assumed to pay, for the page's "if every rung hits"
+
+
+def dec(a): return 1 + a / 100 if a > 0 else 1 + 100 / -a
+def _t(s): return dt.datetime.fromisoformat(s.replace('Z', '+00:00')) if s else None
+def _now(): return dt.datetime.now(dt.timezone.utc)
+
+
+def load():
+    if os.path.exists(STATE):
+        return json.load(open(STATE))
+    return dict(ladders=[])
+
+
+def save(S):
+    os.makedirs(LOG, exist_ok=True)
+    json.dump(S, open(STATE, 'w'), indent=1)
+
+
+# ---------------- candidates
+def real_legs(now):
+    import bank
+    out = []
+    for L in bank.legs(now, raw=True, days=7):
+        if L['sport'] not in SPORTS or L['book'] not in ('Fanatics', 'DraftKings'): continue
+        if L['kind'] in GAME_KINDS or L.get('flag') or L.get('flags'): continue
+        if not (PRICE_LO <= L['price'] <= PRICE_HI) or L['p'] < P_MIN: continue
+        w = bank._who(L)
+        out.append(dict(sport=L['sport'], day=L['day'], id=L['id'], label=L['label'], kind=L['kind'], game=L['game'], start=L['start'],
+                        price=int(L['price']), p=float(L['p']), book=L['book'], who=w[1] if w else L['label'], projected=False,
+                        sid=L.get('sid'), fx=L.get('fx'), note=(L.get('st') or {}).get('note')))
+    return out
+
+
+def proj_legs(now, have):
+    import ladder_proj as LP
+    out = []
+    for L in LP.legs(now, 7, have):
+        if PRICE_LO <= L['price'] <= PRICE_HI and L['p'] >= P_MIN: out.append(L)
+    return out
+
+
+def pick(cands, now):
+    """The best rung: highest chance (projections shrunk, later days penalised) paying RET_LO to RET_HI."""
+    soon = now + dt.timedelta(minutes=LEAD_MIN)
+    C = [L for L in cands if _t(L['start']) and _t(L['start']) > soon]
+    days = lambda L: max(0.0, (_t(L['start']) - now).total_seconds() / 86400)
+    score1 = lambda L: L['p'] * (PROJ_SHRINK if L['projected'] else 1)
+    best = None
+
+    def consider(ls):
+        nonlocal best
+        r = math.prod(dec(L['price']) for L in ls)
+        if not RET_LO <= r <= RET_HI: return
+        s = math.prod(score1(L) for L in ls) - DAY_PENALTY * max(days(L) for L in ls)
+        if best is None or s > best[0]: best = (s, ls)
+    for L in C: consider([L])
+    top = sorted([L for L in C if dec(L['price']) <= RET_HI / 1.12], key=lambda L: -score1(L))[:150]
+    for a, b in itertools.combinations(top, 2):
+        if a['game'] == b['game'] or a['who'] == b['who']: continue
+        if not (a['projected'] or b['projected']) and a['book'] != b['book']: continue   # one parlay, one book
+        consider([a, b])
+    return best[1] if best else None
+
+
+# ---------------- state machine
+def _rung_from(ls, n, stake, stamp):
+    proj = any(L['projected'] for L in ls)
+    book = next((L['book'] for L in ls if not L['projected']), 'Fanatics')
+    return dict(n=n, stake=round(stake, 2), status='projected' if proj else 'ready', picked=stamp, book=book,
+                p=round(math.prod(L['p'] for L in ls), 4), ret=round(math.prod(dec(L['price']) for L in ls), 4),
+                legs=[{k: L.get(k) for k in ('sport', 'day', 'id', 'label', 'kind', 'game', 'start', 'price', 'p', 'book', 'projected', 'note', 'sid', 'fx')} for L in ls])
+
+
+def _grade_rung(R, res):
+    rs = [res.get((L['sport'], L['day'], L['id'])) if not L.get('projected') else None for L in R['legs']]
+    for L, r in zip(R['legs'], rs): L['result'] = r
+    if 'loss' in rs: return 'lost'
+    if any(r is None for r in rs): return None
+    live = [L for L, r in zip(R['legs'], rs) if r == 'win']
+    R['paid'] = round(math.prod(dec(L['price']) for L in live), 4) if live else 1.0
+    return 'won' if live else 'push'
+
+
+def step(S, now, cands_fn=None, results=None):
+    """Advance the ladders: grade a placed rung, start a new ladder after a bust or a top, (re)pick the open rung."""
+    import bank
+    res = results if results is not None else bank.results()
+    stamp = now.strftime('%Y-%m-%dT%H:%MZ')
+    L = S['ladders']
+    for _ in range(25):   # a few graded rungs can settle in one build
+        if not L or L[-1]['status'] != 'live':
+            L.append(dict(id=len(L) + 1, started=stamp, status='live', balance=STAKE, cashed=0.0, rungs=[]))
+        lad = L[-1]
+        R = lad['rungs'][-1] if lad['rungs'] and lad['rungs'][-1]['status'] in ('projected', 'ready', 'placed') else None
+        if R and R['status'] in ('ready', 'placed'):
+            if R['status'] == 'ready' and min(_t(x['start']) for x in R['legs']) <= now:
+                R['status'] = 'placed'
+            out = _grade_rung(R, res)
+            if out is None: break
+            R['status'], R['settled'] = out, stamp
+            if out == 'lost':
+                lad.update(status='busted', ended=stamp, lost=R['stake'], balance=0.0); continue
+            lad['balance'] = round(R['stake'] * R.get('paid', 1.0), 2)
+            if out == 'won' and R['n'] >= CASH_RUNG and not lad['cashed'] and lad['balance'] > CASH_AMT * 2:
+                lad['cashed'] = CASH_AMT; lad['balance'] = round(lad['balance'] - CASH_AMT, 2); R['cash_out'] = CASH_AMT
+            if sum(r['status'] == 'won' for r in lad['rungs']) >= RUNGS:
+                lad.update(status='topped', ended=stamp); continue
+            continue   # pick the next rung on the next pass
+        # open rung: none yet, or a projection we can improve on
+        cands = cands_fn(now) if cands_fn else candidates(now)
+        ls = pick(cands, now)
+        n = sum(r['status'] == 'won' for r in lad['rungs']) + 1
+        if R: lad['rungs'].pop()
+        if ls: lad['rungs'].append(_rung_from(ls, n, lad['balance'], stamp))
+        break
+    return S
+
+
+_CANDS = {}
+
+
+def candidates(now):
+    if now not in _CANDS:
+        real = real_legs(now)
+        _CANDS[now] = real + proj_legs(now, {L['game'] for L in real if L['kind'] != 'TD'})   # NFL TD lines post before the yards props
+    return _CANDS[now]
+
+
+# ---------------- record
+def record(S):
+    lads = S['ladders']
+    busted = [l for l in lads if l['status'] == 'busted']
+    climbed = lambda l: sum(r['status'] == 'won' for r in l['rungs'])
+    return dict(ladders=len(lads), busted=len(busted), buyins_lost=len(busted), out_of_pocket=round(STAKE * len(busted), 2),
+                lost=round(sum(l.get('lost', 0) for l in busted), 2), cashed=round(sum(l.get('cashed', 0) for l in lads), 2),
+                topped=sum(l['status'] == 'topped' for l in lads), best=max([climbed(l) for l in lads] or [0]),
+                rungs_won=sum(climbed(l) for l in lads), rungs_lost=len(busted))
+
+
+# ---------------- page
+def _et(s, fmt='%a %-I:%M %p'):
+    import timefmt
+    from zoneinfo import ZoneInfo
+    return _t(s).astimezone(ZoneInfo('America/New_York')).strftime(timefmt.tf(fmt))
+
+
+def _money(x): return f'${x:,.2f}'
+
+
+def _leg_html(L):
+    e = html.escape
+    res = L.get('result')
+    mark = {'win': '<span class="lw">✓</span>', 'loss': '<span class="ll">✗</span>', 'push': '<span class="lp">push</span>'}.get(res, '')
+    price = ('~ ' if L.get('projected') else '') + (f"{L['price']:+d}" if L['price'] > 0 else str(L['price']))
+    note = f'<div class="lnote">{e(L["note"])}</div>' if L.get('note') else ''
+    return (f'<div class="leg"><div><b>{e(L["label"])}</b> {mark}<div class="lmeta">{e(L["sport"])} · {e(L["game"])} · {_et(L["start"])}'
+            f'</div>{note}</div><span class="lprice">{price}</span></div>')
+
+
+def _bar(lad, live=False):
+    cells = []
+    for i in range(1, RUNGS + 1):
+        r = next((x for x in lad['rungs'] if x['n'] == i and x['status'] in ('won', 'lost')), None)
+        cls = 'w' if r and r['status'] == 'won' else 'l' if r and r['status'] == 'lost' else 'n' if live and i == _cur_n(lad) else ''
+        cells.append(f'<span class="{cls}"></span>')
+    return '<div class="minibar">' + ''.join(cells) + '</div>'
+
+
+def _cur_n(lad): return sum(r['status'] in ('won',) for r in lad['rungs']) + 1
+
+
+def page(S, now):
+    e = html.escape
+    lad = S['ladders'][-1]
+    R = lad['rungs'][-1] if lad['rungs'] and lad['rungs'][-1]['status'] in ('projected', 'ready', 'placed') else None
+    cur = _cur_n(lad)
+    bal = lad['balance']
+    nxt = round(bal * (R['ret'] if R else TOP_RET), 2)
+    # what each rung's balance would be: won rungs as they paid, the open one at its pick, later ones at about 1.45x
+    amt, b = {}, STAKE
+    for i in range(1, RUNGS + 1):
+        r = next((x for x in lad['rungs'] if x['n'] == i and x['status'] == 'won'), None)
+        if r: amt[i] = r['stake'] * r.get('paid', r['ret']); b = amt[i] - r.get('cash_out', 0); continue   # shown before the $10 comes out
+        b = bal * (R['ret'] if R else TOP_RET) if i == cur else b * TOP_RET
+        amt[i] = b
+        if i == CASH_RUNG and not lad['cashed']: b -= CASH_AMT   # the $10 taken out after rung 3 stops climbing
+    steps = []
+    cashtag = f'<span class="cashtag">{"took" if lad["cashed"] else "take"} ${CASH_AMT:.0f} out</span>'
+    for i in range(RUNGS, 0, -1):
+        cls = 'done' if i < cur else 'now' if i == cur else 'next'
+        val = _money(bal) if i == cur else _money(amt[i])
+        tick = ' ✓' if i < cur else ''
+        steps.append(f'<div class="lstep" style="padding-left:calc((100% - 150px) * {(i - 1) / (RUNGS - 1):.3f})"><div class="tread {cls}"><span>{i}{tick}</span><span>{val}</span></div>{cashtag if i == CASH_RUNG else ""}</div>')
+    # next-step card
+    if R:
+        st = R['status']
+        stages = [('projected', 'Projected'), ('ready', 'Lines out'), ('placed', 'Bet placed'), ('settled', 'Settled')]
+        on = {'projected': 0, 'ready': 1, 'placed': 2}[st]
+        bar = ''.join(f'<span class="stg{" on" if k == on else " past" if k < on else ""}">{t}</span>' for k, (_, t) in enumerate(stages))
+        warn = ('<div class="wait">Wait for real lines before placing this. The pick may change when they post.</div>' if st == 'projected'
+                else f'<div class="go">Bet {_money(R["stake"])} at {e(R["book"])} as a {len(R["legs"])}-leg {"parlay" if len(R["legs"]) > 1 else "straight bet"}.</div>' if st == 'ready'
+                else '<div class="go">Placed. Waiting on results.</div>')
+        card = (f'<section class="card"><div class="chead"><h2>Rung {R["n"]}</h2><span class="muted">{R["p"] * 100:.0f}% to hit · {R["ret"]:.2f}x</span></div>'
+                f'<div class="stages">{bar}</div>' + ''.join(_leg_html(L) for L in R['legs']) + warn + '</section>')
+    else:
+        card = '<section class="card"><h2>Next step</h2><p class="muted">No bet in the next 7 days pays about 1.4x to 1.6x at a good chance yet. The ladder checks again after every board update.</p></section>'
+    cash = ''
+    if lad.get('cashed') and cur == CASH_RUNG + 1 and (not R or R['status'] != 'placed'):
+        cash = f'<div class="cash"><b>Rung {CASH_RUNG} won: take {_money(CASH_AMT)} out now.</b> That pays for your next ladder. The other {_money(bal)} keeps climbing.</div>'
+    elif lad.get('cashed'):
+        cash = f'<div class="cash">You took {_money(lad["cashed"])} out after rung {CASH_RUNG}, so this ladder has already paid back its buy-in.</div>'
+    rec = record(S)
+    tiles = (f'<div class="tiles"><div class="tile"><div class="tl">Balance</div><div class="tv pos">{_money(bal)}</div></div>'
+             f'<div class="tile"><div class="tl">Win next</div><div class="tv">{_money(nxt)}</div></div>'
+             f'<div class="tile"><div class="tl">Top</div><div class="tv gold">{_money(amt[RUNGS])}</div></div></div>')
+    climb = (f'<section class="climb"><div class="ctitle"><h1>Ladder #{lad["id"]}</h1><div class="muted">{cur - 1} rung{"s" if cur - 1 != 1 else ""} climbed. '
+             f'{RUNGS - cur + 1} to go.</div></div>' + ''.join(steps) + '</section>')
+    # record tab
+    cards = []
+    for l in reversed(S['ladders']):
+        won = [r for r in l['rungs'] if r['status'] in ('won', 'lost', 'push')]
+        when = _et(l['started'], '%b %-d')
+        if l['status'] == 'live': tag = f'<span class="gold">rung {_cur_n(l)} · {_money(l["balance"])}</span>'
+        elif l['status'] == 'busted': tag = f'<span class="neg">busted rung {won[-1]["n"]} · -{_money(l["lost"])}</span>'
+        else: tag = f'<span class="pos">topped · {_money(l["balance"])}</span>'
+        rows = ''.join(f'<details class="rrow"><summary><span>{r["n"]} · {" + ".join(sorted({x["sport"] for x in r["legs"]}))} · {len(r["legs"])} leg{"s" if len(r["legs"]) > 1 else ""}</span>'
+                       + (f'<span class="pos">won → {_money(r["stake"] * r.get("paid", r["ret"]))}</span>' if r['status'] == 'won'
+                          else f'<span class="neg">lost {_money(r["stake"])}</span>' if r['status'] == 'lost' else '<span class="muted">push</span>')
+                       + '</summary>' + ''.join(_leg_html(x) for x in r['legs']) + '</details>' for r in won)
+        cards.append(f'<div class="lcard{" live" if l["status"] == "live" else ""}"><div class="lhead"><b>Ladder #{l["id"]} · {when}</b>{tag}</div>{_bar(l, l["status"] == "live")}{rows}</div>')
+    rtiles = (f'<div class="tiles two"><div class="tile"><div class="tl">$10 buy-ins lost</div><div class="tv">{rec["buyins_lost"]} <small>({_money(rec["out_of_pocket"])} of your money)</small></div></div>'
+              f'<div class="tile"><div class="tl">Lost when busted</div><div class="tv neg">{_money(rec["lost"])}</div></div>'
+              f'<div class="tile"><div class="tl">Cashed out</div><div class="tv pos">{_money(rec["cashed"])}</div></div>'
+              f'<div class="tile"><div class="tl">Best climb</div><div class="tv gold">Rung {rec["best"]}</div></div></div>'
+              f'<div class="rule">Money in: {_money(STAKE * rec["ladders"])} ({rec["ladders"]} buy-in{"s" if rec["ladders"] != 1 else ""}). Money out: {_money(rec["cashed"])}.</div>'
+              f'<div class="rule"><b>Cash-out rule:</b> once a ladder wins rung {CASH_RUNG} (about $30), take {_money(CASH_AMT)} out for the next ladder. The rest keeps climbing.</div>')
+    body = (f'<main class="lad"><div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-t="climb">Ladder</button>'
+            f'<button type="button" role="tab" aria-selected="false" data-t="rec">Record</button></div>'
+            f'<div id="t-climb">{tiles}{cash}{climb}{card}<p class="foot muted">Each rung is the likeliest bet of 1 or 2 legs paying about 1.4x to 1.6x from any NFL, NBA or NHL game in the next 7 days. '
+            f'"Projected" picks use our own numbers before the books post lines. Updated {_et(now.strftime("%Y-%m-%dT%H:%M:%SZ"), "%a %b %-d, %-I:%M %p")} ET. '
+            f'<a href="bank_old.html">Old Bank Builder record</a></p></div>'
+            f'<div id="t-rec" hidden><h1>Ladder record</h1>{rtiles}<h2>Ladders</h2>{"".join(cards)}</div></main>')
+    return body
+
+
+CSS = """
+.lad { max-width: 520px; margin: 0 auto; padding: 12px 16px 40px; font-family: var(--body); color: var(--ink); }
+.lad h1 { font: 700 30px/1 var(--display); margin: 0; } .lad h2 { font: 700 20px var(--display); margin: 0; }
+.lad .muted { color: var(--muted); } .lad .pos { color: var(--pos); } .lad .neg { color: var(--neg); } .lad .gold { color: var(--gold); }
+.tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+.tabs button { min-height: 40px; flex: 1; border: 1px solid var(--line); background: var(--panel); color: var(--muted); border-radius: 999px; font: 700 15px var(--display); letter-spacing: .06em; text-transform: uppercase; }
+.tabs button[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.tiles.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tile { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px; min-width: 0; }
+.tl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.tv { font: 700 24px var(--display); } .tv small { font: 500 13px var(--body); color: var(--muted); }
+.climb { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 6px 0 12px; }
+.ctitle { position: absolute; top: 4px; left: 0; max-width: 45%; } .ctitle .muted { font-size: 13px; margin-top: 4px; }
+.lstep { display: flex; align-items: center; gap: 6px; } .cashtag { font-size: 11px; font-weight: 700; color: var(--pos); white-space: nowrap; }
+.tread { width: 150px; flex: none; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 0 10px; border-radius: 4px 4px 0 0; font-size: 13px; }
+.tread.done { background: var(--turf); color: #fff; border-bottom: 4px solid color-mix(in srgb, var(--turf) 60%, #000); font-weight: 600; }
+.tread.now { background: var(--gold); color: var(--bg); border-bottom: 4px solid color-mix(in srgb, var(--gold) 65%, #000); font-weight: 700; }
+.tread.next { border: 1px dashed var(--line); border-bottom: 4px solid var(--line); color: var(--muted); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.chead { display: flex; justify-content: space-between; align-items: center; gap: 8px; } .chead .muted { font-size: 13px; }
+.stages { display: flex; gap: 6px; } .stg { flex: 1; text-align: center; padding: 6px 0; border-radius: 6px; background: var(--bg); color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
+.stg.on { background: var(--gold); color: var(--bg); } .stg.past { background: var(--turf-soft); color: var(--turf); }
+.leg { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; padding: 6px 0; border-top: 1px solid var(--line); }
+.lmeta, .lnote { font-size: 12px; color: var(--muted); } .lprice { font-weight: 600; white-space: nowrap; }
+.lw { color: var(--pos); font-weight: 700; } .ll { color: var(--neg); font-weight: 700; } .lp { color: var(--muted); font-size: 12px; }
+.wait { font-size: 13px; color: var(--gold); font-weight: 600; } .go { font-size: 13px; color: var(--pos); font-weight: 600; }
+.cash, .rule { background: var(--turf-soft); border: 1px solid var(--turf); border-radius: 10px; padding: 10px 12px; font-size: 13px; margin-bottom: 12px; line-height: 1.4; }
+.foot { font-size: 12px; margin-top: 14px; line-height: 1.5; }
+#t-rec h1 { margin-bottom: 12px; } #t-rec h2 { margin: 8px 0; }
+.lcard { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 8px; }
+.lcard.live { border-color: var(--gold); }
+.lhead { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; flex-wrap: wrap; }
+.minibar { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; }
+.minibar span { height: 8px; border-radius: 2px; background: var(--line); } .minibar .w { background: var(--pos); } .minibar .l { background: var(--neg); } .minibar .n { background: var(--gold); }
+.rrow summary { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); cursor: pointer; padding: 4px 0; list-style: none; min-height: 28px; align-items: center; }
+.rrow summary::-webkit-details-marker { display: none; }
+"""
+JS = """
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b ? 'true' : 'false'));
+  document.getElementById('t-climb').hidden = b.dataset.t !== 'climb';
+  document.getElementById('t-rec').hidden = b.dataset.t !== 'rec';
+}));
+"""
+
+
+def build(now=None, cands_fn=None, results=None):
+    import bank
+    now = now or _now()
+    S = step(load(), now, cands_fn, results)
+    save(S)
+    B = os.path.join(ROOT, 'board')
+    head = open(os.path.join(B, 'head.html')).read().replace('<title>Player Props Board</title>', '<title>Ladder Challenge</title>')
+    doc = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+           '<meta name="robots" content="noindex, nofollow">\n' + bank.APP_HEAD + head + bank.SPORT_CSS + '\n<style>' + CSS + '</style>\n</head>\n<body>\n'
+           + bank.nav('bank') + page(S, now) + '\n<script>' + JS + '</script>\n</body>\n</html>\n')
+    os.makedirs(SITE, exist_ok=True)
+    open(os.path.join(SITE, 'bank.html'), 'w').write(doc)
+    lad = S['ladders'][-1]
+    print(f"Ladder: #{lad['id']} rung {_cur_n(lad)}, balance {_money(lad['balance'])} -> board/site/bank.html")
+    return S
+
+
+def safe_build(now=None):
+    try:
+        return build(now)
+    except Exception as e:
+        import traceback; traceback.print_exc(); print('Ladder skipped:', e)

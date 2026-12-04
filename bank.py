@@ -75,7 +75,7 @@ def _st(sport, L, D):
         return None
 
 
-def legs(now=None, backup=False):
+def legs(now=None, backup=False, days=0, raw=False):
     """Every eligible leg from the three boards, normalized: sport, day (the grader's key), id, label, game, start, price, p, dk, edge, sid."""
     now = now or dt.datetime.now(dt.timezone.utc)
     out = []
@@ -124,16 +124,18 @@ def legs(now=None, backup=False):
         s = _t(L['start'])
         # today's games only (Thomas, 2026-11-25: "only take into account the day's games"), by Eastern date; this also
         # covers the next-best backup legs, which used to reach 7 days ahead
-        if not s or s <= now or s.astimezone(et).date() != today: continue
+        # days > 0 (the Ladder Challenge, 2026-12-04): every game in the next `days` days instead
+        if not s or s <= now or not (today <= s.astimezone(et).date() <= today + dt.timedelta(days=days)): continue
         L['key'] = L['sport'] + '|' + L['id'] + ('' if L['book'] == 'DraftKings' else '|' + L['book']) + ('|prev' if L.pop('prev', False) else ''); L['dk'] = round(imp(L['price']), 4); L['edge'] = round((L['p'] - L['dk']) * 100, 1)
         k = (L['sport'], L['label'], L['price'], L['book'])   # the NBA board can list one alt rung twice
         if k in seen: continue
         seen.add(k)
+        if raw: pool.append(L); continue
         good = PRICE_LO <= L['price'] <= PRICE_HI and L['p'] >= P_MIN and L['edge'] >= -JUICE_OF.get(L['sport'], JUICE)
         if good: pool.append(L)
         elif good or (BACKUP_LO <= L['price'] <= BACKUP_HI and L['p'] >= BACKUP_P): extra.append(dict(L, backup=not good))
     pool.sort(key=lambda L: (-L['p'], -L['edge']))
-    if not backup: return pool
+    if not backup or raw: return pool
     # next-best legs for a league the user picks on the page when it has too few Bank Builder legs (Thomas, 2026-11-16):
     # likeliest first, BACKUP_N per league, shown with a lower-hit-chance warning; never suggested or logged by default
     extra.sort(key=lambda L: (-L['p'], -L['edge']))
@@ -254,6 +256,13 @@ def nfl_wanted():
             for s in v:
                 for L in s['legs']:
                     if L['sport'] == 'NFL':
+                        se, w = L['day'].split('_wk'); want.setdefault((int(se), int(w[:2])), {})[L['id']] = L['game']
+    lf = os.path.join(ROOT, 'odds_log', 'ladder', 'ladders.json')   # + Ladder Challenge rungs (ladder.py, 2026-12-04)
+    if os.path.exists(lf):
+        for lad in json.load(open(lf))['ladders']:
+            for R in lad['rungs']:
+                for L in R['legs']:
+                    if L['sport'] == 'NFL' and not L.get('projected') and L.get('day'):
                         se, w = L['day'].split('_wk'); want.setdefault((int(se), int(w[:2])), {})[L['id']] = L['game']
     return want
 
@@ -384,10 +393,11 @@ def build(log_it=True, now=None):
             + nav('bank') + open(os.path.join(B, 'bank_body.html')).read()
             + f'<script type="application/json" id="bank-data">{data}</script>\n<script>\n' + open(os.path.join(B, 'bank_app.js')).read() + '</script>\n</body>\n</html>\n')
     os.makedirs(SITE, exist_ok=True)
-    open(os.path.join(SITE, 'bank.html'), 'w').write(html)
+    open(os.path.join(SITE, 'bank_old.html'), 'w').write(html)   # the Ladder Challenge took bank.html (2026-12-04)
     print(f"Bank Builder: {len(pool)} legs, " + ', '.join(f'{len(v)} {k}-leg slips' for k, v in S.items())
-          + f"; record {sum(g['bets'] for g in rec['groups'][:1])} graded, {rec['open']} open -> board/site/bank.html")
+          + f"; record {sum(g['bets'] for g in rec['groups'][:1])} graded, {rec['open']} open -> board/site/bank_old.html")
     settings_page()
+    import ladder; ladder.safe_build()   # Ladder Challenge (Thomas, 2026-12-04) on bank.html
     import multi; multi.safe_build(log_it, now)   # Multi-sport parlays (Thomas, 2026-11-24): rebuilt with every board run
     return D
 
@@ -436,7 +446,7 @@ SPORT_CSS = """<style>
 .sportnav a.help + a.gear { margin-left: 0; }
 </style>"""
 # NBA was removed on 2026-11-18 and came back on 2026-11-24 with book-first chances (scripts/nba_board.py)
-PAGES = [('nfl', 'NFL', 'index.html'), ('cfb', 'College', 'cfb.html'), ('nba', 'NBA', 'nba.html'), ('nhl', 'NHL', 'nhl.html'), ('tennis', 'Tennis', 'tennis.html'), ('bank', 'Bank Builder', 'bank.html'), ('multi', 'Multi-sport', 'multi.html'), ('friends', 'Friends', 'friends.html')]
+PAGES = [('nfl', 'NFL', 'index.html'), ('cfb', 'College', 'cfb.html'), ('nba', 'NBA', 'nba.html'), ('nhl', 'NHL', 'nhl.html'), ('tennis', 'Tennis', 'tennis.html'), ('bank', 'Ladder', 'bank.html'), ('multi', 'Multi-sport', 'multi.html'), ('friends', 'Friends', 'friends.html')]
 
 
 # alerts setup page (board/site/alerts.html): push notifications when new boards post (scripts/push_alert.py)
