@@ -85,6 +85,8 @@
 .gp-zones { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 6px; padding: 4px 6px 8px; }
 .gp-zones div { background: var(--bg); border-radius: 10px; padding: 8px; text-align: center; }
 .gp-zones b { display: block; font: 700 19px/1.1 var(--display); } .gp-zones small { color: var(--muted); font-size: 12px; }
+.gp-old { margin: 8px 6px 4px; padding: 10px 12px; border-radius: 10px; background: var(--gold-soft); border-left: 4px solid var(--gold); font-size: 13px; line-height: 1.35; }
+.gp-old b { font-weight: 600; }
 .gp-vsh { padding: 14px 8px 6px; border-top: 1px solid var(--line); margin-top: 10px; }
 .gp-vsh b { display: block; font: 600 16px var(--display); text-transform: uppercase; letter-spacing: .3px; }
 .gp-vsh small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
@@ -358,6 +360,15 @@
   }
   function nflVs(box, d, def, lg, cfg, rows) {
     const qb = cfg.pos === 'QB', O = cfg.opp, nm = cfg.name.split(' ').slice(-1)[0], M = (qb ? d.q : d.m) || {};
+    // coverage, man/zone and routes come from the newest season nflverse has charted; say so plainly when it isn't this one
+    const CS = def.cs || lg.cs, oldCS = CS && cfg.season && CS < cfg.season;
+    const csTag = oldCS ? ` · ${CS} season data` : '';
+    if (oldCS) {
+      const n = mk('div', 'gp-old');
+      n.append(mk('b', null, `Coverage and route sections use ${CS} season data, not ${cfg.season}.`),
+        mk('span', null, ` Man/zone, coverage shells and route names for the current season aren't public until it ends. The field overlay and blitz numbers are from ${cfg.season}.`));
+      box.append(n);
+    }
     // 1. where the defense gives up yards (this season) under his targets
     const cellOf = (arr) => { const o = {}; for (const c of arr || []) o[c[0] + '|' + c[1]] = c; return o; };
     const dc = cellOf(def.cell), lc = cellOf(lg.cell), B = [[-10, 0], [0, 10], [10, 20], [20, 60]];
@@ -368,12 +379,12 @@
       const a = Math.min(0.5, Math.abs(diff) / (bk >= 2 ? 10 : 4) * 0.5);
       cells.push({ lane: ln, lo: B[bk][0], hi: B[bk][1], fill: diff >= 0 ? `rgba(31,140,70,${a})` : `rgba(190,60,45,${a})`, label: `${y.toFixed(1)} y/t` });
     }
-    vsSec(box, `${nm}'s ${qb ? 'throws' : 'targets'} over where ${O} gives up yards`, `This season. Shading: green = ${O} allows more yards a target than the league there, red = fewer.`);
+    vsSec(box, `${nm}'s ${qb ? 'throws' : 'targets'} over where ${O} gives up yards${cfg.season ? ` · ${cfg.season}` : ''}`, `This season (${cfg.season || 'current'}). Shading: green = ${O} allows more yards a target than the league there, red = fewer.`);
     box.append(nflField(rows.map((r) => [r[0], r[1], RES[r[2]]]), true, cells),
       legend([['var(--pos)', qb ? 'Complete' : 'Caught', false, 'made'], ['var(--muted)', 'Incomplete', true, 'miss'], ['var(--gold)', 'Touchdown', false, 'gold'], ['var(--neg)', 'Interception', false, 'bad']]));
     // 2. blitz (this season)
     if (def.bz != null) {
-      vsSec(box, 'Blitz', 'This season, FTN charting: a blitz is any play where they sent at least one extra rusher (a linebacker or DB).');
+      vsSec(box, `Blitz${cfg.season ? ` · ${cfg.season}` : ''}`, 'This season, FTN charting: a blitz is any play where they sent at least one extra rusher (a linebacker or DB).');
       const z = [[`${Math.round(def.bz * 100)}%`, `${O} blitz rate · league ${Math.round((lg.bz || 0) * 100)}%`], [String(def.rush), `rushers a dropback · league ${lg.rush}`]];
       box.append(zones(z));
       if (M.bz) statTable(box, ['', qb ? 'Comp/Att' : 'Catch/Tgt', qb ? 'Comp %' : 'Catch %', qb ? 'Yds/att' : 'Yds/tgt'], [
@@ -383,21 +394,21 @@
     // 3. coverage (newest charted season)
     if (def.mz) {
       const cs = def.cs || lg.cs, manTop = (def.mz.MAN || 0) > (lg.mz && lg.mz.MAN || 0);
-      vsSec(box, `Coverage`, `${cs} season charting (nflverse), the newest published; ${O}'s scheme may have changed since.`);
+      vsSec(box, `Coverage${csTag}`, oldCS ? `${cs} season (last season), not ${cfg.season}: the newest coverage charting nflverse has published. ${O}'s scheme and players may have changed since.` : `${cs} season charting (nflverse).`);
       shareBars(box, def.mz, lg.mz, ['ZONE', 'MAN'], O);
       const shells = Object.keys(SHELL).filter((k) => (def.cov || {})[k] >= 0.04).sort((a, b) => def.cov[b] - def.cov[a]);
       shareBars(box, def.cov || {}, lg.cov, shells, O);
       if (M.mz) {
         const r = [['Zone', 'ZONE'], ['Man', 'MAN']].filter(([, k]) => M.mz[k]).map(([l, k]) => Object.assign([l, `${M.mz[k][1]}/${M.mz[k][0]}`, rate(M.mz[k]), ypt(M.mz[k])], { hot: (def.mz[k] || 0) >= 0.5 }));
         for (const k of shells) if (M.cv && M.cv[k]) r.push(Object.assign([`  ${SHELL[k]}`, `${M.cv[k][1]}/${M.cv[k][0]}`, rate(M.cv[k]), ypt(M.cv[k])], { hot: k === shells[0] }));
-        box.append(mk('p', 'gp-sub', `${cfg.name} by coverage, ${M.cs || cs} season${M.cs ? '' : ''}. Highlighted = what ${O} played most.`));
+        box.append(mk('p', 'gp-sub', `${cfg.name} by coverage in the ${M.cs || cs} season${oldCS ? ' (last season)' : ''}. Highlighted = what ${O} played most.`));
         statTable(box, ['', qb ? 'Comp/Att' : 'Catch/Tgt', qb ? 'Comp %' : 'Catch %', qb ? 'Yds/att' : 'Yds/tgt'], r);
       } else box.append(mk('p', 'gp-foot', `No ${cs} coverage charting for ${cfg.name} (he may not have played that season).`));
       // 4. routes vs man and zone (receivers)
       if (M.rt && !qb) {
         const rs = Object.entries(M.rt).map(([k, [mn, zn]]) => [k, mn, zn, sum3(mn, zn)]).filter((x) => x[3][0] >= 2).sort((a, b) => b[3][0] - a[3][0]).slice(0, 10);
         if (rs.length) {
-          vsSec(box, `His routes vs ${manTop ? 'man' : 'zone'}-heavy ${O}`, `${M.cs} season: targets on each route, split by the coverage he saw. ${O} played zone ${Math.round((def.mz.ZONE || 0) * 100)}% of the time.`);
+          vsSec(box, `His routes vs ${manTop ? 'man' : 'zone'}-heavy ${O}${csTag}`, `${M.cs} season${oldCS ? ' (last season)' : ''}: targets on each route, split by the coverage he saw. ${O} played zone ${Math.round((def.mz.ZONE || 0) * 100)}% of the time.`);
           statTable(box, ['Route', 'Vs zone', 'Yds/tgt', 'Vs man', 'Yds/tgt'], rs.map(([k, mn, zn]) => Object.assign([ROUTE(k), `${zn[1]}/${zn[0]}`, ypt(zn), `${mn[1]}/${mn[0]}`, ypt(mn)], { hot: (manTop ? mn : zn)[0] >= 3 && (manTop ? mn : zn)[2] / (manTop ? mn : zn)[0] >= 9 })));
           box.append(mk('p', 'gp-foot', `Catches/targets on throws to him on that route. Highlighted = 3+ targets and 9+ yards a target against ${manTop ? 'man' : 'zone'}, the coverage ${O} leans on.`));
         }
