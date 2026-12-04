@@ -259,7 +259,8 @@ def nfl_wanted():
                         se, w = L['day'].split('_wk'); want.setdefault((int(se), int(w[:2])), {})[L['id']] = L['game']
     lf = os.path.join(ROOT, 'odds_log', 'ladder', 'ladders.json')   # + Ladder Challenge rungs (ladder.py, 2026-12-04)
     if os.path.exists(lf):
-        for lad in json.load(open(lf))['ladders']:
+        T = json.load(open(lf))
+        for lad in [l for B in (T.get('books') or {'Fanatics': T}).values() for l in B['ladders']]:
             for R in lad['rungs']:
                 for L in R['legs']:
                     if L['sport'] == 'NFL' and not L.get('projected') and L.get('day'):
