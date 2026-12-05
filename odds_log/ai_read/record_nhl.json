@@ -1,22 +1,22 @@
 {
  "sport": "nhl",
  "base": "p",
- "made": "2026-12-04T13:15Z",
+ "made": "2026-12-05T13:15Z",
  "all": {
-  "n": 12,
-  "brier_plain": 0.3217,
-  "brier_ai": 0.3254,
-  "plain_n": 9,
-  "plain_won": 3,
-  "ai_n": 9,
-  "ai_won": 3,
+  "n": 17,
+  "brier_plain": 0.2756,
+  "brier_ai": 0.2698,
+  "plain_n": 13,
+  "plain_won": 7,
+  "ai_n": 13,
+  "ai_won": 7,
   "flips": 0,
   "flips_ai_right": 0,
-  "raised": 9,
-  "raised_won": 4,
-  "exp_plain": 0.6107,
-  "exp_ai": 0.6156,
-  "actual": 0.5
+  "raised": 13,
+  "raised_won": 8,
+  "exp_plain": 0.6088,
+  "exp_ai": 0.6172,
+  "actual": 0.5882
  },
  "days": {
   "2026-12-03": {
@@ -34,6 +34,22 @@
    "exp_plain": 0.6107,
    "exp_ai": 0.6156,
    "actual": 0.5
+  },
+  "2026-12-04": {
+   "n": 5,
+   "brier_plain": 0.1649,
+   "brier_ai": 0.1364,
+   "plain_n": 4,
+   "plain_won": 4,
+   "ai_n": 4,
+   "ai_won": 4,
+   "flips": 0,
+   "flips_ai_right": 0,
+   "raised": 4,
+   "raised_won": 4,
+   "exp_plain": 0.6044,
+   "exp_ai": 0.621,
+   "actual": 0.8
   }
  }
 }
