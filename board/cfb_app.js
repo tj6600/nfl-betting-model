@@ -493,7 +493,9 @@ function boardRecord() {
     mk('Live record at DraftKings', ['Group', 'Bets', 'W-L', 'Hit', 'Units', 'ROI'], lv.groups.map((g) => [g.group, g.bets, `${g.won}-${g.lost}`, fmtp(g.hit), sgn(g.units), roi(g.roi)]),
        'Every priced leg is logged when the board is built and graded once, at the first DraftKings line and price the board showed for it, 1 unit per leg.');
   const pz = lv && lv.parlays && lv.parlays.groups.filter((g) => g.bets);
-  if (pz && pz.length && M.show('parlays')) mk('Suggested parlays at DraftKings', ['Parlays', 'Count', 'W-L', 'Hit', 'Expected', 'Units', 'ROI'], pz.map((g) => [g.group, g.bets, `${g.won}-${g.lost}`, fmtp(g.hit), fmtp(g.exp_hit), sgn(g.units), roi(g.roi)]),
+  const PH = D.live && D.live.parlay_hist;   // the Parlays view: every past slip leg by leg (head.html renderParlayHist; Thomas, 2026-12-04)
+  if (PH && M.show('parlays')) { const w = renderParlayHist(PH, { sport: 'cfb', period: M.period, label: M.label }); w.style.marginTop = '16px'; B.append(w); }
+  else if (pz && pz.length && M.show('parlays')) mk('Suggested parlays at DraftKings', ['Parlays', 'Count', 'W-L', 'Hit', 'Expected', 'Units', 'ROI'], pz.map((g) => [g.group, g.bets, `${g.won}-${g.lost}`, fmtp(g.hit), fmtp(g.exp_hit), sgn(g.units), roi(g.roi)]),
      'The first build of each week saves its suggested parlays (Best value and Most likely to hit, every leg count), graded as whole parlays at DraftKings prices, 1 unit each.');
   if (!M.show('tests')) { $('foot').textContent = 'Grading uses ESPN\'s free final scores, so it costs no odds credits.'; return; }
   const bt = D.backtest && D.backtest.weeks_4_on;

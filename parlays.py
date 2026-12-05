@@ -552,7 +552,7 @@ def history(dirpath, results, leg_key=lambda day, L: f"{day}|{L['id']}", when=No
                         legs[key] = [L['label'], L['game'], results.get((day, L['id']))]
                         ks.append([key, int(L['price']), round(float(L['p']), 3)])
                     d = (when(day, s) if when else day) or day
-                    if period_keys and d not in per: per[d] = [x[0] for x in period_keys(d)]
+                    if period_keys and d not in per and re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(d)): per[d] = [x[0] for x in period_keys(d)]
                     slips.append([d, mode, int(k), i, int(int(k) == m['best'] and i == 0), round(_slip_p(m, k, i, s), 4), ks])
     return dict(legs=legs, slips=slips, per=per, modes=[[k, n] for k, n in MODES])
 

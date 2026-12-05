@@ -477,7 +477,9 @@ function boardRecord() {
     mk('Live record', ['Group', 'Picks', 'W-L', 'Hit', 'Expected', 'Units', 'ROI'], lv.groups.map((g) => [g.group, g.bets, `${g.won}-${g.lost}`, fmtp(g.hit), fmtp(g.exp_hit), g.units == null ? '—' : sgn(g.units), roi(g.roi)]),
        'Every match\'s pick is logged when the board is built and graded once from ESPN\'s result. Units and ROI count only priced picks (DraftKings, or Fanatics from Nov 23 when it priced the slate), 1 unit each at that price. Walkovers and retirements are left out.');
   const pz = lv && lv.parlays && lv.parlays.groups.filter((g) => g.bets);
-  if (pz && pz.length && M.show('parlays')) mk('Suggested parlays at the board\'s book', ['Parlays', 'Count', 'W-L', 'Hit', 'Expected', 'Units', 'ROI'], pz.map((g) => [g.group, g.bets, `${g.won}-${g.lost}`, fmtp(g.hit), fmtp(g.exp_hit), sgn(g.units), roi(g.roi)]),
+  const PH = D.live && D.live.parlay_hist;   // the Parlays view: every past slip leg by leg (head.html renderParlayHist; Thomas, 2026-12-04)
+  if (PH && M.show('parlays')) { const w = renderParlayHist(PH, { sport: 'tennis', period: M.period, label: M.label }); w.style.marginTop = '16px'; B.append(w); }
+  else if (pz && pz.length && M.show('parlays')) mk('Suggested parlays at the board\'s book', ['Parlays', 'Count', 'W-L', 'Hit', 'Expected', 'Units', 'ROI'], pz.map((g) => [g.group, g.bets, `${g.won}-${g.lost}`, fmtp(g.hit), fmtp(g.exp_hit), sgn(g.units), roi(g.roi)]),
      'The first build of each day saves its suggested parlays, graded as whole parlays at the board\'s prices (DraftKings, or Fanatics from Nov 23), 1 unit each.');
   if (!M.show('tests')) { $('foot').textContent = 'Grading uses ESPN\'s free results, so it costs no odds credits.'; return; }
   const bt = D.backtest;

@@ -18,6 +18,7 @@ import numpy as np, pandas as pd
 ROOT = os.path.join(os.path.dirname(__file__), '..')
 DIR = os.path.join(ROOT, 'nba_data')
 RAW = 'https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-raw/main/nba/json/final/{}.json'
+ESPN_SUMMARY = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event={}'
 DATA = 'https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-data/main/nba/{0}/parquet/{1}_{2}.parquet'
 SEASON = 2027  # ESPN season label: 2027 = the 2026-27 season
 NAMES = {'Atlanta Hawks': 'ATL', 'Brooklyn Nets': 'BKN', 'Boston Celtics': 'BOS', 'Charlotte Hornets': 'CHA',
@@ -98,7 +99,14 @@ def fetch_games(ids, workers=16):
         try:
             return parse_game(json.loads(_get(RAW.format(i))))
         except Exception:
-            return None
+            pass
+        try:   # hoopR's mirror can lag 2+ days (Dec 2-3 2026 games were still missing on Dec 4): ESPN's own summary, same JSON
+            g = json.loads(_get(ESPN_SUMMARY.format(i), timeout=30))
+            if g['header']['competitions'][0]['status']['type'].get('completed'):
+                return parse_game(g)
+        except Exception:
+            pass
+        return None
     G, P, miss = [], [], []
     with cf.ThreadPoolExecutor(workers) as ex:
         for i, res in zip(ids, ex.map(one, ids)):

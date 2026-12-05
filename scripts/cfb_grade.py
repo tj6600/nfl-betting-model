@@ -88,6 +88,8 @@ def main(fetch=True):
 
     out = report()
     out['by_period'] = CAL.by_period(ALL.day.tolist() if len(ALL) else [], report)
+    # every suggested slip leg by leg, for the Model record's Parlays view (parlays.history; Thomas, 2026-12-04)
+    out['parlay_hist'] = PZ.history(DIR, results, leg_key=lambda wk, L: f"{wk}|{L['id']}", when=when, period_keys=CAL.period_keys)
     # waiting bets for the page's Refresh results button (graded in the browser from ESPN)
     since = (pd.Timestamp.now(tz=ET).normalize() - pd.Timedelta(days=10)).strftime('%Y-%m-%d')
     PD = CAL.Pending(push_counts=False)
