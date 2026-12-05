@@ -80,6 +80,8 @@ def main(fetch=True):
 
     out = report()
     out['by_period'] = CAL.by_period(ALL.day.tolist() if len(ALL) else [], report)
+    # every suggested slip leg by leg, for the Model record's Parlays view (parlays.history; Thomas, 2026-12-04)
+    out['parlay_hist'] = PZ.history(DIR, results, period_keys=CAL.period_keys)
     lr = {}
     for (d, i), r in results.items(): lr.setdefault(d, {})[i] = r
     json.dump(lr, open(os.path.join(DIR, 'leg_results.json'), 'w'))
