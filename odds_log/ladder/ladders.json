@@ -1,0 +1,41 @@
+{
+ "ladders": [
+  {
+   "id": 1,
+   "started": "2026-12-04T16:08Z",
+   "status": "live",
+   "balance": 10.0,
+   "cashed": 0.0,
+   "rungs": [
+    {
+     "n": 1,
+     "stake": 10.0,
+     "status": "ready",
+     "picked": "2026-12-04T16:08Z",
+     "book": "DraftKings",
+     "p": 0.6977,
+     "ret": 1.4167,
+     "legs": [
+      {
+       "sport": "NFL",
+       "day": "2026_wk13",
+       "id": "t-00-0033280",
+       "label": "Christian McCaffrey anytime TD",
+       "kind": "TD",
+       "game": "SF @ NYG",
+       "start": "2026-12-06T18:00:00Z",
+       "price": -240,
+       "p": 0.6977,
+       "book": "DraftKings",
+       "projected": false,
+       "note": null,
+       "sid": "0QA393915666#2387558321_13L88808Q1-1377627368Q20",
+       "fx": null,
+       "result": null
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

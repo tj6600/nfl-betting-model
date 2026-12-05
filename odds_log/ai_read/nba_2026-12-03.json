@@ -1,0 +1,284 @@
+{
+ "games": {
+  "IND @ ATL": {
+   "at": "2026-12-03T23:32",
+   "model": "claude-opus-5-5",
+   "note": "Indiana is on the second night of a back-to-back without Haliburton and T.J. McConnell, so the backup guard minutes shift to Quenton Jackson, with Andrew Nembhard handling more of the ball-handling.",
+   "adj": [
+    {
+     "player": "T.J. McConnell",
+     "k": "tjmcconnell",
+     "team": "IND",
+     "stat": "minutes",
+     "mult": 0.6,
+     "conf": "high",
+     "eff": 0.6,
+     "reason": "Reported out for Wednesday's game against Atlanta with a hamstring issue. The lowest allowed multiplier is used."
+    },
+    {
+     "player": "Quenton Jackson",
+     "k": "quentonjackson",
+     "team": "IND",
+     "stat": "minutes",
+     "mult": 1.15,
+     "conf": "medium",
+     "eff": 1.087,
+     "reason": "With McConnell and Haliburton both out, reports say Jackson picks up the backup point guard minutes."
+    },
+    {
+     "player": "Andrew Nembhard",
+     "k": "andrewnembhard",
+     "team": "IND",
+     "stat": "minutes",
+     "mult": 1.04,
+     "conf": "low",
+     "eff": 1.012,
+     "reason": "Expected to take on more ball-handling with both Haliburton and McConnell sidelined."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-03T23:32",
+     "model": "claude-opus-5-5",
+     "in_tok": 6708,
+     "out_tok": 861,
+     "usd": 0.0441
+    }
+   ]
+  },
+  "WSH @ MIA": {
+   "at": "2026-12-03T23:32",
+   "model": "claude-opus-5-5",
+   "note": "Washington just changed coaches, and in interim coach Adam Caporn's first game Anthony Gill and Bub Carrington did not play. Miami has no injuries, and its rotation looks steady.",
+   "adj": [
+    {
+     "player": "Anthony Gill",
+     "k": "anthonygill",
+     "team": "WSH",
+     "stat": "minutes",
+     "mult": 0.6,
+     "conf": "low",
+     "eff": 0.858,
+     "reason": "Did not play in the new interim coach's debut and has played only 2-4 minutes lately, far below his expected minutes."
+    },
+    {
+     "player": "Bub Carrington",
+     "k": "bubcarrington",
+     "team": "WSH",
+     "stat": "minutes",
+     "mult": 0.75,
+     "conf": "low",
+     "eff": 0.917,
+     "reason": "Did not play in the new interim coach's first game, so his spot in the rotation looks shaky."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-03T23:32",
+     "model": "claude-opus-5-5",
+     "in_tok": 5708,
+     "out_tok": 631,
+     "usd": 0.0355
+    }
+   ]
+  },
+  "CLE @ CHI": {
+   "at": "2026-12-03T23:32",
+   "model": "claude-opus-5-5",
+   "note": "James Harden is questionable with an illness after missing Tuesday's game. If he sits again, Sam Merrill likely starts and the Cleveland guards gain minutes. Chicago's injuries (Powell, Wilson) are already built into the model.",
+   "adj": [
+    {
+     "player": "James Harden",
+     "k": "jamesharden",
+     "team": "CLE",
+     "stat": "minutes",
+     "mult": 0.9,
+     "conf": "low",
+     "eff": 0.969,
+     "reason": "Questionable with an illness that kept him out Tuesday; he could sit or play fewer minutes if he suits up."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-03T23:32",
+     "model": "claude-opus-5-5",
+     "in_tok": 5594,
+     "out_tok": 401,
+     "usd": 0.0304
+    }
+   ]
+  },
+  "TOR @ SA": {
+   "at": "2026-12-03T23:32",
+   "model": "claude-opus-5-5",
+   "note": "Toronto is without Scottie Barnes, Immanuel Quickley and Collin Murray-Boyles on top of Leonard and Barrett, so about 94 minutes shift to Graves, Battle, Shead and the rest of the bench. There is no San Antonio news that changes anyone's role.",
+   "adj": [
+    {
+     "player": "Scottie Barnes",
+     "k": "scottiebarnes",
+     "team": "TOR",
+     "stat": "minutes",
+     "mult": 0.6,
+     "conf": "high",
+     "eff": 0.6,
+     "reason": "Ruled out with a knee injury suffered Tuesday. Should not play at all."
+    },
+    {
+     "player": "Immanuel Quickley",
+     "k": "immanuelquickley",
+     "team": "TOR",
+     "stat": "minutes",
+     "mult": 0.6,
+     "conf": "high",
+     "eff": 0.6,
+     "reason": "Ruled out for the second night of a back-to-back to manage his foot. Should not play."
+    },
+    {
+     "player": "Collin Murray-Boyles",
+     "k": "collinmurrayboyles",
+     "team": "TOR",
+     "stat": "minutes",
+     "mult": 0.6,
+     "conf": "high",
+     "eff": 0.6,
+     "reason": "Ruled out with a shin injury. Should not play."
+    },
+    {
+     "player": "Allen Graves",
+     "k": "allengraves",
+     "team": "TOR",
+     "stat": "minutes",
+     "mult": 1.3,
+     "conf": "high",
+     "eff": 1.3,
+     "reason": "The beat writer names him as a direct beneficiary with Murray-Boyles and Barnes out."
+    },
+    {
+     "player": "Jamison Battle",
+     "k": "jamisonbattle",
+     "team": "TOR",
+     "stat": "minutes",
+     "mult": 1.35,
+     "conf": "high",
+     "eff": 1.35,
+     "reason": "Named as getting more minutes with both Barnes and Murray-Boyles ruled out."
+    },
+    {
+     "player": "Jamal Shead",
+     "k": "jamalshead",
+     "team": "TOR",
+     "stat": "minutes",
+     "mult": 1.35,
+     "conf": "medium",
+     "eff": 1.197,
+     "reason": "With Quickley out, he is the main remaining point guard on a roster short on playmakers."
+    },
+    {
+     "player": "Ja'Kobe Walter",
+     "k": "jakobewalter",
+     "team": "TOR",
+     "stat": "minutes",
+     "mult": 1.1,
+     "conf": "medium",
+     "eff": 1.059,
+     "reason": "Five Raptors regulars are out, so the remaining starting guard should play heavier minutes."
+    },
+    {
+     "player": "Jakob Poeltl",
+     "k": "jakobpoeltl",
+     "team": "TOR",
+     "stat": "minutes",
+     "mult": 1.1,
+     "conf": "medium",
+     "eff": 1.059,
+     "reason": "Frontcourt is thin with Barnes and Murray-Boyles out and Jackson-Davis hurt, so expect extra center minutes."
+    },
+    {
+     "player": "Alijah Martin",
+     "k": "alijahmartin",
+     "team": "TOR",
+     "stat": "minutes",
+     "mult": 1.4,
+     "conf": "low",
+     "eff": 1.106,
+     "reason": "Three rotation players are out, which should open spot minutes for the deep bench guard."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-03T23:32",
+     "model": "claude-opus-5-5",
+     "in_tok": 6326,
+     "out_tok": 1348,
+     "usd": 0.0523
+    }
+   ]
+  },
+  "UTAH @ POR": {
+   "at": "2026-12-03T23:32",
+   "model": "claude-opus-5-5",
+   "note": "Utah is without Josh Green, so Brice Sensabaugh should again get a big bench role after playing 34 minutes when Green went down. Portland is still thin at center with Williams and Hansen out, so Micah Potter gets extra backup minutes.",
+   "adj": [
+    {
+     "player": "Brice Sensabaugh",
+     "k": "bricesensabaugh",
+     "team": "UTAH",
+     "stat": "minutes",
+     "mult": 1.2,
+     "conf": "medium",
+     "eff": 1.116,
+     "reason": "Played 34 minutes after Green's injury; report expects a similar boost with Green ruled out."
+    },
+    {
+     "player": "Mo Bamba",
+     "k": "mobamba",
+     "team": "UTAH",
+     "stat": "minutes",
+     "mult": 0.6,
+     "conf": "medium",
+     "eff": 0.736,
+     "reason": "Played 4 minutes, then not at all last game, after Nurkic returned to start. He has fallen out of the rotation."
+    },
+    {
+     "player": "Cam Thomas",
+     "k": "camthomas",
+     "team": "UTAH",
+     "stat": "minutes",
+     "mult": 1.1,
+     "conf": "low",
+     "eff": 1.029,
+     "reason": "Newly signed. Report says his minutes could grow with Green and Mykhailiuk out."
+    },
+    {
+     "player": "Micah Potter",
+     "k": "micahpotter",
+     "team": "POR",
+     "stat": "minutes",
+     "mult": 1.15,
+     "conf": "low",
+     "eff": 1.043,
+     "reason": "Williams and Hansen both out, so Potter is named for extra backup center minutes. He has played 12-17 minutes lately."
+    },
+    {
+     "player": "Deni Avdija",
+     "k": "deniavdija",
+     "team": "POR",
+     "stat": "minutes",
+     "mult": 1.07,
+     "conf": "low",
+     "eff": 1.021,
+     "reason": "His 15-minute game came from an in-game leg injury. He played 35 minutes next time out, so a normal workload is likely."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-03T23:32",
+     "model": "claude-opus-5-5",
+     "in_tok": 6164,
+     "out_tok": 1091,
+     "usd": 0.0465
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,16 @@
+# Cloudflare Worker for the NFL and NHL boards' live odds button (worker/odds-refresh.js). Setup: docs/odds-refresh-setup.md
+name = "gooner-odds"
+main = "odds-refresh.js"
+compatibility_date = "2024-11-01"
+
+[vars]
+DAILY_CAP = "200"          # most credits the button may spend per day (ET); about 16 fresh game pulls at ~12 credits each
+CACHE_MINUTES = "10"       # a game pulled less than this long ago is shared with everyone for 0 credits
+MIN_REMAINING = "1500"     # stop live pulls when the account has fewer credits than this (keeps the scheduled runs safe)
+ALLOWED_ORIGINS = "https://nfl-betting-model-u14v.onrender.com"
+
+[[kv_namespaces]]
+binding = "ODDS_KV"
+id = "PASTE_YOUR_KV_NAMESPACE_ID"
+
+# The key is a secret, never in this file:  npx wrangler secret put ODDS_API_KEY

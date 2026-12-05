@@ -1,0 +1,44 @@
+# Spray charts for the player card (scripts/spray.py, Thomas 2026-12-04): NBA shot spots, NHL shot spots, NFL throws, runs
+# and targets for the season so far, from free play-by-play (hoopR, fastRhockey and nflverse mirrors on GitHub). No Odds API
+# key, no odds credits, no secrets. Writes board/site/spray/<sport>/<TEAM>.json, which the page loads when a card's
+# Spray chart tab opens; nba_data/shots_*.csv.gz and nhl_data/<season>/shots.csv.gz keep the games already read.
+name: Spray charts
+on:
+  schedule:
+    - cron: '35 10 * * *'    # ~5:35 AM ET: after last night's games reach the mirrors
+    - cron: '35 17 * * *'    # ~12:35 PM ET: catches late mirror updates and Sunday's early NFL data on Monday
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: spray
+  cancel-in-progress: false
+jobs:
+  spray:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: epa-model
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet -r requirements.txt pyarrow   # pyarrow: nflverse coverage/route charting is parquet only
+      - name: Build spray chart data and commit it
+        run: |
+          set -u
+          python scripts/spray.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          add() { git add board/site/spray nba_data/shots_*.csv.gz nhl_data/*/shots.csv.gz; }
+          add
+          if git diff --cached --quiet; then echo "Spray data unchanged."; exit 0; fi
+          git commit -q -m "Spray charts: $(TZ=America/New_York date +%F)"
+          for i in 1 2 3 4; do
+            git push origin HEAD:epa-model && exit 0
+            git pull --rebase -q origin epa-model || { git rebase --abort; git fetch -q origin epa-model; git reset -q --hard origin/epa-model; python scripts/spray.py; add; git commit -q -m "Spray charts: $(TZ=America/New_York date +%F) (retry)" || exit 0; }
+            sleep $((i * 5))
+          done
+          exit 1

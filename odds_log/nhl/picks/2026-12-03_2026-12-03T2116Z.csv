@@ -1,0 +1,843 @@
+id,gid,game,kind,market,side,line,pid,team,label,price,p,pm,pb,edge,ev,cat,ai_p,alt,flagged,pick
+-401892843-ml-TOR,-401892843,FLA @ TOR,Moneyline,moneyline,TOR,,,,TOR to win,130,0.4254,0.4338,0.417,-0.9,-2.2,,,False,False,False
+-401892843-ml-FLA,-401892843,FLA @ TOR,Moneyline,moneyline,FLA,,,,FLA to win,-155,0.5746,0.5662,0.583,-3.3,-5.5,,,False,False,True
+-401892843-pl-TOR,-401892843,FLA @ TOR,Puck line,puckline,TOR,1.5,,,TOR +1.5,-200,0.6325,0.6276,0.6341,-3.4,-5.1,,,False,False,False
+-401892843-pl-FLA,-401892843,FLA @ TOR,Puck line,puckline,FLA,-1.5,,,FLA -1.5,160,0.3675,0.3724,0.3659,-1.7,-4.5,,,False,False,False
+-401892843-to-Over,-401892843,FLA @ TOR,Total,total,Over,6.5,,,Over 6.5 goals,105,0.484,0.5335,0.4675,-0.4,-0.8,,,False,False,False
+-401892843-to-Under,-401892843,FLA @ TOR,Total,total,Under,6.5,,,Under 6.5 goals,-125,0.516,0.4665,0.5325,-4.0,-7.1,,,False,False,False
+-401892844-ml-OTT,-401892844,NJD @ OTT,Moneyline,moneyline,OTT,,,,OTT to win,-145,0.5483,0.531,0.5656,-4.4,-7.4,,,False,False,True
+-401892844-ml-NJD,-401892844,NJD @ OTT,Moneyline,moneyline,NJD,,,,NJD to win,120,0.4517,0.469,0.4344,-0.3,-0.6,,,False,False,False
+-401892844-pl-OTT,-401892844,NJD @ OTT,Puck line,puckline,OTT,-1.5,,,OTT -1.5,175,0.3394,0.3196,0.3459,-2.4,-6.7,,,False,False,False
+-401892844-pl-NJD,-401892844,NJD @ OTT,Puck line,puckline,NJD,1.5,,,NJD +1.5,-220,0.6606,0.6804,0.6541,-2.7,-3.9,,,False,False,False
+-401892844-to-Over,-401892844,NJD @ OTT,Total,total,Over,5.5,,,Over 5.5 goals,-115,0.5317,0.5944,0.5108,-0.3,-0.6,,,False,False,False
+-401892844-to-Under,-401892844,NJD @ OTT,Total,total,Under,5.5,,,Under 5.5 goals,-105,0.4683,0.4056,0.4892,-4.4,-8.6,,,False,False,False
+-401892845-ml-DET,-401892845,COL @ DET,Moneyline,moneyline,DET,,,,DET to win,115,0.4196,0.3955,0.4436,-4.6,-9.8,,,False,False,False
+-401892845-ml-COL,-401892845,COL @ DET,Moneyline,moneyline,COL,,,,COL to win,-140,0.5804,0.6045,0.5564,-0.3,-0.5,,,False,False,True
+-401892845-pl-DET,-401892845,COL @ DET,Puck line,puckline,DET,1.5,,,DET +1.5,-220,0.6379,0.5895,0.6541,-5.0,-7.2,,,False,False,False
+-401892845-pl-COL,-401892845,COL @ DET,Puck line,puckline,COL,-1.5,,,COL -1.5,175,0.3621,0.4105,0.3459,-0.2,-0.4,,,False,False,False
+-401892845-to-Over,-401892845,COL @ DET,Total,total,Over,5.5,,,Over 5.5 goals,-125,0.5453,0.5837,0.5325,-1.0,-1.9,,,False,False,False
+-401892845-to-Under,-401892845,COL @ DET,Total,total,Under,5.5,,,Under 5.5 goals,105,0.4547,0.4163,0.4675,-3.3,-6.8,,,False,False,False
+-401892846-ml-NYR,-401892846,SJS @ NYR,Moneyline,moneyline,NYR,,,,NYR to win,-170,0.6108,0.6199,0.6018,-1.9,-3.0,,,False,False,True
+-401892846-ml-SJS,-401892846,SJS @ NYR,Moneyline,moneyline,SJS,,,,SJS to win,140,0.3892,0.3801,0.3982,-2.7,-6.6,,,False,False,False
+-401892846-pl-NYR,-401892846,SJS @ NYR,Puck line,puckline,NYR,-1.5,,,NYR -1.5,140,0.4042,0.422,0.3982,-1.3,-3.0,,,False,False,False
+-401892846-pl-SJS,-401892846,SJS @ NYR,Puck line,puckline,SJS,1.5,,,SJS +1.5,-170,0.5958,0.578,0.6018,-3.4,-5.4,,,False,False,False
+-401892846-to-Over,-401892846,SJS @ NYR,Total,total,Over,6.5,,,Over 6.5 goals,100,0.4825,0.4953,0.4783,-1.7,-3.5,,,False,False,False
+-401892846-to-Under,-401892846,SJS @ NYR,Total,total,Under,6.5,,,Under 6.5 goals,-120,0.5175,0.5047,0.5217,-2.8,-5.1,,,False,False,False
+-401892848-ml-CAR,-401892848,CBJ @ CAR,Moneyline,moneyline,CAR,,,,CAR to win,-300,0.7105,0.7026,0.7183,-4.0,-5.3,,,False,False,True
+-401892848-ml-CBJ,-401892848,CBJ @ CAR,Moneyline,moneyline,CBJ,,,,CBJ to win,240,0.2895,0.2974,0.2817,-0.5,-1.6,,,False,False,False
+-401892848-pl-CAR,-401892848,CBJ @ CAR,Puck line,puckline,CAR,-1.5,,,CAR -1.5,-115,0.5159,0.5309,0.5108,-1.9,-3.6,,,False,False,False
+-401892848-pl-CBJ,-401892848,CBJ @ CAR,Puck line,puckline,CBJ,1.5,,,CBJ +1.5,-105,0.4841,0.4691,0.4892,-2.8,-5.5,,,False,False,False
+-401892848-to-Over,-401892848,CBJ @ CAR,Total,total,Over,5.5,,,Over 5.5 goals,-135,0.5654,0.6213,0.5468,-0.9,-1.6,,,False,False,False
+-401892848-to-Under,-401892848,CBJ @ CAR,Total,total,Under,5.5,,,Under 5.5 goals,110,0.4346,0.3787,0.4532,-4.2,-8.7,,,False,False,False
+-401892847-ml-PHI,-401892847,NYI @ PHI,Moneyline,moneyline,PHI,,,,PHI to win,-110,0.5246,0.5491,0.5,0.1,0.1,,,False,False,True
+-401892847-ml-NYI,-401892847,NYI @ PHI,Moneyline,moneyline,NYI,,,,NYI to win,-110,0.4754,0.4509,0.5,-4.8,-9.2,,,False,False,False
+-401892847-pl-PHI,-401892847,NYI @ PHI,Puck line,puckline,PHI,-1.5,,,PHI -1.5,220,0.3064,0.3351,0.2968,-0.6,-1.9,,,False,False,False
+-401892847-pl-NYI,-401892847,NYI @ PHI,Puck line,puckline,NYI,1.5,,,NYI +1.5,-285,0.6936,0.6649,0.7032,-4.7,-6.3,,,False,False,False
+-401892847-to-Over,-401892847,NYI @ PHI,Total,total,Over,5.5,,,Over 5.5 goals,-125,0.5397,0.5616,0.5325,-1.6,-2.8,,,False,False,False
+-401892847-to-Under,-401892847,NYI @ PHI,Total,total,Under,5.5,,,Under 5.5 goals,105,0.4603,0.4384,0.4675,-2.8,-5.6,,,False,False,False
+-401892849-ml-NSH,-401892849,CHI @ NSH,Moneyline,moneyline,NSH,,,,NSH to win,-200,0.6192,0.5999,0.6386,-4.7,-7.1,,,False,False,True
+-401892849-ml-CHI,-401892849,CHI @ NSH,Moneyline,moneyline,CHI,,,,CHI to win,165,0.3808,0.4001,0.3614,0.3,0.9,,,False,False,False
+-401892849-pl-NSH,-401892849,CHI @ NSH,Puck line,puckline,NSH,-1.5,,,NSH -1.5,125,0.4184,0.3969,0.4255,-2.6,-5.9,,,False,False,False
+-401892849-pl-CHI,-401892849,CHI @ NSH,Puck line,puckline,CHI,1.5,,,CHI +1.5,-150,0.5816,0.6031,0.5745,-1.8,-3.1,,,False,False,False
+-401892849-to-Over,-401892849,CHI @ NSH,Total,total,Over,5.5,,,Over 5.5 goals,-135,0.5583,0.5928,0.5468,-1.6,-2.8,,,False,False,False
+-401892849-to-Under,-401892849,CHI @ NSH,Total,total,Under,5.5,,,Under 5.5 goals,110,0.4417,0.4072,0.4532,-3.4,-7.2,,,False,False,False
+-401892850-ml-CGY,-401892850,BUF @ CGY,Moneyline,moneyline,CGY,,,,CGY to win,125,0.4381,0.4508,0.4255,-0.6,-1.4,,,False,False,False
+-401892850-ml-BUF,-401892850,BUF @ CGY,Moneyline,moneyline,BUF,,,,BUF to win,-150,0.5619,0.5492,0.5745,-3.8,-6.4,,,False,False,True
+-401892850-pl-CGY,-401892850,BUF @ CGY,Puck line,puckline,CGY,1.5,,,CGY +1.5,-200,0.6382,0.6502,0.6341,-2.8,-4.3,,,False,False,False
+-401892850-pl-BUF,-401892850,BUF @ CGY,Puck line,puckline,BUF,-1.5,,,BUF -1.5,160,0.3618,0.3498,0.3659,-2.3,-5.9,,,False,False,False
+-401892850-to-Over,-401892850,BUF @ CGY,Total,total,Over,6.5,,,Over 6.5 goals,105,0.4762,0.5023,0.4675,-1.2,-2.4,,,False,False,False
+-401892850-to-Under,-401892850,BUF @ CGY,Total,total,Under,6.5,,,Under 6.5 goals,-125,0.5238,0.4977,0.5325,-3.2,-5.7,,,False,False,False
+-401892851-ml-EDM,-401892851,WSH @ EDM,Moneyline,moneyline,EDM,,,,EDM to win,-120,0.5134,0.5051,0.5217,-3.2,-5.9,,,False,False,True
+-401892851-ml-WSH,-401892851,WSH @ EDM,Moneyline,moneyline,WSH,,,,WSH to win,100,0.4866,0.4949,0.4783,-1.3,-2.7,,,False,False,False
+-401892851-pl-EDM,-401892851,WSH @ EDM,Puck line,puckline,EDM,-1.5,,,EDM -1.5,200,0.3114,0.2947,0.317,-2.2,-6.6,,,False,False,False
+-401892851-pl-WSH,-401892851,WSH @ EDM,Puck line,puckline,WSH,1.5,,,WSH +1.5,-255,0.6886,0.7053,0.683,-3.0,-4.1,,,False,False,False
+-401892851-to-Over,-401892851,WSH @ EDM,Total,total,Over,6.5,,,Over 6.5 goals,-110,0.5027,0.5109,0.5,-2.1,-4.0,,,False,False,False
+-401892851-to-Under,-401892851,WSH @ EDM,Total,total,Under,6.5,,,Under 6.5 goals,-110,0.4973,0.4891,0.5,-2.7,-5.1,,,False,False,False
+-401892852-ml-SEA,-401892852,DAL @ SEA,Moneyline,moneyline,SEA,,,,SEA to win,180,0.3698,0.3976,0.3419,1.3,3.5,,,False,False,False
+-401892852-ml-DAL,-401892852,DAL @ SEA,Moneyline,moneyline,DAL,,,,DAL to win,-220,0.6302,0.6024,0.6581,-5.7,-8.3,,,False,False,True
+-401892852-pl-SEA,-401892852,DAL @ SEA,Puck line,puckline,SEA,1.5,,,SEA +1.5,-145,0.5731,0.5958,0.5656,-1.9,-3.2,,,False,False,False
+-401892852-pl-DAL,-401892852,DAL @ SEA,Puck line,puckline,DAL,-1.5,,,DAL -1.5,120,0.4269,0.4042,0.4344,-2.8,-6.1,,,False,False,False
+-401892852-to-Over,-401892852,DAL @ SEA,Total,total,Over,6.5,,,Over 6.5 goals,110,0.451,0.4445,0.4532,-2.5,-5.3,,,False,False,False
+-401892852-to-Under,-401892852,DAL @ SEA,Total,total,Under,6.5,,,Under 6.5 goals,-135,0.549,0.5555,0.5468,-2.6,-4.4,,,False,False,False
+-401892853-ml-VGK,-401892853,UTA @ VGK,Moneyline,moneyline,VGK,,,,VGK to win,-180,0.593,0.5696,0.6164,-5.0,-7.8,,,False,False,True
+-401892853-ml-UTA,-401892853,UTA @ VGK,Moneyline,moneyline,UTA,,,,UTA to win,150,0.407,0.4304,0.3836,0.7,1.8,,,False,False,False
+-401892853-pl-VGK,-401892853,UTA @ VGK,Puck line,puckline,VGK,-1.5,,,VGK -1.5,135,0.3966,0.3684,0.406,-2.9,-6.8,,,False,False,False
+-401892853-pl-UTA,-401892853,UTA @ VGK,Puck line,puckline,UTA,1.5,,,UTA +1.5,-165,0.6034,0.6316,0.594,-1.9,-3.1,,,False,False,False
+-401892853-to-Over,-401892853,UTA @ VGK,Total,total,Over,6.5,,,Over 6.5 goals,-110,0.5112,0.545,0.5,-1.3,-2.4,,,False,False,False
+-401892853-to-Under,-401892853,UTA @ VGK,Total,total,Under,6.5,,,Under 6.5 goals,-110,0.4888,0.455,0.5,-3.5,-6.7,,,False,False,False
+-401892854-ml-LAK,-401892854,MIN @ LAK,Moneyline,moneyline,LAK,,,,LAK to win,125,0.4585,0.4915,0.4255,1.4,3.2,,,False,False,False
+-401892854-ml-MIN,-401892854,MIN @ LAK,Moneyline,moneyline,MIN,,,,MIN to win,-150,0.5415,0.5085,0.5745,-5.9,-9.8,,,False,False,True
+-401892854-pl-LAK,-401892854,MIN @ LAK,Puck line,puckline,LAK,1.5,,,LAK +1.5,-215,0.6615,0.7014,0.6482,-2.1,-3.1,,,False,False,False
+-401892854-pl-MIN,-401892854,MIN @ LAK,Puck line,puckline,MIN,-1.5,,,MIN -1.5,170,0.3385,0.2986,0.3518,-3.2,-8.6,,,False,False,False
+-401892854-to-Over,-401892854,MIN @ LAK,Total,total,Over,5.5,,,Over 5.5 goals,-135,0.5455,0.5416,0.5468,-2.9,-5.0,,,False,False,False
+-401892854-to-Under,-401892854,MIN @ LAK,Total,total,Under,5.5,,,Under 5.5 goals,110,0.4545,0.4584,0.4532,-2.2,-4.6,,,False,False,False
+8477960-sog-Over,-401892854,MIN @ LAK,Shots on goal,sog,Over,2.5,8477960.0,LAK,Adrian Kempe Over 2.5 shots,-130,0.5291,0.5276,0.5306,-3.6,-6.4,,,False,False,False
+8477960-sog-Under,-401892854,MIN @ LAK,Shots on goal,sog,Under,2.5,8477960.0,LAK,Adrian Kempe Under 2.5 shots,100,0.4709,0.4724,0.4694,-2.9,-5.8,,,False,False,False
+8477960-sog-alt1,-401892854,MIN @ LAK,Alt shots,sog,Over,0.5,8477960.0,LAK,Adrian Kempe 1+ shots,-2200,0.9154,0.9285,0.9024,-4.1,-4.3,,,True,False,False
+8477960-sog-alt2,-401892854,MIN @ LAK,Alt shots,sog,Over,1.5,8477960.0,LAK,Adrian Kempe 2+ shots,-375,0.7492,0.7537,0.7448,-4.0,-5.1,,,True,False,False
+8477960-sog-alt3,-401892854,MIN @ LAK,Alt shots,sog,Over,2.5,8477960.0,LAK,Adrian Kempe 3+ shots,-130,0.5304,0.5276,0.5332,-3.5,-6.2,,,True,False,False
+8478550-sog-Over,-401892854,MIN @ LAK,Shots on goal,sog,Over,2.5,8478550.0,LAK,Artemi Panarin Over 2.5 shots,-145,0.5665,0.5789,0.5541,-2.5,-4.3,,,False,False,False
+8478550-sog-Under,-401892854,MIN @ LAK,Shots on goal,sog,Under,2.5,8478550.0,LAK,Artemi Panarin Under 2.5 shots,110,0.4335,0.4211,0.4459,-4.3,-9.0,,,False,False,False
+8478550-sog-alt1,-401892854,MIN @ LAK,Alt shots,sog,Over,0.5,8478550.0,LAK,Artemi Panarin 1+ shots,-2500,0.9246,0.942,0.9071,-3.7,-3.8,,,True,False,False
+8478550-sog-alt2,-401892854,MIN @ LAK,Alt shots,sog,Over,1.5,8478550.0,LAK,Artemi Panarin 2+ shots,-425,0.7768,0.79,0.7637,-3.3,-4.0,,,True,False,False
+8478550-sog-alt3,-401892854,MIN @ LAK,Alt shots,sog,Over,2.5,8478550.0,LAK,Artemi Panarin 3+ shots,-145,0.5686,0.5789,0.5583,-2.3,-3.9,,,True,False,False
+8479675-sog-Over,-401892854,MIN @ LAK,Shots on goal,sog,Over,1.5,8479675.0,LAK,Trevor Moore Over 1.5 shots,-120,0.5403,0.5705,0.5101,-0.5,-0.9,,,False,False,False
+8479675-sog-Under,-401892854,MIN @ LAK,Shots on goal,sog,Under,1.5,8479675.0,LAK,Trevor Moore Under 1.5 shots,-110,0.4597,0.4295,0.4899,-6.4,-12.2,,,False,False,False
+8479675-sog-alt1,-401892854,MIN @ LAK,Alt shots,sog,Over,0.5,8479675.0,LAK,Trevor Moore 1+ shots,-550,0.8214,0.8446,0.7983,-2.5,-2.9,,,True,False,False
+8479675-sog-alt2,-401892854,MIN @ LAK,Alt shots,sog,Over,1.5,8479675.0,LAK,Trevor Moore 2+ shots,-120,0.5425,0.5705,0.5146,-0.3,-0.5,,,True,False,False
+8482155-sog-Over,-401892854,MIN @ LAK,Shots on goal,sog,Over,2.5,8482155.0,LAK,Alex Laferriere Over 2.5 shots,-160,0.5712,0.5673,0.5752,-4.4,-7.2,,,False,False,False
+8482155-sog-Under,-401892854,MIN @ LAK,Shots on goal,sog,Under,2.5,8482155.0,LAK,Alex Laferriere Under 2.5 shots,120,0.4288,0.4327,0.4248,-2.6,-5.7,,,False,False,False
+8482155-sog-alt2,-401892854,MIN @ LAK,Alt shots,sog,Over,1.5,8482155.0,LAK,Alex Laferriere 2+ shots,-500,0.7841,0.782,0.7862,-4.9,-5.9,,,True,False,False
+8482155-sog-alt3,-401892854,MIN @ LAK,Alt shots,sog,Over,2.5,8482155.0,LAK,Alex Laferriere 3+ shots,-160,0.5739,0.5673,0.5806,-4.1,-6.7,,,True,False,False
+8477942-sog-Over,-401892854,MIN @ LAK,Shots on goal,sog,Over,1.5,8477942.0,LAK,Kevin Fiala Over 1.5 shots,-130,0.5915,0.6523,0.5306,2.6,4.6,Value,,False,False,False
+8477942-sog-Under,-401892854,MIN @ LAK,Shots on goal,sog,Under,1.5,8477942.0,LAK,Kevin Fiala Under 1.5 shots,100,0.4085,0.3477,0.4694,-9.1,-18.3,,,False,False,False
+8477942-sog-alt1,-401892854,MIN @ LAK,Alt shots,sog,Over,0.5,8477942.0,LAK,Kevin Fiala 1+ shots,-600,0.847,0.8854,0.8086,-1.0,-1.2,,,True,False,False
+8477942-sog-alt2,-401892854,MIN @ LAK,Alt shots,sog,Over,1.5,8477942.0,LAK,Kevin Fiala 2+ shots,-130,0.5928,0.6523,0.5332,2.8,4.9,,,True,False,False
+8475692-sog-Over,-401892854,MIN @ LAK,Shots on goal,sog,Over,1.5,8475692.0,LAK,Mats Zuccarello Over 1.5 shots,110,0.4884,0.5309,0.4459,1.2,2.6,,,False,False,False
+8475692-sog-Under,-401892854,MIN @ LAK,Shots on goal,sog,Under,1.5,8475692.0,LAK,Mats Zuccarello Under 1.5 shots,-145,0.5116,0.4691,0.5541,-8.0,-13.6,,,False,False,False
+8475692-sog-alt1,-401892854,MIN @ LAK,Alt shots,sog,Over,0.5,8475692.0,LAK,Mats Zuccarello 1+ shots,-400,0.7887,0.8226,0.7547,-1.1,-1.4,,,True,False,False
+8482124-sog-Over,-401892854,MIN @ LAK,Shots on goal,sog,Over,2.5,8482124.0,LAK,Quinton Byfield Over 2.5 shots,145,0.4108,0.4378,0.3839,0.3,0.7,,,False,False,False
+8482124-sog-Under,-401892854,MIN @ LAK,Shots on goal,sog,Under,2.5,8482124.0,LAK,Quinton Byfield Under 2.5 shots,-190,0.5892,0.5622,0.6161,-6.6,-10.1,,,False,False,False
+8482124-sog-alt1,-401892854,MIN @ LAK,Alt shots,sog,Over,0.5,8482124.0,LAK,Quinton Byfield 1+ shots,-1000,0.8786,0.8995,0.8576,-3.1,-3.4,,,True,False,False
+8482124-sog-alt2,-401892854,MIN @ LAK,Alt shots,sog,Over,1.5,8482124.0,LAK,Quinton Byfield 2+ shots,-215,0.6637,0.6836,0.6439,-1.9,-2.8,,,True,False,False
+8482730-sog-Over,-401892854,MIN @ LAK,Shots on goal,sog,Over,1.5,8482730.0,LAK,Brandt Clarke Over 1.5 shots,-125,0.4983,0.4762,0.5203,-5.7,-10.3,,,False,False,False
+8482730-sog-Under,-401892854,MIN @ LAK,Shots on goal,sog,Under,1.5,8482730.0,LAK,Brandt Clarke Under 1.5 shots,-105,0.5017,0.5238,0.4797,-1.0,-2.0,,,False,False,False
+8482730-sog-alt1,-401892854,MIN @ LAK,Alt shots,sog,Over,0.5,8482730.0,LAK,Brandt Clarke 1+ shots,-600,0.7991,0.7896,0.8086,-5.8,-6.8,,,True,False,False
+8482730-sog-alt2,-401892854,MIN @ LAK,Alt shots,sog,Over,1.5,8482730.0,LAK,Brandt Clarke 2+ shots,-125,0.5002,0.4762,0.5241,-5.5,-10.0,,,True,False,False
+8481557-sog-Over,-401892854,MIN @ LAK,Shots on goal,sog,Over,3.5,8481557.0,MIN,Matt Boldy Over 3.5 shots,105,0.4241,0.3928,0.4554,-6.4,-13.1,,,False,False,False
+8481557-sog-Under,-401892854,MIN @ LAK,Shots on goal,sog,Under,3.5,8481557.0,MIN,Matt Boldy Under 3.5 shots,-140,0.5759,0.6072,0.5446,-0.7,-1.3,,,False,False,False
+8481557-sog-alt2,-401892854,MIN @ LAK,Alt shots,sog,Over,1.5,8481557.0,MIN,Matt Boldy 2+ shots,-800,0.8208,0.803,0.8386,-6.8,-7.7,,,True,False,False
+8481557-sog-alt3,-401892854,MIN @ LAK,Alt shots,sog,Over,2.5,8481557.0,MIN,Matt Boldy 3+ shots,-235,0.63,0.5982,0.6618,-7.2,-10.2,,,True,False,False
+8478508-sog-Over,-401892854,MIN @ LAK,Shots on goal,sog,Over,0.5,8478508.0,MIN,Yakov Trenin Over 0.5 shots,-245,0.6447,0.624,0.6654,-6.5,-9.2,,,False,False,False
+8478508-sog-Under,-401892854,MIN @ LAK,Shots on goal,sog,Under,0.5,8478508.0,MIN,Yakov Trenin Under 0.5 shots,180,0.3553,0.376,0.3346,-0.2,-0.5,,,False,False,False
+8478508-sog-alt1,-401892854,MIN @ LAK,Alt shots,sog,Over,0.5,8478508.0,MIN,Yakov Trenin 1+ shots,-235,0.6429,0.624,0.6618,-5.9,-8.4,,,True,False,False
+8478493-sog-Over,-401892854,MIN @ LAK,Shots on goal,sog,Over,2.5,8478493.0,MIN,Joel Eriksson Ek Over 2.5 shots,-150,0.5217,0.4802,0.5633,-7.8,-13.0,,,False,False,False
+8478493-sog-Under,-401892854,MIN @ LAK,Shots on goal,sog,Under,2.5,8478493.0,MIN,Joel Eriksson Ek Under 2.5 shots,115,0.4783,0.5198,0.4367,1.3,2.8,,,False,False,False
+8478493-sog-alt2,-401892854,MIN @ LAK,Alt shots,sog,Over,1.5,8478493.0,MIN,Joel Eriksson Ek 2+ shots,-475,0.7486,0.7178,0.7793,-7.8,-9.4,,,True,False,False
+8478493-sog-alt3,-401892854,MIN @ LAK,Alt shots,sog,Over,2.5,8478493.0,MIN,Joel Eriksson Ek 3+ shots,-150,0.5231,0.4802,0.566,-7.7,-12.8,,,True,False,False
+8476399-sog-Over,-401892854,MIN @ LAK,Shots on goal,sog,Over,1.5,8476399.0,MIN,Blake Coleman Over 1.5 shots,-190,0.6121,0.6081,0.6161,-4.3,-6.6,,,False,False,False
+8476399-sog-Under,-401892854,MIN @ LAK,Shots on goal,sog,Under,1.5,8476399.0,MIN,Blake Coleman Under 1.5 shots,145,0.3879,0.3919,0.3839,-2.0,-5.0,,,False,False,False
+8476399-sog-alt1,-401892854,MIN @ LAK,Alt shots,sog,Over,0.5,8476399.0,MIN,Blake Coleman 1+ shots,-950,0.8588,0.8641,0.8535,-4.6,-5.1,,,True,False,False
+8476399-sog-alt2,-401892854,MIN @ LAK,Alt shots,sog,Over,1.5,8476399.0,MIN,Blake Coleman 2+ shots,-190,0.6131,0.6081,0.6181,-4.2,-6.4,,,True,False,False
+8477451-sog-Over,-401892854,MIN @ LAK,Shots on goal,sog,Over,1.5,8477451.0,MIN,Ryan Hartman Over 1.5 shots,100,0.4693,0.4693,0.4694,-3.1,-6.1,,,False,False,False
+8477451-sog-Under,-401892854,MIN @ LAK,Shots on goal,sog,Under,1.5,8477451.0,MIN,Ryan Hartman Under 1.5 shots,-130,0.5307,0.5307,0.5306,-3.5,-6.1,,,False,False,False
+8477451-sog-alt1,-401892854,MIN @ LAK,Alt shots,sog,Over,0.5,8477451.0,MIN,Ryan Hartman 1+ shots,-475,0.7822,0.7852,0.7793,-4.4,-5.3,,,True,False,False
+8477446-sog-Over,-401892854,MIN @ LAK,Shots on goal,sog,Over,1.5,8477446.0,MIN,Michael McCarron Over 1.5 shots,-110,0.4414,0.393,0.4899,-8.2,-15.7,,,False,False,False
+8477446-sog-Under,-401892854,MIN @ LAK,Shots on goal,sog,Under,1.5,8477446.0,MIN,Michael McCarron Under 1.5 shots,-120,0.5586,0.607,0.5101,1.3,2.4,,,False,False,False
+8477446-sog-alt1,-401892854,MIN @ LAK,Alt shots,sog,Over,0.5,8477446.0,MIN,Michael McCarron 1+ shots,-500,0.7593,0.7325,0.7862,-7.4,-8.9,,,True,False,False
+8478864-sog-Over,-401892854,MIN @ LAK,Shots on goal,sog,Over,2.5,8478864.0,MIN,Kirill Kaprizov Over 2.5 shots,-160,0.5668,0.5583,0.5752,-4.9,-7.9,,,False,False,False
+8478864-sog-Under,-401892854,MIN @ LAK,Shots on goal,sog,Under,2.5,8478864.0,MIN,Kirill Kaprizov Under 2.5 shots,120,0.4332,0.4417,0.4248,-2.1,-4.7,,,False,False,False
+8478864-sog-alt2,-401892854,MIN @ LAK,Alt shots,sog,Over,1.5,8478864.0,MIN,Kirill Kaprizov 2+ shots,-525,0.7841,0.7757,0.7925,-5.6,-6.7,,,True,False,False
+8478864-sog-alt3,-401892854,MIN @ LAK,Alt shots,sog,Over,2.5,8478864.0,MIN,Kirill Kaprizov 3+ shots,-160,0.5695,0.5583,0.5806,-4.6,-7.5,,,True,False,False
+8478403-sog-Over,-401892853,UTA @ VGK,Shots on goal,sog,Over,3.5,8478403.0,VGK,Jack Eichel Over 3.5 shots,115,0.3777,0.3187,0.4367,-8.7,-18.8,,,False,False,False
+8478403-sog-Under,-401892853,UTA @ VGK,Shots on goal,sog,Under,3.5,8478403.0,VGK,Jack Eichel Under 3.5 shots,-150,0.6223,0.6813,0.5633,2.2,3.7,Value,,False,False,False
+8478403-sog-alt2,-401892853,UTA @ VGK,Alt shots,sog,Over,1.5,8478403.0,VGK,Jack Eichel 2+ shots,-700,0.7884,0.7513,0.8255,-8.7,-9.9,,,True,False,False
+8478403-sog-alt3,-401892853,UTA @ VGK,Alt shots,sog,Over,2.5,8478403.0,VGK,Jack Eichel 3+ shots,-215,0.5841,0.5244,0.6439,-9.8,-14.4,,,True,False,False
+8479353-sog-Over,-401892853,UTA @ VGK,Shots on goal,sog,Over,1.5,8479353.0,VGK,Brett Howden Over 1.5 shots,115,0.4087,0.3807,0.4367,-5.6,-12.1,,,False,False,False
+8479353-sog-Under,-401892853,UTA @ VGK,Shots on goal,sog,Under,1.5,8479353.0,VGK,Brett Howden Under 1.5 shots,-150,0.5913,0.6193,0.5633,-0.9,-1.5,,,False,False,False
+8479353-sog-alt1,-401892853,UTA @ VGK,Alt shots,sog,Over,0.5,8479353.0,VGK,Brett Howden 1+ shots,-400,0.739,0.7232,0.7547,-6.1,-7.6,,,True,False,False
+8483890-sog-Over,-401892853,UTA @ VGK,Shots on goal,sog,Over,1.5,8483890.0,VGK,Braeden Bowman Over 1.5 shots,165,0.3283,0.3022,0.3544,-4.9,-13.0,,,False,False,False
+8483890-sog-Under,-401892853,UTA @ VGK,Shots on goal,sog,Under,1.5,8483890.0,VGK,Braeden Bowman Under 1.5 shots,-220,0.6717,0.6978,0.6456,-1.6,-2.3,,,False,False,False
+8483890-sog-alt1,-401892853,UTA @ VGK,Alt shots,sog,Over,0.5,8483890.0,VGK,Braeden Bowman 1+ shots,-285,0.6781,0.6578,0.6984,-6.2,-8.4,,,True,False,False
+8476881-sog-Over,-401892853,UTA @ VGK,Shots on goal,sog,Over,2.5,8476881.0,VGK,Tomas Hertl Over 2.5 shots,125,0.4102,0.4039,0.4165,-3.4,-7.7,,,False,False,False
+8476881-sog-Under,-401892853,UTA @ VGK,Shots on goal,sog,Under,2.5,8476881.0,VGK,Tomas Hertl Under 2.5 shots,-165,0.5898,0.5961,0.5835,-3.3,-5.3,,,False,False,False
+8476881-sog-alt1,-401892853,UTA @ VGK,Alt shots,sog,Over,0.5,8476881.0,VGK,Tomas Hertl 1+ shots,-1200,0.8787,0.8865,0.8708,-4.4,-4.8,,,True,False,False
+8476881-sog-alt2,-401892853,UTA @ VGK,Alt shots,sog,Over,1.5,8476881.0,VGK,Tomas Hertl 2+ shots,-235,0.6582,0.6546,0.6618,-4.3,-6.2,,,True,False,False
+8477964-sog-Over,-401892853,UTA @ VGK,Shots on goal,sog,Over,1.5,8477964.0,VGK,Ivan Barbashev Over 1.5 shots,130,0.3966,0.3847,0.4085,-3.8,-8.8,,,False,False,False
+8477964-sog-Under,-401892853,UTA @ VGK,Shots on goal,sog,Under,1.5,8477964.0,VGK,Ivan Barbashev Under 1.5 shots,-170,0.6034,0.6153,0.5915,-2.6,-4.2,,,False,False,False
+8477964-sog-alt1,-401892853,UTA @ VGK,Alt shots,sog,Over,0.5,8477964.0,VGK,Ivan Barbashev 1+ shots,-350,0.73,0.7262,0.7338,-4.8,-6.1,,,True,False,False
+8476448-sog-Over,-401892853,UTA @ VGK,Shots on goal,sog,Over,1.5,8476448.0,VGK,William Karlsson Over 1.5 shots,-200,0.6057,0.5864,0.625,-6.1,-9.1,,,False,False,False
+8476448-sog-Under,-401892853,UTA @ VGK,Shots on goal,sog,Under,1.5,8476448.0,VGK,William Karlsson Under 1.5 shots,150,0.3943,0.4136,0.375,-0.6,-1.4,,,False,False,False
+8476448-sog-alt1,-401892853,UTA @ VGK,Alt shots,sog,Over,0.5,8476448.0,VGK,William Karlsson 1+ shots,-1000,0.8553,0.853,0.8576,-5.4,-5.9,,,True,False,False
+8476448-sog-alt2,-401892853,UTA @ VGK,Alt shots,sog,Over,1.5,8476448.0,VGK,William Karlsson 2+ shots,-200,0.6077,0.5864,0.6289,-5.9,-8.8,,,True,False,False
+8478483-sog-Over,-401892853,UTA @ VGK,Shots on goal,sog,Over,2.5,8478483.0,VGK,Mitch Marner Over 2.5 shots,130,0.417,0.4255,0.4085,-1.8,-4.1,,,False,False,False
+8478483-sog-Under,-401892853,UTA @ VGK,Shots on goal,sog,Under,2.5,8478483.0,VGK,Mitch Marner Under 2.5 shots,-170,0.583,0.5745,0.5915,-4.7,-7.4,,,False,False,False
+8478483-sog-alt1,-401892853,UTA @ VGK,Alt shots,sog,Over,0.5,8478483.0,VGK,Mitch Marner 1+ shots,-1200,0.8829,0.8949,0.8708,-4.0,-4.4,,,True,False,False
+8478483-sog-alt2,-401892853,UTA @ VGK,Alt shots,sog,Over,1.5,8478483.0,VGK,Mitch Marner 2+ shots,-230,0.6654,0.6732,0.6575,-3.2,-4.5,,,True,False,False
+8478109-sog-Over,-401892853,UTA @ VGK,Shots on goal,sog,Over,2.5,8478109.0,VGK,Victor Olofsson Over 2.5 shots,120,0.3594,0.294,0.4248,-9.5,-20.9,,,False,False,False
+8478109-sog-Under,-401892853,UTA @ VGK,Shots on goal,sog,Under,2.5,8478109.0,VGK,Victor Olofsson Under 2.5 shots,-160,0.6406,0.706,0.5752,2.5,4.1,Value,,False,False,False
+8478109-sog-alt1,-401892853,UTA @ VGK,Alt shots,sog,Over,0.5,8478109.0,VGK,Victor Olofsson 1+ shots,-1300,0.8545,0.833,0.876,-7.4,-8.0,,,True,False,False
+8478109-sog-alt2,-401892853,UTA @ VGK,Alt shots,sog,Over,1.5,8478109.0,VGK,Victor Olofsson 2+ shots,-260,0.6153,0.5492,0.6813,-10.7,-14.8,,,True,False,False
+8478397-sog-Over,-401892853,UTA @ VGK,Shots on goal,sog,Over,1.5,8478397.0,VGK,Rasmus Andersson Over 1.5 shots,-105,0.4604,0.441,0.4797,-5.2,-10.1,,,False,False,False
+8478397-sog-Under,-401892853,UTA @ VGK,Shots on goal,sog,Under,1.5,8478397.0,VGK,Rasmus Andersson Under 1.5 shots,-125,0.5396,0.559,0.5203,-1.6,-2.9,,,False,False,False
+8478397-sog-alt1,-401892853,UTA @ VGK,Alt shots,sog,Over,0.5,8478397.0,VGK,Rasmus Andersson 1+ shots,-475,0.7729,0.7665,0.7793,-5.3,-6.4,,,True,False,False
+8478468-sog-Over,-401892853,UTA @ VGK,Shots on goal,sog,Over,0.5,8478468.0,VGK,Jeremy Lauzon Over 0.5 shots,-190,0.6256,0.6351,0.6161,-3.0,-4.5,,,False,False,False
+8478468-sog-Under,-401892853,UTA @ VGK,Shots on goal,sog,Under,0.5,8478468.0,VGK,Jeremy Lauzon Under 0.5 shots,145,0.3744,0.3649,0.3839,-3.4,-8.3,,,False,False,False
+8478468-sog-alt1,-401892853,UTA @ VGK,Alt shots,sog,Over,0.5,8478468.0,VGK,Jeremy Lauzon 1+ shots,-190,0.6266,0.6351,0.6181,-2.9,-4.4,,,True,False,False
+8477447-sog-Over,-401892853,UTA @ VGK,Shots on goal,sog,Over,1.5,8477447.0,VGK,Shea Theodore Over 1.5 shots,-130,0.4868,0.443,0.5306,-7.8,-13.9,,,False,False,False
+8477447-sog-Under,-401892853,UTA @ VGK,Shots on goal,sog,Under,1.5,8477447.0,VGK,Shea Theodore Under 1.5 shots,100,0.5132,0.557,0.4694,1.3,2.6,,,False,False,False
+8477447-sog-alt1,-401892853,UTA @ VGK,Alt shots,sog,Over,0.5,8477447.0,VGK,Shea Theodore 1+ shots,-600,0.7882,0.7679,0.8086,-6.9,-8.0,,,True,False,False
+8479343-sog-Over,-401892853,UTA @ VGK,Shots on goal,sog,Over,2.5,8479343.0,UTA,Clayton Keller Over 2.5 shots,105,0.4409,0.4263,0.4554,-4.7,-9.6,,,False,False,False
+8479343-sog-Under,-401892853,UTA @ VGK,Shots on goal,sog,Under,2.5,8479343.0,UTA,Clayton Keller Under 2.5 shots,-140,0.5591,0.5737,0.5446,-2.4,-4.1,,,False,False,False
+8479343-sog-alt1,-401892853,UTA @ VGK,Alt shots,sog,Over,0.5,8479343.0,UTA,Clayton Keller 1+ shots,-1500,0.8898,0.8953,0.8844,-4.8,-5.1,,,True,False,False
+8479343-sog-alt2,-401892853,UTA @ VGK,Alt shots,sog,Over,1.5,8479343.0,UTA,Clayton Keller 2+ shots,-285,0.6861,0.6739,0.6984,-5.4,-7.3,,,True,False,False
+8482699-sog-Over,-401892853,UTA @ VGK,Shots on goal,sog,Over,2.5,8482699.0,UTA,Dylan Guenther Over 2.5 shots,105,0.4687,0.482,0.4554,-1.9,-3.9,,,False,False,False
+8482699-sog-Under,-401892853,UTA @ VGK,Shots on goal,sog,Under,2.5,8482699.0,UTA,Dylan Guenther Under 2.5 shots,-140,0.5313,0.518,0.5446,-5.2,-8.9,,,False,False,False
+8482699-sog-alt1,-401892853,UTA @ VGK,Alt shots,sog,Over,0.5,8482699.0,UTA,Dylan Guenther 1+ shots,-1500,0.8996,0.9147,0.8844,-3.8,-4.0,,,True,False,False
+8482699-sog-alt2,-401892853,UTA @ VGK,Alt shots,sog,Over,1.5,8482699.0,UTA,Dylan Guenther 2+ shots,-285,0.7088,0.7192,0.6984,-3.1,-4.3,,,True,False,False
+8476389-sog-Over,-401892853,UTA @ VGK,Shots on goal,sog,Over,1.5,8476389.0,UTA,Vincent Trocheck Over 1.5 shots,-160,0.5767,0.5783,0.5752,-3.9,-6.3,,,False,False,False
+8476389-sog-Under,-401892853,UTA @ VGK,Shots on goal,sog,Under,1.5,8476389.0,UTA,Vincent Trocheck Under 1.5 shots,120,0.4233,0.4217,0.4248,-3.1,-6.9,,,False,False,False
+8476389-sog-alt1,-401892853,UTA @ VGK,Alt shots,sog,Over,0.5,8476389.0,UTA,Vincent Trocheck 1+ shots,-750,0.8406,0.8487,0.8324,-4.2,-4.7,,,True,False,False
+8476389-sog-alt2,-401892853,UTA @ VGK,Alt shots,sog,Over,1.5,8476389.0,UTA,Vincent Trocheck 2+ shots,-160,0.5794,0.5783,0.5806,-3.6,-5.8,,,True,False,False
+8480855-sog-Over,-401892853,UTA @ VGK,Shots on goal,sog,Over,1.5,8480855.0,UTA,Jack McBain Over 1.5 shots,165,0.3173,0.2803,0.3544,-6.0,-15.9,,,False,False,False
+8480855-sog-Under,-401892853,UTA @ VGK,Shots on goal,sog,Under,1.5,8480855.0,UTA,Jack McBain Under 1.5 shots,-220,0.6827,0.7197,0.6456,-0.5,-0.7,,,False,False,False
+8480855-sog-alt1,-401892853,UTA @ VGK,Alt shots,sog,Over,0.5,8480855.0,UTA,Jack McBain 1+ shots,-275,0.6646,0.6374,0.6918,-6.9,-9.4,,,True,False,False
+8480849-sog-Over,-401892853,UTA @ VGK,Shots on goal,sog,Over,1.5,8480849.0,UTA,Barrett Hayton Over 1.5 shots,-105,0.4892,0.4988,0.4797,-2.3,-4.5,,,False,False,False
+8480849-sog-Under,-401892853,UTA @ VGK,Shots on goal,sog,Under,1.5,8480849.0,UTA,Barrett Hayton Under 1.5 shots,-125,0.5108,0.5012,0.5203,-4.5,-8.1,,,False,False,False
+8480849-sog-alt1,-401892853,UTA @ VGK,Alt shots,sog,Over,0.5,8480849.0,UTA,Barrett Hayton 1+ shots,-500,0.7949,0.8036,0.7862,-3.8,-4.6,,,True,False,False
+8478474-sog-Over,-401892853,UTA @ VGK,Shots on goal,sog,Over,1.5,8478474.0,UTA,Lawson Crouse Over 1.5 shots,110,0.4483,0.4508,0.4459,-2.8,-5.9,,,False,False,False
+8478474-sog-Under,-401892853,UTA @ VGK,Shots on goal,sog,Under,1.5,8478474.0,UTA,Lawson Crouse Under 1.5 shots,-145,0.5517,0.5492,0.5541,-4.0,-6.8,,,False,False,False
+8478474-sog-alt1,-401892853,UTA @ VGK,Alt shots,sog,Over,0.5,8478474.0,UTA,Lawson Crouse 1+ shots,-425,0.7684,0.7731,0.7637,-4.1,-5.1,,,True,False,False
+8475314-sog-Over,-401892853,UTA @ VGK,Shots on goal,sog,Over,1.5,8475314.0,UTA,Anders Lee Over 1.5 shots,-165,0.5723,0.5612,0.5835,-5.0,-8.1,,,False,False,False
+8475314-sog-Under,-401892853,UTA @ VGK,Shots on goal,sog,Under,1.5,8475314.0,UTA,Anders Lee Under 1.5 shots,125,0.4277,0.4388,0.4165,-1.7,-3.8,,,False,False,False
+8475314-sog-alt1,-401892853,UTA @ VGK,Alt shots,sog,Over,0.5,8475314.0,UTA,Anders Lee 1+ shots,-800,0.8391,0.8395,0.8386,-5.0,-5.6,,,True,False,False
+8475314-sog-alt2,-401892853,UTA @ VGK,Alt shots,sog,Over,1.5,8475314.0,UTA,Anders Lee 2+ shots,-165,0.5743,0.5612,0.5874,-4.8,-7.8,,,True,False,False
+8483431-sog-Over,-401892853,UTA @ VGK,Shots on goal,sog,Over,1.5,8483431.0,UTA,Logan Cooley Over 1.5 shots,-165,0.5601,0.5368,0.5835,-6.3,-10.0,,,False,False,False
+8483431-sog-Under,-401892853,UTA @ VGK,Shots on goal,sog,Under,1.5,8483431.0,UTA,Logan Cooley Under 1.5 shots,125,0.4399,0.4632,0.4165,-0.5,-1.0,,,False,False,False
+8483431-sog-alt1,-401892853,UTA @ VGK,Alt shots,sog,Over,0.5,8483431.0,UTA,Logan Cooley 1+ shots,-800,0.8323,0.826,0.8386,-5.7,-6.4,,,True,False,False
+8483431-sog-alt2,-401892853,UTA @ VGK,Alt shots,sog,Over,1.5,8483431.0,UTA,Logan Cooley 2+ shots,-165,0.5621,0.5368,0.5874,-6.1,-9.7,,,True,False,False
+8477346-sog-Over,-401892853,UTA @ VGK,Shots on goal,sog,Over,1.5,8477346.0,UTA,MacKenzie Weegar Over 1.5 shots,115,0.4544,0.4722,0.4367,-1.1,-2.3,,,False,False,False
+8477346-sog-Under,-401892853,UTA @ VGK,Shots on goal,sog,Under,1.5,8477346.0,UTA,MacKenzie Weegar Under 1.5 shots,-150,0.5456,0.5278,0.5633,-5.4,-9.1,,,False,False,False
+8477346-sog-alt1,-401892853,UTA @ VGK,Alt shots,sog,Over,0.5,8477346.0,UTA,MacKenzie Weegar 1+ shots,-375,0.7659,0.787,0.7448,-2.4,-3.0,,,True,False,False
+8474586-sog-Over,-401892852,DAL @ SEA,Shots on goal,sog,Over,1.5,8474586.0,SEA,Jordan Eberle Over 1.5 shots,-150,0.5404,0.5174,0.5633,-6.0,-9.9,,,False,False,False
+8474586-sog-Under,-401892852,DAL @ SEA,Shots on goal,sog,Under,1.5,8474586.0,SEA,Jordan Eberle Under 1.5 shots,115,0.4596,0.4826,0.4367,-0.6,-1.2,,,False,False,False
+8474586-sog-alt1,-401892852,DAL @ SEA,Alt shots,sog,Over,0.5,8474586.0,SEA,Jordan Eberle 1+ shots,-800,0.8267,0.8148,0.8386,-6.2,-7.0,,,True,False,False
+8474586-sog-alt2,-401892852,DAL @ SEA,Alt shots,sog,Over,1.5,8474586.0,SEA,Jordan Eberle 2+ shots,-150,0.5417,0.5174,0.566,-5.8,-9.7,,,True,False,False
+8482665-sog-Over,-401892852,DAL @ SEA,Shots on goal,sog,Over,1.5,8482665.0,SEA,Matty Beniers Over 1.5 shots,-180,0.5998,0.598,0.6017,-4.3,-6.7,,0.6115,False,False,False
+8482665-sog-Under,-401892852,DAL @ SEA,Shots on goal,sog,Under,1.5,8482665.0,SEA,Matty Beniers Under 1.5 shots,135,0.4002,0.402,0.3983,-2.5,-6.0,,0.3885,False,False,False
+8482665-sog-alt1,-401892852,DAL @ SEA,Alt shots,sog,Over,0.5,8482665.0,SEA,Matty Beniers 1+ shots,-900,0.854,0.8589,0.8491,-4.6,-5.1,,0.8599,True,False,False
+8482665-sog-alt2,-401892852,DAL @ SEA,Alt shots,sog,Over,1.5,8482665.0,SEA,Matty Beniers 2+ shots,-180,0.6022,0.598,0.6065,-4.1,-6.3,,0.6139,True,False,False
+8482713-sog-Over,-401892852,DAL @ SEA,Shots on goal,sog,Over,1.5,8482713.0,SEA,Mackie Samoskevich Over 1.5 shots,-190,0.5723,0.5285,0.6161,-8.3,-12.6,,,False,False,False
+8482713-sog-Under,-401892852,DAL @ SEA,Shots on goal,sog,Under,1.5,8482713.0,SEA,Mackie Samoskevich Under 1.5 shots,145,0.4277,0.4715,0.3839,2.0,4.8,,,False,False,False
+8482713-sog-alt1,-401892852,DAL @ SEA,Alt shots,sog,Over,0.5,8482713.0,SEA,Mackie Samoskevich 1+ shots,-950,0.8374,0.8212,0.8535,-6.7,-7.4,,,True,False,False
+8482713-sog-alt2,-401892852,DAL @ SEA,Alt shots,sog,Over,1.5,8482713.0,SEA,Mackie Samoskevich 2+ shots,-190,0.5733,0.5285,0.6181,-8.2,-12.5,,,True,False,False
+8482751-sog-Over,-401892852,DAL @ SEA,Shots on goal,sog,Over,1.5,8482751.0,SEA,Ryan Winterton Over 1.5 shots,100,0.4157,0.362,0.4694,-8.4,-16.9,,,False,False,False
+8482751-sog-Under,-401892852,DAL @ SEA,Shots on goal,sog,Under,1.5,8482751.0,SEA,Ryan Winterton Under 1.5 shots,-130,0.5843,0.638,0.5306,1.9,3.4,Value,,False,False,False
+8482751-sog-alt1,-401892852,DAL @ SEA,Alt shots,sog,Over,0.5,8482751.0,SEA,Ryan Winterton 1+ shots,-475,0.744,0.7086,0.7793,-8.2,-9.9,,,True,False,False
+8482874-sog-Over,-401892852,DAL @ SEA,Shots on goal,sog,Over,0.5,8482874.0,SEA,Jacob Melanson Over 0.5 shots,-190,0.5983,0.5804,0.6161,-5.7,-8.7,,,False,False,False
+8482874-sog-Under,-401892852,DAL @ SEA,Shots on goal,sog,Under,0.5,8482874.0,SEA,Jacob Melanson Under 0.5 shots,145,0.4017,0.4196,0.3839,-0.6,-1.6,,,False,False,False
+8482874-sog-alt1,-401892852,DAL @ SEA,Alt shots,sog,Over,0.5,8482874.0,SEA,Jacob Melanson 1+ shots,-190,0.5993,0.5804,0.6181,-5.6,-8.5,,,True,False,False
+8481554-sog-Over,-401892852,DAL @ SEA,Shots on goal,sog,Over,1.5,8481554.0,SEA,Kaapo Kakko Over 1.5 shots,120,0.3863,0.3479,0.4248,-6.8,-15.0,,,False,False,False
+8481554-sog-Under,-401892852,DAL @ SEA,Shots on goal,sog,Under,1.5,8481554.0,SEA,Kaapo Kakko Under 1.5 shots,-160,0.6137,0.6521,0.5752,-0.2,-0.3,,,False,False,False
+8481554-sog-alt1,-401892852,DAL @ SEA,Alt shots,sog,Over,0.5,8481554.0,SEA,Kaapo Kakko 1+ shots,-375,0.721,0.6972,0.7448,-6.8,-8.7,,,True,False,False
+8478407-sog-Over,-401892852,DAL @ SEA,Shots on goal,sog,Over,1.5,8478407.0,SEA,Vince Dunn Over 1.5 shots,-140,0.5368,0.5291,0.5446,-4.7,-8.0,,,False,False,False
+8478407-sog-Under,-401892852,DAL @ SEA,Shots on goal,sog,Under,1.5,8478407.0,SEA,Vince Dunn Under 1.5 shots,105,0.4632,0.4709,0.4554,-2.5,-5.1,,,False,False,False
+8478407-sog-alt1,-401892852,DAL @ SEA,Alt shots,sog,Over,0.5,8478407.0,SEA,Vince Dunn 1+ shots,-650,0.8196,0.8216,0.8176,-4.7,-5.4,,,True,False,False
+8478407-sog-alt2,-401892852,DAL @ SEA,Alt shots,sog,Over,1.5,8478407.0,SEA,Vince Dunn 2+ shots,-140,0.5397,0.5291,0.5503,-4.4,-7.5,,,True,False,False
+8477986-sog-Over,-401892852,DAL @ SEA,Shots on goal,sog,Over,2.5,8477986.0,SEA,Brandon Montour Over 2.5 shots,140,0.3634,0.3359,0.3909,-5.3,-12.8,,,False,False,False
+8477986-sog-Under,-401892852,DAL @ SEA,Shots on goal,sog,Under,2.5,8477986.0,SEA,Brandon Montour Under 2.5 shots,-185,0.6366,0.6641,0.6091,-1.3,-1.9,,,False,False,False
+8477986-sog-alt1,-401892852,DAL @ SEA,Alt shots,sog,Over,0.5,8477986.0,SEA,Brandon Montour 1+ shots,-1200,0.8633,0.8557,0.8708,-6.0,-6.5,,,True,False,False
+8477986-sog-alt2,-401892852,DAL @ SEA,Alt shots,sog,Over,1.5,8477986.0,SEA,Brandon Montour 2+ shots,-220,0.6201,0.5916,0.6486,-6.7,-9.8,,,True,False,False
+8480027-sog-Over,-401892852,DAL @ SEA,Shots on goal,sog,Over,3.5,8480027.0,DAL,Jason Robertson Over 3.5 shots,130,0.3947,0.381,0.4085,-4.0,-9.2,,,False,False,False
+8480027-sog-Under,-401892852,DAL @ SEA,Shots on goal,sog,Under,3.5,8480027.0,DAL,Jason Robertson Under 3.5 shots,-170,0.6053,0.619,0.5915,-2.4,-3.9,,,False,False,False
+8480027-sog-alt2,-401892852,DAL @ SEA,Alt shots,sog,Over,1.5,8480027.0,DAL,Jason Robertson 2+ shots,-650,0.8065,0.7954,0.8176,-6.0,-6.9,,,True,False,False
+8480027-sog-alt3,-401892852,DAL @ SEA,Alt shots,sog,Over,2.5,8480027.0,DAL,Jason Robertson 3+ shots,-200,0.6079,0.5869,0.6289,-5.9,-8.8,,,True,False,False
+8478449-sog-Over,-401892852,DAL @ SEA,Shots on goal,sog,Over,1.5,8478449.0,DAL,Roope Hintz Over 1.5 shots,-170,0.5694,0.5474,0.5915,-6.0,-9.6,,,False,False,False
+8478449-sog-Under,-401892852,DAL @ SEA,Shots on goal,sog,Under,1.5,8478449.0,DAL,Roope Hintz Under 1.5 shots,130,0.4306,0.4526,0.4085,-0.4,-1.0,,,False,False,False
+8478449-sog-alt1,-401892852,DAL @ SEA,Alt shots,sog,Over,0.5,8478449.0,DAL,Roope Hintz 1+ shots,-800,0.8353,0.8319,0.8386,-5.4,-6.0,,,True,False,False
+8478449-sog-alt2,-401892852,DAL @ SEA,Alt shots,sog,Over,1.5,8478449.0,DAL,Roope Hintz 2+ shots,-170,0.5707,0.5474,0.594,-5.9,-9.4,,,True,False,False
+8484938-sog-Over,-401892852,DAL @ SEA,Shots on goal,sog,Over,1.5,8484938.0,DAL,Arttu Hyry Over 1.5 shots,-130,0.485,0.4394,0.5306,-8.0,-14.2,,,False,False,False
+8484938-sog-Under,-401892852,DAL @ SEA,Shots on goal,sog,Under,1.5,8484938.0,DAL,Arttu Hyry Under 1.5 shots,100,0.515,0.5606,0.4694,1.5,3.0,Value,,False,False,False
+8484938-sog-alt1,-401892852,DAL @ SEA,Alt shots,sog,Over,0.5,8484938.0,DAL,Arttu Hyry 1+ shots,-600,0.787,0.7654,0.8086,-7.0,-8.2,,,True,False,False
+8484829-sog-Over,-401892852,DAL @ SEA,Shots on goal,sog,Over,1.5,8484829.0,DAL,Justin Hryckowian Over 1.5 shots,125,0.3813,0.346,0.4165,-6.3,-14.2,,,False,False,False
+8484829-sog-Under,-401892852,DAL @ SEA,Shots on goal,sog,Under,1.5,8484829.0,DAL,Justin Hryckowian Under 1.5 shots,-165,0.6187,0.654,0.5835,-0.4,-0.6,,,False,False,False
+8484829-sog-alt1,-401892852,DAL @ SEA,Alt shots,sog,Over,0.5,8484829.0,DAL,Justin Hryckowian 1+ shots,-375,0.7203,0.6957,0.7448,-6.9,-8.8,,,True,False,False
+8482740-sog-Over,-401892852,DAL @ SEA,Shots on goal,sog,Over,2.5,8482740.0,DAL,Wyatt Johnston Over 2.5 shots,-115,0.498,0.4961,0.5,-3.7,-6.9,,,False,False,False
+8482740-sog-Under,-401892852,DAL @ SEA,Shots on goal,sog,Under,2.5,8482740.0,DAL,Wyatt Johnston Under 2.5 shots,-115,0.502,0.5039,0.5,-3.3,-6.2,,,False,False,False
+8482740-sog-alt1,-401892852,DAL @ SEA,Alt shots,sog,Over,0.5,8482740.0,DAL,Wyatt Johnston 1+ shots,-2000,0.9088,0.9191,0.8985,-4.4,-4.6,,,True,False,False
+8482740-sog-alt2,-401892852,DAL @ SEA,Alt shots,sog,Over,1.5,8482740.0,DAL,Wyatt Johnston 2+ shots,-375,0.7374,0.7301,0.7448,-5.2,-6.6,,,True,False,False
+8482740-sog-alt3,-401892852,DAL @ SEA,Alt shots,sog,Over,2.5,8482740.0,DAL,Wyatt Johnston 3+ shots,-115,0.5004,0.4961,0.5046,-3.5,-6.5,,,True,False,False
+8475794-sog-Over,-401892852,DAL @ SEA,Shots on goal,sog,Over,1.5,8475794.0,DAL,Tyler Seguin Over 1.5 shots,-115,0.5008,0.5016,0.5,-3.4,-6.4,,,False,False,False
+8475794-sog-Under,-401892852,DAL @ SEA,Shots on goal,sog,Under,1.5,8475794.0,DAL,Tyler Seguin Under 1.5 shots,-115,0.4992,0.4984,0.5,-3.6,-6.7,,,False,False,False
+8475794-sog-alt1,-401892852,DAL @ SEA,Alt shots,sog,Over,0.5,8475794.0,DAL,Tyler Seguin 1+ shots,-525,0.7989,0.8053,0.7925,-4.1,-4.9,,,True,False,False
+8475794-sog-alt2,-401892852,DAL @ SEA,Alt shots,sog,Over,1.5,8475794.0,DAL,Tyler Seguin 2+ shots,-115,0.5031,0.5016,0.5046,-3.2,-5.9,,,True,False,False
+8478420-sog-Over,-401892852,DAL @ SEA,Shots on goal,sog,Over,2.5,8478420.0,DAL,Mikko Rantanen Over 2.5 shots,135,0.3936,0.3889,0.3983,-3.2,-7.5,,,False,False,False
+8478420-sog-Under,-401892852,DAL @ SEA,Shots on goal,sog,Under,2.5,8478420.0,DAL,Mikko Rantanen Under 2.5 shots,-180,0.6064,0.6111,0.6017,-3.6,-5.7,,,False,False,False
+8478420-sog-alt1,-401892852,DAL @ SEA,Alt shots,sog,Over,0.5,8478420.0,DAL,Mikko Rantanen 1+ shots,-1200,0.8755,0.8802,0.8708,-4.8,-5.2,,,True,False,False
+8478420-sog-alt2,-401892852,DAL @ SEA,Alt shots,sog,Over,1.5,8478420.0,DAL,Mikko Rantanen 2+ shots,-230,0.6494,0.6413,0.6575,-4.8,-6.8,,,True,False,False
+8480036-sog-Over,-401892852,DAL @ SEA,Shots on goal,sog,Over,1.5,8480036.0,DAL,Miro Heiskanen Over 1.5 shots,-180,0.5655,0.5293,0.6017,-7.7,-12.0,,,False,False,False
+8480036-sog-Under,-401892852,DAL @ SEA,Shots on goal,sog,Under,1.5,8480036.0,DAL,Miro Heiskanen Under 1.5 shots,135,0.4345,0.4707,0.3983,0.9,2.1,,,False,False,False
+8480036-sog-alt1,-401892852,DAL @ SEA,Alt shots,sog,Over,0.5,8480036.0,DAL,Miro Heiskanen 1+ shots,-900,0.8354,0.8217,0.8491,-6.5,-7.2,,,True,False,False
+8480036-sog-alt2,-401892852,DAL @ SEA,Alt shots,sog,Over,1.5,8480036.0,DAL,Miro Heiskanen 2+ shots,-180,0.5679,0.5293,0.6065,-7.5,-11.7,,,True,False,False
+8481581-sog-Over,-401892852,DAL @ SEA,Shots on goal,sog,Over,1.5,8481581.0,DAL,Thomas Harley Over 1.5 shots,-140,0.5447,0.5449,0.5446,-3.9,-6.6,,,False,False,False
+8481581-sog-Under,-401892852,DAL @ SEA,Shots on goal,sog,Under,1.5,8481581.0,DAL,Thomas Harley Under 1.5 shots,105,0.4553,0.4551,0.4554,-3.3,-6.7,,,False,False,False
+8481581-sog-alt1,-401892852,DAL @ SEA,Alt shots,sog,Over,0.5,8481581.0,DAL,Thomas Harley 1+ shots,-650,0.8241,0.8305,0.8176,-4.3,-4.9,,,True,False,False
+8481581-sog-alt2,-401892852,DAL @ SEA,Alt shots,sog,Over,1.5,8481581.0,DAL,Thomas Harley 2+ shots,-140,0.5476,0.5449,0.5503,-3.6,-6.1,,,True,False,False
+8477934-sog-Over,-401892851,WSH @ EDM,Shots on goal,sog,Over,3.5,8477934.0,EDM,Leon Draisaitl Over 3.5 shots,-110,0.4476,0.4053,0.4899,-7.6,-14.6,,,False,False,False
+8477934-sog-Under,-401892851,WSH @ EDM,Shots on goal,sog,Under,3.5,8477934.0,EDM,Leon Draisaitl Under 3.5 shots,-120,0.5524,0.5947,0.5101,0.7,1.3,,,False,False,False
+8477934-sog-alt2,-401892851,WSH @ EDM,Alt shots,sog,Over,1.5,8477934.0,EDM,Leon Draisaitl 2+ shots,-900,0.8299,0.8107,0.8491,-7.0,-7.8,,,True,False,False
+8477934-sog-alt3,-401892851,WSH @ EDM,Alt shots,sog,Over,2.5,8477934.0,EDM,Leon Draisaitl 3+ shots,-260,0.6456,0.6099,0.6813,-7.7,-10.6,,,True,False,False
+8482703-sog-Over,-401892851,WSH @ EDM,Shots on goal,sog,Over,1.5,8482703.0,EDM,Colton Dach Over 1.5 shots,125,0.3872,0.3578,0.4165,-5.7,-12.9,,,False,False,False
+8482703-sog-Under,-401892851,WSH @ EDM,Shots on goal,sog,Under,1.5,8482703.0,EDM,Colton Dach Under 1.5 shots,-165,0.6128,0.6422,0.5835,-1.0,-1.6,,,False,False,False
+8482703-sog-alt1,-401892851,WSH @ EDM,Alt shots,sog,Over,0.5,8482703.0,EDM,Colton Dach 1+ shots,-375,0.725,0.7053,0.7448,-6.4,-8.2,,,True,False,False
+8477953-sog-Over,-401892851,WSH @ EDM,Shots on goal,sog,Over,1.5,8477953.0,EDM,Kasperi Kapanen Over 1.5 shots,110,0.4228,0.3998,0.4459,-5.3,-11.2,,,False,False,False
+8477953-sog-Under,-401892851,WSH @ EDM,Shots on goal,sog,Under,1.5,8477953.0,EDM,Kasperi Kapanen Under 1.5 shots,-145,0.5772,0.6002,0.5541,-1.5,-2.5,,,False,False,False
+8477953-sog-alt1,-401892851,WSH @ EDM,Alt shots,sog,Over,0.5,8477953.0,EDM,Kasperi Kapanen 1+ shots,-425,0.7506,0.7374,0.7637,-5.9,-7.3,,,True,False,False
+8481617-sog-Over,-401892851,WSH @ EDM,Shots on goal,sog,Over,1.5,8481617.0,EDM,Vasily Podkolzin Over 1.5 shots,-165,0.5562,0.529,0.5835,-6.6,-10.7,,,False,False,False
+8481617-sog-Under,-401892851,WSH @ EDM,Shots on goal,sog,Under,1.5,8481617.0,EDM,Vasily Podkolzin Under 1.5 shots,125,0.4438,0.471,0.4165,-0.1,-0.2,,,False,False,False
+8481617-sog-alt1,-401892851,WSH @ EDM,Alt shots,sog,Over,0.5,8481617.0,EDM,Vasily Podkolzin 1+ shots,-750,0.827,0.8215,0.8324,-5.5,-6.3,,,True,False,False
+8481617-sog-alt2,-401892851,WSH @ EDM,Alt shots,sog,Over,1.5,8481617.0,EDM,Vasily Podkolzin 2+ shots,-160,0.5548,0.529,0.5806,-6.1,-9.9,,,True,False,False
+8476454-sog-Over,-401892851,WSH @ EDM,Shots on goal,sog,Over,1.5,8476454.0,EDM,Ryan Nugent-Hopkins Over 1.5 shots,-130,0.5534,0.5761,0.5306,-1.2,-2.1,,,False,False,False
+8476454-sog-Under,-401892851,WSH @ EDM,Shots on goal,sog,Under,1.5,8476454.0,EDM,Ryan Nugent-Hopkins Under 1.5 shots,100,0.4466,0.4239,0.4694,-5.3,-10.7,,,False,False,False
+8476454-sog-alt1,-401892851,WSH @ EDM,Alt shots,sog,Over,0.5,8476454.0,EDM,Ryan Nugent-Hopkins 1+ shots,-650,0.8326,0.8476,0.8176,-3.4,-3.9,,,True,False,False
+8476454-sog-alt2,-401892851,WSH @ EDM,Alt shots,sog,Over,1.5,8476454.0,EDM,Ryan Nugent-Hopkins 2+ shots,-130,0.5547,0.5761,0.5332,-1.1,-1.9,,,True,False,False
+8478402-sog-Over,-401892851,WSH @ EDM,Shots on goal,sog,Over,2.5,8478402.0,EDM,Connor McDavid Over 2.5 shots,-150,0.5451,0.5268,0.5633,-5.5,-9.2,,,False,False,False
+8478402-sog-Under,-401892851,WSH @ EDM,Shots on goal,sog,Under,2.5,8478402.0,EDM,Connor McDavid Under 2.5 shots,115,0.4549,0.4732,0.4367,-1.0,-2.2,,,False,False,False
+8478402-sog-alt1,-401892851,WSH @ EDM,Alt shots,sog,Over,0.5,8478402.0,EDM,Connor McDavid 1+ shots,-2800,0.9196,0.9283,0.9109,-4.6,-4.8,,,True,False,False
+8478402-sog-alt2,-401892851,WSH @ EDM,Alt shots,sog,Over,1.5,8478402.0,EDM,Connor McDavid 2+ shots,-475,0.7662,0.7531,0.7793,-6.0,-7.2,,,True,False,False
+8478402-sog-alt3,-401892851,WSH @ EDM,Alt shots,sog,Over,2.5,8478402.0,EDM,Connor McDavid 3+ shots,-150,0.5464,0.5268,0.566,-5.4,-8.9,,,True,False,False
+8480803-sog-Over,-401892851,WSH @ EDM,Shots on goal,sog,Over,2.5,8480803.0,EDM,Evan Bouchard Over 2.5 shots,-105,0.4541,0.4285,0.4797,-5.8,-11.3,,,False,False,False
+8480803-sog-Under,-401892851,WSH @ EDM,Shots on goal,sog,Under,2.5,8480803.0,EDM,Evan Bouchard Under 2.5 shots,-125,0.5459,0.5715,0.5203,-1.0,-1.7,,,False,False,False
+8480803-sog-alt1,-401892851,WSH @ EDM,Alt shots,sog,Over,0.5,8480803.0,EDM,Evan Bouchard 1+ shots,-1800,0.8949,0.8961,0.8937,-5.2,-5.5,,,True,False,False
+8480803-sog-alt2,-401892851,WSH @ EDM,Alt shots,sog,Over,1.5,8480803.0,EDM,Evan Bouchard 2+ shots,-320,0.6973,0.6758,0.7188,-6.5,-8.5,,,True,False,False
+8471214-sog-Over,-401892851,WSH @ EDM,Shots on goal,sog,Over,1.5,8471214.0,WSH,Alex Ovechkin Over 1.5 shots,-130,0.5676,0.6046,0.5306,0.2,0.4,,,False,False,False
+8471214-sog-Under,-401892851,WSH @ EDM,Shots on goal,sog,Under,1.5,8471214.0,WSH,Alex Ovechkin Under 1.5 shots,100,0.4324,0.3954,0.4694,-6.8,-13.5,,,False,False,False
+8471214-sog-alt1,-401892851,WSH @ EDM,Alt shots,sog,Over,0.5,8471214.0,WSH,Alex Ovechkin 1+ shots,-650,0.84,0.8623,0.8176,-2.7,-3.1,,,True,False,False
+8471214-sog-alt2,-401892851,WSH @ EDM,Alt shots,sog,Over,1.5,8471214.0,WSH,Alex Ovechkin 2+ shots,-130,0.5689,0.6046,0.5332,0.4,0.7,,,True,False,False
+8484186-sog-Over,-401892851,WSH @ EDM,Shots on goal,sog,Over,2.5,8484186.0,WSH,Ryan Leonard Over 2.5 shots,-120,0.4457,0.3813,0.5101,-10.0,-18.3,,,False,False,False
+8484186-sog-Under,-401892851,WSH @ EDM,Shots on goal,sog,Under,2.5,8484186.0,WSH,Ryan Leonard Under 2.5 shots,-110,0.5543,0.6187,0.4899,3.0,5.8,Value,,False,False,False
+8484186-sog-alt1,-401892851,WSH @ EDM,Alt shots,sog,Over,0.5,8484186.0,WSH,Ryan Leonard 1+ shots,-2000,0.8877,0.877,0.8985,-6.5,-6.8,,,True,False,False
+8484186-sog-alt2,-401892851,WSH @ EDM,Alt shots,sog,Over,1.5,8484186.0,WSH,Ryan Leonard 2+ shots,-375,0.6896,0.6344,0.7448,-10.0,-12.6,,,True,False,False
+8478440-sog-Over,-401892851,WSH @ EDM,Shots on goal,sog,Over,1.5,8478440.0,WSH,Dylan Strome Over 1.5 shots,-105,0.4856,0.4915,0.4797,-2.7,-5.2,,,False,False,False
+8478440-sog-Under,-401892851,WSH @ EDM,Shots on goal,sog,Under,1.5,8478440.0,WSH,Dylan Strome Under 1.5 shots,-125,0.5144,0.5085,0.5203,-4.1,-7.4,,,False,False,False
+8478440-sog-alt1,-401892851,WSH @ EDM,Alt shots,sog,Over,0.5,8478440.0,WSH,Dylan Strome 1+ shots,-475,0.7892,0.7991,0.7793,-3.7,-4.5,,,True,False,False
+8481656-sog-Over,-401892851,WSH @ EDM,Shots on goal,sog,Over,1.5,8481656.0,WSH,Aliaksei Protas Over 1.5 shots,-130,0.5274,0.5242,0.5306,-3.8,-6.7,,,False,False,False
+8481656-sog-Under,-401892851,WSH @ EDM,Shots on goal,sog,Under,1.5,8481656.0,WSH,Aliaksei Protas Under 1.5 shots,100,0.4726,0.4758,0.4694,-2.7,-5.5,,,False,False,False
+8481656-sog-alt1,-401892851,WSH @ EDM,Alt shots,sog,Over,0.5,8481656.0,WSH,Aliaksei Protas 1+ shots,-600,0.8137,0.8187,0.8086,-4.3,-5.1,,,True,False,False
+8481656-sog-alt2,-401892851,WSH @ EDM,Alt shots,sog,Over,1.5,8481656.0,WSH,Aliaksei Protas 2+ shots,-130,0.5287,0.5242,0.5332,-3.7,-6.5,,,True,False,False
+8476432-sog-Over,-401892851,WSH @ EDM,Shots on goal,sog,Over,1.5,8476432.0,WSH,Boone Jenner Over 1.5 shots,-105,0.4955,0.5112,0.4797,-1.7,-3.3,,,False,False,False
+8476432-sog-Under,-401892851,WSH @ EDM,Shots on goal,sog,Under,1.5,8476432.0,WSH,Boone Jenner Under 1.5 shots,-125,0.5045,0.4888,0.5203,-5.1,-9.2,,,False,False,False
+8476432-sog-alt1,-401892851,WSH @ EDM,Alt shots,sog,Over,0.5,8476432.0,WSH,Boone Jenner 1+ shots,-475,0.7952,0.8111,0.7793,-3.1,-3.7,,,True,False,False
+8476880-sog-Over,-401892851,WSH @ EDM,Shots on goal,sog,Over,1.5,8476880.0,WSH,Tom Wilson Over 1.5 shots,-145,0.5427,0.5312,0.5541,-4.9,-8.3,,,False,False,False
+8476880-sog-Under,-401892851,WSH @ EDM,Shots on goal,sog,Under,1.5,8476880.0,WSH,Tom Wilson Under 1.5 shots,110,0.4573,0.4688,0.4459,-1.9,-4.0,,,False,False,False
+8476880-sog-alt1,-401892851,WSH @ EDM,Alt shots,sog,Over,0.5,8476880.0,WSH,Tom Wilson 1+ shots,-700,0.8241,0.8228,0.8255,-5.1,-5.8,,,True,False,False
+8476880-sog-alt2,-401892851,WSH @ EDM,Alt shots,sog,Over,1.5,8476880.0,WSH,Tom Wilson 2+ shots,-145,0.5448,0.5312,0.5583,-4.7,-7.9,,,True,False,False
+8479400-sog-Over,-401892851,WSH @ EDM,Shots on goal,sog,Over,1.5,8479400.0,WSH,Pierre-Luc Dubois Over 1.5 shots,-110,0.489,0.4881,0.4899,-3.5,-6.6,,,False,False,False
+8479400-sog-Under,-401892851,WSH @ EDM,Shots on goal,sog,Under,1.5,8479400.0,WSH,Pierre-Luc Dubois Under 1.5 shots,-120,0.511,0.5119,0.5101,-3.4,-6.3,,,False,False,False
+8479400-sog-alt1,-401892851,WSH @ EDM,Alt shots,sog,Over,0.5,8479400.0,WSH,Pierre-Luc Dubois 1+ shots,-525,0.7948,0.7971,0.7925,-4.5,-5.4,,,True,False,False
+8477949-sog-Over,-401892851,WSH @ EDM,Shots on goal,sog,Over,2.5,8477949.0,WSH,Alex Tuch Over 2.5 shots,110,0.4179,0.3898,0.4459,-5.8,-12.3,,,False,False,False
+8477949-sog-Under,-401892851,WSH @ EDM,Shots on goal,sog,Under,2.5,8477949.0,WSH,Alex Tuch Under 2.5 shots,-145,0.5821,0.6102,0.5541,-1.0,-1.6,,,False,False,False
+8477949-sog-alt1,-401892851,WSH @ EDM,Alt shots,sog,Over,0.5,8477949.0,WSH,Alex Tuch 1+ shots,-1400,0.8806,0.8807,0.8805,-5.3,-5.7,,,True,False,False
+8477949-sog-alt2,-401892851,WSH @ EDM,Alt shots,sog,Over,1.5,8477949.0,WSH,Alex Tuch 2+ shots,-275,0.667,0.6422,0.6918,-6.6,-9.0,,,True,False,False
+8484873-sog-Over,-401892851,WSH @ EDM,Shots on goal,sog,Over,2.5,8484873.0,WSH,Cole Hutson Over 2.5 shots,120,0.3501,0.2754,0.4248,-10.4,-23.0,,0.3638,False,False,False
+8484873-sog-Under,-401892851,WSH @ EDM,Shots on goal,sog,Under,2.5,8484873.0,WSH,Cole Hutson Under 2.5 shots,-160,0.6499,0.7246,0.5752,3.5,5.6,Value,0.6362,False,False,False
+8484873-sog-alt1,-401892851,WSH @ EDM,Alt shots,sog,Over,0.5,8484873.0,WSH,Cole Hutson 1+ shots,-1200,0.8462,0.8216,0.8708,-7.7,-8.3,,0.8544,True,False,False
+8484873-sog-alt2,-401892851,WSH @ EDM,Alt shots,sog,Over,1.5,8484873.0,WSH,Cole Hutson 2+ shots,-245,0.5996,0.5292,0.6699,-11.1,-15.6,,0.6142,True,False,False
+8474150-sog-Over,-401892850,BUF @ CGY,Shots on goal,sog,Over,2.5,8474150.0,CGY,Mikael Backlund Over 2.5 shots,130,0.3894,0.3703,0.4085,-4.5,-10.4,,,False,False,False
+8474150-sog-Under,-401892850,BUF @ CGY,Shots on goal,sog,Under,2.5,8474150.0,CGY,Mikael Backlund Under 2.5 shots,-170,0.6106,0.6297,0.5915,-1.9,-3.0,,,False,False,False
+8474150-sog-alt1,-401892850,BUF @ CGY,Alt shots,sog,Over,0.5,8474150.0,CGY,Mikael Backlund 1+ shots,-1200,0.8715,0.8721,0.8708,-5.2,-5.6,,,True,False,False
+8474150-sog-alt2,-401892850,BUF @ CGY,Alt shots,sog,Over,1.5,8474150.0,CGY,Mikael Backlund 2+ shots,-230,0.641,0.6244,0.6575,-5.6,-8.0,,,True,False,False
+8480028-sog-Over,-401892850,BUF @ CGY,Shots on goal,sog,Over,1.5,8480028.0,CGY,Morgan Frost Over 1.5 shots,-105,0.4684,0.4571,0.4797,-4.4,-8.6,,,False,False,False
+8480028-sog-Under,-401892850,BUF @ CGY,Shots on goal,sog,Under,1.5,8480028.0,CGY,Morgan Frost Under 1.5 shots,-125,0.5316,0.5429,0.5203,-2.4,-4.3,,,False,False,False
+8480028-sog-alt1,-401892850,BUF @ CGY,Alt shots,sog,Over,0.5,8480028.0,CGY,Morgan Frost 1+ shots,-450,0.7746,0.7773,0.7719,-4.4,-5.3,,,True,False,False
+8481068-sog-Over,-401892850,BUF @ CGY,Shots on goal,sog,Over,1.5,8481068.0,CGY,Yegor Sharangovich Over 1.5 shots,-150,0.5756,0.5879,0.5633,-2.4,-4.1,,,False,False,False
+8481068-sog-Under,-401892850,BUF @ CGY,Shots on goal,sog,Under,1.5,8481068.0,CGY,Yegor Sharangovich Under 1.5 shots,115,0.4244,0.4121,0.4367,-4.1,-8.8,,,False,False,False
+8481068-sog-alt1,-401892850,BUF @ CGY,Alt shots,sog,Over,0.5,8481068.0,CGY,Yegor Sharangovich 1+ shots,-700,0.8396,0.8538,0.8255,-3.5,-4.0,,,True,False,False
+8481068-sog-alt2,-401892850,BUF @ CGY,Alt shots,sog,Over,1.5,8481068.0,CGY,Yegor Sharangovich 2+ shots,-150,0.577,0.5879,0.566,-2.3,-3.8,,,True,False,False
+8476458-sog-Over,-401892850,BUF @ CGY,Shots on goal,sog,Over,1.5,8476458.0,CGY,Ryan Strome Over 1.5 shots,-105,0.4474,0.4151,0.4797,-6.5,-12.7,,,False,False,False
+8476458-sog-Under,-401892850,BUF @ CGY,Shots on goal,sog,Under,1.5,8476458.0,CGY,Ryan Strome Under 1.5 shots,-125,0.5526,0.5849,0.5203,-0.3,-0.5,,,False,False,False
+8476458-sog-alt1,-401892850,BUF @ CGY,Alt shots,sog,Over,0.5,8476458.0,CGY,Ryan Strome 1+ shots,-475,0.7639,0.7485,0.7793,-6.2,-7.5,,,True,False,False
+8482679-sog-Over,-401892850,BUF @ CGY,Shots on goal,sog,Over,2.5,8482679.0,CGY,Matt Coronato Over 2.5 shots,-115,0.4786,0.4572,0.5,-5.6,-10.5,,,False,False,False
+8482679-sog-Under,-401892850,BUF @ CGY,Shots on goal,sog,Under,2.5,8482679.0,CGY,Matt Coronato Under 2.5 shots,-115,0.5214,0.5428,0.5,-1.4,-2.5,,,False,False,False
+8482679-sog-alt1,-401892850,BUF @ CGY,Alt shots,sog,Over,0.5,8482679.0,CGY,Matt Coronato 1+ shots,-1800,0.9001,0.9064,0.8937,-4.7,-5.0,,,True,False,False
+8482679-sog-alt2,-401892850,BUF @ CGY,Alt shots,sog,Over,1.5,8482679.0,CGY,Matt Coronato 2+ shots,-350,0.7166,0.6995,0.7338,-6.1,-7.9,,,True,False,False
+8483609-sog-Over,-401892850,BUF @ CGY,Shots on goal,sog,Over,1.5,8483609.0,CGY,Adam Klapka Over 1.5 shots,115,0.4227,0.4087,0.4367,-4.2,-9.1,,,False,False,False
+8483609-sog-Under,-401892850,BUF @ CGY,Shots on goal,sog,Under,1.5,8483609.0,CGY,Adam Klapka Under 1.5 shots,-150,0.5773,0.5913,0.5633,-2.3,-3.8,,,False,False,False
+8483609-sog-alt1,-401892850,BUF @ CGY,Alt shots,sog,Over,0.5,8483609.0,CGY,Adam Klapka 1+ shots,-425,0.7538,0.7439,0.7637,-5.6,-6.9,,,True,False,False
+8480797-sog-Over,-401892850,BUF @ CGY,Shots on goal,sog,Over,2.5,8480797.0,CGY,Joel Farabee Over 2.5 shots,115,0.3914,0.3461,0.4367,-7.4,-15.8,,,False,False,False
+8480797-sog-Under,-401892850,BUF @ CGY,Shots on goal,sog,Under,2.5,8480797.0,CGY,Joel Farabee Under 2.5 shots,-150,0.6086,0.6539,0.5633,0.9,1.4,,,False,False,False
+8480797-sog-alt1,-401892850,BUF @ CGY,Alt shots,sog,Over,0.5,8480797.0,CGY,Joel Farabee 1+ shots,-1300,0.8684,0.8608,0.876,-6.0,-6.5,,,True,False,False
+8480797-sog-alt2,-401892850,BUF @ CGY,Alt shots,sog,Over,1.5,8480797.0,CGY,Joel Farabee 2+ shots,-260,0.6415,0.6016,0.6813,-8.1,-11.2,,,True,False,False
+8484860-sog-Over,-401892850,BUF @ CGY,Shots on goal,sog,Over,1.5,8484860.0,CGY,Matvei Gridin Over 1.5 shots,-145,0.5414,0.5288,0.5541,-5.0,-8.5,,,False,False,False
+8484860-sog-Under,-401892850,BUF @ CGY,Shots on goal,sog,Under,1.5,8484860.0,CGY,Matvei Gridin Under 1.5 shots,110,0.4586,0.4712,0.4459,-1.8,-3.7,,,False,False,False
+8484860-sog-alt1,-401892850,BUF @ CGY,Alt shots,sog,Over,0.5,8484860.0,CGY,Matvei Gridin 1+ shots,-650,0.8195,0.8214,0.8176,-4.7,-5.4,,,True,False,False
+8484860-sog-alt2,-401892850,BUF @ CGY,Alt shots,sog,Over,1.5,8484860.0,CGY,Matvei Gridin 2+ shots,-145,0.5435,0.5288,0.5583,-4.8,-8.2,,,True,False,False
+8484768-sog-Over,-401892850,BUF @ CGY,Shots on goal,sog,Over,1.5,8484768.0,CGY,Zayne Parekh Over 1.5 shots,-110,0.4926,0.4953,0.4899,-3.1,-6.0,,,False,False,False
+8484768-sog-Under,-401892850,BUF @ CGY,Shots on goal,sog,Under,1.5,8484768.0,CGY,Zayne Parekh Under 1.5 shots,-120,0.5074,0.5047,0.5101,-3.8,-7.0,,,False,False,False
+8484768-sog-alt1,-401892850,BUF @ CGY,Alt shots,sog,Over,0.5,8484768.0,CGY,Zayne Parekh 1+ shots,-525,0.797,0.8015,0.7925,-4.3,-5.1,,,True,False,False
+8483495-sog-Over,-401892850,BUF @ CGY,Shots on goal,sog,Over,1.5,8483495.0,CGY,Simon Nemec Over 1.5 shots,-105,0.4656,0.4514,0.4797,-4.7,-9.1,,,False,False,False
+8483495-sog-Under,-401892850,BUF @ CGY,Shots on goal,sog,Under,1.5,8483495.0,CGY,Simon Nemec Under 1.5 shots,-125,0.5344,0.5486,0.5203,-2.1,-3.8,,,False,False,False
+8483495-sog-alt1,-401892850,BUF @ CGY,Alt shots,sog,Over,0.5,8483495.0,CGY,Simon Nemec 1+ shots,-500,0.7798,0.7735,0.7862,-5.3,-6.4,,,True,False,False
+8480064-sog-Over,-401892850,BUF @ CGY,Shots on goal,sog,Over,1.5,8480064.0,BUF,Josh Norris Over 1.5 shots,155,0.3832,0.3979,0.3685,-0.9,-2.3,,,False,False,False
+8480064-sog-Under,-401892850,BUF @ CGY,Shots on goal,sog,Under,1.5,8480064.0,BUF,Josh Norris Under 1.5 shots,-205,0.6168,0.6021,0.6315,-5.5,-8.2,,,False,False,False
+8480064-sog-alt1,-401892850,BUF @ CGY,Alt shots,sog,Over,0.5,8480064.0,BUF,Josh Norris 1+ shots,-300,0.7218,0.7361,0.7075,-2.8,-3.8,,,True,False,False
+8475722-sog-Over,-401892850,BUF @ CGY,Shots on goal,sog,Over,1.5,8475722.0,BUF,Jason Zucker Over 1.5 shots,-120,0.4905,0.471,0.5101,-5.5,-10.1,,,False,False,False
+8475722-sog-Under,-401892850,BUF @ CGY,Shots on goal,sog,Under,1.5,8475722.0,BUF,Jason Zucker Under 1.5 shots,-110,0.5095,0.529,0.4899,-1.4,-2.7,,,False,False,False
+8475722-sog-alt1,-401892850,BUF @ CGY,Alt shots,sog,Over,0.5,8475722.0,BUF,Jason Zucker 1+ shots,-600,0.7974,0.7863,0.8086,-6.0,-7.0,,,True,False,False
+8481522-sog-Over,-401892850,BUF @ CGY,Shots on goal,sog,Over,0.5,8481522.0,BUF,Peyton Krebs Over 0.5 shots,-200,0.6429,0.6608,0.625,-2.4,-3.6,,,False,False,False
+8481522-sog-Under,-401892850,BUF @ CGY,Shots on goal,sog,Under,0.5,8481522.0,BUF,Peyton Krebs Under 0.5 shots,150,0.3571,0.3392,0.375,-4.3,-10.7,,,False,False,False
+8481522-sog-alt1,-401892850,BUF @ CGY,Alt shots,sog,Over,0.5,8481522.0,BUF,Peyton Krebs 1+ shots,-200,0.6449,0.6608,0.6289,-2.2,-3.3,,,True,False,False
+8483468-sog-Over,-401892850,BUF @ CGY,Shots on goal,sog,Over,2.5,8483468.0,BUF,Jiri Kulich Over 2.5 shots,135,0.3606,0.323,0.3983,-6.5,-15.3,,,False,False,False
+8483468-sog-Under,-401892850,BUF @ CGY,Shots on goal,sog,Under,2.5,8483468.0,BUF,Jiri Kulich Under 2.5 shots,-180,0.6394,0.677,0.6017,-0.3,-0.5,,,False,False,False
+8483468-sog-alt1,-401892850,BUF @ CGY,Alt shots,sog,Over,0.5,8483468.0,BUF,Jiri Kulich 1+ shots,-1200,0.8599,0.849,0.8708,-6.3,-6.8,,,True,False,False
+8483468-sog-alt2,-401892850,BUF @ CGY,Alt shots,sog,Over,1.5,8483468.0,BUF,Jiri Kulich 2+ shots,-220,0.6137,0.5789,0.6486,-7.4,-10.7,,,True,False,False
+8482097-sog-Over,-401892850,BUF @ CGY,Shots on goal,sog,Over,2.5,8482097.0,BUF,Jack Quinn Over 2.5 shots,-150,0.5377,0.5121,0.5633,-6.2,-10.4,,,False,False,False
+8482097-sog-Under,-401892850,BUF @ CGY,Shots on goal,sog,Under,2.5,8482097.0,BUF,Jack Quinn Under 2.5 shots,115,0.4623,0.4879,0.4367,-0.3,-0.6,,,False,False,False
+8482097-sog-alt1,-401892850,BUF @ CGY,Alt shots,sog,Over,0.5,8482097.0,BUF,Jack Quinn 1+ shots,-2500,0.9155,0.924,0.9071,-4.6,-4.8,,,True,False,False
+8482097-sog-alt2,-401892850,BUF @ CGY,Alt shots,sog,Over,1.5,8482097.0,BUF,Jack Quinn 2+ shots,-475,0.7608,0.7422,0.7793,-6.5,-7.9,,,True,False,False
+8482097-sog-alt3,-401892850,BUF @ CGY,Alt shots,sog,Over,2.5,8482097.0,BUF,Jack Quinn 3+ shots,-150,0.5391,0.5121,0.566,-6.1,-10.2,,,True,False,False
+8479420-sog-Over,-401892850,BUF @ CGY,Shots on goal,sog,Over,3.5,8479420.0,BUF,Tage Thompson Over 3.5 shots,-110,0.4481,0.4063,0.4899,-7.6,-14.5,,,False,False,False
+8479420-sog-Under,-401892850,BUF @ CGY,Shots on goal,sog,Under,3.5,8479420.0,BUF,Tage Thompson Under 3.5 shots,-120,0.5519,0.5937,0.5101,0.6,1.2,,,False,False,False
+8479420-sog-alt2,-401892850,BUF @ CGY,Alt shots,sog,Over,1.5,8479420.0,BUF,Tage Thompson 2+ shots,-900,0.8302,0.8113,0.8491,-7.0,-7.8,,,True,False,False
+8479420-sog-alt3,-401892850,BUF @ CGY,Alt shots,sog,Over,2.5,8479420.0,BUF,Tage Thompson 3+ shots,-260,0.6461,0.6109,0.6813,-7.6,-10.5,,,True,False,False
+8482659-sog-Over,-401892850,BUF @ CGY,Shots on goal,sog,Over,1.5,8482659.0,BUF,Josh Doan Over 1.5 shots,-145,0.54,0.5259,0.5541,-5.2,-8.8,,,False,False,False
+8482659-sog-Under,-401892850,BUF @ CGY,Shots on goal,sog,Under,1.5,8482659.0,BUF,Josh Doan Under 1.5 shots,110,0.46,0.4741,0.4459,-1.6,-3.4,,,False,False,False
+8482659-sog-alt1,-401892850,BUF @ CGY,Alt shots,sog,Over,0.5,8482659.0,BUF,Josh Doan 1+ shots,-750,0.8261,0.8198,0.8324,-5.6,-6.4,,,True,False,False
+8482659-sog-alt2,-401892850,BUF @ CGY,Alt shots,sog,Over,1.5,8482659.0,BUF,Josh Doan 2+ shots,-145,0.5421,0.5259,0.5583,-5.0,-8.4,,,True,False,False
+8484797-sog-Over,-401892850,BUF @ CGY,Shots on goal,sog,Over,1.5,8484797.0,BUF,Konsta Helenius Over 1.5 shots,135,0.3769,0.3554,0.3983,-4.9,-11.4,,,False,False,False
+8484797-sog-Under,-401892850,BUF @ CGY,Shots on goal,sog,Under,1.5,8484797.0,BUF,Konsta Helenius Under 1.5 shots,-180,0.6231,0.6446,0.6017,-2.0,-3.1,,,False,False,False
+8484797-sog-alt1,-401892850,BUF @ CGY,Alt shots,sog,Over,0.5,8484797.0,BUF,Konsta Helenius 1+ shots,-340,0.7162,0.7034,0.729,-5.7,-7.3,,,True,False,False
+8482803-sog-Over,-401892850,BUF @ CGY,Shots on goal,sog,Over,1.5,8482803.0,BUF,Olen Zellweger Over 1.5 shots,175,0.3411,0.3409,0.3414,-2.2,-6.2,,,False,False,False
+8482803-sog-Under,-401892850,BUF @ CGY,Shots on goal,sog,Under,1.5,8482803.0,BUF,Olen Zellweger Under 1.5 shots,-235,0.6589,0.6591,0.6586,-4.3,-6.1,,,False,False,False
+8482803-sog-alt1,-401892850,BUF @ CGY,Alt shots,sog,Over,0.5,8482803.0,BUF,Olen Zellweger 1+ shots,-260,0.6864,0.6915,0.6813,-3.6,-5.0,,,True,False,False
+8480807-sog-Over,-401892850,BUF @ CGY,Shots on goal,sog,Over,1.5,8480807.0,BUF,Mattias Samuelsson Over 1.5 shots,110,0.4326,0.4194,0.4459,-4.4,-9.1,,,False,False,False
+8480807-sog-Under,-401892850,BUF @ CGY,Shots on goal,sog,Under,1.5,8480807.0,BUF,Mattias Samuelsson Under 1.5 shots,-145,0.5674,0.5806,0.5541,-2.4,-4.1,,,False,False,False
+8480807-sog-alt1,-401892850,BUF @ CGY,Alt shots,sog,Over,0.5,8480807.0,BUF,Mattias Samuelsson 1+ shots,-425,0.7576,0.7516,0.7637,-5.2,-6.4,,,True,False,False
+8482671-sog-Over,-401892850,BUF @ CGY,Shots on goal,sog,Over,1.5,8482671.0,BUF,Owen Power Over 1.5 shots,165,0.3638,0.3732,0.3544,-1.4,-3.6,,,False,False,False
+8482671-sog-Under,-401892850,BUF @ CGY,Shots on goal,sog,Under,1.5,8482671.0,BUF,Owen Power Under 1.5 shots,-220,0.6362,0.6268,0.6456,-5.1,-7.5,,,False,False,False
+8482671-sog-alt1,-401892850,BUF @ CGY,Alt shots,sog,Over,0.5,8482671.0,BUF,Owen Power 1+ shots,-285,0.7079,0.7174,0.6984,-3.2,-4.4,,,True,False,False
+8480839-sog-Over,-401892850,BUF @ CGY,Shots on goal,sog,Over,2.5,8480839.0,BUF,Rasmus Dahlin Over 2.5 shots,100,0.4282,0.387,0.4694,-7.2,-14.4,,,False,False,False
+8480839-sog-Under,-401892850,BUF @ CGY,Shots on goal,sog,Under,2.5,8480839.0,BUF,Rasmus Dahlin Under 2.5 shots,-130,0.5718,0.613,0.5306,0.7,1.2,,,False,False,False
+8480839-sog-alt1,-401892850,BUF @ CGY,Alt shots,sog,Over,0.5,8480839.0,BUF,Rasmus Dahlin 1+ shots,-1800,0.8866,0.8794,0.8937,-6.1,-6.4,,,True,False,False
+8480839-sog-alt2,-401892850,BUF @ CGY,Alt shots,sog,Over,1.5,8480839.0,BUF,Rasmus Dahlin 2+ shots,-310,0.6764,0.6396,0.7133,-8.0,-10.5,,,True,False,False
+8476887-sog-Over,-401892849,CHI @ NSH,Shots on goal,sog,Over,3.5,8476887.0,NSH,Filip Forsberg Over 3.5 shots,130,0.4125,0.4166,0.4085,-2.2,-5.1,,,False,False,False
+8476887-sog-Under,-401892849,CHI @ NSH,Shots on goal,sog,Under,3.5,8476887.0,NSH,Filip Forsberg Under 3.5 shots,-170,0.5875,0.5834,0.5915,-4.2,-6.7,,,False,False,False
+8476887-sog-alt2,-401892849,CHI @ NSH,Alt shots,sog,Over,1.5,8476887.0,NSH,Filip Forsberg 2+ shots,-600,0.813,0.8174,0.8086,-4.4,-5.1,,,True,False,False
+8476887-sog-alt3,-401892849,CHI @ NSH,Alt shots,sog,Over,2.5,8476887.0,NSH,Filip Forsberg 3+ shots,-190,0.6192,0.6203,0.6181,-3.6,-5.5,,,True,False,False
+8483524-sog-Over,-401892849,CHI @ NSH,Shots on goal,sog,Over,1.5,8483524.0,NSH,Shane Wright Over 1.5 shots,110,0.439,0.4321,0.4459,-3.7,-7.8,,,False,False,False
+8483524-sog-Under,-401892849,CHI @ NSH,Shots on goal,sog,Under,1.5,8483524.0,NSH,Shane Wright Under 1.5 shots,-145,0.561,0.5679,0.5541,-3.1,-5.2,,,False,False,False
+8483524-sog-alt1,-401892849,CHI @ NSH,Alt shots,sog,Over,0.5,8483524.0,NSH,Shane Wright 1+ shots,-450,0.7662,0.7604,0.7719,-5.2,-6.4,,,True,False,False
+8481535-sog-Over,-401892849,CHI @ NSH,Shots on goal,sog,Over,1.5,8481535.0,NSH,Nils Hoglander Over 1.5 shots,125,0.3941,0.3718,0.4165,-5.0,-11.3,,,False,False,False
+8481535-sog-Under,-401892849,CHI @ NSH,Shots on goal,sog,Under,1.5,8481535.0,NSH,Nils Hoglander Under 1.5 shots,-165,0.6059,0.6282,0.5835,-1.7,-2.7,,,False,False,False
+8481535-sog-alt1,-401892849,CHI @ NSH,Alt shots,sog,Over,0.5,8481535.0,NSH,Nils Hoglander 1+ shots,-375,0.7305,0.7163,0.7448,-5.9,-7.5,,,True,False,False
+8482145-sog-Over,-401892849,CHI @ NSH,Shots on goal,sog,Over,2.5,8482145.0,NSH,Mavrik Bourque Over 2.5 shots,150,0.3426,0.3102,0.375,-5.7,-14.4,,,False,False,False
+8482145-sog-Under,-401892849,CHI @ NSH,Shots on goal,sog,Under,2.5,8482145.0,NSH,Mavrik Bourque Under 2.5 shots,-200,0.6574,0.6898,0.625,-0.9,-1.4,,,False,False,False
+8482145-sog-alt1,-401892849,CHI @ NSH,Alt shots,sog,Over,0.5,8482145.0,NSH,Mavrik Bourque 1+ shots,-1000,0.8499,0.8421,0.8576,-5.9,-6.5,,,True,False,False
+8482145-sog-alt2,-401892849,CHI @ NSH,Alt shots,sog,Over,1.5,8482145.0,NSH,Mavrik Bourque 2+ shots,-205,0.6,0.5659,0.6341,-7.2,-10.7,,,True,False,False
+8479525-sog-Over,-401892849,CHI @ NSH,Shots on goal,sog,Over,1.5,8479525.0,NSH,Ross Colton Over 1.5 shots,-150,0.563,0.5627,0.5633,-3.7,-6.2,,,False,False,False
+8479525-sog-Under,-401892849,CHI @ NSH,Shots on goal,sog,Under,1.5,8479525.0,NSH,Ross Colton Under 1.5 shots,115,0.437,0.4373,0.4367,-2.8,-6.0,,,False,False,False
+8479525-sog-alt1,-401892849,CHI @ NSH,Alt shots,sog,Over,0.5,8479525.0,NSH,Ross Colton 1+ shots,-750,0.8364,0.8404,0.8324,-4.6,-5.2,,,True,False,False
+8479525-sog-alt2,-401892849,CHI @ NSH,Alt shots,sog,Over,1.5,8479525.0,NSH,Ross Colton 2+ shots,-150,0.5644,0.5627,0.566,-3.6,-5.9,,,True,False,False
+8476539-sog-Over,-401892849,CHI @ NSH,Shots on goal,sog,Over,2.5,8476539.0,NSH,Jonathan Marchessault Over 2.5 shots,130,0.391,0.3735,0.4085,-4.4,-10.1,,,False,False,False
+8476539-sog-Under,-401892849,CHI @ NSH,Shots on goal,sog,Under,2.5,8476539.0,NSH,Jonathan Marchessault Under 2.5 shots,-170,0.609,0.6265,0.5915,-2.1,-3.3,,,False,False,False
+8476539-sog-alt1,-401892849,CHI @ NSH,Alt shots,sog,Over,0.5,8476539.0,NSH,Jonathan Marchessault 1+ shots,-1200,0.8722,0.8736,0.8708,-5.1,-5.5,,,True,False,False
+8476539-sog-alt2,-401892849,CHI @ NSH,Alt shots,sog,Over,1.5,8476539.0,NSH,Jonathan Marchessault 2+ shots,-230,0.6424,0.6273,0.6575,-5.5,-7.8,,,True,False,False
+8475158-sog-Over,-401892849,CHI @ NSH,Shots on goal,sog,Over,1.5,8475158.0,NSH,Ryan O'Reilly Over 1.5 shots,-145,0.5494,0.5446,0.5541,-4.2,-7.2,,,False,False,False
+8475158-sog-Under,-401892849,CHI @ NSH,Shots on goal,sog,Under,1.5,8475158.0,NSH,Ryan O'Reilly Under 1.5 shots,110,0.4506,0.4554,0.4459,-2.6,-5.4,,,False,False,False
+8475158-sog-alt1,-401892849,CHI @ NSH,Alt shots,sog,Over,0.5,8475158.0,NSH,Ryan O'Reilly 1+ shots,-700,0.8279,0.8304,0.8255,-4.7,-5.4,,,True,False,False
+8475158-sog-alt2,-401892849,CHI @ NSH,Alt shots,sog,Over,1.5,8475158.0,NSH,Ryan O'Reilly 2+ shots,-140,0.5475,0.5446,0.5503,-3.6,-6.1,,,True,False,False
+8474564-sog-Over,-401892849,CHI @ NSH,Shots on goal,sog,Over,2.5,8474564.0,NSH,Steven Stamkos Over 2.5 shots,-110,0.4822,0.4745,0.4899,-4.2,-7.9,,,False,False,False
+8474564-sog-Under,-401892849,CHI @ NSH,Shots on goal,sog,Under,2.5,8474564.0,NSH,Steven Stamkos Under 2.5 shots,-120,0.5178,0.5255,0.5101,-2.8,-5.1,,,False,False,False
+8474564-sog-alt1,-401892849,CHI @ NSH,Alt shots,sog,Over,0.5,8474564.0,NSH,Steven Stamkos 1+ shots,-1800,0.903,0.9123,0.8937,-4.4,-4.7,,,True,False,False
+8474564-sog-alt2,-401892849,CHI @ NSH,Alt shots,sog,Over,1.5,8474564.0,NSH,Steven Stamkos 2+ shots,-330,0.7186,0.7133,0.724,-4.9,-6.4,,,True,False,False
+8474600-sog-Over,-401892849,CHI @ NSH,Shots on goal,sog,Over,2.5,8474600.0,NSH,Roman Josi Over 2.5 shots,-110,0.4706,0.4513,0.4899,-5.3,-10.2,,,False,False,False
+8474600-sog-Under,-401892849,CHI @ NSH,Shots on goal,sog,Under,2.5,8474600.0,NSH,Roman Josi Under 2.5 shots,-120,0.5294,0.5487,0.5101,-1.6,-2.9,,,False,False,False
+8474600-sog-alt1,-401892849,CHI @ NSH,Alt shots,sog,Over,0.5,8474600.0,NSH,Roman Josi 1+ shots,-1800,0.8991,0.9044,0.8937,-4.8,-5.1,,,True,False,False
+8474600-sog-alt2,-401892849,CHI @ NSH,Alt shots,sog,Over,1.5,8474600.0,NSH,Roman Josi 2+ shots,-330,0.7094,0.6947,0.724,-5.8,-7.6,,,True,False,False
+8477987-sog-Over,-401892849,CHI @ NSH,Shots on goal,sog,Over,1.5,8477987.0,CHI,Ryan Donato Over 1.5 shots,-110,0.4791,0.4683,0.4899,-4.5,-8.5,,,False,False,False
+8477987-sog-Under,-401892849,CHI @ NSH,Shots on goal,sog,Under,1.5,8477987.0,CHI,Ryan Donato Under 1.5 shots,-120,0.5209,0.5317,0.5101,-2.5,-4.5,,,False,False,False
+8477987-sog-alt1,-401892849,CHI @ NSH,Alt shots,sog,Over,0.5,8477987.0,CHI,Ryan Donato 1+ shots,-550,0.7914,0.7846,0.7983,-5.5,-6.5,,,True,False,False
+8485391-sog-Over,-401892849,CHI @ NSH,Shots on goal,sog,Over,2.5,8485391.0,CHI,Anton Frondell Over 2.5 shots,140,0.3675,0.344,0.3909,-4.9,-11.8,,,False,False,False
+8485391-sog-Under,-401892849,CHI @ NSH,Shots on goal,sog,Under,2.5,8485391.0,CHI,Anton Frondell Under 2.5 shots,-185,0.6325,0.656,0.6091,-1.7,-2.6,,,False,False,False
+8485391-sog-alt1,-401892849,CHI @ NSH,Alt shots,sog,Over,0.5,8485391.0,CHI,Anton Frondell 1+ shots,-1000,0.8587,0.8597,0.8576,-5.0,-5.5,,,True,False,False
+8485391-sog-alt2,-401892849,CHI @ NSH,Alt shots,sog,Over,1.5,8485391.0,CHI,Anton Frondell 2+ shots,-215,0.6217,0.5995,0.6439,-6.1,-8.9,,,True,False,False
+8484390-sog-Over,-401892849,CHI @ NSH,Shots on goal,sog,Over,1.5,8484390.0,CHI,Roman Kantserov Over 1.5 shots,-145,0.536,0.5178,0.5541,-5.6,-9.4,,,False,False,False
+8484390-sog-Under,-401892849,CHI @ NSH,Shots on goal,sog,Under,1.5,8484390.0,CHI,Roman Kantserov Under 1.5 shots,110,0.464,0.4822,0.4459,-1.2,-2.6,,,False,False,False
+8484390-sog-alt1,-401892849,CHI @ NSH,Alt shots,sog,Over,0.5,8484390.0,CHI,Roman Kantserov 1+ shots,-700,0.8202,0.815,0.8255,-5.5,-6.3,,,True,False,False
+8484390-sog-alt2,-401892849,CHI @ NSH,Alt shots,sog,Over,1.5,8484390.0,CHI,Roman Kantserov 2+ shots,-145,0.5381,0.5178,0.5583,-5.4,-9.1,,,True,False,False
+8483493-sog-Over,-401892849,CHI @ NSH,Shots on goal,sog,Over,2.5,8483493.0,CHI,Frank Nazar Over 2.5 shots,115,0.3994,0.362,0.4367,-6.6,-14.1,,,False,False,False
+8483493-sog-Under,-401892849,CHI @ NSH,Shots on goal,sog,Under,2.5,8483493.0,CHI,Frank Nazar Under 2.5 shots,-150,0.6006,0.638,0.5633,0.1,0.1,,,False,False,False
+8483493-sog-alt1,-401892849,CHI @ NSH,Alt shots,sog,Over,0.5,8483493.0,CHI,Frank Nazar 1+ shots,-1300,0.8722,0.8683,0.876,-5.6,-6.1,,,True,False,False
+8483493-sog-alt2,-401892849,CHI @ NSH,Alt shots,sog,Over,1.5,8483493.0,CHI,Frank Nazar 2+ shots,-250,0.6453,0.6167,0.6739,-6.9,-9.7,,,True,False,False
+8483506-sog-Over,-401892849,CHI @ NSH,Shots on goal,sog,Over,1.5,8483506.0,CHI,Sam Rinzel Over 1.5 shots,-160,0.5247,0.4742,0.5752,-9.1,-14.7,,,False,False,False
+8483506-sog-Under,-401892849,CHI @ NSH,Shots on goal,sog,Under,1.5,8483506.0,CHI,Sam Rinzel Under 1.5 shots,120,0.4753,0.5258,0.4248,2.1,4.6,,,False,False,False
+8483506-sog-alt1,-401892849,CHI @ NSH,Alt shots,sog,Over,0.5,8483506.0,CHI,Sam Rinzel 1+ shots,-800,0.8135,0.7883,0.8386,-7.5,-8.5,,,True,False,False
+8483506-sog-alt2,-401892849,CHI @ NSH,Alt shots,sog,Over,1.5,8483506.0,CHI,Sam Rinzel 2+ shots,-160,0.5274,0.4742,0.5806,-8.8,-14.3,,,True,False,False
+8473533-sog-Over,-401892848,CBJ @ CAR,Shots on goal,sog,Over,1.5,8473533.0,CAR,Jordan Staal Over 1.5 shots,160,0.4085,0.4567,0.3604,2.4,6.2,,,False,False,False
+8473533-sog-Under,-401892848,CBJ @ CAR,Shots on goal,sog,Under,1.5,8473533.0,CAR,Jordan Staal Under 1.5 shots,-215,0.5915,0.5433,0.6396,-9.1,-13.3,,,False,False,False
+8473533-sog-alt1,-401892848,CBJ @ CAR,Alt shots,sog,Over,0.5,8473533.0,CAR,Jordan Staal 1+ shots,-285,0.7377,0.777,0.6984,-0.3,-0.3,,,True,False,False
+8482093-sog-Over,-401892848,CBJ @ CAR,Shots on goal,sog,Over,2.5,8482093.0,CAR,Seth Jarvis Over 2.5 shots,-120,0.4793,0.4485,0.5101,-6.6,-12.1,,,False,False,False
+8482093-sog-Under,-401892848,CBJ @ CAR,Shots on goal,sog,Under,2.5,8482093.0,CAR,Seth Jarvis Under 2.5 shots,-110,0.5207,0.5515,0.4899,-0.3,-0.6,,,False,False,False
+8482093-sog-alt1,-401892848,CBJ @ CAR,Alt shots,sog,Over,0.5,8482093.0,CAR,Seth Jarvis 1+ shots,-2000,0.9009,0.9034,0.8985,-5.1,-5.4,,,True,False,False
+8482093-sog-alt2,-401892848,CBJ @ CAR,Alt shots,sog,Over,1.5,8482093.0,CAR,Seth Jarvis 2+ shots,-375,0.7186,0.6924,0.7448,-7.1,-9.0,,,True,False,False
+8480830-sog-Over,-401892848,CBJ @ CAR,Shots on goal,sog,Over,2.5,8480830.0,CAR,Andrei Svechnikov Over 2.5 shots,-115,0.484,0.468,0.5,-5.1,-9.5,,,False,True,False
+8480830-sog-Under,-401892848,CBJ @ CAR,Shots on goal,sog,Under,2.5,8480830.0,CAR,Andrei Svechnikov Under 2.5 shots,-115,0.516,0.532,0.5,-1.9,-3.5,,,False,True,False
+8480830-sog-alt1,-401892848,CBJ @ CAR,Alt shots,sog,Over,0.5,8480830.0,CAR,Andrei Svechnikov 1+ shots,-2000,0.9043,0.9101,0.8985,-4.8,-5.0,,,True,True,False
+8480830-sog-alt2,-401892848,CBJ @ CAR,Alt shots,sog,Over,1.5,8480830.0,CAR,Andrei Svechnikov 2+ shots,-350,0.721,0.7082,0.7338,-5.7,-7.3,,,True,True,False
+8482809-sog-Over,-401892848,CBJ @ CAR,Shots on goal,sog,Over,2.5,8482809.0,CAR,Jackson Blake Over 2.5 shots,100,0.4445,0.4196,0.4694,-5.6,-11.1,,,False,False,False
+8482809-sog-Under,-401892848,CBJ @ CAR,Shots on goal,sog,Under,2.5,8482809.0,CAR,Jackson Blake Under 2.5 shots,-130,0.5555,0.5804,0.5306,-1.0,-1.7,,,False,False,False
+8482809-sog-alt1,-401892848,CBJ @ CAR,Alt shots,sog,Over,0.5,8482809.0,CAR,Jackson Blake 1+ shots,-1500,0.8886,0.8927,0.8844,-4.9,-5.2,,,True,False,False
+8482809-sog-alt2,-401892848,CBJ @ CAR,Alt shots,sog,Over,1.5,8482809.0,CAR,Jackson Blake 2+ shots,-300,0.6879,0.6682,0.7075,-6.2,-8.3,,,True,False,False
+8475791-sog-Over,-401892848,CBJ @ CAR,Shots on goal,sog,Over,1.5,8475791.0,CAR,Taylor Hall Over 1.5 shots,-150,0.5473,0.5314,0.5633,-5.3,-8.8,,,False,True,False
+8475791-sog-Under,-401892848,CBJ @ CAR,Shots on goal,sog,Under,1.5,8475791.0,CAR,Taylor Hall Under 1.5 shots,115,0.4527,0.4686,0.4367,-1.2,-2.7,,,False,True,False
+8475791-sog-alt1,-401892848,CBJ @ CAR,Alt shots,sog,Over,0.5,8475791.0,CAR,Taylor Hall 1+ shots,-750,0.8276,0.8229,0.8324,-5.5,-6.2,,,True,True,False
+8475791-sog-alt2,-401892848,CBJ @ CAR,Alt shots,sog,Over,1.5,8475791.0,CAR,Taylor Hall 2+ shots,-150,0.5487,0.5314,0.566,-5.1,-8.6,,,True,True,False
+8476906-sog-Over,-401892848,CBJ @ CAR,Shots on goal,sog,Over,1.5,8476906.0,CAR,Shayne Gostisbehere Over 1.5 shots,-140,0.5239,0.5031,0.5446,-5.9,-10.2,,,False,False,False
+8476906-sog-Under,-401892848,CBJ @ CAR,Shots on goal,sog,Under,1.5,8476906.0,CAR,Shayne Gostisbehere Under 1.5 shots,105,0.4761,0.4969,0.4554,-1.2,-2.4,,,False,False,False
+8476906-sog-alt1,-401892848,CBJ @ CAR,Alt shots,sog,Over,0.5,8476906.0,CAR,Shayne Gostisbehere 1+ shots,-650,0.8119,0.8063,0.8176,-5.5,-6.3,,,True,False,False
+8476906-sog-alt2,-401892848,CBJ @ CAR,Alt shots,sog,Over,1.5,8476906.0,CAR,Shayne Gostisbehere 2+ shots,-130,0.5182,0.5031,0.5332,-4.7,-8.3,,,True,False,False
+8480817-sog-Over,-401892848,CBJ @ CAR,Shots on goal,sog,Over,1.5,8480817.0,CAR,K'Andre Miller Over 1.5 shots,110,0.448,0.4501,0.4459,-2.8,-5.9,,,False,False,False
+8480817-sog-Under,-401892848,CBJ @ CAR,Shots on goal,sog,Under,1.5,8480817.0,CAR,K'Andre Miller Under 1.5 shots,-145,0.552,0.5499,0.5541,-4.0,-6.7,,,False,False,False
+8480817-sog-alt1,-401892848,CBJ @ CAR,Alt shots,sog,Over,0.5,8480817.0,CAR,K'Andre Miller 1+ shots,-425,0.7682,0.7727,0.7637,-4.1,-5.1,,,True,False,False
+8482100-sog-Over,-401892848,CBJ @ CAR,Shots on goal,sog,Over,1.5,8482100.0,CAR,Alexander Nikishin Over 1.5 shots,130,0.4146,0.4207,0.4085,-2.0,-4.6,,,False,False,False
+8482100-sog-Under,-401892848,CBJ @ CAR,Shots on goal,sog,Under,1.5,8482100.0,CAR,Alexander Nikishin Under 1.5 shots,-170,0.5854,0.5793,0.5915,-4.4,-7.0,,,False,False,False
+8482100-sog-alt1,-401892848,CBJ @ CAR,Alt shots,sog,Over,0.5,8482100.0,CAR,Alexander Nikishin 1+ shots,-340,0.7408,0.7525,0.729,-3.2,-4.1,,,True,False,False
+8480336-sog-Over,-401892848,CBJ @ CAR,Shots on goal,sog,Over,1.5,8480336.0,CAR,Sean Walker Over 1.5 shots,-180,0.5815,0.5612,0.6017,-6.1,-9.5,,,False,False,False
+8480336-sog-Under,-401892848,CBJ @ CAR,Shots on goal,sog,Under,1.5,8480336.0,CAR,Sean Walker Under 1.5 shots,135,0.4185,0.4388,0.3983,-0.7,-1.6,,,False,False,False
+8480336-sog-alt1,-401892848,CBJ @ CAR,Alt shots,sog,Over,0.5,8480336.0,CAR,Sean Walker 1+ shots,-800,0.8391,0.8396,0.8386,-5.0,-5.6,,,True,False,False
+8480336-sog-alt2,-401892848,CBJ @ CAR,Alt shots,sog,Over,1.5,8480336.0,CAR,Sean Walker 2+ shots,-180,0.5839,0.5612,0.6065,-5.9,-9.2,,,True,False,False
+8475745-sog-Over,-401892848,CBJ @ CAR,Shots on goal,sog,Over,1.5,8475745.0,CBJ,Charlie Coyle Over 1.5 shots,-125,0.5082,0.4961,0.5203,-4.7,-8.5,,,False,False,False
+8475745-sog-Under,-401892848,CBJ @ CAR,Shots on goal,sog,Under,1.5,8475745.0,CBJ,Charlie Coyle Under 1.5 shots,-105,0.4918,0.5039,0.4797,-2.0,-4.0,,,False,False,False
+8475745-sog-alt1,-401892848,CBJ @ CAR,Alt shots,sog,Over,0.5,8475745.0,CBJ,Charlie Coyle 1+ shots,-575,0.8028,0.802,0.8036,-4.9,-5.8,,,True,False,False
+8475745-sog-alt2,-401892848,CBJ @ CAR,Alt shots,sog,Over,1.5,8475745.0,CBJ,Charlie Coyle 2+ shots,-125,0.5101,0.4961,0.5241,-4.5,-8.2,,,True,False,False
+8484166-sog-Over,-401892848,CBJ @ CAR,Shots on goal,sog,Over,2.5,8484166.0,CBJ,Adam Fantilli Over 2.5 shots,125,0.4089,0.4013,0.4165,-3.6,-8.0,,,False,False,False
+8484166-sog-Under,-401892848,CBJ @ CAR,Shots on goal,sog,Under,2.5,8484166.0,CBJ,Adam Fantilli Under 2.5 shots,-165,0.5911,0.5987,0.5835,-3.2,-5.1,,,False,False,False
+8484166-sog-alt1,-401892848,CBJ @ CAR,Alt shots,sog,Over,0.5,8484166.0,CBJ,Adam Fantilli 1+ shots,-1200,0.8781,0.8854,0.8708,-4.5,-4.9,,,True,False,False
+8484166-sog-alt2,-401892848,CBJ @ CAR,Alt shots,sog,Over,1.5,8484166.0,CBJ,Adam Fantilli 2+ shots,-245,0.6611,0.6523,0.6699,-4.9,-6.9,,,True,False,False
+8477501-sog-Over,-401892848,CBJ @ CAR,Shots on goal,sog,Over,1.5,8477501.0,CBJ,Valeri Nichushkin Over 1.5 shots,115,0.456,0.4752,0.4367,-0.9,-2.0,,,False,False,False
+8477501-sog-Under,-401892848,CBJ @ CAR,Shots on goal,sog,Under,1.5,8477501.0,CBJ,Valeri Nichushkin Under 1.5 shots,-150,0.544,0.5248,0.5633,-5.6,-9.3,,,False,False,False
+8477501-sog-alt1,-401892848,CBJ @ CAR,Alt shots,sog,Over,0.5,8477501.0,CBJ,Valeri Nichushkin 1+ shots,-400,0.7719,0.789,0.7547,-2.8,-3.5,,,True,False,False
+8482720-sog-Over,-401892848,CBJ @ CAR,Shots on goal,sog,Over,1.5,8482720.0,CBJ,Matthew Knies Over 1.5 shots,-120,0.4707,0.4312,0.5101,-7.5,-13.7,,,False,False,False
+8482720-sog-Under,-401892848,CBJ @ CAR,Shots on goal,sog,Under,1.5,8482720.0,CBJ,Matthew Knies Under 1.5 shots,-110,0.5293,0.5688,0.4899,0.6,1.1,,,False,False,False
+8482720-sog-alt1,-401892848,CBJ @ CAR,Alt shots,sog,Over,0.5,8482720.0,CBJ,Matthew Knies 1+ shots,-550,0.7791,0.7599,0.7983,-6.7,-7.9,,,True,False,False
+8482660-sog-Over,-401892848,CBJ @ CAR,Shots on goal,sog,Over,1.5,8482660.0,CBJ,Kent Johnson Over 1.5 shots,-180,0.567,0.5322,0.6017,-7.6,-11.8,,,False,False,False
+8482660-sog-Under,-401892848,CBJ @ CAR,Shots on goal,sog,Under,1.5,8482660.0,CBJ,Kent Johnson Under 1.5 shots,135,0.433,0.4678,0.3983,0.8,1.8,,,False,False,False
+8482660-sog-alt1,-401892848,CBJ @ CAR,Alt shots,sog,Over,0.5,8482660.0,CBJ,Kent Johnson 1+ shots,-950,0.8385,0.8234,0.8535,-6.6,-7.3,,,True,False,False
+8482660-sog-alt2,-401892848,CBJ @ CAR,Alt shots,sog,Over,1.5,8482660.0,CBJ,Kent Johnson 2+ shots,-180,0.5693,0.5322,0.6065,-7.4,-11.4,,,True,False,False
+8478460-sog-Over,-401892848,CBJ @ CAR,Shots on goal,sog,Over,2.5,8478460.0,CBJ,Zach Werenski Over 2.5 shots,-130,0.5062,0.4818,0.5306,-5.9,-10.4,,,False,False,False
+8478460-sog-Under,-401892848,CBJ @ CAR,Shots on goal,sog,Under,2.5,8478460.0,CBJ,Zach Werenski Under 2.5 shots,100,0.4938,0.5182,0.4694,-0.6,-1.2,,,False,False,False
+8478460-sog-alt1,-401892848,CBJ @ CAR,Alt shots,sog,Over,0.5,8478460.0,CBJ,Zach Werenski 1+ shots,-2500,0.9109,0.9146,0.9071,-5.1,-5.3,,,True,False,False
+8478460-sog-alt2,-401892848,CBJ @ CAR,Alt shots,sog,Over,1.5,8478460.0,CBJ,Zach Werenski 2+ shots,-400,0.7369,0.719,0.7547,-6.3,-7.9,,,True,False,False
+8478460-sog-alt3,-401892848,CBJ @ CAR,Alt shots,sog,Over,2.5,8478460.0,CBJ,Zach Werenski 3+ shots,-130,0.5075,0.4818,0.5332,-5.8,-10.2,,,True,False,False
+8478500-sog-Over,-401892848,CBJ @ CAR,Shots on goal,sog,Over,1.5,8478500.0,CBJ,Ivan Provorov Over 1.5 shots,115,0.4399,0.4432,0.4367,-2.5,-5.4,,,False,False,False
+8478500-sog-Under,-401892848,CBJ @ CAR,Shots on goal,sog,Under,1.5,8478500.0,CBJ,Ivan Provorov Under 1.5 shots,-150,0.5601,0.5568,0.5633,-4.0,-6.7,,,False,False,False
+8478500-sog-alt1,-401892848,CBJ @ CAR,Alt shots,sog,Over,0.5,8478500.0,CBJ,Ivan Provorov 1+ shots,-400,0.7614,0.768,0.7547,-3.9,-4.8,,,True,False,False
+8478439-sog-Over,-401892847,NYI @ PHI,Shots on goal,sog,Over,1.5,8478439.0,PHI,Travis Konecny Over 1.5 shots,-180,0.6238,0.6458,0.6017,-1.9,-3.0,,,False,False,False
+8478439-sog-Under,-401892847,NYI @ PHI,Shots on goal,sog,Under,1.5,8478439.0,PHI,Travis Konecny Under 1.5 shots,135,0.3762,0.3542,0.3983,-4.9,-11.6,,,False,False,False
+8478439-sog-alt1,-401892847,NYI @ PHI,Alt shots,sog,Over,0.5,8478439.0,PHI,Travis Konecny 1+ shots,-800,0.8605,0.8824,0.8386,-2.8,-3.2,,,True,False,False
+8478439-sog-alt2,-401892847,NYI @ PHI,Alt shots,sog,Over,1.5,8478439.0,PHI,Travis Konecny 2+ shots,-180,0.6262,0.6458,0.6065,-1.7,-2.6,,,True,False,False
+8476461-sog-Over,-401892847,NYI @ PHI,Shots on goal,sog,Over,1.5,8476461.0,PHI,Sean Couturier Over 1.5 shots,115,0.4483,0.4599,0.4367,-1.7,-3.6,,,False,False,False
+8476461-sog-Under,-401892847,NYI @ PHI,Shots on goal,sog,Under,1.5,8476461.0,PHI,Sean Couturier Under 1.5 shots,-150,0.5517,0.5401,0.5633,-4.8,-8.1,,,False,False,False
+8476461-sog-alt1,-401892847,NYI @ PHI,Alt shots,sog,Over,0.5,8476461.0,PHI,Sean Couturier 1+ shots,-400,0.7669,0.7791,0.7547,-3.3,-4.1,,,True,False,False
+8477989-sog-Over,-401892847,NYI @ PHI,Shots on goal,sog,Over,1.5,8477989.0,PHI,Christian Dvorak Over 1.5 shots,100,0.4937,0.518,0.4694,-0.6,-1.3,,,False,False,False
+8477989-sog-Under,-401892847,NYI @ PHI,Shots on goal,sog,Under,1.5,8477989.0,PHI,Christian Dvorak Under 1.5 shots,-130,0.5063,0.482,0.5306,-5.9,-10.4,,,False,False,False
+8477989-sog-alt1,-401892847,NYI @ PHI,Alt shots,sog,Over,0.5,8477989.0,PHI,Christian Dvorak 1+ shots,-450,0.7935,0.8151,0.7719,-2.5,-3.0,,,True,False,False
+8480220-sog-Over,-401892847,NYI @ PHI,Shots on goal,sog,Over,1.5,8480220.0,PHI,Noah Cates Over 1.5 shots,130,0.397,0.3855,0.4085,-3.8,-8.7,,,False,False,False
+8480220-sog-Under,-401892847,NYI @ PHI,Shots on goal,sog,Under,1.5,8480220.0,PHI,Noah Cates Under 1.5 shots,-170,0.603,0.6145,0.5915,-2.7,-4.2,,,False,False,False
+8480220-sog-alt1,-401892847,NYI @ PHI,Alt shots,sog,Over,0.5,8480220.0,PHI,Noah Cates 1+ shots,-350,0.7303,0.7268,0.7338,-4.8,-6.1,,,True,False,False
+8484387-sog-Over,-401892847,NYI @ PHI,Shots on goal,sog,Over,1.5,8484387.0,PHI,Matvei Michkov Over 1.5 shots,-140,0.5424,0.5403,0.5446,-4.1,-7.0,,,False,False,False
+8484387-sog-Under,-401892847,NYI @ PHI,Shots on goal,sog,Under,1.5,8484387.0,PHI,Matvei Michkov Under 1.5 shots,105,0.4576,0.4597,0.4554,-3.0,-6.2,,,False,False,False
+8484387-sog-alt1,-401892847,NYI @ PHI,Alt shots,sog,Over,0.5,8484387.0,PHI,Matvei Michkov 1+ shots,-650,0.8228,0.828,0.8176,-4.4,-5.1,,,True,False,False
+8484387-sog-alt2,-401892847,NYI @ PHI,Alt shots,sog,Over,1.5,8484387.0,PHI,Matvei Michkov 2+ shots,-140,0.5453,0.5403,0.5503,-3.8,-6.5,,,True,False,False
+8481533-sog-Over,-401892847,NYI @ PHI,Shots on goal,sog,Over,1.5,8481533.0,PHI,Trevor Zegras Over 1.5 shots,-145,0.565,0.5759,0.5541,-2.7,-4.5,,,False,False,False
+8481533-sog-Under,-401892847,NYI @ PHI,Shots on goal,sog,Under,1.5,8481533.0,PHI,Trevor Zegras Under 1.5 shots,110,0.435,0.4241,0.4459,-4.1,-8.7,,,False,False,False
+8481533-sog-alt1,-401892847,NYI @ PHI,Alt shots,sog,Over,0.5,8481533.0,PHI,Trevor Zegras 1+ shots,-650,0.8325,0.8475,0.8176,-3.4,-3.9,,,True,False,False
+8481533-sog-alt2,-401892847,NYI @ PHI,Alt shots,sog,Over,1.5,8481533.0,PHI,Trevor Zegras 2+ shots,-145,0.5671,0.5759,0.5583,-2.5,-4.2,,,True,False,False
+8482159-sog-Over,-401892847,NYI @ PHI,Shots on goal,sog,Over,1.5,8482159.0,PHI,Tyson Foerster Over 1.5 shots,-180,0.5983,0.595,0.6017,-4.5,-6.9,,,False,False,False
+8482159-sog-Under,-401892847,NYI @ PHI,Shots on goal,sog,Under,1.5,8482159.0,PHI,Tyson Foerster Under 1.5 shots,135,0.4017,0.405,0.3983,-2.4,-5.6,,,False,False,False
+8482159-sog-alt1,-401892847,NYI @ PHI,Alt shots,sog,Over,0.5,8482159.0,PHI,Tyson Foerster 1+ shots,-900,0.8532,0.8574,0.8491,-4.7,-5.2,,,True,False,False
+8482159-sog-alt2,-401892847,NYI @ PHI,Alt shots,sog,Over,1.5,8482159.0,PHI,Tyson Foerster 2+ shots,-180,0.6007,0.595,0.6065,-4.2,-6.6,,,True,False,False
+8480015-sog-Over,-401892847,NYI @ PHI,Shots on goal,sog,Over,1.5,8480015.0,PHI,Owen Tippett Over 1.5 shots,-200,0.6407,0.6564,0.625,-2.6,-3.9,,,False,False,False
+8480015-sog-Under,-401892847,NYI @ PHI,Shots on goal,sog,Under,1.5,8480015.0,PHI,Owen Tippett Under 1.5 shots,150,0.3593,0.3436,0.375,-4.1,-10.2,,,False,False,False
+8480015-sog-alt1,-401892847,NYI @ PHI,Alt shots,sog,Over,0.5,8480015.0,PHI,Owen Tippett 1+ shots,-1000,0.8725,0.8873,0.8576,-3.7,-4.0,,,True,False,False
+8480015-sog-alt2,-401892847,NYI @ PHI,Alt shots,sog,Over,1.5,8480015.0,PHI,Owen Tippett 2+ shots,-200,0.6427,0.6564,0.6289,-2.4,-3.6,,,True,False,False
+8485406-sog-Over,-401892847,NYI @ PHI,Shots on goal,sog,Over,1.5,8485406.0,PHI,Porter Martone Over 1.5 shots,-125,0.5365,0.5527,0.5203,-1.9,-3.4,,,False,False,False
+8485406-sog-Under,-401892847,NYI @ PHI,Shots on goal,sog,Under,1.5,8485406.0,PHI,Porter Martone Under 1.5 shots,-105,0.4635,0.4473,0.4797,-4.9,-9.5,,,False,False,False
+8485406-sog-alt1,-401892847,NYI @ PHI,Alt shots,sog,Over,0.5,8485406.0,PHI,Porter Martone 1+ shots,-600,0.8218,0.8349,0.8086,-3.5,-4.1,,,True,False,False
+8485406-sog-alt2,-401892847,NYI @ PHI,Alt shots,sog,Over,1.5,8485406.0,PHI,Porter Martone 2+ shots,-130,0.543,0.5527,0.5332,-2.2,-3.9,,,True,False,False
+8475170-sog-Over,-401892847,NYI @ PHI,Shots on goal,sog,Over,1.5,8475170.0,NYI,Brayden Schenn Over 1.5 shots,135,0.4048,0.4112,0.3983,-2.1,-4.9,,,False,False,False
+8475170-sog-Under,-401892847,NYI @ PHI,Shots on goal,sog,Under,1.5,8475170.0,NYI,Brayden Schenn Under 1.5 shots,-180,0.5952,0.5888,0.6017,-4.8,-7.4,,,False,False,False
+8475170-sog-alt1,-401892847,NYI @ PHI,Alt shots,sog,Over,0.5,8475170.0,NYI,Brayden Schenn 1+ shots,-340,0.7374,0.7458,0.729,-3.5,-4.6,,,True,False,False
+8478445-sog-Over,-401892847,NYI @ PHI,Shots on goal,sog,Over,2.5,8478445.0,NYI,Mathew Barzal Over 2.5 shots,130,0.4103,0.4121,0.4085,-2.4,-5.6,,,False,False,False
+8478445-sog-Under,-401892847,NYI @ PHI,Shots on goal,sog,Under,2.5,8478445.0,NYI,Mathew Barzal Under 2.5 shots,-170,0.5897,0.5879,0.5915,-4.0,-6.3,,,False,False,False
+8478445-sog-alt1,-401892847,NYI @ PHI,Alt shots,sog,Over,0.5,8478445.0,NYI,Mathew Barzal 1+ shots,-1200,0.8803,0.8898,0.8708,-4.3,-4.6,,,True,False,False
+8478445-sog-alt2,-401892847,NYI @ PHI,Alt shots,sog,Over,1.5,8478445.0,NYI,Mathew Barzal 2+ shots,-235,0.6618,0.6618,0.6618,-4.0,-5.7,,,True,False,False
+8477500-sog-Over,-401892847,NYI @ PHI,Shots on goal,sog,Over,2.5,8477500.0,NYI,Bo Horvat Over 2.5 shots,-115,0.4911,0.4822,0.5,-4.4,-8.2,,,False,False,False
+8477500-sog-Under,-401892847,NYI @ PHI,Shots on goal,sog,Under,2.5,8477500.0,NYI,Bo Horvat Under 2.5 shots,-115,0.5089,0.5178,0.5,-2.6,-4.9,,,False,False,False
+8477500-sog-alt1,-401892847,NYI @ PHI,Alt shots,sog,Over,0.5,8477500.0,NYI,Bo Horvat 1+ shots,-2000,0.9066,0.9148,0.8985,-4.6,-4.8,,,True,False,False
+8477500-sog-alt2,-401892847,NYI @ PHI,Alt shots,sog,Over,1.5,8477500.0,NYI,Bo Horvat 2+ shots,-340,0.7242,0.7193,0.729,-4.9,-6.3,,,True,False,False
+8485388-sog-Over,-401892847,NYI @ PHI,Shots on goal,sog,Over,1.5,8485388.0,NYI,Victor Eklund Over 1.5 shots,130,0.3815,0.3545,0.4085,-5.3,-12.3,,,False,False,False
+8485388-sog-Under,-401892847,NYI @ PHI,Shots on goal,sog,Under,1.5,8485388.0,NYI,Victor Eklund Under 1.5 shots,-170,0.6185,0.6455,0.5915,-1.1,-1.8,,,False,False,False
+8485388-sog-alt1,-401892847,NYI @ PHI,Alt shots,sog,Over,0.5,8485388.0,NYI,Victor Eklund 1+ shots,-340,0.7158,0.7026,0.729,-5.7,-7.4,,,True,False,False
+8482476-sog-Over,-401892847,NYI @ PHI,Shots on goal,sog,Over,1.5,8482476.0,NYI,Emil Heineman Over 1.5 shots,125,0.4211,0.4258,0.4165,-2.3,-5.2,,,False,False,False
+8482476-sog-Under,-401892847,NYI @ PHI,Shots on goal,sog,Under,1.5,8482476.0,NYI,Emil Heineman Under 1.5 shots,-165,0.5789,0.5742,0.5835,-4.4,-7.0,,,False,False,False
+8482476-sog-alt1,-401892847,NYI @ PHI,Alt shots,sog,Over,0.5,8482476.0,NYI,Emil Heineman 1+ shots,-375,0.7504,0.7561,0.7448,-3.9,-4.9,,,True,False,False
+8481711-sog-Over,-401892847,NYI @ PHI,Shots on goal,sog,Over,1.5,8481711.0,NYI,Matias Maccelli Over 1.5 shots,-105,0.4288,0.378,0.4797,-8.3,-16.3,,,False,False,False
+8481711-sog-Under,-401892847,NYI @ PHI,Shots on goal,sog,Under,1.5,8481711.0,NYI,Matias Maccelli Under 1.5 shots,-125,0.5712,0.622,0.5203,1.6,2.8,,,False,False,False
+8481711-sog-alt1,-401892847,NYI @ PHI,Alt shots,sog,Over,0.5,8481711.0,NYI,Matias Maccelli 1+ shots,-500,0.7536,0.7211,0.7862,-8.0,-9.6,,,True,False,False
+8481601-sog-Over,-401892847,NYI @ PHI,Shots on goal,sog,Over,1.5,8481601.0,NYI,Simon Holmstrom Over 1.5 shots,110,0.4428,0.4398,0.4459,-3.3,-7.0,,,False,False,False
+8481601-sog-Under,-401892847,NYI @ PHI,Shots on goal,sog,Under,1.5,8481601.0,NYI,Simon Holmstrom Under 1.5 shots,-145,0.5572,0.5602,0.5541,-3.5,-5.9,,,False,False,False
+8481601-sog-alt1,-401892847,NYI @ PHI,Alt shots,sog,Over,0.5,8481601.0,NYI,Simon Holmstrom 1+ shots,-425,0.7647,0.7657,0.7637,-4.5,-5.5,,,True,False,False
+8485366-sog-Over,-401892847,NYI @ PHI,Shots on goal,sog,Over,2.5,8485366.0,NYI,Matthew Schaefer Over 2.5 shots,-110,0.484,0.478,0.4899,-4.0,-7.6,,,False,False,False
+8485366-sog-Under,-401892847,NYI @ PHI,Shots on goal,sog,Under,2.5,8485366.0,NYI,Matthew Schaefer Under 2.5 shots,-120,0.516,0.522,0.5101,-2.9,-5.4,,,False,False,False
+8485366-sog-alt1,-401892847,NYI @ PHI,Alt shots,sog,Over,0.5,8485366.0,NYI,Matthew Schaefer 1+ shots,-2000,0.9059,0.9134,0.8985,-4.6,-4.9,,,True,False,False
+8485366-sog-alt2,-401892847,NYI @ PHI,Alt shots,sog,Over,1.5,8485366.0,NYI,Matthew Schaefer 2+ shots,-350,0.7249,0.7161,0.7338,-5.3,-6.8,,,True,False,False
+8477950-sog-Over,-401892847,NYI @ PHI,Shots on goal,sog,Over,1.5,8477950.0,NYI,Tony DeAngelo Over 1.5 shots,120,0.407,0.3892,0.4248,-4.8,-10.5,,,False,False,False
+8477950-sog-Under,-401892847,NYI @ PHI,Shots on goal,sog,Under,1.5,8477950.0,NYI,Tony DeAngelo Under 1.5 shots,-160,0.593,0.6108,0.5752,-2.2,-3.6,,,False,False,False
+8477950-sog-alt1,-401892847,NYI @ PHI,Alt shots,sog,Over,0.5,8477950.0,NYI,Tony DeAngelo 1+ shots,-375,0.7372,0.7296,0.7448,-5.2,-6.6,,,True,False,False
+8476468-sog-Over,-401892846,SJS @ NYR,Shots on goal,sog,Over,2.5,8476468.0,NYR,J.T. Miller Over 2.5 shots,120,0.4327,0.4405,0.4248,-2.2,-4.8,,,False,False,False
+8476468-sog-Under,-401892846,SJS @ NYR,Shots on goal,sog,Under,2.5,8476468.0,NYR,J.T. Miller Under 2.5 shots,-160,0.5673,0.5595,0.5752,-4.8,-7.8,,,False,False,False
+8476468-sog-alt1,-401892846,SJS @ NYR,Alt shots,sog,Over,0.5,8476468.0,NYR,J.T. Miller 1+ shots,-1300,0.8883,0.9005,0.876,-4.0,-4.3,,,True,False,False
+8476468-sog-alt2,-401892846,SJS @ NYR,Alt shots,sog,Over,1.5,8476468.0,NYR,J.T. Miller 2+ shots,-250,0.6798,0.6858,0.6739,-3.4,-4.8,,,True,False,False
+8482109-sog-Over,-401892846,SJS @ NYR,Shots on goal,sog,Over,2.5,8482109.0,NYR,Alexis Lafrenière Over 2.5 shots,130,0.4079,0.4074,0.4085,-2.7,-6.2,,,False,False,False
+8482109-sog-Under,-401892846,SJS @ NYR,Shots on goal,sog,Under,2.5,8482109.0,NYR,Alexis Lafrenière Under 2.5 shots,-170,0.5921,0.5926,0.5915,-3.8,-6.0,,,False,False,False
+8482109-sog-alt1,-401892846,SJS @ NYR,Alt shots,sog,Over,0.5,8482109.0,NYR,Alexis Lafrenière 1+ shots,-1200,0.8794,0.8879,0.8708,-4.4,-4.7,,,True,False,False
+8482109-sog-alt2,-401892846,SJS @ NYR,Alt shots,sog,Over,1.5,8482109.0,NYR,Alexis Lafrenière 2+ shots,-230,0.6576,0.6576,0.6575,-3.9,-5.7,,,True,False,False
+8481604-sog-Over,-401892846,SJS @ NYR,Shots on goal,sog,Over,2.5,8481604.0,NYR,Pavel Dorofeyev Over 2.5 shots,-140,0.5407,0.5369,0.5446,-4.3,-7.3,,,False,False,False
+8481604-sog-Under,-401892846,SJS @ NYR,Shots on goal,sog,Under,2.5,8481604.0,NYR,Pavel Dorofeyev Under 2.5 shots,105,0.4593,0.4631,0.4554,-2.9,-5.9,,,False,False,False
+8481604-sog-alt1,-401892846,SJS @ NYR,Alt shots,sog,Over,0.5,8481604.0,NYR,Pavel Dorofeyev 1+ shots,-2500,0.9191,0.9311,0.9071,-4.2,-4.4,,,True,False,False
+8481604-sog-alt2,-401892846,SJS @ NYR,Alt shots,sog,Over,1.5,8481604.0,NYR,Pavel Dorofeyev 2+ shots,-425,0.7621,0.7604,0.7637,-4.7,-5.9,,,True,False,False
+8481604-sog-alt3,-401892846,SJS @ NYR,Alt shots,sog,Over,2.5,8481604.0,NYR,Pavel Dorofeyev 3+ shots,-140,0.5436,0.5369,0.5503,-4.0,-6.8,,,True,False,False
+8480009-sog-Over,-401892846,SJS @ NYR,Shots on goal,sog,Over,1.5,8480009.0,NYR,Eeli Tolvanen Over 1.5 shots,120,0.4258,0.4267,0.4248,-2.9,-6.3,,,False,False,False
+8480009-sog-Under,-401892846,SJS @ NYR,Shots on goal,sog,Under,1.5,8480009.0,NYR,Eeli Tolvanen Under 1.5 shots,-160,0.5742,0.5733,0.5752,-4.1,-6.7,,,False,False,False
+8480009-sog-alt1,-401892846,SJS @ NYR,Alt shots,sog,Over,0.5,8480009.0,NYR,Eeli Tolvanen 1+ shots,-375,0.7507,0.7567,0.7448,-3.9,-4.9,,,True,False,False
+8481789-sog-Over,-401892846,SJS @ NYR,Shots on goal,sog,Over,1.5,8481789.0,NYR,Tye Kartye Over 1.5 shots,-130,0.5381,0.5457,0.5306,-2.7,-4.8,,,False,False,False
+8481789-sog-Under,-401892846,SJS @ NYR,Shots on goal,sog,Under,1.5,8481789.0,NYR,Tye Kartye Under 1.5 shots,100,0.4619,0.4543,0.4694,-3.8,-7.6,,,False,False,False
+8481789-sog-alt1,-401892846,SJS @ NYR,Alt shots,sog,Over,0.5,8481789.0,NYR,Tye Kartye 1+ shots,-525,0.8117,0.831,0.7925,-2.8,-3.4,,,True,False,False
+8481789-sog-alt2,-401892846,SJS @ NYR,Alt shots,sog,Over,1.5,8481789.0,NYR,Tye Kartye 2+ shots,-120,0.5301,0.5457,0.5146,-1.5,-2.8,,,True,False,False
+8482157-sog-Over,-401892846,SJS @ NYR,Shots on goal,sog,Over,2.5,8482157.0,NYR,Will Cuylle Over 2.5 shots,145,0.3838,0.3838,0.3839,-2.4,-6.0,,,False,False,False
+8482157-sog-Under,-401892846,SJS @ NYR,Shots on goal,sog,Under,2.5,8482157.0,NYR,Will Cuylle Under 2.5 shots,-190,0.6162,0.6162,0.6161,-3.9,-6.0,,,False,False,False
+8482157-sog-alt1,-401892846,SJS @ NYR,Alt shots,sog,Over,0.5,8482157.0,NYR,Will Cuylle 1+ shots,-1000,0.8679,0.8781,0.8576,-4.1,-4.5,,,True,False,False
+8482157-sog-alt2,-401892846,SJS @ NYR,Alt shots,sog,Over,1.5,8482157.0,NYR,Will Cuylle 2+ shots,-205,0.6354,0.6367,0.6341,-3.7,-5.5,,,True,False,False
+8476459-sog-Over,-401892846,SJS @ NYR,Shots on goal,sog,Over,2.5,8476459.0,NYR,Mika Zibanejad Over 2.5 shots,125,0.4317,0.4469,0.4165,-1.3,-2.9,,,False,False,False
+8476459-sog-Under,-401892846,SJS @ NYR,Shots on goal,sog,Under,2.5,8476459.0,NYR,Mika Zibanejad Under 2.5 shots,-165,0.5683,0.5531,0.5835,-5.4,-8.7,,,False,False,False
+8476459-sog-alt1,-401892846,SJS @ NYR,Alt shots,sog,Over,0.5,8476459.0,NYR,Mika Zibanejad 1+ shots,-1300,0.8894,0.9028,0.876,-3.9,-4.2,,,True,False,False
+8476459-sog-alt2,-401892846,SJS @ NYR,Alt shots,sog,Over,1.5,8476459.0,NYR,Mika Zibanejad 2+ shots,-245,0.6805,0.6911,0.6699,-3.0,-4.2,,,True,False,False
+8479323-sog-Over,-401892846,SJS @ NYR,Shots on goal,sog,Over,1.5,8479323.0,NYR,Adam Fox Over 1.5 shots,-140,0.5535,0.5624,0.5446,-3.0,-5.1,,,False,False,False
+8479323-sog-Under,-401892846,SJS @ NYR,Shots on goal,sog,Under,1.5,8479323.0,NYR,Adam Fox Under 1.5 shots,105,0.4465,0.4376,0.4554,-4.1,-8.5,,,False,False,False
+8479323-sog-alt1,-401892846,SJS @ NYR,Alt shots,sog,Over,0.5,8479323.0,NYR,Adam Fox 1+ shots,-650,0.8289,0.8402,0.8176,-3.8,-4.4,,,True,False,False
+8479323-sog-alt2,-401892846,SJS @ NYR,Alt shots,sog,Over,1.5,8479323.0,NYR,Adam Fox 2+ shots,-140,0.5563,0.5624,0.5503,-2.7,-4.6,,,True,False,False
+8484227-sog-Over,-401892846,SJS @ NYR,Shots on goal,sog,Over,1.5,8484227.0,SJS,Will Smith Over 1.5 shots,-170,0.6189,0.6462,0.5915,-1.1,-1.7,,,False,False,False
+8484227-sog-Under,-401892846,SJS @ NYR,Shots on goal,sog,Under,1.5,8484227.0,SJS,Will Smith Under 1.5 shots,130,0.3811,0.3538,0.4085,-5.4,-12.3,,,False,False,False
+8484227-sog-alt1,-401892846,SJS @ NYR,Alt shots,sog,Over,0.5,8484227.0,SJS,Will Smith 1+ shots,-800,0.8606,0.8826,0.8386,-2.8,-3.2,,,True,False,False
+8484227-sog-alt2,-401892846,SJS @ NYR,Alt shots,sog,Over,1.5,8484227.0,SJS,Will Smith 2+ shots,-170,0.6201,0.6462,0.594,-1.0,-1.5,,,True,False,False
+8478975-sog-Over,-401892846,SJS @ NYR,Shots on goal,sog,Over,1.5,8478975.0,SJS,Mason Marchment Over 1.5 shots,-110,0.5284,0.567,0.4899,0.5,0.9,,,False,False,False
+8478975-sog-Under,-401892846,SJS @ NYR,Shots on goal,sog,Under,1.5,8478975.0,SJS,Mason Marchment Under 1.5 shots,-120,0.4716,0.433,0.5101,-7.4,-13.5,,,False,False,False
+8478975-sog-alt1,-401892846,SJS @ NYR,Alt shots,sog,Over,0.5,8478975.0,SJS,Mason Marchment 1+ shots,-475,0.811,0.8427,0.7793,-1.5,-1.8,,,True,False,False
+8478975-sog-alt2,-401892846,SJS @ NYR,Alt shots,sog,Over,1.5,8478975.0,SJS,Mason Marchment 2+ shots,-110,0.5306,0.567,0.4942,0.7,1.3,,,True,False,False
+8486103-sog-Over,-401892846,SJS @ NYR,Shots on goal,sog,Over,1.5,8486103.0,SJS,Ivar Stenberg Over 1.5 shots,-130,0.5198,0.5089,0.5306,-4.5,-8.0,,,False,False,False
+8486103-sog-Under,-401892846,SJS @ NYR,Shots on goal,sog,Under,1.5,8486103.0,SJS,Ivar Stenberg Under 1.5 shots,100,0.4802,0.4911,0.4694,-2.0,-4.0,,,False,False,False
+8486103-sog-alt1,-401892846,SJS @ NYR,Alt shots,sog,Over,0.5,8486103.0,SJS,Ivar Stenberg 1+ shots,-600,0.8092,0.8097,0.8086,-4.8,-5.6,,,True,False,False
+8486103-sog-alt2,-401892846,SJS @ NYR,Alt shots,sog,Over,1.5,8486103.0,SJS,Ivar Stenberg 2+ shots,-130,0.5211,0.5089,0.5332,-4.4,-7.8,,,True,False,False
+8484801-sog-Over,-401892846,SJS @ NYR,Shots on goal,sog,Over,3.5,8484801.0,SJS,Macklin Celebrini Over 3.5 shots,105,0.4508,0.4461,0.4554,-3.7,-7.6,,,False,False,False
+8484801-sog-Under,-401892846,SJS @ NYR,Shots on goal,sog,Under,3.5,8484801.0,SJS,Macklin Celebrini Under 3.5 shots,-140,0.5492,0.5539,0.5446,-3.4,-5.8,,,False,False,False
+8484801-sog-alt2,-401892846,SJS @ NYR,Alt shots,sog,Over,1.5,8484801.0,SJS,Macklin Celebrini 2+ shots,-750,0.8334,0.8343,0.8324,-4.9,-5.6,,,True,False,False
+8484801-sog-alt3,-401892846,SJS @ NYR,Alt shots,sog,Over,2.5,8484801.0,SJS,Macklin Celebrini 3+ shots,-230,0.6523,0.647,0.6575,-4.5,-6.4,,,True,False,False
+8475726-sog-Over,-401892846,SJS @ NYR,Shots on goal,sog,Over,1.5,8475726.0,SJS,Tyler Toffoli Over 1.5 shots,-155,0.5469,0.5217,0.5721,-6.1,-10.0,,,False,False,False
+8475726-sog-Under,-401892846,SJS @ NYR,Shots on goal,sog,Under,1.5,8475726.0,SJS,Tyler Toffoli Under 1.5 shots,120,0.4531,0.4783,0.4279,-0.1,-0.3,,,False,False,False
+8475726-sog-alt1,-401892846,SJS @ NYR,Alt shots,sog,Over,0.5,8475726.0,SJS,Tyler Toffoli 1+ shots,-900,0.8332,0.8173,0.8491,-6.7,-7.4,,,True,False,False
+8475726-sog-alt2,-401892846,SJS @ NYR,Alt shots,sog,Over,1.5,8475726.0,SJS,Tyler Toffoli 2+ shots,-170,0.5579,0.5217,0.594,-7.2,-11.4,,,True,False,False
+8477498-sog-Over,-401892846,SJS @ NYR,Shots on goal,sog,Over,1.5,8477498.0,SJS,Darnell Nurse Over 1.5 shots,115,0.4145,0.3924,0.4367,-5.1,-10.9,,,False,False,False
+8477498-sog-Under,-401892846,SJS @ NYR,Shots on goal,sog,Under,1.5,8477498.0,SJS,Darnell Nurse Under 1.5 shots,-150,0.5855,0.6076,0.5633,-1.5,-2.4,,,False,False,False
+8477498-sog-alt1,-401892846,SJS @ NYR,Alt shots,sog,Over,0.5,8477498.0,SJS,Darnell Nurse 1+ shots,-400,0.7433,0.732,0.7547,-5.7,-7.1,,,True,False,False
+8477429-sog-Over,-401892845,COL @ DET,Shots on goal,sog,Over,1.5,8477429.0,DET,Andrew Copp Over 1.5 shots,115,0.4295,0.4224,0.4367,-3.6,-7.6,,,False,False,False
+8477429-sog-Under,-401892845,COL @ DET,Shots on goal,sog,Under,1.5,8477429.0,DET,Andrew Copp Under 1.5 shots,-150,0.5705,0.5776,0.5633,-3.0,-4.9,,,False,False,False
+8477429-sog-alt1,-401892845,COL @ DET,Alt shots,sog,Over,0.5,8477429.0,DET,Andrew Copp 1+ shots,-375,0.7492,0.7537,0.7448,-4.0,-5.1,,,True,False,False
+8482078-sog-Over,-401892845,COL @ DET,Shots on goal,sog,Over,2.5,8482078.0,DET,Lucas Raymond Over 2.5 shots,120,0.4281,0.4313,0.4248,-2.6,-5.8,,,False,False,False
+8482078-sog-Under,-401892845,COL @ DET,Shots on goal,sog,Under,2.5,8482078.0,DET,Lucas Raymond Under 2.5 shots,-160,0.5719,0.5687,0.5752,-4.3,-7.1,,,False,False,False
+8482078-sog-alt1,-401892845,COL @ DET,Alt shots,sog,Over,0.5,8482078.0,DET,Lucas Raymond 1+ shots,-1400,0.8888,0.8971,0.8805,-4.5,-4.8,,,True,False,False
+8482078-sog-alt2,-401892845,COL @ DET,Alt shots,sog,Over,1.5,8482078.0,DET,Lucas Raymond 2+ shots,-250,0.676,0.6781,0.6739,-3.8,-5.4,,,True,False,False
+8484794-sog-Over,-401892845,COL @ DET,Shots on goal,sog,Over,1.5,8484794.0,DET,Michael Brandsegg-Nygård Over 1.5 shots,115,0.4527,0.4688,0.4367,-1.2,-2.7,,,False,False,False
+8484794-sog-Under,-401892845,COL @ DET,Shots on goal,sog,Under,1.5,8484794.0,DET,Michael Brandsegg-Nygård Under 1.5 shots,-150,0.5473,0.5312,0.5633,-5.3,-8.8,,,False,False,False
+8484794-sog-alt1,-401892845,COL @ DET,Alt shots,sog,Over,0.5,8484794.0,DET,Michael Brandsegg-Nygård 1+ shots,-400,0.7698,0.7849,0.7547,-3.0,-3.8,,,True,False,False
+8478042-sog-Over,-401892845,COL @ DET,Shots on goal,sog,Over,2.5,8478042.0,DET,Viktor Arvidsson Over 2.5 shots,120,0.4187,0.4125,0.4248,-3.6,-7.9,,,False,False,False
+8478042-sog-Under,-401892845,COL @ DET,Shots on goal,sog,Under,2.5,8478042.0,DET,Viktor Arvidsson Under 2.5 shots,-160,0.5813,0.5875,0.5752,-3.4,-5.5,,,False,False,False
+8478042-sog-alt1,-401892845,COL @ DET,Alt shots,sog,Over,0.5,8478042.0,DET,Viktor Arvidsson 1+ shots,-1300,0.883,0.8899,0.876,-4.6,-4.9,,,True,False,False
+8478042-sog-alt2,-401892845,COL @ DET,Alt shots,sog,Over,1.5,8478042.0,DET,Viktor Arvidsson 2+ shots,-250,0.668,0.6621,0.6739,-4.6,-6.5,,,True,False,False
+8484471-sog-Over,-401892845,COL @ DET,Shots on goal,sog,Over,1.5,8484471.0,DET,Emmitt Finnie Over 1.5 shots,-115,0.5062,0.5124,0.5,-2.9,-5.4,,,False,False,False
+8484471-sog-Under,-401892845,COL @ DET,Shots on goal,sog,Under,1.5,8484471.0,DET,Emmitt Finnie Under 1.5 shots,-115,0.4938,0.4876,0.5,-4.1,-7.7,,,False,False,False
+8484471-sog-alt1,-401892845,COL @ DET,Alt shots,sog,Over,0.5,8484471.0,DET,Emmitt Finnie 1+ shots,-500,0.799,0.8118,0.7862,-3.4,-4.1,,,True,False,False
+8484471-sog-alt2,-401892845,COL @ DET,Alt shots,sog,Over,1.5,8484471.0,DET,Emmitt Finnie 2+ shots,-115,0.5085,0.5124,0.5046,-2.6,-4.9,,,True,False,False
+8483464-sog-Over,-401892845,COL @ DET,Shots on goal,sog,Over,1.5,8483464.0,DET,Marco Kasper Over 1.5 shots,100,0.468,0.4666,0.4694,-3.2,-6.4,,,False,False,False
+8483464-sog-Under,-401892845,COL @ DET,Shots on goal,sog,Under,1.5,8483464.0,DET,Marco Kasper Under 1.5 shots,-130,0.532,0.5334,0.5306,-3.3,-5.9,,,False,False,False
+8483464-sog-alt1,-401892845,COL @ DET,Alt shots,sog,Over,0.5,8483464.0,DET,Marco Kasper 1+ shots,-475,0.7814,0.7834,0.7793,-4.5,-5.4,,,True,False,False
+8479337-sog-Over,-401892845,COL @ DET,Shots on goal,sog,Over,3.5,8479337.0,DET,Alex DeBrincat Over 3.5 shots,125,0.4109,0.4054,0.4165,-3.4,-7.5,,,False,False,False
+8479337-sog-Under,-401892845,COL @ DET,Shots on goal,sog,Under,3.5,8479337.0,DET,Alex DeBrincat Under 3.5 shots,-165,0.5891,0.5946,0.5835,-3.4,-5.4,,,False,False,False
+8479337-sog-alt2,-401892845,COL @ DET,Alt shots,sog,Over,1.5,8479337.0,DET,Alex DeBrincat 2+ shots,-650,0.8142,0.8107,0.8176,-5.3,-6.1,,,True,False,False
+8479337-sog-alt3,-401892845,COL @ DET,Alt shots,sog,Over,2.5,8479337.0,DET,Alex DeBrincat 3+ shots,-200,0.6194,0.6099,0.6289,-4.7,-7.1,,,True,False,False
+8481542-sog-Over,-401892845,COL @ DET,Shots on goal,sog,Over,1.5,8481542.0,DET,Moritz Seider Over 1.5 shots,-115,0.5227,0.5453,0.5,-1.2,-2.3,,,False,False,False
+8481542-sog-Under,-401892845,COL @ DET,Shots on goal,sog,Under,1.5,8481542.0,DET,Moritz Seider Under 1.5 shots,-115,0.4773,0.4547,0.5,-5.8,-10.8,,,False,False,False
+8481542-sog-alt1,-401892845,COL @ DET,Alt shots,sog,Over,0.5,8481542.0,DET,Moritz Seider 1+ shots,-550,0.8145,0.8308,0.7983,-3.2,-3.7,,,True,False,False
+8481542-sog-alt2,-401892845,COL @ DET,Alt shots,sog,Over,1.5,8481542.0,DET,Moritz Seider 2+ shots,-115,0.525,0.5453,0.5046,-1.0,-1.9,,,True,False,False
+8478462-sog-Over,-401892845,COL @ DET,Shots on goal,sog,Over,1.5,8478462.0,COL,Nicolas Roy Over 1.5 shots,110,0.4002,0.3545,0.4459,-7.6,-16.0,,,False,False,False
+8478462-sog-Under,-401892845,COL @ DET,Shots on goal,sog,Under,1.5,8478462.0,COL,Nicolas Roy Under 1.5 shots,-145,0.5998,0.6455,0.5541,0.8,1.4,,,False,False,False
+8478462-sog-alt1,-401892845,COL @ DET,Alt shots,sog,Over,0.5,8478462.0,COL,Nicolas Roy 1+ shots,-400,0.7287,0.7026,0.7547,-7.1,-8.9,,,True,False,False
+8475754-sog-Over,-401892845,COL @ DET,Shots on goal,sog,Over,1.5,8475754.0,COL,Brock Nelson Over 1.5 shots,-190,0.5988,0.5814,0.6161,-5.6,-8.6,,,False,False,False
+8475754-sog-Under,-401892845,COL @ DET,Shots on goal,sog,Under,1.5,8475754.0,COL,Brock Nelson Under 1.5 shots,145,0.4012,0.4186,0.3839,-0.7,-1.7,,,False,False,False
+8475754-sog-alt1,-401892845,COL @ DET,Alt shots,sog,Over,0.5,8475754.0,COL,Brock Nelson 1+ shots,-950,0.8519,0.8503,0.8535,-5.3,-5.8,,,True,False,False
+8475754-sog-alt2,-401892845,COL @ DET,Alt shots,sog,Over,1.5,8475754.0,COL,Brock Nelson 2+ shots,-190,0.5997,0.5814,0.6181,-5.5,-8.5,,,True,False,False
+8486171-sog-Over,-401892845,COL @ DET,Shots on goal,sog,Over,1.5,8486171.0,COL,T.J. Hughes Over 1.5 shots,-190,0.5967,0.5772,0.6161,-5.8,-8.9,,,False,False,False
+8486171-sog-Under,-401892845,COL @ DET,Shots on goal,sog,Under,1.5,8486171.0,COL,T.J. Hughes Under 1.5 shots,145,0.4033,0.4228,0.3839,-0.5,-1.2,,,False,False,False
+8486171-sog-alt1,-401892845,COL @ DET,Alt shots,sog,Over,0.5,8486171.0,COL,T.J. Hughes 1+ shots,-900,0.8486,0.8482,0.8491,-5.1,-5.7,,,True,False,False
+8486171-sog-alt2,-401892845,COL @ DET,Alt shots,sog,Over,1.5,8486171.0,COL,T.J. Hughes 2+ shots,-190,0.5977,0.5772,0.6181,-5.8,-8.8,,,True,False,False
+8477476-sog-Over,-401892845,COL @ DET,Shots on goal,sog,Over,1.5,8477476.0,COL,Artturi Lehkonen Over 1.5 shots,-190,0.6043,0.5924,0.6161,-5.1,-7.8,,,False,False,False
+8477476-sog-Under,-401892845,COL @ DET,Shots on goal,sog,Under,1.5,8477476.0,COL,Artturi Lehkonen Under 1.5 shots,145,0.3957,0.4076,0.3839,-1.2,-3.0,,,False,False,False
+8477476-sog-alt1,-401892845,COL @ DET,Alt shots,sog,Over,0.5,8477476.0,COL,Artturi Lehkonen 1+ shots,-1000,0.8569,0.8561,0.8576,-5.2,-5.7,,,True,False,False
+8477476-sog-alt2,-401892845,COL @ DET,Alt shots,sog,Over,1.5,8477476.0,COL,Artturi Lehkonen 2+ shots,-190,0.6052,0.5924,0.6181,-5.0,-7.6,,,True,False,False
+8475768-sog-Over,-401892845,COL @ DET,Shots on goal,sog,Over,1.5,8475768.0,COL,Jaden Schwartz Over 1.5 shots,-125,0.4853,0.4503,0.5203,-7.0,-12.6,,,False,False,False
+8475768-sog-Under,-401892845,COL @ DET,Shots on goal,sog,Under,1.5,8475768.0,COL,Jaden Schwartz Under 1.5 shots,-105,0.5147,0.5497,0.4797,0.3,0.5,,,False,False,False
+8475768-sog-alt1,-401892845,COL @ DET,Alt shots,sog,Over,0.5,8475768.0,COL,Jaden Schwartz 1+ shots,-575,0.7882,0.7728,0.8036,-6.4,-7.5,,,True,False,False
+8475172-sog-Over,-401892845,COL @ DET,Shots on goal,sog,Over,2.5,8475172.0,COL,Nazem Kadri Over 2.5 shots,115,0.4308,0.425,0.4367,-3.4,-7.4,,,False,False,False
+8475172-sog-Under,-401892845,COL @ DET,Shots on goal,sog,Under,2.5,8475172.0,COL,Nazem Kadri Under 2.5 shots,-150,0.5692,0.575,0.5633,-3.1,-5.1,,,False,False,False
+8475172-sog-alt1,-401892845,COL @ DET,Alt shots,sog,Over,0.5,8475172.0,COL,Nazem Kadri 1+ shots,-1400,0.8876,0.8948,0.8805,-4.6,-4.9,,,True,False,False
+8475172-sog-alt2,-401892845,COL @ DET,Alt shots,sog,Over,1.5,8475172.0,COL,Nazem Kadri 2+ shots,-260,0.6771,0.6728,0.6813,-4.5,-6.3,,,True,False,False
+8476455-sog-Over,-401892845,COL @ DET,Shots on goal,sog,Over,1.5,8476455.0,COL,Gabriel Landeskog Over 1.5 shots,-145,0.5198,0.4855,0.5541,-7.2,-12.2,,,False,False,False
+8476455-sog-Under,-401892845,COL @ DET,Shots on goal,sog,Under,1.5,8476455.0,COL,Gabriel Landeskog Under 1.5 shots,110,0.4802,0.5145,0.4459,0.4,0.8,,,False,False,False
+8476455-sog-alt1,-401892845,COL @ DET,Alt shots,sog,Over,0.5,8476455.0,COL,Gabriel Landeskog 1+ shots,-700,0.8105,0.7955,0.8255,-6.5,-7.4,,,True,False,False
+8476455-sog-alt2,-401892845,COL @ DET,Alt shots,sog,Over,1.5,8476455.0,COL,Gabriel Landeskog 2+ shots,-145,0.5219,0.4855,0.5583,-7.0,-11.8,,,True,False,False
+8478038-sog-Over,-401892845,COL @ DET,Shots on goal,sog,Over,1.5,8478038.0,COL,Devon Toews Over 1.5 shots,-120,0.4818,0.4535,0.5101,-6.4,-11.7,,,False,False,False
+8478038-sog-Under,-401892845,COL @ DET,Shots on goal,sog,Under,1.5,8478038.0,COL,Devon Toews Under 1.5 shots,-110,0.5182,0.5465,0.4899,-0.6,-1.1,,,False,False,False
+8478038-sog-alt1,-401892845,COL @ DET,Alt shots,sog,Over,0.5,8478038.0,COL,Devon Toews 1+ shots,-550,0.7866,0.7749,0.7983,-6.0,-7.0,,,True,False,False
+8480069-sog-Over,-401892845,COL @ DET,Shots on goal,sog,Over,2.5,8480069.0,COL,Cale Makar Over 2.5 shots,100,0.4485,0.4276,0.4694,-5.2,-10.3,,,False,False,False
+8480069-sog-Under,-401892845,COL @ DET,Shots on goal,sog,Under,2.5,8480069.0,COL,Cale Makar Under 2.5 shots,-130,0.5515,0.5724,0.5306,-1.4,-2.4,,,False,False,False
+8480069-sog-alt1,-401892845,COL @ DET,Alt shots,sog,Over,0.5,8480069.0,COL,Cale Makar 1+ shots,-1500,0.8901,0.8957,0.8844,-4.7,-5.1,,,True,False,False
+8480069-sog-alt2,-401892845,COL @ DET,Alt shots,sog,Over,1.5,8480069.0,COL,Cale Makar 2+ shots,-310,0.6941,0.675,0.7133,-6.2,-8.2,,,True,False,False
+8484258-sog-Over,-401892845,COL @ DET,Shots on goal,sog,Over,1.5,8484258.0,COL,Sam Malinski Over 1.5 shots,-150,0.5253,0.4873,0.5633,-7.5,-12.4,,,False,False,False
+8484258-sog-Under,-401892845,COL @ DET,Shots on goal,sog,Under,1.5,8484258.0,COL,Sam Malinski Under 1.5 shots,115,0.4747,0.5127,0.4367,1.0,2.1,,,False,False,False
+8484258-sog-alt1,-401892845,COL @ DET,Alt shots,sog,Over,0.5,8484258.0,COL,Sam Malinski 1+ shots,-750,0.8145,0.7966,0.8324,-6.8,-7.7,,,True,False,False
+8484258-sog-alt2,-401892845,COL @ DET,Alt shots,sog,Over,1.5,8484258.0,COL,Sam Malinski 2+ shots,-150,0.5267,0.4873,0.566,-7.3,-12.2,,,True,False,False
+8470613-sog-Over,-401892845,COL @ DET,Shots on goal,sog,Over,1.5,8470613.0,COL,Brent Burns Over 1.5 shots,115,0.4177,0.3987,0.4367,-4.7,-10.2,,,False,False,False
+8470613-sog-Under,-401892845,COL @ DET,Shots on goal,sog,Under,1.5,8470613.0,COL,Brent Burns Under 1.5 shots,-150,0.5823,0.6013,0.5633,-1.8,-2.9,,,False,False,False
+8470613-sog-alt1,-401892845,COL @ DET,Alt shots,sog,Over,0.5,8470613.0,COL,Brent Burns 1+ shots,-400,0.7457,0.7367,0.7547,-5.4,-6.8,,,True,False,False
+8481596-sog-Over,-401892844,NJD @ OTT,Shots on goal,sog,Over,1.5,8481596.0,OTT,Shane Pinto Over 1.5 shots,-180,0.6087,0.6156,0.6017,-3.4,-5.3,,,False,False,False
+8481596-sog-Under,-401892844,NJD @ OTT,Shots on goal,sog,Under,1.5,8481596.0,OTT,Shane Pinto Under 1.5 shots,135,0.3913,0.3844,0.3983,-3.4,-8.0,,,False,False,False
+8481596-sog-alt1,-401892844,NJD @ OTT,Alt shots,sog,Over,0.5,8481596.0,OTT,Shane Pinto 1+ shots,-900,0.8584,0.8678,0.8491,-4.2,-4.6,,,True,False,False
+8481596-sog-alt2,-401892844,NJD @ OTT,Alt shots,sog,Over,1.5,8481596.0,OTT,Shane Pinto 2+ shots,-180,0.6111,0.6156,0.6065,-3.2,-4.9,,,True,False,False
+8482116-sog-Over,-401892844,NJD @ OTT,Shots on goal,sog,Over,2.5,8482116.0,OTT,Tim Stützle Over 2.5 shots,135,0.3881,0.378,0.3983,-3.7,-8.8,,,False,False,False
+8482116-sog-Under,-401892844,NJD @ OTT,Shots on goal,sog,Under,2.5,8482116.0,OTT,Tim Stützle Under 2.5 shots,-180,0.6119,0.622,0.6017,-3.1,-4.8,,,False,False,False
+8482116-sog-alt1,-401892844,NJD @ OTT,Alt shots,sog,Over,0.5,8482116.0,OTT,Tim Stützle 1+ shots,-1200,0.8732,0.8755,0.8708,-5.0,-5.4,,,True,False,False
+8482116-sog-alt2,-401892844,NJD @ OTT,Alt shots,sog,Over,1.5,8482116.0,OTT,Tim Stützle 2+ shots,-220,0.64,0.6314,0.6486,-4.8,-6.9,,,True,False,False
+8480208-sog-Over,-401892844,NJD @ OTT,Shots on goal,sog,Over,1.5,8480208.0,OTT,Drake Batherson Over 1.5 shots,-190,0.6023,0.5885,0.6161,-5.3,-8.1,,,False,False,False
+8480208-sog-Under,-401892844,NJD @ OTT,Shots on goal,sog,Under,1.5,8480208.0,OTT,Drake Batherson Under 1.5 shots,145,0.3977,0.4115,0.3839,-1.0,-2.6,,,False,False,False
+8480208-sog-alt1,-401892844,NJD @ OTT,Alt shots,sog,Over,0.5,8480208.0,OTT,Drake Batherson 1+ shots,-1000,0.8559,0.8541,0.8576,-5.3,-5.9,,,True,False,False
+8480208-sog-alt2,-401892844,NJD @ OTT,Alt shots,sog,Over,1.5,8480208.0,OTT,Drake Batherson 2+ shots,-200,0.6087,0.5885,0.6289,-5.8,-8.7,,,True,False,False
+8480188-sog-Over,-401892844,NJD @ OTT,Shots on goal,sog,Over,1.5,8480188.0,OTT,Fabian Zetterlund Over 1.5 shots,-150,0.5368,0.5103,0.5633,-6.3,-10.5,,,False,False,False
+8480188-sog-Under,-401892844,NJD @ OTT,Shots on goal,sog,Under,1.5,8480188.0,OTT,Fabian Zetterlund Under 1.5 shots,115,0.4632,0.4897,0.4367,-0.2,-0.4,,,False,False,False
+8480188-sog-alt1,-401892844,NJD @ OTT,Alt shots,sog,Over,0.5,8480188.0,OTT,Fabian Zetterlund 1+ shots,-750,0.8215,0.8106,0.8324,-6.1,-6.9,,,True,False,False
+8480188-sog-alt2,-401892844,NJD @ OTT,Alt shots,sog,Over,1.5,8480188.0,OTT,Fabian Zetterlund 2+ shots,-150,0.5382,0.5103,0.566,-6.2,-10.3,,,True,False,False
+8481528-sog-Over,-401892844,NJD @ OTT,Shots on goal,sog,Over,2.5,8481528.0,OTT,Dylan Cozens Over 2.5 shots,120,0.4165,0.4082,0.4248,-3.8,-8.4,,,False,False,False
+8481528-sog-Under,-401892844,NJD @ OTT,Shots on goal,sog,Under,2.5,8481528.0,OTT,Dylan Cozens Under 2.5 shots,-160,0.5835,0.5918,0.5752,-3.2,-5.2,,,False,False,False
+8481528-sog-alt1,-401892844,NJD @ OTT,Alt shots,sog,Over,0.5,8481528.0,OTT,Dylan Cozens 1+ shots,-1300,0.8821,0.8882,0.876,-4.6,-5.0,,,True,False,False
+8481528-sog-alt2,-401892844,NJD @ OTT,Alt shots,sog,Over,1.5,8481528.0,OTT,Dylan Cozens 2+ shots,-250,0.6661,0.6583,0.6739,-4.8,-6.7,,,True,False,False
+8473512-sog-Over,-401892844,NJD @ OTT,Shots on goal,sog,Over,1.5,8473512.0,OTT,Claude Giroux Over 1.5 shots,-110,0.4816,0.4733,0.4899,-4.2,-8.1,,,False,False,False
+8473512-sog-Under,-401892844,NJD @ OTT,Shots on goal,sog,Under,1.5,8473512.0,OTT,Claude Giroux Under 1.5 shots,-120,0.5184,0.5267,0.5101,-2.7,-5.0,,,False,False,False
+8473512-sog-alt1,-401892844,NJD @ OTT,Alt shots,sog,Over,0.5,8473512.0,OTT,Claude Giroux 1+ shots,-500,0.7869,0.7877,0.7862,-4.6,-5.6,,,True,False,False
+8482092-sog-Over,-401892844,NJD @ OTT,Shots on goal,sog,Over,1.5,8482092.0,OTT,Ridly Greig Over 1.5 shots,-125,0.5265,0.5326,0.5203,-2.9,-5.2,,,False,False,False
+8482092-sog-Under,-401892844,NJD @ OTT,Shots on goal,sog,Under,1.5,8482092.0,OTT,Ridly Greig Under 1.5 shots,-105,0.4735,0.4674,0.4797,-3.9,-7.5,,,False,False,False
+8482092-sog-alt1,-401892844,NJD @ OTT,Alt shots,sog,Over,0.5,8482092.0,OTT,Ridly Greig 1+ shots,-600,0.8161,0.8236,0.8086,-4.1,-4.8,,,True,False,False
+8482092-sog-alt2,-401892844,NJD @ OTT,Alt shots,sog,Over,1.5,8482092.0,OTT,Ridly Greig 2+ shots,-125,0.5284,0.5326,0.5241,-2.7,-4.9,,,True,False,False
+8478469-sog-Over,-401892844,NJD @ OTT,Shots on goal,sog,Over,1.5,8478469.0,OTT,Thomas Chabot Over 1.5 shots,-130,0.5253,0.52,0.5306,-4.0,-7.1,,,False,False,False
+8478469-sog-Under,-401892844,NJD @ OTT,Shots on goal,sog,Under,1.5,8478469.0,OTT,Thomas Chabot Under 1.5 shots,100,0.4747,0.48,0.4694,-2.5,-5.1,,,False,False,False
+8478469-sog-alt1,-401892844,NJD @ OTT,Alt shots,sog,Over,0.5,8478469.0,OTT,Thomas Chabot 1+ shots,-600,0.8125,0.8163,0.8086,-4.5,-5.2,,,True,False,False
+8478469-sog-alt2,-401892844,NJD @ OTT,Alt shots,sog,Over,1.5,8478469.0,OTT,Thomas Chabot 2+ shots,-130,0.5266,0.52,0.5332,-3.9,-6.8,,,True,False,False
+8482105-sog-Over,-401892844,NJD @ OTT,Shots on goal,sog,Over,2.5,8482105.0,OTT,Jake Sanderson Over 2.5 shots,135,0.352,0.3057,0.3983,-7.4,-17.3,,,False,False,False
+8482105-sog-Under,-401892844,NJD @ OTT,Shots on goal,sog,Under,2.5,8482105.0,OTT,Jake Sanderson Under 2.5 shots,-180,0.648,0.6943,0.6017,0.5,0.8,,,False,False,False
+8482105-sog-alt1,-401892844,NJD @ OTT,Alt shots,sog,Over,0.5,8482105.0,OTT,Jake Sanderson 1+ shots,-1000,0.8486,0.8396,0.8576,-6.0,-6.6,,,True,False,False
+8482105-sog-alt2,-401892844,NJD @ OTT,Alt shots,sog,Over,1.5,8482105.0,OTT,Jake Sanderson 2+ shots,-215,0.6026,0.5614,0.6439,-8.0,-11.7,,,True,False,False
+8480002-sog-Over,-401892844,NJD @ OTT,Shots on goal,sog,Over,1.5,8480002.0,NJD,Nico Hischier Over 1.5 shots,-150,0.5744,0.5854,0.5633,-2.6,-4.3,,,False,False,False
+8480002-sog-Under,-401892844,NJD @ OTT,Shots on goal,sog,Under,1.5,8480002.0,NJD,Nico Hischier Under 1.5 shots,115,0.4256,0.4146,0.4367,-3.9,-8.5,,,False,False,False
+8480002-sog-alt1,-401892844,NJD @ OTT,Alt shots,sog,Over,0.5,8480002.0,NJD,Nico Hischier 1+ shots,-750,0.8424,0.8525,0.8324,-4.0,-4.5,,,True,False,False
+8480002-sog-alt2,-401892844,NJD @ OTT,Alt shots,sog,Over,1.5,8480002.0,NJD,Nico Hischier 2+ shots,-150,0.5757,0.5854,0.566,-2.4,-4.0,,,True,False,False
+8477015-sog-Over,-401892844,NJD @ OTT,Shots on goal,sog,Over,1.5,8477015.0,NJD,Connor Brown Over 1.5 shots,-120,0.5024,0.4947,0.5101,-4.3,-7.9,,,False,False,False
+8477015-sog-Under,-401892844,NJD @ OTT,Shots on goal,sog,Under,1.5,8477015.0,NJD,Connor Brown Under 1.5 shots,-110,0.4976,0.5053,0.4899,-2.6,-5.0,,,False,False,False
+8477015-sog-alt1,-401892844,NJD @ OTT,Alt shots,sog,Over,0.5,8477015.0,NJD,Connor Brown 1+ shots,-550,0.7997,0.8011,0.7983,-4.6,-5.5,,,True,False,False
+8477015-sog-alt2,-401892844,NJD @ OTT,Alt shots,sog,Over,1.5,8477015.0,NJD,Connor Brown 2+ shots,-120,0.5046,0.4947,0.5146,-4.1,-7.5,,,True,False,False
+8478542-sog-Over,-401892844,NJD @ OTT,Shots on goal,sog,Over,1.5,8478542.0,NJD,Evan Rodrigues Over 1.5 shots,-105,0.5037,0.5276,0.4797,-0.9,-1.7,,0.5074,False,False,False
+8478542-sog-Under,-401892844,NJD @ OTT,Shots on goal,sog,Under,1.5,8478542.0,NJD,Evan Rodrigues Under 1.5 shots,-125,0.4963,0.4724,0.5203,-5.9,-10.7,,0.4926,False,False,False
+8478542-sog-alt1,-401892844,NJD @ OTT,Alt shots,sog,Over,0.5,8478542.0,NJD,Evan Rodrigues 1+ shots,-475,0.8,0.8207,0.7793,-2.6,-3.2,,0.8022,True,False,False
+8478542-sog-alt2,-401892844,NJD @ OTT,Alt shots,sog,Over,1.5,8478542.0,NJD,Evan Rodrigues 2+ shots,-105,0.5054,0.5276,0.4832,-0.7,-1.3,,0.5092,True,False,False
+8478414-sog-Over,-401892844,NJD @ OTT,Shots on goal,sog,Over,2.5,8478414.0,NJD,Timo Meier Over 2.5 shots,-170,0.5694,0.5472,0.5915,-6.0,-9.6,,,False,False,False
+8478414-sog-Under,-401892844,NJD @ OTT,Shots on goal,sog,Under,2.5,8478414.0,NJD,Timo Meier Under 2.5 shots,130,0.4306,0.4528,0.4085,-0.4,-1.0,,,False,False,False
+8478414-sog-alt2,-401892844,NJD @ OTT,Alt shots,sog,Over,1.5,8478414.0,NJD,Timo Meier 2+ shots,-550,0.7831,0.7678,0.7983,-6.3,-7.5,,,True,False,False
+8478414-sog-alt3,-401892844,NJD @ OTT,Alt shots,sog,Over,2.5,8478414.0,NJD,Timo Meier 3+ shots,-170,0.5706,0.5472,0.594,-5.9,-9.4,,,True,False,False
+8482146-sog-Over,-401892844,NJD @ OTT,Shots on goal,sog,Over,1.5,8482146.0,NJD,Luke Evangelista Over 1.5 shots,-190,0.5822,0.5483,0.6161,-7.3,-11.1,,0.594,False,False,False
+8482146-sog-Under,-401892844,NJD @ OTT,Shots on goal,sog,Under,1.5,8482146.0,NJD,Luke Evangelista Under 1.5 shots,145,0.4178,0.4517,0.3839,1.0,2.4,,0.406,False,False,False
+8482146-sog-alt1,-401892844,NJD @ OTT,Alt shots,sog,Over,0.5,8482146.0,NJD,Luke Evangelista 1+ shots,-950,0.843,0.8325,0.8535,-6.2,-6.8,,0.8494,True,False,False
+8482146-sog-alt2,-401892844,NJD @ OTT,Alt shots,sog,Over,1.5,8482146.0,NJD,Luke Evangelista 2+ shots,-190,0.5832,0.5483,0.6181,-7.2,-11.0,,0.5949,True,False,False
+8481721-sog-Over,-401892844,NJD @ OTT,Shots on goal,sog,Over,1.5,8481721.0,NJD,Arseny Gritsyuk Over 1.5 shots,-185,0.5978,0.5865,0.6091,-5.1,-7.9,,,False,False,False
+8481721-sog-Under,-401892844,NJD @ OTT,Shots on goal,sog,Under,1.5,8481721.0,NJD,Arseny Gritsyuk Under 1.5 shots,140,0.4022,0.4135,0.3909,-1.4,-3.5,,,False,False,False
+8481721-sog-alt1,-401892844,NJD @ OTT,Alt shots,sog,Over,0.5,8481721.0,NJD,Arseny Gritsyuk 1+ shots,-950,0.8533,0.853,0.8535,-5.1,-5.7,,,True,False,False
+8481721-sog-alt2,-401892844,NJD @ OTT,Alt shots,sog,Over,1.5,8481721.0,NJD,Arseny Gritsyuk 2+ shots,-185,0.5994,0.5865,0.6124,-5.0,-7.7,,,True,False,False
+8481559-sog-Over,-401892844,NJD @ OTT,Shots on goal,sog,Over,3.5,8481559.0,NJD,Jack Hughes Over 3.5 shots,130,0.423,0.4376,0.4085,-1.2,-2.7,,0.4271,False,False,False
+8481559-sog-Under,-401892844,NJD @ OTT,Shots on goal,sog,Under,3.5,8481559.0,NJD,Jack Hughes Under 3.5 shots,-170,0.577,0.5624,0.5915,-5.3,-8.4,,0.5729,False,False,False
+8481559-sog-alt2,-401892844,NJD @ OTT,Alt shots,sog,Over,1.5,8481559.0,NJD,Jack Hughes 2+ shots,-650,0.8236,0.8296,0.8176,-4.3,-5.0,,0.8259,True,False,False
+8481559-sog-alt3,-401892844,NJD @ OTT,Alt shots,sog,Over,2.5,8481559.0,NJD,Jack Hughes 3+ shots,-190,0.6288,0.6394,0.6181,-2.6,-4.0,,0.6324,True,False,False
+8476462-sog-Over,-401892844,NJD @ OTT,Shots on goal,sog,Over,2.5,8476462.0,NJD,Dougie Hamilton Over 2.5 shots,115,0.391,0.3454,0.4367,-7.4,-15.9,,,False,False,False
+8476462-sog-Under,-401892844,NJD @ OTT,Shots on goal,sog,Under,2.5,8476462.0,NJD,Dougie Hamilton Under 2.5 shots,-150,0.609,0.6546,0.5633,0.9,1.5,,,False,False,False
+8476462-sog-alt1,-401892844,NJD @ OTT,Alt shots,sog,Over,0.5,8476462.0,NJD,Dougie Hamilton 1+ shots,-1400,0.8705,0.8604,0.8805,-6.3,-6.7,,,True,False,False
+8476462-sog-alt2,-401892844,NJD @ OTT,Alt shots,sog,Over,1.5,8476462.0,NJD,Dougie Hamilton 2+ shots,-260,0.6411,0.6009,0.6813,-8.1,-11.2,,,True,False,False
+8482684-sog-Over,-401892844,NJD @ OTT,Shots on goal,sog,Over,1.5,8482684.0,NJD,Luke Hughes Over 1.5 shots,-150,0.562,0.5607,0.5633,-3.8,-6.3,,,False,False,False
+8482684-sog-Under,-401892844,NJD @ OTT,Shots on goal,sog,Under,1.5,8482684.0,NJD,Luke Hughes Under 1.5 shots,115,0.438,0.4393,0.4367,-2.7,-5.8,,,False,False,False
+8482684-sog-alt1,-401892844,NJD @ OTT,Alt shots,sog,Over,0.5,8482684.0,NJD,Luke Hughes 1+ shots,-650,0.8284,0.8393,0.8176,-3.8,-4.4,,,True,False,False
+8482684-sog-alt2,-401892844,NJD @ OTT,Alt shots,sog,Over,1.5,8482684.0,NJD,Luke Hughes 2+ shots,-150,0.5634,0.5607,0.566,-3.7,-6.1,,,True,False,False
+8477426-sog-Over,-401892843,FLA @ TOR,Shots on goal,sog,Over,1.5,8477426.0,TOR,Nick Paul Over 1.5 shots,120,0.4212,0.4176,0.4248,-3.3,-7.3,,,False,False,False
+8477426-sog-Under,-401892843,FLA @ TOR,Shots on goal,sog,Under,1.5,8477426.0,TOR,Nick Paul Under 1.5 shots,-160,0.5788,0.5824,0.5752,-3.7,-6.0,,,False,False,False
+8477426-sog-alt1,-401892843,FLA @ TOR,Alt shots,sog,Over,0.5,8477426.0,TOR,Nick Paul 1+ shots,-375,0.7476,0.7503,0.7448,-4.2,-5.3,,,True,False,False
+8479318-sog-Over,-401892843,FLA @ TOR,Shots on goal,sog,Over,2.5,8479318.0,TOR,Auston Matthews Over 2.5 shots,-165,0.5725,0.5615,0.5835,-5.0,-8.1,,,False,False,False
+8479318-sog-Under,-401892843,FLA @ TOR,Shots on goal,sog,Under,2.5,8479318.0,TOR,Auston Matthews Under 2.5 shots,125,0.4275,0.4385,0.4165,-1.7,-3.8,,,False,False,False
+8479318-sog-alt2,-401892843,FLA @ TOR,Alt shots,sog,Over,1.5,8479318.0,TOR,Auston Matthews 2+ shots,-550,0.7881,0.7779,0.7983,-5.8,-6.9,,,True,False,False
+8479318-sog-alt3,-401892843,FLA @ TOR,Alt shots,sog,Over,2.5,8479318.0,TOR,Auston Matthews 3+ shots,-165,0.5744,0.5615,0.5874,-4.8,-7.7,,,True,False,False
+8484158-sog-Over,-401892843,FLA @ TOR,Shots on goal,sog,Over,1.5,8484158.0,TOR,Easton Cowan Over 1.5 shots,130,0.4392,0.47,0.4085,0.4,1.0,,,False,False,False
+8484158-sog-Under,-401892843,FLA @ TOR,Shots on goal,sog,Under,1.5,8484158.0,TOR,Easton Cowan Under 1.5 shots,-170,0.5608,0.53,0.5915,-6.9,-10.9,,,False,False,False
+8484158-sog-alt1,-401892843,FLA @ TOR,Alt shots,sog,Over,0.5,8484158.0,TOR,Easton Cowan 1+ shots,-340,0.7573,0.7857,0.729,-1.5,-2.0,,,True,False,False
+8480893-sog-Over,-401892843,FLA @ TOR,Shots on goal,sog,Over,1.5,8480893.0,TOR,Kirill Marchenko Over 1.5 shots,-190,0.6436,0.6711,0.6161,-1.2,-1.8,,,False,False,False
+8480893-sog-Under,-401892843,FLA @ TOR,Shots on goal,sog,Under,1.5,8480893.0,TOR,Kirill Marchenko Under 1.5 shots,145,0.3564,0.3289,0.3839,-5.2,-12.7,,,False,False,False
+8480893-sog-alt1,-401892843,FLA @ TOR,Alt shots,sog,Over,0.5,8480893.0,TOR,Kirill Marchenko 1+ shots,-1000,0.8758,0.894,0.8576,-3.3,-3.7,,,True,False,False
+8480893-sog-alt2,-401892843,FLA @ TOR,Alt shots,sog,Over,1.5,8480893.0,TOR,Kirill Marchenko 2+ shots,-190,0.6446,0.6711,0.6181,-1.1,-1.6,,,True,False,False
+8477939-sog-Over,-401892843,FLA @ TOR,Shots on goal,sog,Over,1.5,8477939.0,TOR,William Nylander Over 1.5 shots,-185,0.6346,0.6602,0.6091,-1.4,-2.2,,,False,False,False
+8477939-sog-Under,-401892843,FLA @ TOR,Shots on goal,sog,Under,1.5,8477939.0,TOR,William Nylander Under 1.5 shots,140,0.3654,0.3398,0.3909,-5.1,-12.3,,,False,False,False
+8477939-sog-alt1,-401892843,FLA @ TOR,Alt shots,sog,Over,0.5,8477939.0,TOR,William Nylander 1+ shots,-900,0.8691,0.8891,0.8491,-3.1,-3.4,,,True,False,False
+8477939-sog-alt2,-401892843,FLA @ TOR,Alt shots,sog,Over,1.5,8477939.0,TOR,William Nylander 2+ shots,-185,0.6363,0.6602,0.6124,-1.3,-2.0,,,True,False,False
+8475166-sog-Over,-401892843,FLA @ TOR,Shots on goal,sog,Over,2.5,8475166.0,TOR,John Tavares Over 2.5 shots,140,0.3768,0.3626,0.3909,-4.0,-9.6,,,False,False,False
+8475166-sog-Under,-401892843,FLA @ TOR,Shots on goal,sog,Under,2.5,8475166.0,TOR,John Tavares Under 2.5 shots,-185,0.6232,0.6374,0.6091,-2.6,-4.0,,,False,False,False
+8475166-sog-alt1,-401892843,FLA @ TOR,Alt shots,sog,Over,0.5,8475166.0,TOR,John Tavares 1+ shots,-1200,0.8697,0.8686,0.8708,-5.3,-5.8,,,True,False,False
+8475166-sog-alt2,-401892843,FLA @ TOR,Alt shots,sog,Over,1.5,8475166.0,TOR,John Tavares 2+ shots,-215,0.6306,0.6172,0.6439,-5.2,-7.6,,,True,False,False
+8486067-sog-Over,-401892843,FLA @ TOR,Shots on goal,sog,Over,1.5,8486067.0,TOR,Gavin McKenna Over 1.5 shots,-110,0.4347,0.3796,0.4899,-8.9,-17.0,,,False,False,False
+8486067-sog-Under,-401892843,FLA @ TOR,Shots on goal,sog,Under,1.5,8486067.0,TOR,Gavin McKenna Under 1.5 shots,-120,0.5653,0.6204,0.5101,2.0,3.6,Value,,False,False,False
+8486067-sog-alt1,-401892843,FLA @ TOR,Alt shots,sog,Over,0.5,8486067.0,TOR,Gavin McKenna 1+ shots,-525,0.7574,0.7223,0.7925,-8.3,-9.8,,,True,False,False
+8478458-sog-Over,-401892843,FLA @ TOR,Shots on goal,sog,Over,1.5,8478458.0,TOR,Jack Roslovic Over 1.5 shots,-130,0.5547,0.5789,0.5306,-1.0,-1.9,,,False,False,False
+8478458-sog-Under,-401892843,FLA @ TOR,Shots on goal,sog,Under,1.5,8478458.0,TOR,Jack Roslovic Under 1.5 shots,100,0.4453,0.4211,0.4694,-5.5,-10.9,,,False,False,False
+8478458-sog-alt1,-401892843,FLA @ TOR,Alt shots,sog,Over,0.5,8478458.0,TOR,Jack Roslovic 1+ shots,-650,0.8333,0.849,0.8176,-3.3,-3.8,,,True,False,False
+8478458-sog-alt2,-401892843,FLA @ TOR,Alt shots,sog,Over,1.5,8478458.0,TOR,Jack Roslovic 2+ shots,-130,0.556,0.5789,0.5332,-0.9,-1.6,,,True,False,False
+8478178-sog-Over,-401892843,FLA @ TOR,Shots on goal,sog,Over,2.5,8478178.0,TOR,Darren Raddysh Over 2.5 shots,110,0.4314,0.4169,0.4459,-4.5,-9.4,,,False,False,False
+8478178-sog-Under,-401892843,FLA @ TOR,Shots on goal,sog,Under,2.5,8478178.0,TOR,Darren Raddysh Under 2.5 shots,-145,0.5686,0.5831,0.5541,-2.3,-3.9,,,False,False,False
+8478178-sog-alt1,-401892843,FLA @ TOR,Alt shots,sog,Over,0.5,8478178.0,TOR,Darren Raddysh 1+ shots,-1400,0.8861,0.8916,0.8805,-4.7,-5.1,,,True,False,False
+8478178-sog-alt2,-401892843,FLA @ TOR,Alt shots,sog,Over,1.5,8478178.0,TOR,Darren Raddysh 2+ shots,-260,0.6736,0.6659,0.6813,-4.9,-6.7,,,True,False,False
+8480801-sog-Over,-401892843,FLA @ TOR,Shots on goal,sog,Over,3.5,8480801.0,FLA,Brady Tkachuk Over 3.5 shots,105,0.4048,0.3541,0.4554,-8.3,-17.0,,,False,False,False
+8480801-sog-Under,-401892843,FLA @ TOR,Shots on goal,sog,Under,3.5,8480801.0,FLA,Brady Tkachuk Under 3.5 shots,-140,0.5952,0.6459,0.5446,1.2,2.0,,,False,False,False
+8480801-sog-alt2,-401892843,FLA @ TOR,Alt shots,sog,Over,1.5,8480801.0,FLA,Brady Tkachuk 2+ shots,-750,0.8048,0.7773,0.8324,-7.8,-8.8,,,True,False,False
+8480801-sog-alt3,-401892843,FLA @ TOR,Alt shots,sog,Over,2.5,8480801.0,FLA,Brady Tkachuk 3+ shots,-235,0.6112,0.5606,0.6618,-9.0,-12.9,,,True,False,False
+8477935-sog-Over,-401892843,FLA @ TOR,Shots on goal,sog,Over,2.5,8477935.0,FLA,Sam Bennett Over 2.5 shots,135,0.4174,0.4366,0.3983,-0.8,-1.9,,,False,False,False
+8477935-sog-Under,-401892843,FLA @ TOR,Shots on goal,sog,Under,2.5,8477935.0,FLA,Sam Bennett Under 2.5 shots,-180,0.5826,0.5634,0.6017,-6.0,-9.4,,,False,False,False
+8477935-sog-alt1,-401892843,FLA @ TOR,Alt shots,sog,Over,0.5,8477935.0,FLA,Sam Bennett 1+ shots,-1200,0.885,0.8991,0.8708,-3.8,-4.1,,,True,False,False
+8477935-sog-alt2,-401892843,FLA @ TOR,Alt shots,sog,Over,1.5,8477935.0,FLA,Sam Bennett 2+ shots,-230,0.67,0.6826,0.6575,-2.7,-3.9,,,True,False,False
+8477933-sog-Over,-401892843,FLA @ TOR,Shots on goal,sog,Over,2.5,8477933.0,FLA,Sam Reinhart Over 2.5 shots,-115,0.5139,0.5279,0.5,-2.1,-3.9,,,False,False,False
+8477933-sog-Under,-401892843,FLA @ TOR,Shots on goal,sog,Under,2.5,8477933.0,FLA,Sam Reinhart Under 2.5 shots,-115,0.4861,0.4721,0.5,-4.9,-9.1,,,False,False,False
+8477933-sog-alt1,-401892843,FLA @ TOR,Alt shots,sog,Over,0.5,8477933.0,FLA,Sam Reinhart 1+ shots,-2000,0.9135,0.9286,0.8985,-3.9,-4.1,,,True,False,False
+8477933-sog-alt2,-401892843,FLA @ TOR,Alt shots,sog,Over,1.5,8477933.0,FLA,Sam Reinhart 2+ shots,-340,0.7414,0.7539,0.729,-3.1,-4.0,,,True,False,False
+8477933-sog-alt3,-401892843,FLA @ TOR,Alt shots,sog,Over,2.5,8477933.0,FLA,Sam Reinhart 3+ shots,-115,0.5162,0.5279,0.5046,-1.9,-3.5,,,True,False,False
+8482113-sog-Over,-401892843,FLA @ TOR,Shots on goal,sog,Over,1.5,8482113.0,FLA,Anton Lundell Over 1.5 shots,-160,0.5858,0.5965,0.5752,-3.0,-4.8,,,False,False,False
+8482113-sog-Under,-401892843,FLA @ TOR,Shots on goal,sog,Under,1.5,8482113.0,FLA,Anton Lundell Under 1.5 shots,120,0.4142,0.4035,0.4248,-4.0,-8.9,,,False,False,False
+8482113-sog-alt1,-401892843,FLA @ TOR,Alt shots,sog,Over,0.5,8482113.0,FLA,Anton Lundell 1+ shots,-750,0.8453,0.8582,0.8324,-3.7,-4.2,,,True,False,False
+8482113-sog-alt2,-401892843,FLA @ TOR,Alt shots,sog,Over,1.5,8482113.0,FLA,Anton Lundell 2+ shots,-160,0.5885,0.5965,0.5806,-2.7,-4.4,,,True,False,False
+8477493-sog-Over,-401892843,FLA @ TOR,Shots on goal,sog,Over,1.5,8477493.0,FLA,Aleksander Barkov Over 1.5 shots,-170,0.6039,0.6163,0.5915,-2.6,-4.1,,,False,False,False
+8477493-sog-Under,-401892843,FLA @ TOR,Shots on goal,sog,Under,1.5,8477493.0,FLA,Aleksander Barkov Under 1.5 shots,130,0.3961,0.3837,0.4085,-3.9,-8.9,,,False,False,False
+8477493-sog-alt1,-401892843,FLA @ TOR,Alt shots,sog,Over,0.5,8477493.0,FLA,Aleksander Barkov 1+ shots,-800,0.8534,0.8682,0.8386,-3.6,-4.0,,,True,False,False
+8477493-sog-alt2,-401892843,FLA @ TOR,Alt shots,sog,Over,1.5,8477493.0,FLA,Aleksander Barkov 2+ shots,-170,0.6051,0.6163,0.594,-2.4,-3.9,,,True,False,False
+8479314-sog-Over,-401892843,FLA @ TOR,Shots on goal,sog,Over,2.5,8479314.0,FLA,Matthew Tkachuk Over 2.5 shots,-115,0.5021,0.5041,0.5,-3.3,-6.1,,,False,False,False
+8479314-sog-Under,-401892843,FLA @ TOR,Shots on goal,sog,Under,2.5,8479314.0,FLA,Matthew Tkachuk Under 2.5 shots,-115,0.4979,0.4959,0.5,-3.7,-6.9,,,False,False,False
+8479314-sog-alt1,-401892843,FLA @ TOR,Alt shots,sog,Over,0.5,8479314.0,FLA,Matthew Tkachuk 1+ shots,-2000,0.91,0.9216,0.8985,-4.2,-4.4,,,True,False,False
+8479314-sog-alt2,-401892843,FLA @ TOR,Alt shots,sog,Over,1.5,8479314.0,FLA,Matthew Tkachuk 2+ shots,-350,0.735,0.7362,0.7338,-4.3,-5.5,,,True,False,False
+8479314-sog-alt3,-401892843,FLA @ TOR,Alt shots,sog,Over,2.5,8479314.0,FLA,Matthew Tkachuk 3+ shots,-115,0.5044,0.5041,0.5046,-3.1,-5.7,,,True,False,False
+8477409-sog-Over,-401892843,FLA @ TOR,Shots on goal,sog,Over,2.5,8477409.0,FLA,Carter Verhaeghe Over 2.5 shots,115,0.456,0.4752,0.4367,-0.9,-2.0,,,False,False,False
+8477409-sog-Under,-401892843,FLA @ TOR,Shots on goal,sog,Under,2.5,8477409.0,FLA,Carter Verhaeghe Under 2.5 shots,-150,0.544,0.5248,0.5633,-5.6,-9.3,,,False,False,False
+8477409-sog-alt1,-401892843,FLA @ TOR,Alt shots,sog,Over,0.5,8477409.0,FLA,Carter Verhaeghe 1+ shots,-1300,0.8943,0.9125,0.876,-3.4,-3.7,,,True,False,False
+8477409-sog-alt2,-401892843,FLA @ TOR,Alt shots,sog,Over,1.5,8477409.0,FLA,Carter Verhaeghe 2+ shots,-250,0.6939,0.7139,0.6739,-2.0,-2.9,,,True,False,False
+8473419-sog-Over,-401892843,FLA @ TOR,Shots on goal,sog,Over,2.5,8473419.0,FLA,Brad Marchand Over 2.5 shots,145,0.4024,0.421,0.3839,-0.6,-1.4,,,False,False,False
+8473419-sog-Under,-401892843,FLA @ TOR,Shots on goal,sog,Under,2.5,8473419.0,FLA,Brad Marchand Under 2.5 shots,-190,0.5976,0.579,0.6161,-5.8,-8.8,,,False,False,False
+8473419-sog-alt1,-401892843,FLA @ TOR,Alt shots,sog,Over,0.5,8473419.0,FLA,Brad Marchand 1+ shots,-1000,0.8754,0.8932,0.8576,-3.4,-3.7,,,True,False,False
+8473419-sog-alt2,-401892843,FLA @ TOR,Alt shots,sog,Over,1.5,8473419.0,FLA,Brad Marchand 2+ shots,-215,0.6566,0.6694,0.6439,-2.6,-3.8,,,True,False,False
+8477495-sog-Over,-401892843,FLA @ TOR,Shots on goal,sog,Over,1.5,8477495.0,FLA,Seth Jones Over 1.5 shots,-160,0.5615,0.5478,0.5752,-5.4,-8.8,,,False,False,False
+8477495-sog-Under,-401892843,FLA @ TOR,Shots on goal,sog,Under,1.5,8477495.0,FLA,Seth Jones Under 1.5 shots,120,0.4385,0.4522,0.4248,-1.6,-3.5,,,False,False,False
+8477495-sog-alt1,-401892843,FLA @ TOR,Alt shots,sog,Over,0.5,8477495.0,FLA,Seth Jones 1+ shots,-750,0.8323,0.8322,0.8324,-5.0,-5.7,,,True,False,False
+8477495-sog-alt2,-401892843,FLA @ TOR,Alt shots,sog,Over,1.5,8477495.0,FLA,Seth Jones 2+ shots,-160,0.5642,0.5478,0.5806,-5.1,-8.3,,,True,False,False
