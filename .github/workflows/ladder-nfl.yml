@@ -1,0 +1,77 @@
+# Sunday 4 PM Ladder update (Thomas, 2026-12-06: "make the NFL update at 4pm so it could possibly pick a leg for the
+# 4 o'clock game"). Grades the Ladder's NFL legs from ESPN's free box scores as soon as the 1 PM games are final, then
+# picks the next rung from games that haven't kicked off yet, so a 4:05 / 4:25 PM game can follow a 1 PM rung.
+# 1 PM games usually end between about 4:00 and 4:20, so the job starts before 4 and checks every 90 seconds until
+# 4:24 PM ET. No Odds API key, no odds credits: the rung uses the prices already on the built NFL board.
+# Rungs can start 5 minutes before kickoff here (LADDER_LEAD_MIN; the other builds keep 20 minutes).
+# GitHub runs scheduled workflows from the repository's default branch only, and can start them several minutes late,
+# so there are two start times each for standard time (EST, UTC-5) and daylight time (EDT, UTC-4); a start outside
+# 3:40-4:24 PM ET exits at once.
+name: Ladder Sunday 4 PM
+on:
+  schedule:
+    - cron: '48 20 * * 0'    # 3:48 PM EST (Nov-Mar)
+    - cron: '5 21 * * 0'     # 4:05 PM EST backup, in case the first start is dropped
+    - cron: '48 19 * * 0'    # 3:48 PM EDT (Sep-Oct)
+    - cron: '5 20 * * 0'     # 4:05 PM EDT backup
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ladder-nfl
+  cancel-in-progress: false
+jobs:
+  ladder:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: epa-model
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet -r requirements.txt cryptography
+      - name: Grade 1 PM legs from ESPN and pick the next rung
+        env:
+          LADDER_LEAD_MIN: '5'
+          GG_PUSH: ${{ secrets.GG_PUSH }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          MANUAL: ${{ github.event_name == 'workflow_dispatch' }}
+        run: |
+          set -u
+          et() { TZ=America/New_York date +%H%M; }
+          if [ "$MANUAL" != "true" ] && { [ "$(et)" -lt 1540 ] || [ "$(et)" -gt 1624 ]; }; then
+            echo "Not 3:40-4:24 PM ET ($(et)); nothing to do."; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          while true; do
+            git pull -q --rebase --autostash origin epa-model || { git rebase --abort || true; git reset -q --hard origin/epa-model; }
+            set +e; python scripts/nfl_ladder_live.py | tee /tmp/out.txt; rc=${PIPESTATUS[0]}; set -e
+            if [ "$rc" = 0 ]; then
+              git add board/site/bank.html odds_log/ladder odds_log/bank/nfl_results.json
+              git commit -q -m "Ladder: Sunday 4 PM NFL update $(TZ=America/New_York date +%F)" || true
+              ok=0
+              for i in 1 2 3 4; do
+                git push origin HEAD:epa-model && { ok=1; break; }
+                git pull --rebase -q origin epa-model || { git rebase --abort || true; git fetch -q origin epa-model; git reset -q --hard origin/epa-model; python scripts/nfl_ladder_live.py > /tmp/out.txt; git add board/site/bank.html odds_log/ladder odds_log/bank/nfl_results.json; git commit -q -m "Ladder: Sunday 4 PM NFL update $(TZ=America/New_York date +%F)" || true; }
+                sleep $((i * 5))
+              done
+              [ "$ok" = 1 ] || exit 1
+              bash scripts/publish_site.sh || echo "Cloudflare upload skipped or failed; Render still gets this push."
+              RUNG=$(sed -n 's/^NEW RUNG: //p' /tmp/out.txt | head -n1)
+              if [ -n "$RUNG" ]; then
+                python scripts/push_alert.py bank "$RUNG" --title "betting-model: next Ladder rung is up" --delay 90 || true
+              fi
+            elif [ "$rc" = 2 ]; then
+              echo "Nothing left to grade."; exit 0
+            elif [ "$rc" != 3 ]; then
+              exit "$rc"
+            fi
+            if [ "$MANUAL" != "true" ] && [ "$(et)" -gt 1624 ]; then echo "4:24 PM ET: the late games have kicked off; stopping."; exit 0; fi
+            if [ "$MANUAL" = "true" ] && [ "$rc" = 3 ]; then echo "A game isn't final yet; run it again later."; exit 0; fi
+            sleep 90
+          done

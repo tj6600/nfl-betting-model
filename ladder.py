@@ -30,7 +30,8 @@ P_MIN = 0.60
 CASH_RUNG, CASH_AMT = 3, 10.0        # take $10 out once rung 3 is won (Thomas, 2026-12-04: "At about $30 (rung 3)")
 PROJ_SHRINK = 0.975                  # a projection must beat a real line by 2.5% to be picked over it
 DAY_PENALTY = 0.003                  # 0.3 points a day: a later game has to be that much likelier to wait for it
-LEAD_MIN = 20                        # no leg whose game starts within 20 minutes
+LEAD_MIN = int(os.environ.get('LADDER_LEAD_MIN', 20))   # no leg whose game starts within 20 minutes (5 in the Sunday
+                                     # 4 PM run, scripts/nfl_ladder_live.py, so a 4:25 PM game can follow a 1 PM rung)
 SPORTS = ('NFL', 'NBA', 'NHL')       # Thomas: NFL, NBA and NHL only
 GAME_KINDS = ('Game', 'Moneyline', 'Spread', 'Total', 'Puck line')
 TOP_RET = 1.45                       # what a future rung is assumed to pay, for the page's "if every rung hits"
