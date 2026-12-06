@@ -74,17 +74,23 @@ def save(S):
 
 
 # ---------------- candidates
+BOOKS = ('Fanatics', 'DraftKings', 'FanDuel')   # best price across all three (Thomas, 2026-12-06: "choose the optimal
+                                                # choice from the best of those three sports book"); the page says where to bet
+
+
 def real_legs(now):
     import bank
-    out = []
+    out, offers = [], {}
     for L in bank.legs(now, raw=True, days=7):
-        if L['sport'] not in SPORTS or L['book'] not in ('Fanatics', 'DraftKings'): continue
+        if L['sport'] not in SPORTS or L['book'] not in BOOKS: continue
+        offers.setdefault((L['sport'], L['day'], L['id']), {})[L['book']] = int(L['price'])
         if L['kind'] in GAME_KINDS or L.get('flag') or L.get('flags'): continue
         if not (PRICE_LO <= L['price'] <= PRICE_HI) or L['p'] < P_MIN: continue
         w = bank._who(L)
         out.append(dict(sport=L['sport'], day=L['day'], id=L['id'], label=L['label'], kind=L['kind'], game=L['game'], start=L['start'],
                         price=int(L['price']), p=float(L['p']), book=L['book'], who=w[1] if w else L['label'], projected=False,
-                        sid=L.get('sid'), fx=L.get('fx'), note=(L.get('st') or {}).get('note')))
+                        sid=L.get('sid'), fx=L.get('fx'), fd=L.get('fd'), note=(L.get('st') or {}).get('note')))
+    for L in out: L['offers'] = offers.get((L['sport'], L['day'], L['id']), {})
     return out
 
 
@@ -97,7 +103,8 @@ def proj_legs(now, have):
 
 
 def pick(cands, now):
-    """The best rung: highest chance (projections shrunk, later days penalised) paying RET_LO to RET_HI."""
+    """The best rung: highest chance (projections shrunk, later days penalised) paying RET_LO to RET_HI; the same bet
+    at several books goes to the one that pays most."""
     soon = now + dt.timedelta(minutes=LEAD_MIN)
     C = [L for L in cands if _t(L['start']) and _t(L['start']) > soon]
     days = lambda L: max(0.0, (_t(L['start']) - now).total_seconds() / 86400)
@@ -108,7 +115,7 @@ def pick(cands, now):
         nonlocal best
         r = math.prod(dec(L['price']) for L in ls)
         if not RET_LO <= r <= RET_HI: return
-        s = math.prod(score1(L) for L in ls) - DAY_PENALTY * max(days(L) for L in ls)
+        s = (round(math.prod(score1(L) for L in ls) - DAY_PENALTY * max(days(L) for L in ls), 9), r)
         if best is None or s > best[0]: best = (s, ls)
     for L in C: consider([L])
     top = sorted([L for L in C if dec(L['price']) <= RET_HI / 1.12], key=lambda L: -score1(L))[:150]
@@ -125,7 +132,7 @@ def _rung_from(ls, n, stake, stamp):
     book = next((L['book'] for L in ls if not L['projected']), 'Fanatics')
     return dict(n=n, stake=round(stake, 2), status='projected' if proj else 'ready', picked=stamp, book=book,
                 p=round(math.prod(L['p'] for L in ls), 4), ret=round(math.prod(dec(L['price']) for L in ls), 4),
-                legs=[{k: L.get(k) for k in ('sport', 'day', 'id', 'label', 'kind', 'game', 'start', 'price', 'p', 'book', 'projected', 'note', 'sid', 'fx')} for L in ls])
+                legs=[{k: L.get(k) for k in ('sport', 'day', 'id', 'label', 'kind', 'game', 'start', 'price', 'p', 'book', 'projected', 'note', 'sid', 'fx', 'fd', 'offers')} for L in ls])
 
 
 def _grade_rung(R, res):
@@ -216,6 +223,11 @@ def _leg_html(L):
     mark = {'win': '<span class="lw">✓</span>', 'loss': '<span class="ll">✗</span>', 'push': '<span class="lp">push</span>'}.get(res, '')
     price = ('~ ' if L.get('projected') else '') + (f"{L['price']:+d}" if L['price'] > 0 else str(L['price']))
     note = f'<div class="lnote">{e(L["note"])}</div>' if L.get('note') else ''
+    of = L.get('offers') or {}
+    if len(of) > 1 and not L.get('projected'):   # where it pays most, and what the other books pay
+        fmt = lambda a: f'{a:+d}' if a > 0 else str(a)
+        note += ('<div class="lnote">Best price at <b>' + e(L['book']) + '</b> · '
+                 + 'others: ' + ' · '.join(f'{e(b)} {fmt(a)}' for b, a in sorted(of.items(), key=lambda x: -dec(x[1])) if b != L['book']) + '</div>')
     return (f'<div class="leg"><div><b>{e(L["label"])}</b> {mark}<div class="lmeta">{e(L["sport"])} · <span data-tm="{e(str(L["sport"]).lower())}|{e(L["game"])}">{e(L["game"])}</span> · {_et(L["start"])}'
             f'</div>{note}</div><span class="lprice">{price}</span></div>')
 
@@ -238,7 +250,7 @@ def page(Sall, now):
     secs = ''.join(f'<section class="league" data-lg="{sp}"{"" if i == 0 else " hidden"}>{page1(Sall["leagues"][sp], now, sp)}</section>' for i, sp in enumerate(SPORTS))
     return (f'<main class="lad"><div class="lgs" role="group" aria-label="League">{sw}</div>{secs}'
             f'<p class="foot muted">Each league climbs its own ladder from its own $10. A rung is the likeliest bet of 1 or 2 legs paying about 1.4x to 1.6x '
-            f'from that league\'s games in the next 7 days. "Projected" picks use our own numbers before the books post lines. '
+            f'from that league\'s games in the next 7 days, at whichever of Fanatics, DraftKings or FanDuel pays most. "Projected" picks use our own numbers before the books post lines. '
             f'Updated {_et(now.strftime("%Y-%m-%dT%H:%M:%SZ"), "%a %b %-d, %-I:%M %p")} ET. <a href="bank_old.html">Old Bank Builder record</a></p></main>')
 
 
