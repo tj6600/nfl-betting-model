@@ -14,7 +14,13 @@ book's price says, so nothing beats the price; going for the highest real chance
 - A rung whose first game has started counts as placed, and it is graded with the sport graders' leg results
   (bank.results(); NFL legs are graded by nflmodel/record.py through bank.nfl_wanted, which reads this log too).
 
-State: odds_log/ladder/ladders.json (every ladder and rung, with the time each pick was made). No Odds API credits.
+One ladder per league (Thomas, 2026-12-06: "Split the NFL NBA and NHL ladders into 3 diff sections, and make the picks
+respective to their own leagues"): NFL, NBA and NHL each climb their own ladder from their own $10, and a rung only uses
+legs from that league. The page shows a league switch above each ladder.
+
+State: odds_log/ladder/ladders.json {"leagues": {"NFL": {"ladders": [...]}, "NBA": ..., "NHL": ...}} (every ladder and
+rung, with the time each pick was made). The single mixed ladder before the split moved to the league of its open rung.
+No Odds API credits.
 """
 import os, json, math, itertools, html
 import datetime as dt
@@ -43,9 +49,23 @@ def _now(): return dt.datetime.now(dt.timezone.utc)
 
 
 def load():
-    if os.path.exists(STATE):
-        return json.load(open(STATE))
-    return dict(ladders=[])
+    S = json.load(open(STATE)) if os.path.exists(STATE) else {}
+    if 'leagues' not in S:   # before the split (2026-12-06): one mixed ladder, kept whole in its open rung's league
+        old = S.get('ladders') or []
+        S = dict(leagues={sp: dict(ladders=[]) for sp in SPORTS})
+        if old:
+            lad = old[-1]
+            open_r = [r for r in lad['rungs'] if r['status'] in ('projected', 'ready', 'placed')]
+            sp = open_r[-1]['legs'][0]['sport'] if open_r else lad['rungs'][-1]['legs'][0]['sport'] if lad['rungs'] else 'NFL'
+            S['leagues'][sp if sp in SPORTS else 'NFL']['ladders'] = old
+    for sp in SPORTS: S['leagues'].setdefault(sp, dict(ladders=[]))
+    return S
+
+
+def all_ladders(S):
+    """[(league, ladder)] for every ladder in the state, for the graders (bank.nfl_wanted, scripts/nfl_ladder_live.py)."""
+    if 'leagues' not in S: return [('', l) for l in S.get('ladders', [])]
+    return [(sp, l) for sp, B in S['leagues'].items() for l in B['ladders']]
 
 
 def save(S):
@@ -119,9 +139,16 @@ def _grade_rung(R, res):
 
 
 def step(S, now, cands_fn=None, results=None):
-    """Advance the ladders: grade a placed rung, start a new ladder after a bust or a top, (re)pick the open rung."""
+    """Advance every league's ladder."""
     import bank
     res = results if results is not None else bank.results()
+    for sp in SPORTS:
+        step1(S['leagues'][sp], now, lambda t, sp=sp: [L for L in (cands_fn(t) if cands_fn else candidates(t)) if L['sport'] == sp], res)
+    return S
+
+
+def step1(S, now, cands_fn, res):
+    """Advance one league's ladders: grade a placed rung, start a new ladder after a bust or a top, (re)pick the open rung."""
     stamp = now.strftime('%Y-%m-%dT%H:%MZ')
     L = S['ladders']
     for _ in range(25):   # a few graded rungs can settle in one build
@@ -144,8 +171,7 @@ def step(S, now, cands_fn=None, results=None):
                 lad.update(status='topped', ended=stamp); continue
             continue   # pick the next rung on the next pass
         # open rung: none yet, or a projection we can improve on
-        cands = cands_fn(now) if cands_fn else candidates(now)
-        ls = pick(cands, now)
+        ls = pick(cands_fn(now), now)
         n = sum(r['status'] == 'won' for r in lad['rungs']) + 1
         if R: lad['rungs'].pop()
         if ls: lad['rungs'].append(_rung_from(ls, n, lad['balance'], stamp))
@@ -206,8 +232,26 @@ def _bar(lad, live=False):
 def _cur_n(lad): return sum(r['status'] in ('won',) for r in lad['rungs']) + 1
 
 
-def page(S, now):
+def page(Sall, now):
+    sw = ''.join(f'<button type="button" class="lg" aria-pressed="{"true" if i == 0 else "false"}" data-lg="{sp}">{sp}<small>{_lg_tag(Sall["leagues"][sp])}</small></button>'
+                 for i, sp in enumerate(SPORTS))
+    secs = ''.join(f'<section class="league" data-lg="{sp}"{"" if i == 0 else " hidden"}>{page1(Sall["leagues"][sp], now, sp)}</section>' for i, sp in enumerate(SPORTS))
+    return (f'<main class="lad"><div class="lgs" role="group" aria-label="League">{sw}</div>{secs}'
+            f'<p class="foot muted">Each league climbs its own ladder from its own $10. A rung is the likeliest bet of 1 or 2 legs paying about 1.4x to 1.6x '
+            f'from that league\'s games in the next 7 days. "Projected" picks use our own numbers before the books post lines. '
+            f'Updated {_et(now.strftime("%Y-%m-%dT%H:%M:%SZ"), "%a %b %-d, %-I:%M %p")} ET. <a href="bank_old.html">Old Bank Builder record</a></p></main>')
+
+
+def _lg_tag(S):
+    if not S['ladders']: return 'starting'
+    lad = S['ladders'][-1]
+    return f'rung {_cur_n(lad)} · {_money(lad["balance"])}'
+
+
+def page1(S, now, sport):
     e = html.escape
+    if not S['ladders']:
+        return f'<section class="card"><h2>{sport} ladder</h2><p class="muted">Starts with $10 on the next board update.</p></section>'
     lad = S['ladders'][-1]
     R = lad['rungs'][-1] if lad['rungs'] and lad['rungs'][-1]['status'] in ('projected', 'ready', 'placed') else None
     cur = _cur_n(lad)
@@ -240,7 +284,7 @@ def page(S, now):
         card = (f'<section class="card"><div class="chead"><h2>Rung {R["n"]}</h2><span class="muted">{R["p"] * 100:.0f}% to hit · {R["ret"]:.2f}x</span></div>'
                 f'<div class="stages">{bar}</div>' + ''.join(_leg_html(L) for L in R['legs']) + warn + '</section>')
     else:
-        card = '<section class="card"><h2>Next step</h2><p class="muted">No bet in the next 7 days pays about 1.4x to 1.6x at a good chance yet. The ladder checks again after every board update.</p></section>'
+        card = f'<section class="card"><h2>Next step</h2><p class="muted">No {sport} bet in the next 7 days pays about 1.4x to 1.6x at a good chance yet. The ladder checks again after every board update.</p></section>'
     cash = ''
     if lad.get('cashed') and cur == CASH_RUNG + 1 and (not R or R['status'] != 'placed'):
         cash = f'<div class="cash"><b>Rung {CASH_RUNG} won: take {_money(CASH_AMT)} out now.</b> That pays for your next ladder. The other {_money(bal)} keeps climbing.</div>'
@@ -250,7 +294,7 @@ def page(S, now):
     tiles = (f'<div class="tiles"><div class="tile"><div class="tl">Balance</div><div class="tv pos">{_money(bal)}</div></div>'
              f'<div class="tile"><div class="tl">Win next</div><div class="tv">{_money(nxt)}</div></div>'
              f'<div class="tile"><div class="tl">Top</div><div class="tv gold">{_money(amt[RUNGS])}</div></div></div>')
-    climb = (f'<section class="climb"><div class="ctitle"><h1>Ladder #{lad["id"]}</h1><div class="muted">{cur - 1} rung{"s" if cur - 1 != 1 else ""} climbed. '
+    climb = (f'<section class="climb"><div class="ctitle"><h1>{sport} #{lad["id"]}</h1><div class="muted">{cur - 1} rung{"s" if cur - 1 != 1 else ""} climbed. '
              f'{RUNGS - cur + 1} to go.</div></div>' + ''.join(steps) + '</section>')
     # record tab
     cards = []
@@ -264,19 +308,17 @@ def page(S, now):
                        + (f'<span class="pos">won → {_money(r["stake"] * r.get("paid", r["ret"]))}</span>' if r['status'] == 'won'
                           else f'<span class="neg">lost {_money(r["stake"])}</span>' if r['status'] == 'lost' else '<span class="muted">push</span>')
                        + '</summary>' + ''.join(_leg_html(x) for x in r['legs']) + '</details>' for r in won)
-        cards.append(f'<div class="lcard{" live" if l["status"] == "live" else ""}"><div class="lhead"><b>Ladder #{l["id"]} · {when}</b>{tag}</div>{_bar(l, l["status"] == "live")}{rows}</div>')
+        cards.append(f'<div class="lcard{" live" if l["status"] == "live" else ""}"><div class="lhead"><b>{sport} #{l["id"]} · {when}</b>{tag}</div>{_bar(l, l["status"] == "live")}{rows}</div>')
     rtiles = (f'<div class="tiles two"><div class="tile"><div class="tl">$10 buy-ins lost</div><div class="tv">{rec["buyins_lost"]} <small>({_money(rec["out_of_pocket"])} of your money)</small></div></div>'
               f'<div class="tile"><div class="tl">Lost when busted</div><div class="tv neg">{_money(rec["lost"])}</div></div>'
               f'<div class="tile"><div class="tl">Cashed out</div><div class="tv pos">{_money(rec["cashed"])}</div></div>'
               f'<div class="tile"><div class="tl">Best climb</div><div class="tv gold">Rung {rec["best"]}</div></div></div>'
               f'<div class="rule">Money in: {_money(STAKE * rec["ladders"])} ({rec["ladders"]} buy-in{"s" if rec["ladders"] != 1 else ""}). Money out: {_money(rec["cashed"])}.</div>'
               f'<div class="rule"><b>Cash-out rule:</b> once a ladder wins rung {CASH_RUNG} (about $30), take {_money(CASH_AMT)} out for the next ladder. The rest keeps climbing.</div>')
-    body = (f'<main class="lad"><div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-t="climb">Ladder</button>'
+    body = (f'<div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-t="climb">Ladder</button>'
             f'<button type="button" role="tab" aria-selected="false" data-t="rec">Record</button></div>'
-            f'<div id="t-climb">{tiles}{cash}{climb}{card}<p class="foot muted">Each rung is the likeliest bet of 1 or 2 legs paying about 1.4x to 1.6x from any NFL, NBA or NHL game in the next 7 days. '
-            f'"Projected" picks use our own numbers before the books post lines. Updated {_et(now.strftime("%Y-%m-%dT%H:%M:%SZ"), "%a %b %-d, %-I:%M %p")} ET. '
-            f'<a href="bank_old.html">Old Bank Builder record</a></p></div>'
-            f'<div id="t-rec" hidden><h1>Ladder record</h1>{rtiles}<h2>Ladders</h2>{"".join(cards)}</div></main>')
+            f'<div class="t-climb">{tiles}{cash}{climb}{card}</div>'
+            f'<div class="t-rec" hidden><h1>{sport} record</h1>{rtiles}<h2>Ladders</h2>{"".join(cards)}</div>')
     return body
 
 
@@ -309,7 +351,11 @@ CSS = """
 .wait { font-size: 13px; color: var(--gold); font-weight: 600; } .go { font-size: 13px; color: var(--pos); font-weight: 600; }
 .cash, .rule { background: var(--turf-soft); border: 1px solid var(--turf); border-radius: 10px; padding: 10px 12px; font-size: 13px; margin-bottom: 12px; line-height: 1.4; }
 .foot { font-size: 12px; margin-top: 14px; line-height: 1.5; }
-#t-rec h1 { margin-bottom: 12px; } #t-rec h2 { margin: 8px 0; }
+.t-rec h1 { margin-bottom: 12px; } .t-rec h2 { margin: 8px 0; }
+.lgs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
+.lg { min-height: 52px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 10px; font: 700 18px var(--display); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+.lg small { font: 500 11px var(--body); color: var(--muted); }
+.lg[aria-pressed="true"] { border: 2px solid var(--gold); background: color-mix(in srgb, var(--gold) 14%, var(--panel)); }
 .lcard { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 8px; }
 .lcard.live { border-color: var(--gold); }
 .lhead { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; flex-wrap: wrap; }
@@ -319,11 +365,23 @@ CSS = """
 .rrow summary::-webkit-details-marker { display: none; }
 """
 JS = """
-document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b ? 'true' : 'false'));
-  document.getElementById('t-climb').hidden = b.dataset.t !== 'climb';
-  document.getElementById('t-rec').hidden = b.dataset.t !== 'rec';
-}));
+document.querySelectorAll('.league').forEach(sec => sec.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+  sec.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b ? 'true' : 'false'));
+  sec.querySelector('.t-climb').hidden = b.dataset.t !== 'climb';
+  sec.querySelector('.t-rec').hidden = b.dataset.t !== 'rec';
+})));
+(function () {
+  const show = lg => {
+    document.querySelectorAll('.lg').forEach(x => x.setAttribute('aria-pressed', x.dataset.lg === lg ? 'true' : 'false'));
+    document.querySelectorAll('.league').forEach(x => { x.hidden = x.dataset.lg !== lg; });
+    try { localStorage.setItem('gg_ladder_lg', lg); } catch (e) {}
+  };
+  document.querySelectorAll('.lg').forEach(b => b.addEventListener('click', () => { show(b.dataset.lg); history.replaceState(null, '', '#' + b.dataset.lg.toLowerCase()); }));
+  const h = (location.hash || '').slice(1).toUpperCase();
+  let s = null; try { s = localStorage.getItem('gg_ladder_lg'); } catch (e) {}
+  const pick = ['NFL', 'NBA', 'NHL'].includes(h) ? h : ['NFL', 'NBA', 'NHL'].includes(s) ? s : null;
+  if (pick) show(pick);
+})();
 """
 
 
@@ -339,8 +397,7 @@ def build(now=None, cands_fn=None, results=None):
            + bank.nav('bank') + page(S, now) + '\n<script>' + JS + '</script>\n</body>\n</html>\n')
     os.makedirs(SITE, exist_ok=True)
     open(os.path.join(SITE, 'bank.html'), 'w').write(doc)
-    lad = S['ladders'][-1]
-    print(f"Ladder: #{lad['id']} rung {_cur_n(lad)}, balance {_money(lad['balance'])} -> board/site/bank.html")
+    print('Ladder: ' + '; '.join(f"{sp} {_lg_tag(S['leagues'][sp])}" for sp in SPORTS) + ' -> board/site/bank.html')
     return S
 
 
