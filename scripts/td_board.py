@@ -67,7 +67,7 @@ try:
     WXB = W.prop_weather(GW)
     weather = {f'{r.away_team} @ {r.home_team}': dict(desc=r.desc, note=r.note) for r in GW.merge(WXB[['game_id', 'desc', 'note']], on='game_id').itertuples()}
 except Exception as e:
-    print('weather unavailable:', e); weather = {}
+    print('weather unavailable:', e); weather = {}; WXB = None
 D = dict(weather=weather, season=season, week=week, taken=taken.tz_localize('UTC').tz_convert('America/New_York').strftime(tf('%A, %B %-d at %-I:%M %p ET')), players=out)
 # rushing / receiving / passing yards
 MK = {'Rushing yards': 'rush', 'Receiving yards': 'rec', 'Passing yards': 'pass', 'Receptions': 'recs'}
@@ -517,6 +517,43 @@ if 'event_id' in _ev:
 from nflmodel import carryover as CO
 _cg = CO.carry(D, pd.Timestamp.now(tz='UTC'))
 if _cg: print('kept from last week until kickoff:', ', '.join(_cg))
+
+# Weather tab (2026-12-06): each game's stadium forecast, the prop adjustments it brings, and how weather has moved
+# totals and props before (odds_log/weather_history.json, scripts/weather_history.py). The page also asks Open-Meteo
+# (free, no key) for the latest forecast when it opens, so the tab stays current between board runs.
+try:
+    import math
+    _f = lambda v, nd=1: None if v is None or (isinstance(v, float) and math.isnan(v)) else round(float(v), nd)
+    _wb = WXB.set_index('game_id') if WXB is not None else pd.DataFrame()
+    _applied = {}
+    if os.path.exists(yf):   # the multipliers the props were actually priced with (wx_mult in the picks file)
+        _yd = pd.read_csv(yf)
+        if 'wx_mult' in _yd:
+            for (gm, mk), x in _yd.groupby(['game', 'market']):
+                m = float(x.wx_mult.median())
+                if abs(m - 1) >= 0.005: _applied.setdefault(gm, {})[MK[mk]] = round(m, 3)
+    _wg = []
+    for r in GW.sort_values(['gameday', 'gametime']).itertuples():
+        gm = f'{r.away_team} @ {r.home_team}'
+        if gm not in D.get('starts', {gm: 1}) and gm not in weather: continue
+        w = _wb.loc[r.game_id] if r.game_id in _wb.index else None
+        ll = W.STADIUMS.get(r.stadium_id)
+        roof = (w.roof if w is not None else r.roof)
+        _wg.append(dict(game=gm, game_id=r.game_id, day=str(r.gameday.date()), time=str(r.gametime), weekday=str(r.weekday),
+                        stadium=r.stadium if isinstance(r.stadium, str) else '', roof=roof if isinstance(roof, str) else '',
+                        surface=r.surface if isinstance(r.surface, str) else '', lat=ll[0] if ll else None, lon=ll[1] if ll else None,
+                        indoor=bool(isinstance(roof, str) and roof in W.INDOOR),
+                        wind=_f(w.wind) if w is not None else None, rain=_f(w.rain, 2) if w is not None else None,
+                        temp=_f(w.temp) if w is not None else None, gust=_f(w.get('gust')) if w is not None else None,
+                        pop=_f(w.get('pop'), 0) if w is not None else None, code=_f(w.get('code'), 0) if w is not None else None,
+                        src=w.src if w is not None and isinstance(w.src, str) else '', desc=w.desc if w is not None else '',
+                        mult={k: round(float(w[f'm_{k}']), 3) for k in W.STAT_NAMES} if w is not None else {},
+                        applied=_applied.get(gm, {})))
+    _hist = os.path.join(ROOT, 'odds_log', 'weather_history.json')
+    D['wx'] = dict(games=_wg, taken=pd.Timestamp.now(tz='America/New_York').strftime(tf('%A, %B %-d at %-I:%M %p ET')),
+                   history=json.load(open(_hist)) if os.path.exists(_hist) else None, overWind=12)
+except Exception as e:
+    print('weather tab unavailable:', e)
 
 B = os.path.join(ROOT, 'board')
 data = json.dumps(D, separators=(',', ':')).replace('</', '<\\/')

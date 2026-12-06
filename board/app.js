@@ -12,7 +12,7 @@ const headStep = (p) => {
 const MS = (D.milestones || []).map((p) => { const h = headStep(p); return { ...p, head: h, p: h.p, ev: Math.max(...p.steps.map((x) => x.ev)) }; });
 // picked games (Thomas, 2026-12-04): any mix of games and windows; empty = the whole week. state.game is the one picked game, else 'all'.
 const state = { tab: 'td', cat: 'all', game: 'all', picked: new Set(), pos: 'all', q: '', sort: null, small: true, open: null };
-const TABS = [['td', 'Touchdowns'], ['rush', 'Rushing yards'], ['rec', 'Receiving yards']].concat(YD.some((p) => p.market === 'recs') ? [['recs', 'Receptions']] : []).concat(YD.some((p) => p.market === 'pass') ? [['pass', 'Passing yards']] : []).concat(MS.length ? [['ms', 'Milestones']] : []).concat(D.legs ? [['parlay', 'Parlay builder'], ['sim', 'Simulation']] : []).concat(D.record ? [['record', 'Model record']] : []).concat(D.blind ? [['test', `Week ${D.blind.week} test`]] : []);
+const TABS = [['td', 'Touchdowns'], ['rush', 'Rushing yards'], ['rec', 'Receiving yards']].concat(YD.some((p) => p.market === 'recs') ? [['recs', 'Receptions']] : []).concat(YD.some((p) => p.market === 'pass') ? [['pass', 'Passing yards']] : []).concat(MS.length ? [['ms', 'Milestones']] : []).concat(D.legs ? [['parlay', 'Parlay builder'], ['sim', 'Simulation']] : []).concat(D.wx && (D.wx.games || []).length ? [['wx', 'Weather']] : []).concat(D.record ? [['record', 'Model record']] : []).concat(D.blind ? [['test', `Week ${D.blind.week} test`]] : []);
 const PILL = { 'TD value': 'value', 'Value': 'value', 'Most likely': 'likely', 'Check role': 'check', 'Likely hit': 'likely' };
 const fmtOdds = (o) => o == null ? '—' : (o > 0 ? '+' : '') + o;
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
@@ -1646,12 +1646,157 @@ function renderSim() {
   });
   document.getElementById('foot').textContent = 'Chances are not a promise. These are tracking picks, not betting advice.';
 }
+// Weather tab (Thomas, 2026-12-06): each game's stadium forecast, what it does to the props, and how weather has moved
+// totals and props before. The build saves the forecast it priced with (D.wx); on open the page asks Open-Meteo (free,
+// no key) for the latest forecast at every outdoor stadium, so the tab stays current between board runs.
+const WX_STAT = { pass: 'Passing yds', rec: 'Receiving yds', recs: 'Receptions', rush: 'Rushing yds', td: 'TD chance' };
+const WX_LIVE = { at: null, by: null, err: null, busy: false };
+const wxCode = (c) => c == null ? null : c >= 95 ? ['⛈️', 'Thunderstorms'] : c >= 85 ? ['🌨️', 'Snow showers'] : c >= 80 ? ['🌦️', 'Rain showers']
+  : c >= 71 ? ['❄️', 'Snow'] : c >= 61 ? ['🌧️', 'Rain'] : c >= 51 ? ['🌦️', 'Drizzle'] : c >= 45 ? ['🌫️', 'Fog'] : c >= 3 ? ['☁️', 'Cloudy'] : c >= 1 ? ['⛅', 'Partly cloudy'] : ['☀️', 'Clear'];
+// the same multipliers as nflmodel/weather.prop_weather: exp(coef * x) over the backtest effects that cleared the bar
+function wxMult(w) {
+  const co = ((D.wx || {}).history || {}).coefs || {}, out = {};
+  const x = { wind12: Math.max(0, (w.wind || 0) - 12) / 5, rain: Math.min(1, w.rain || 0), cold: Math.max(0, 40 - (w.temp == null ? 70 : w.temp)) / 10 };
+  for (const k of Object.keys(WX_STAT)) { let lm = 0; for (const [f, c] of Object.entries(co[k] || {})) if (c.use) lm += c.est * x[f]; out[k] = Math.exp(lm); }
+  return out;
+}
+function wxFetch() {
+  const G = (D.wx || {}).games || [], out = G.filter((g) => !g.indoor && g.lat != null && D.starts && D.starts[g.game]);
+  if (!out.length || WX_LIVE.busy || WX_LIVE.at) return;
+  WX_LIVE.busy = true;
+  const q = new URLSearchParams({ latitude: out.map((g) => g.lat).join(','), longitude: out.map((g) => g.lon).join(','),
+    hourly: 'temperature_2m,precipitation_probability,precipitation,wind_speed_10m,wind_gusts_10m,weather_code',
+    wind_speed_unit: 'mph', temperature_unit: 'fahrenheit', precipitation_unit: 'mm', timezone: 'GMT', forecast_days: '16' });
+  fetch('https://api.open-meteo.com/v1/forecast?' + q).then((r) => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))).then((j) => {
+    const arr = Array.isArray(j) ? j : [j], by = {};
+    out.forEach((g, i) => {
+      const h = (arr[i] || {}).hourly; if (!h) return;
+      const ko = new Date(D.starts[g.game]); ko.setUTCMinutes(0, 0, 0);
+      const idx = h.time.map((t, k) => [new Date(t + 'Z'), k]).filter(([t]) => t >= ko && t - ko < 3 * 3600e3).map(([, k]) => k);
+      if (!idx.length) return;
+      const avg = (a) => idx.reduce((s, k) => s + (a[k] || 0), 0) / idx.length, mx = (a) => Math.max(...idx.map((k) => a[k] ?? -1));
+      by[g.game] = { wind: avg(h.wind_speed_10m), gust: mx(h.wind_gusts_10m), temp: avg(h.temperature_2m), pop: mx(h.precipitation_probability),
+        rain: Math.min(1, idx.reduce((s, k) => s + (h.precipitation[k] || 0), 0)), code: mx(h.weather_code) };
+    });
+    WX_LIVE.by = by; WX_LIVE.at = new Date();
+  }).catch((e) => { WX_LIVE.err = String(e.message || e); WX_LIVE.at = new Date(); }).finally(() => { WX_LIVE.busy = false; if (state.tab === 'wx') render(); });
+}
+function wxTips(g, w, H) {
+  const tips = [], T = (H && H.totals) || [], row = (pre) => T.find((t) => t.label.startsWith(pre));
+  const tot = (r) => r && r.n ? `in ${r.n} such games since ${H.seasons.slice(0, 4)} the total went Under ${r.under}% of the time (${r.vs_total > 0 ? '+' : ''}${r.vs_total} points vs the closing total)` : '';
+  const Tot = (r) => tot(r).replace(/^./, (c) => c.toUpperCase());
+  if (g.indoor) {
+    const r = row('Indoors'); tips.push(`${g.roof === 'closed' ? 'Roof closed' : 'Dome'}: weather can't touch this one, and the model makes no weather change.${r ? ` Indoors, ${tot(r)}.` : ''}`);
+    return tips;
+  }
+  if (g.roof === 'open') tips.push('Retractable roof, listed open. The team decides on game day; if it closes, ignore the weather here.');
+  if (w.wind == null) { tips.push('No forecast yet: Open-Meteo forecasts about 2 weeks out. Check back closer to kickoff.'); return tips; }
+  const wind = w.wind, gust = w.gust;
+  if (wind >= 20) tips.push(`Very strong wind (${wind.toFixed(0)} mph). Only ${(row('Wind 20') || {}).n || 'a few dozen'} games in the sample, so the totals record is mixed, but passing and long kicks get hard. The model cuts receptions ${Math.round((1 - (w.m.recs || 1)) * 100)}% and skips Over game totals.`);
+  else if (wind >= 15) tips.push(`Strong wind (${wind.toFixed(0)} mph). ${Tot(row('Wind 15'))}. The model trims receptions and won't pick an Over game total at 12+ mph.`);
+  else if (wind >= 10) tips.push(`Breezy (${wind.toFixed(0)} mph). ${Tot(row('Wind 10'))}.${wind >= 12 ? ' At 12+ mph the model skips Over game totals and trims catches a little.' : ''}`);
+  else tips.push(`Light wind (${wind.toFixed(0)} mph), not a factor.`);
+  if (gust != null && gust >= 25) tips.push(`Gusts up to ${gust.toFixed(0)} mph: long field goals and deep throws get riskier than the average wind says.`);
+  const rainy = (w.rain || 0) >= 0.5 || (w.pop || 0) >= 60;
+  if (rainy) {
+    const r = row('Rain');
+    tips.push(`Rain likely${w.pop != null ? ` (${w.pop.toFixed(0)}% chance)` : ''}. In past rain games passing yards, receiving yards and touchdowns all came in under what the props models expected, so the model cuts those (rushing yards came in a bit low too, but not clearly enough to use).${r && r.n ? ` ${Tot(r)}.` : ''}`);
+  } else if ((w.pop || 0) >= 30) tips.push(`Some chance of rain (${w.pop.toFixed(0)}%). The model only counts rain that's forecast to actually fall in the 3 hours from kickoff.`);
+  if (w.code != null && w.code >= 71 && w.code < 80 || w.code === 85 || w.code === 86) tips.push('Snow in the forecast. There are too few snow games to test on their own; the model treats them through its rain and cold effects.');
+  if (w.temp != null && w.temp < 40) tips.push(`Cold (${w.temp.toFixed(0)}°F). In past cold games passing and receiving yards ran lower and rushing yards higher than expected, so the model shifts toward the run.${w.temp < 20 ? ` Below 20°F, ${tot(row('Below 20'))}.` : ''}`);
+  return tips;
+}
+function renderWeather() {
+  const X = D.wx || {}, H = X.history, G = (X.games || []).filter((g) => !D.starts || !D.starts[g.game] || new Date(D.starts[g.game]) > Date.now() - 4 * 3600e3);   // finished games drop off
+  wxFetch();
+  document.getElementById('lede').textContent = 'The forecast at each stadium for the 3 hours from kickoff, what it does to the props, and how weather has moved games before. Domes and closed roofs are marked.';
+  for (const id of ['cats', 'games', 'legend']) document.getElementById(id).replaceChildren();
+  document.querySelector('.bar').style.display = 'none';
+  const board = document.getElementById('board'); board.replaceChildren(); board.className = 'cols wxboard';
+  // how weather moves the model (Thomas asked whether props take rain into account)
+  const how = el('section', 'wxhow');
+  how.append(el('h3', null, 'How weather changes the props'));
+  const ul = el('ul');
+  const co = (H && H.coefs) || {}, eff = (f) => Object.entries(co).filter(([, c]) => c[f] && c[f].use).map(([k, c]) => `${WX_STAT[k].replace(' yds', ' yards').replace('TD', 'touchdown').toLowerCase()} ${c[f].est < 0 ? '−' : '+'}${Math.abs((Math.exp(c[f].est) - 1) * 100).toFixed(1)}%`);
+  const left = (f) => Object.keys(WX_STAT).filter((k) => !(co[k] && co[k][f] && co[k][f].use)).map((k) => WX_STAT[k].replace(' yds', ' yards').toLowerCase());
+  for (const t of [`Rain in the 3 hours from kickoff: ${eff('rain').join(', ')}. ${left('rain').join(' and ').replace(/^./, (c) => c.toUpperCase())} are not changed by rain.`,
+    `Wind over 12 mph, for every 5 mph more: ${eff('wind12').join(', ')}. No Over game totals are picked at 12+ mph.`,
+    `Cold under 40°F, for every 10°F colder: ${eff('cold').join(', ')}.`,
+    'Domes and closed roofs: no change.']) ul.append(el('li', null, t));
+  how.append(ul, el('p', 'note', 'Each effect comes from 2023-2026 games: actual stats against what the models expected, by game-time weather. Only effects that held up in testing (90% range clear of zero) are used. The projections are scaled, then the chances against each line are worked out again.'));
+  board.append(how);
+  // live status
+  const live = WX_LIVE.by, st = el('p', 'note wxstat');
+  st.textContent = WX_LIVE.busy || !WX_LIVE.at ? 'Getting the latest forecast…' : live ? `Latest forecast from Open-Meteo, checked ${WX_LIVE.at.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}. Props were priced with the forecast as of the last board run.`
+    : `Couldn't reach Open-Meteo just now (${WX_LIVE.err}); showing the forecast saved ${X.taken || 'at the last board run'}.`;
+  board.append(st);
+  const stale = G.filter((g) => !g.indoor && g.mult && Object.values(g.mult).some((m) => Math.abs(m - 1) >= 0.01) && !Object.keys(g.applied || {}).length);
+  if (stale.length) board.append(el('p', 'wxwarn', `Heads up: the props for ${stale.map((g) => g.game).join(', ')} were priced before a forecast came in, so they don't include the weather change shown below.`));
+  const list = el('div', 'wxlist');
+  for (const g of G) {
+    const saved = { wind: g.wind, gust: g.gust, temp: g.temp, pop: g.pop, rain: g.rain, code: g.code };
+    const lv = live && live[g.game], w = { ...(lv || saved) }; w.m = g.indoor ? {} : lv ? wxMult(lv) : (g.mult || {});
+    const c = el('article', 'wxcard' + (g.indoor ? ' indoor' : ''));
+    const mid = `${DAY[g.weekday] || g.weekday} ${clock(g.time)}`;
+    if (window.GGT) c.append(GGT.mu('nfl', g.game.split(' @ ')[0], g.game.split(' @ ')[1], { mid: [DAY[g.weekday] || g.weekday, clock(g.time)] })); else c.append(el('h3', null, `${g.game} · ${mid}`));
+    const sub = el('div', 'wxsub');
+    sub.append(el('span', null, g.stadium || ''), el('span', 'wxroof' + (g.indoor ? ' in' : g.roof === 'open' ? ' rt' : ''), g.indoor ? (g.roof === 'closed' ? 'Roof closed' : 'Dome') : g.roof === 'open' ? 'Retractable, open' : 'Open air'));
+    if (g.surface) sub.append(el('span', null, /turf/i.test(g.surface) ? 'Turf' : /grass/i.test(g.surface) ? 'Grass' : g.surface));
+    c.append(sub);
+    if (!g.indoor) {
+      const now = el('div', 'wxnow');
+      if (w.wind == null) now.append(el('span', 'wxbig', '—'), el('span', 'note', 'No forecast yet'));
+      else {
+        const ic = wxCode(w.code);
+        now.append(el('span', 'wxicon', ic ? ic[0] : '🌡️'), el('span', 'wxbig', `${w.temp.toFixed(0)}°F`));
+        const facts = el('div', 'wxfacts');
+        facts.append(el('span', null, ic ? ic[1] : ''), el('span', null, `Wind ${w.wind.toFixed(0)} mph${w.gust != null ? `, gusts ${w.gust.toFixed(0)}` : ''}`),
+          el('span', null, w.pop != null ? `Rain chance ${w.pop.toFixed(0)}%` : (w.rain || 0) >= 0.2 ? 'Rain' : 'Dry'));
+        now.append(facts);
+      }
+      c.append(now);
+      const adj = Object.entries(w.m || {}).filter(([, m]) => Math.abs(m - 1) >= 0.01);
+      const chips = el('div', 'wxchips');
+      if (adj.length) for (const [k, m] of adj) chips.append(el('span', 'wxchip ' + (m < 1 ? 'dn' : 'up'), `${WX_STAT[k]} ${m < 1 ? '−' : '+'}${Math.abs((m - 1) * 100).toFixed(0)}%`));
+      else if (w.wind != null) chips.append(el('span', 'wxchip', 'No prop change'));
+      c.append(chips);
+    }
+    const tl = el('ul', 'wxtips'); for (const t of wxTips(g, w, H)) tl.append(el('li', null, t)); c.append(tl);
+    // the board's suggested props in this game that weather leans on
+    if (!g.indoor) {
+      const hits = (D.yards || []).filter((p) => p.game === g.game && (p.cat || p.ev >= 0.05) && Math.abs((w.m[p.market] || 1) - 1) >= 0.01).sort((a, b) => b.ev - a.ev);
+      if (hits.length) {
+        const pl = el('div', 'wxprops'); pl.append(el('div', 'k', 'Board leans the weather touches'));
+        for (const p of hits.filter((p, i, a) => a.findIndex((q) => q.pid === p.pid) === i).slice(0, 4)) {
+          const m = w.m[p.market], helps = (m < 1) === (p.lean === 'Under');
+          const r = el('div', 'wxprop');
+          r.append(el('span', null, `${p.name} ${p.lean} ${p.line} ${WX_STAT[p.market].toLowerCase()}`), el('span', 'pill ' + (helps ? 'likely' : 'check'), helps ? 'Weather helps' : 'Weather against'));
+          pl.append(r);
+        }
+        c.append(pl);
+      }
+      if (Object.keys(g.applied || {}).length) c.append(el('p', 'note', 'Priced with: ' + Object.entries(g.applied).map(([k, m]) => `${WX_STAT[k] || k} ${m < 1 ? '−' : '+'}${Math.abs((m - 1) * 100).toFixed(0)}%`).join(', ') + '.'));
+    }
+    list.append(c);
+  }
+  board.append(list);
+  if (H && H.totals) {
+    const sec = el('section', 'wxhist'); sec.append(el('h3', null, `Game totals by weather, ${H.seasons}`));
+    const tw = el('div', 'tablewrap'), t = el('table'); t.innerHTML = '<thead><tr><th>Weather</th><th>Games</th><th>Under</th><th>Pts vs total</th></tr></thead>';
+    const tb = el('tbody');
+    for (const r of H.totals) { const tr = el('tr'); tr.append(el('td', null, r.label), el('td', null, r.n), el('td', null, r.under == null ? '—' : r.under + '%'), el('td', null, r.vs_total == null ? '—' : (r.vs_total > 0 ? '+' : '') + r.vs_total)); tb.append(tr); }
+    t.append(tb); tw.append(t); sec.append(tw, el('p', 'note', 'Points against the closing total, pushes left out. Wind and temperature are game-time readings; rain is 1+ mm in the 3 hours from kickoff (Open-Meteo archive). The Under needs about 52.4% to beat -110 juice.'));
+    board.append(sec);
+  }
+  document.getElementById('foot').textContent = 'Forecasts from Open-Meteo (free). Forecasts change, most of all for rain more than a day or two out. These are tracking notes, not betting advice.';
+}
 function render() {
   if (state.tab !== 'parlay') liveTop();   // renderParlay draws it itself
   if (state.tab === 'test') { renderTabs(); renderTest(); return; }
   if (state.tab === 'record') { renderTabs(); renderRecord(); return; }
   if (state.tab === 'parlay') { renderTabs(); renderParlay(); return; }
   if (state.tab === 'sim') { renderTabs(); renderSim(); return; }
+  if (state.tab === 'wx') { renderTabs(); renderWeather(); return; }
   document.querySelector('.bar').style.display = '';
   const cf = CONF[state.tab];
   document.getElementById('lede').textContent = cf.lede;

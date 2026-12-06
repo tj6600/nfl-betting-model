@@ -3,7 +3,7 @@
 Past games use the Open-Meteo archive; upcoming games (up to ~2 weeks out) use the forecast.
 Values are averaged over the 3 hours from kickoff. Domes and closed roofs get calm, dry, 70°F.
 """
-import os, json, time, urllib.request, urllib.parse
+import os, json, time, urllib.request, urllib.parse, urllib.error
 import numpy as np, pandas as pd
 from .model import G
 
@@ -23,20 +23,24 @@ STADIUMS = {  # stadium_id: (lat, lon)
 }
 INDOOR = {'dome', 'closed'}
 HOURLY = 'wind_speed_10m,precipitation,temperature_2m'
+FC_EXTRA = 'wind_gusts_10m,precipitation_probability,weather_code'   # forecast only (the archive has no rain chance)
 
 
 def _get(url, params):
-    for attempt in range(4):
+    # Open-Meteo's free tier answers 429 when the shared cloud address is busy (seen 2026-12-06): wait longer then
+    for attempt in range(5):
         try:
             with urllib.request.urlopen(f'{url}?{urllib.parse.urlencode(params)}', timeout=60) as r:
                 return json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            time.sleep(15 * (attempt + 1) if e.code == 429 else 2 ** attempt)
         except Exception:
             time.sleep(2 ** attempt)
     return None
 
 
 def _series(lat, lon, start, end, forecast):
-    p = {'latitude': lat, 'longitude': lon, 'hourly': HOURLY, 'wind_speed_unit': 'mph', 'temperature_unit': 'fahrenheit',
+    p = {'latitude': lat, 'longitude': lon, 'hourly': HOURLY + (',' + FC_EXTRA if forecast else ''), 'wind_speed_unit': 'mph', 'temperature_unit': 'fahrenheit',
          'precipitation_unit': 'mm', 'timezone': 'GMT', 'start_date': start, 'end_date': end}
     url = 'https://api.open-meteo.com/v1/forecast' if forecast else 'https://archive-api.open-meteo.com/v1/archive'
     j = _get(url, p)
@@ -99,6 +103,19 @@ FORECAST_FILE = os.path.join(os.path.dirname(__file__), '..', 'odds_log', 'weath
 STAT_NAMES = {'pass': 'pass yds', 'rec': 'rec yds', 'recs': 'catches', 'rush': 'rush yds', 'td': 'TD chance'}
 
 
+def _save_forecast(src, g):
+    """Keep each fetched forecast in odds_log/weather_forecast.csv, so a later run that can't reach Open-Meteo still has one."""
+    try:
+        wk = g.set_index('game_id')
+        f = pd.DataFrame({'season': src.game_id.map(wk.season), 'week': src.game_id.str.split('_').str[1].astype(int), 'game_id': src.game_id,
+                          'wind_mph': src.wind.round(1), 'precip_pct': (src.rain * 100).round(0), 'temp_f': src.temp.round(1),
+                          'source': 'Open-Meteo ' + pd.Timestamp.utcnow().strftime('%Y-%m-%d %H:%MZ')})
+        old = pd.read_csv(FORECAST_FILE) if os.path.exists(FORECAST_FILE) else pd.DataFrame(columns=f.columns)
+        pd.concat([old, f], ignore_index=True).drop_duplicates('game_id', keep='last').to_csv(FORECAST_FILE, index=False)
+    except Exception as e:
+        print('could not save the forecast:', e)
+
+
 def prop_weather(games):
     """Game-time weather and prop multipliers for upcoming games (rows of games.csv).
 
@@ -113,17 +130,30 @@ def prop_weather(games):
     g['roof'] = g.roof.fillna(g.stadium_id.map(last_roof))
     src = pd.DataFrame(columns=['game_id', 'wind', 'rain', 'temp', 'src'])
     try:   # forecast for just these games (does not touch the history cache)
-        g['ko'] = kickoff_utc(g); rows = []
+        # Every stadium is tried on its own (2026-12-06): before, one failed first call skipped every game, and weeks 12-13
+        # went out with no weather adjustment at all.
+        g['ko'] = kickoff_utc(g); rows = []; failed = []
+        today = pd.Timestamp.utcnow().tz_localize(None).normalize()
         for sid, d in g[g.stadium_id.isin(STADIUMS) & ~g.roof.isin(INDOOR)].groupby('stadium_id'):
+            d = d[(d.ko >= today - pd.Timedelta(days=1)) & (d.ko <= today + pd.Timedelta(days=15))]   # the forecast's range
+            if d.empty:
+                continue
             h = _series(*STADIUMS[sid], d.ko.min().strftime('%Y-%m-%d'), (d.ko.max() + pd.Timedelta(hours=4)).strftime('%Y-%m-%d'), True)
-            if h.empty and not rows:
-                print('Open-Meteo forecast unreachable; using odds_log/weather_forecast.csv'); break
+            if h.empty:
+                failed.append(sid); continue
             for r in d.itertuples():
-                w = h[(h.time >= r.ko.floor('h')) & (h.time < r.ko.floor('h') + pd.Timedelta(hours=3))] if len(h) else h
+                w = h[(h.time >= r.ko.floor('h')) & (h.time < r.ko.floor('h') + pd.Timedelta(hours=3))]
                 if len(w):
                     rows.append({'game_id': r.game_id, 'wind': w.wind_speed_10m.mean(), 'rain': min(1.0, w.precipitation.sum()),
-                                 'temp': w.temperature_2m.mean(), 'src': 'Open-Meteo forecast'})
-        if rows: src = pd.DataFrame(rows)
+                                 'temp': w.temperature_2m.mean(), 'src': 'Open-Meteo forecast',
+                                 'gust': w['wind_gusts_10m'].max() if 'wind_gusts_10m' in w else np.nan,
+                                 'pop': w['precipitation_probability'].max() if 'precipitation_probability' in w else np.nan,
+                                 'code': int(w['weather_code'].max()) if 'weather_code' in w and w['weather_code'].notna().any() else np.nan})
+        if failed:
+            print('Open-Meteo forecast failed for', ', '.join(failed), '- those games use odds_log/weather_forecast.csv if listed')
+        if rows:
+            src = pd.DataFrame(rows)
+            _save_forecast(src, g)
     except Exception as e:
         print('weather forecast unavailable:', e)
     if os.path.exists(FORECAST_FILE):
