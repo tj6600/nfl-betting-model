@@ -92,6 +92,20 @@ if os.path.exists(WEATHER):
 else:
     df['wind_mph'] = df['precip_pct'] = df['temp_f'] = np.nan
     print('no weather forecast file; upcoming games are treated as calm')
+# games the hand-filled file doesn't list get the live Open-Meteo forecast (2026-12-06: the file stopped at week 10,
+# so the no-Overs-in-wind rule had nothing to go on)
+try:
+    from nflmodel import weather as W
+    _lw = W.prop_weather(target)
+    _lw = _lw[(_lw.src == 'Open-Meteo forecast') & _lw.wind.notna()].set_index('game_id')
+    miss = df.game_id.isin(_lw.index) & df.wind_mph.isna()
+    df.loc[miss, 'wind_mph'] = df.loc[miss, 'game_id'].map(_lw.wind)
+    df.loc[miss, 'temp_f'] = df.loc[miss, 'game_id'].map(_lw.temp)
+    df.loc[miss, 'precip_pct'] = df.loc[miss, 'game_id'].map(_lw['pop']) if 'pop' in _lw else np.nan
+    df.loc[miss, 'wind'] = df.loc[miss, 'wind_mph']
+    if miss.any(): print(f'live forecast wind for {int(miss.sum())} game rows')
+except Exception as e:
+    print('live forecast unavailable:', e)
 
 # injuries: roster availability features (quality-weighted missing starters, plus manual overrides
 # in odds_log/injury_overrides.csv for news that isn't in the official report yet)
