@@ -6,7 +6,7 @@
      "id": 1,
      "started": "2026-12-04T16:08Z",
      "status": "live",
-     "balance": 14.17,
+     "balance": 19.62,
      "cashed": 0.0,
      "rungs": [
       {
@@ -42,7 +42,7 @@
       {
        "n": 2,
        "stake": 14.17,
-       "status": "ready",
+       "status": "won",
        "picked": "2026-12-06T20:43Z",
        "book": "DraftKings",
        "p": 0.728,
@@ -75,7 +75,48 @@
           "line": 24.5,
           "side": "Over"
          },
-         "result": null
+         "result": "win"
+        }
+       ],
+       "paid": 1.3846,
+       "settled": "2026-12-06T21:49Z"
+      },
+      {
+       "n": 3,
+       "stake": 19.62,
+       "status": "ready",
+       "picked": "2026-12-06T21:49Z",
+       "book": "FanDuel",
+       "p": 0.6775,
+       "ret": 1.4255,
+       "legs": [
+        {
+         "sport": "NFL",
+         "day": "2026_wk13",
+         "id": "m-00-0035640-Rec-20",
+         "label": "DK Metcalf 20+ rec yds",
+         "kind": "Milestone",
+         "game": "HOU @ PIT",
+         "start": "2026-12-07T01:20:00Z",
+         "price": -235,
+         "p": 0.6775,
+         "book": "FanDuel",
+         "projected": false,
+         "note": null,
+         "sid": null,
+         "fx": null,
+         "fd": "42.630395559:87740440",
+         "offers": {
+          "FanDuel": -235,
+          "DraftKings": -242,
+          "Fanatics": -255
+         },
+         "st": {
+          "pk": "NFL|00-0035640",
+          "col": 6,
+          "line": 19.5,
+          "side": "Over"
+         }
         }
        ]
       }
@@ -208,7 +249,8 @@
           "col": 3,
           "line": 1.5,
           "side": "Over"
-         }
+         },
+         "result": null
         }
        ]
       }
