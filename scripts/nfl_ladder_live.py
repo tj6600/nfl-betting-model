@@ -94,9 +94,8 @@ def _name(label):
 
 def pending(S, done, now):
     """NFL legs of the open rung (every book's ladder) whose game has started and that have no result yet."""
-    books = S.get('books') or {'': S}
     out = []
-    for B in books.values():
+    for B in ([S['leagues']['NFL']] if 'leagues' in S else [S]):   # the NFL ladder (one per league since 2026-12-06)
         lads = B.get('ladders') or []
         if not lads or lads[-1]['status'] != 'live' or not lads[-1]['rungs']: continue
         R = lads[-1]['rungs'][-1]
@@ -109,15 +108,14 @@ def pending(S, done, now):
 
 
 def rung_text(S):
-    books = S.get('books') or {'': S}
     out = []
-    for b, B in books.items():
+    for b, B in ([('NFL', S['leagues']['NFL'])] if 'leagues' in S else [('', S)]):
         lad = (B.get('ladders') or [None])[-1]
         if not lad or not lad['rungs']: continue
         R = lad['rungs'][-1]
         if R['status'] not in ('ready', 'projected'): continue
         legs = ' + '.join(f"{L['label']} ({ladder._et(L['start'], '%-I:%M %p')})" for L in R['legs'])
-        out.append(f"{b + ': ' if b else ''}rung {R['n']}, ${R['stake']:.2f}: {legs}")
+        out.append(f"{b + ' ' if b else ''}rung {R['n']}, ${R['stake']:.2f}: {legs}")
     return '; '.join(out)
 
 
