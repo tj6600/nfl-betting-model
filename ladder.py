@@ -55,11 +55,27 @@ def load():
         S = dict(leagues={sp: dict(ladders=[]) for sp in SPORTS})
         if old:
             lad = old[-1]
-            open_r = [r for r in lad['rungs'] if r['status'] in ('projected', 'ready', 'placed')]
-            sp = open_r[-1]['legs'][0]['sport'] if open_r else lad['rungs'][-1]['legs'][0]['sport'] if lad['rungs'] else 'NFL'
-            S['leagues'][sp if sp in SPORTS else 'NFL']['ladders'] = old
+            S['leagues']['NBA']['ladders'] = old   # fixed up just below
     for sp in SPORTS: S['leagues'].setdefault(sp, dict(ladders=[]))
+    _fix_mixed(S)
     return S
+
+
+def _fix_mixed(S):
+    """Thomas, 2026-12-06: "NFL should be on rung 2 since cmc is NFL related. NBA and nhl should start from rung one."
+    A ladder from before the split belongs to the league of its first rung; an open rung from another league is dropped
+    (that league starts its own ladder), and a fresh ladder there with nothing settled yet is replaced."""
+    for sp in SPORTS:
+        for lad in list(S['leagues'][sp]['ladders']):
+            if not lad['rungs']: continue
+            own = lad['rungs'][0]['legs'][0]['sport']
+            if own == sp or own not in SPORTS: continue
+            S['leagues'][sp]['ladders'].remove(lad)
+            lad['rungs'] = [r for r in lad['rungs'] if r['status'] not in ('projected', 'ready', 'placed') or r['legs'][0]['sport'] == own]
+            dest = S['leagues'][own]['ladders']
+            dest[:] = [l for l in dest if any(r['status'] in ('won', 'lost', 'push') for r in l['rungs'])]
+            dest.append(lad)
+            for i, l in enumerate(dest, 1): l['id'] = i
 
 
 def all_ladders(S):
@@ -89,7 +105,7 @@ def real_legs(now):
         w = bank._who(L)
         out.append(dict(sport=L['sport'], day=L['day'], id=L['id'], label=L['label'], kind=L['kind'], game=L['game'], start=L['start'],
                         price=int(L['price']), p=float(L['p']), book=L['book'], who=w[1] if w else L['label'], projected=False,
-                        sid=L.get('sid'), fx=L.get('fx'), fd=L.get('fd'), note=(L.get('st') or {}).get('note')))
+                        sid=L.get('sid'), fx=L.get('fx'), fd=L.get('fd'), note=(L.get('st') or {}).get('note'), st=L.get('st')))
     for L in out: L['offers'] = offers.get((L['sport'], L['day'], L['id']), {})
     return out
 
@@ -132,7 +148,7 @@ def _rung_from(ls, n, stake, stamp):
     book = next((L['book'] for L in ls if not L['projected']), 'Fanatics')
     return dict(n=n, stake=round(stake, 2), status='projected' if proj else 'ready', picked=stamp, book=book,
                 p=round(math.prod(L['p'] for L in ls), 4), ret=round(math.prod(dec(L['price']) for L in ls), 4),
-                legs=[{k: L.get(k) for k in ('sport', 'day', 'id', 'label', 'kind', 'game', 'start', 'price', 'p', 'book', 'projected', 'note', 'sid', 'fx', 'fd', 'offers')} for L in ls])
+                legs=[{k: L.get(k) for k in ('sport', 'day', 'id', 'label', 'kind', 'game', 'start', 'price', 'p', 'book', 'projected', 'note', 'sid', 'fx', 'fd', 'offers', 'st')} for L in ls])
 
 
 def _grade_rung(R, res):
@@ -220,6 +236,7 @@ def _money(x): return f'${x:,.2f}'
 def _leg_html(L):
     e = html.escape
     res = L.get('result')
+    st = _st_of(L)
     mark = {'win': '<span class="lw">✓</span>', 'loss': '<span class="ll">✗</span>', 'push': '<span class="lp">push</span>'}.get(res, '')
     price = ('~ ' if L.get('projected') else '') + (f"{L['price']:+d}" if L['price'] > 0 else str(L['price']))
     note = f'<div class="lnote">{e(L["note"])}</div>' if L.get('note') else ''
@@ -228,8 +245,29 @@ def _leg_html(L):
         fmt = lambda a: f'{a:+d}' if a > 0 else str(a)
         note += ('<div class="lnote">Best price at <b>' + e(L['book']) + '</b> · '
                  + 'others: ' + ' · '.join(f'{e(b)} {fmt(a)}' for b, a in sorted(of.items(), key=lambda x: -dec(x[1])) if b != L['book']) + '</div>')
-    return (f'<div class="leg"><div><b>{e(L["label"])}</b> {mark}<div class="lmeta">{e(L["sport"])} · <span data-tm="{e(str(L["sport"]).lower())}|{e(L["game"])}">{e(L["game"])}</span> · {_et(L["start"])}'
+    name = (f'<button type="button" class="pname" data-pk="{e(st["pk"])}" data-st="{e(json.dumps(st))}" data-sport="{e(L["sport"])}" '
+            f'data-label="{e(L["label"])}" title="See his games">{e(L["label"])}</button>') if st else f'<b>{e(L["label"])}</b>'
+    return (f'<div class="leg"><div>{name} {mark}<div class="lmeta">{e(L["sport"])} · <span data-tm="{e(str(L["sport"]).lower())}|{e(L["game"])}">{e(L["game"])}</span> · {_et(L["start"])}'
             f'</div>{note}</div><span class="lprice">{price}</span></div>')
+
+
+# player card (Thomas, 2026-12-06: "Allow the user to click on the players name to view their stats"): a leg's player opens the
+# sport pages' card (board/site/player.js) from his game log, which multi.py keeps in PLAYERS while the boards are read
+_USED = {}
+
+
+def _st_of(L):
+    import multi as MU
+    st = L.get('st')
+    if not st:   # rungs picked before the card existed: look the leg up on today's boards
+        for c in _CANDS.get(_PAGE_NOW, []):
+            if (c['sport'], c['day'], c['id']) == (L['sport'], L.get('day'), L['id']) and c.get('st'): st = c['st']; break
+    if not st or st.get('pk') not in MU.PLAYERS: return None
+    _USED[st['pk']] = MU.PLAYERS[st['pk']]
+    return {k: st[k] for k in ('pk', 'col', 'line', 'side') if st.get(k) is not None}
+
+
+_PAGE_NOW = None
 
 
 def _bar(lad, live=False):
@@ -245,13 +283,17 @@ def _cur_n(lad): return sum(r['status'] in ('won',) for r in lad['rungs']) + 1
 
 
 def page(Sall, now):
+    global _PAGE_NOW
+    _PAGE_NOW = now
+    candidates(now)   # the boards' legs and player logs, for the player buttons
     sw = ''.join(f'<button type="button" class="lg" aria-pressed="{"true" if i == 0 else "false"}" data-lg="{sp}">{sp}<small>{_lg_tag(Sall["leagues"][sp])}</small></button>'
                  for i, sp in enumerate(SPORTS))
     secs = ''.join(f'<section class="league" data-lg="{sp}"{"" if i == 0 else " hidden"}>{page1(Sall["leagues"][sp], now, sp)}</section>' for i, sp in enumerate(SPORTS))
     return (f'<main class="lad"><div class="lgs" role="group" aria-label="League">{sw}</div>{secs}'
             f'<p class="foot muted">Each league climbs its own ladder from its own $10. A rung is the likeliest bet of 1 or 2 legs paying about 1.4x to 1.6x '
             f'from that league\'s games in the next 7 days, at whichever of Fanatics, DraftKings or FanDuel pays most. "Projected" picks use our own numbers before the books post lines. '
-            f'Updated {_et(now.strftime("%Y-%m-%dT%H:%M:%SZ"), "%a %b %-d, %-I:%M %p")} ET. <a href="bank_old.html">Old Bank Builder record</a></p></main>')
+            f'Updated {_et(now.strftime("%Y-%m-%dT%H:%M:%SZ"), "%a %b %-d, %-I:%M %p")} ET. <a href="bank_old.html">Old Bank Builder record</a></p></main>'
+            + '<script type="application/json" id="lad-players">' + json.dumps(_USED).replace('</', '<\\/') + '</script>')
 
 
 def _lg_tag(S):
@@ -375,6 +417,8 @@ CSS = """
 .minibar span { height: 8px; border-radius: 2px; background: var(--line); } .minibar .w { background: var(--pos); } .minibar .l { background: var(--neg); } .minibar .n { background: var(--gold); }
 .rrow summary { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); cursor: pointer; padding: 4px 0; list-style: none; min-height: 28px; align-items: center; }
 .rrow summary::-webkit-details-marker { display: none; }
+.pname { font: 700 14px var(--body); color: var(--ink); background: none; border: 0; padding: 0; text-align: left; cursor: pointer;
+  text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 3px; min-height: 24px; }
 """
 JS = """
 document.querySelectorAll('.league').forEach(sec => sec.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
@@ -382,6 +426,29 @@ document.querySelectorAll('.league').forEach(sec => sec.querySelectorAll('.tabs 
   sec.querySelector('.t-climb').hidden = b.dataset.t !== 'climb';
   sec.querySelector('.t-rec').hidden = b.dataset.t !== 'rec';
 })));
+// player card: the leg's player, from his game log (cols/rows as multi.py builds them), on the sport pages' card (player.js)
+(function () {
+  const PL = JSON.parse((document.getElementById('lad-players') || {}).textContent || '{}');
+  const num = (v) => (v == null || v === '' || isNaN(+v) ? null : +v);
+  function card(b) {
+    const P = PL[b.dataset.pk], st = JSON.parse(b.dataset.st), sport = b.dataset.sport;
+    if (!P || !window.GGP) return;
+    const nfl = sport === 'NFL', parts = (P.sub || '').split(' · '), pos = parts[0] || '', team = parts[1] || '';
+    const rows = nfl ? P.rows.slice() : P.rows.slice().reverse();   // oldest first (NBA/NHL logs are newest first)
+    const markets = P.cols.map((c, i) => i < 2 ? null : ({ key: String(i), label: c, unit: c.toLowerCase(), step: 1,
+      games: rows.map((r) => ({ lbl: String(r[1]).replace(/^(vs|@) /, ''), key: String(r[0]), v: num(r[i]) })) }))
+      .filter((m) => m && m.games.some((g) => g.v != null));
+    const pid = b.dataset.pk.split('|')[1];
+    GGP.open({
+      sport: sport.toLowerCase(), name: P.name, team, pos, sub: `${sport} · ${P.sub}`,
+      markets, cur: String(st.col != null ? st.col : (markets[0] || {}).key), line: st.line, side: st.side || 'Over', book: '',
+      table: { cols: P.cols.map((c) => [c, null]), rows: nfl ? P.rows.slice().reverse() : P.rows },
+      allLbl: nfl ? 'Season' : `Last ${rows.length}`, spray: team ? { id: pid, team } : null,
+      foot: `Bars: his ${nfl ? 'games this season' : 'last ' + rows.length + ' games'}; green = that game would have hit ${b.dataset.label}. Past games show his range, not a forecast.`,
+    });
+  }
+  document.querySelectorAll('.pname').forEach((b) => b.addEventListener('click', () => card(b)));
+})();
 (function () {
   const show = lg => {
     document.querySelectorAll('.lg').forEach(x => x.setAttribute('aria-pressed', x.dataset.lg === lg ? 'true' : 'false'));
