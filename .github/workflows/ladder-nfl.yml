@@ -5,8 +5,10 @@
 # 4:24 PM ET. No Odds API key, no odds credits: the rung uses the prices already on the built NFL board.
 # Rungs can start 5 minutes before kickoff here (LADDER_LEAD_MIN; the other builds keep 20 minutes).
 # GitHub runs scheduled workflows from the repository's default branch only, and can start them several minutes late,
-# so there are two start times each for standard time (EST, UTC-5) and daylight time (EDT, UTC-4); a start outside
-# 3:40-4:24 PM ET exits at once.
+# so there are two start times each for standard time (EST, UTC-5) and daylight time (EDT, UTC-4).
+# Clinched legs (Thomas, 2026-12-06): a TD already scored, an Over already past its line or an alt rung already reached
+# counts as won mid-game, so quick single checks at about 2:45 and 3:15 PM ET can post the next rung earlier.
+# A start outside 2:30-4:24 PM ET exits at once; before 3:40 it checks once instead of looping.
 name: Ladder Sunday 4 PM
 on:
   schedule:
@@ -14,6 +16,10 @@ on:
     - cron: '5 21 * * 0'     # 4:05 PM EST backup, in case the first start is dropped
     - cron: '48 19 * * 0'    # 3:48 PM EDT (Sep-Oct)
     - cron: '5 20 * * 0'     # 4:05 PM EDT backup
+    - cron: '45 19 * * 0'    # 2:45 PM EST single check (clinched legs)
+    - cron: '15 20 * * 0'    # 3:15 PM EST single check
+    - cron: '45 18 * * 0'    # 2:45 PM EDT single check
+    - cron: '15 19 * * 0'    # 3:15 PM EDT single check
   workflow_dispatch:
 permissions:
   contents: write
@@ -43,8 +49,8 @@ jobs:
         run: |
           set -u
           et() { TZ=America/New_York date +%H%M; }
-          if [ "$MANUAL" != "true" ] && { [ "$(et)" -lt 1540 ] || [ "$(et)" -gt 1624 ]; }; then
-            echo "Not 3:40-4:24 PM ET ($(et)); nothing to do."; exit 0
+          if [ "$MANUAL" != "true" ] && { [ "$(et)" -lt 1430 ] || [ "$(et)" -gt 1624 ]; }; then
+            echo "Not 2:30-4:24 PM ET ($(et)); nothing to do."; exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -72,6 +78,7 @@ jobs:
               exit "$rc"
             fi
             if [ "$MANUAL" != "true" ] && [ "$(et)" -gt 1624 ]; then echo "4:24 PM ET: the late games have kicked off; stopping."; exit 0; fi
+            if [ "$(et)" -lt 1540 ] && [ "$rc" = 3 ]; then echo "Early check done; the 3:48 PM run keeps checking."; exit 0; fi
             if [ "$MANUAL" = "true" ] && [ "$rc" = 3 ]; then echo "A game isn't final yet; run it again later."; exit 0; fi
             sleep 90
           done
