@@ -1,5 +1,5 @@
 """Sunday afternoon Ladder update (Thomas, 2026-12-06): grade the Ladder's NFL legs from ESPN as soon as their game is
-final, then pick the next rung, so a 1 PM rung that wins can be followed by a rung in a 4:05 or 4:25 PM game.
+final (or, mid-game, as soon as a TD / Over / alt rung is already won), then pick the next rung, so a 1 PM rung that wins can be followed by a rung in a 4:05 or 4:25 PM game.
 
 The regular NFL grading (nflmodel/record.py) waits for nflverse play-by-play, which the Sunday 5:07 PM run is the first
 to see, so a rung in a 1 PM game used to stay open until after the late games had kicked off. ESPN's free box score
@@ -51,7 +51,8 @@ def box(game, start):
         c = e['competitions'][0]
         side = {x['homeAway']: TEAM.get(x['team']['abbreviation'], x['team']['abbreviation']) for x in c['competitors']}
         if (side.get('away'), side.get('home')) != (away, home): continue
-        if not c['status']['type'].get('completed'): return False, {}
+        st = c['status']['type']
+        if st.get('state') == 'pre': return False, {}
         players = {}
         for t in _get(SUM.format(e=e['id'])).get('boxscore', {}).get('players', []):
             for cat in t.get('statistics', []):
@@ -60,24 +61,29 @@ def box(game, start):
                     for k, v in zip(cat.get('keys', []), a.get('stats', [])):
                         try: p[(cat['name'], k)] = float(v)
                         except ValueError: pass
-        return True, players
+        return bool(st.get('completed')), players
     return None
 
 
-def grade(leg, players):
-    """'win' | 'loss' | 'push' | None (player not found: leave it to the 5:07 PM grader)."""
+def grade(leg, players, final=True):
+    """'win' | 'loss' | 'push' | None (player not found: leave it to the 5:07 PM grader).
+    Before the game is final only a clinched win counts (Thomas, 2026-12-06: "check if just the leg hit bc cmc scored
+    a touchdown"): an anytime TD already scored, an Over already past its line, an alt rung already reached."""
     p = players.get(norm(_name(leg['label'])))
     if p is None: return None
     i = leg['id']
     if i.startswith('t-'):
-        return 'win' if sum(p.get(k, 0) for k in TDS) > 0 else 'loss'
+        r = 'win' if sum(p.get(k, 0) for k in TDS) > 0 else 'loss'
+        return r if final or r == 'win' else None
     m = REC.RX_Y.match(i)
     if m:
         a = p.get(STAT[m.group(2)], 0.0); x = (a - float(m.group(4))) * (1 if m.group(3) == 'Over' else -1)
-        return 'win' if x > 0 else 'push' if x == 0 else 'loss'
+        r = 'win' if x > 0 else 'push' if x == 0 else 'loss'
+        return r if final or (r == 'win' and m.group(3) == 'Over') else None
     m = REC.RX_M.match(i)
     if m:
-        return 'win' if p.get(STAT[m.group(2)], 0.0) >= int(m.group(3)) else 'loss'
+        r = 'win' if p.get(STAT[m.group(2)], 0.0) >= int(m.group(3)) else 'loss'
+        return r if final or r == 'win' else None
     return None   # game lines aren't ladder legs
 
 
@@ -130,9 +136,11 @@ def main():
         except Exception as e:
             print('ESPN failed for', L['game'], e); seen[k] = None
         b = seen[k]
-        if not b or not b[0]:
+        if not b or (not b[0] and not b[1]):
             print(f"Waiting: {L['label']} ({L['game']}) not final yet."); wait += 1; continue
-        r = grade(L, b[1])
+        r = grade(L, b[1], b[0])
+        if r is None and not b[0]:
+            print(f"Waiting: {L['label']} ({L['game']}) not clinched, game not final yet."); wait += 1; continue
         if r is None:
             print(f"Can't find {L['label']} in the ESPN box score; the 5:07 PM grading will settle it."); continue
         done.setdefault(L['day'], {})[L['id']] = r; new += 1
