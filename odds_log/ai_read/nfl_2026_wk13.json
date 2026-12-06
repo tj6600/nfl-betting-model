@@ -1333,59 +1333,79 @@
    ]
   },
   "DAL @ SEA": {
-   "at": "2026-12-03T13:48",
+   "at": "2026-12-06T07:20",
    "model": "claude-opus-5-5",
-   "note": "Seattle's backfield belongs to Zach Charbonnet, with Jadarian Price as the backup. Emanuel Wilson has been a healthy scratch twice, so the model badly overrates him. For Dallas, the passing game runs almost entirely through Lamb and Pickens.",
+   "note": "Seattle lost rookie RB Jadarian Price for the season, so Zach Charbonnet should handle a bigger share of the carries. Dallas is without WR KaVontae Turpin, TE Jake Ferguson and WR Jonathan Mingo, which funnels even more targets to CeeDee Lamb and George Pickens.",
    "adj": [
-    {
-     "player": "Emanuel Wilson",
-     "k": "emanuelwilson",
-     "team": "SEA",
-     "stat": "carries",
-     "mult": 0.6,
-     "conf": "high",
-     "eff": 0.6,
-     "reason": "Healthy scratch two straight games; Charbonnet and Price both healthy and handling all the backfield work."
-    },
     {
      "player": "Zach Charbonnet",
      "k": "zachcharbonnet",
      "team": "SEA",
      "stat": "carries",
-     "mult": 1.2,
+     "mult": 1.25,
+     "conf": "high",
+     "eff": 1.25,
+     "reason": "Price tore his ACL and is out for the season; reports name Charbonnet the RB1, and he absorbs most of Price's roughly 9 carries."
+    },
+    {
+     "player": "Zach Charbonnet",
+     "k": "zachcharbonnet",
+     "team": "SEA",
+     "stat": "targets",
+     "mult": 1.15,
      "conf": "medium",
-     "eff": 1.116,
-     "reason": "Clear lead back with 15+ carries three straight games; baseline still gives carries to the benched Wilson."
+     "eff": 1.087,
+     "reason": "Price's passing-down work goes mostly to Charbonnet as the clear lead back."
+    },
+    {
+     "player": "Emanuel Wilson",
+     "k": "emanuelwilson",
+     "team": "SEA",
+     "stat": "carries",
+     "mult": 0.75,
+     "conf": "medium",
+     "eff": 0.841,
+     "reason": "His baseline comes from earlier games with a lead role. He is now the backup behind Charbonnet, so he should see fewer carries."
     },
     {
      "player": "Tory Horton",
      "k": "toryhorton",
      "team": "SEA",
      "stat": "targets",
-     "mult": 0.6,
+     "mult": 1.15,
      "conf": "medium",
-     "eff": 0.736,
-     "reason": "Distant fourth receiver, just 15 snaps and zero targets over his last two games."
+     "eff": 1.087,
+     "reason": "The offensive coordinator said Horton will take on an increased role, though Seattle rarely uses three receivers."
     },
     {
-     "player": "Jake Ferguson",
-     "k": "jakeferguson",
-     "team": "DAL",
+     "player": "Rashid Shaheed",
+     "k": "rashidshaheed",
+     "team": "SEA",
      "stat": "targets",
-     "mult": 0.8,
+     "mult": 0.9,
      "conf": "low",
-     "eff": 0.935,
-     "reason": "Questionable after missing three games and only working off to the side; may be limited if he plays."
+     "eff": 0.969,
+     "reason": "A bigger role for Horton likely cuts into snaps and targets for the struggling Shaheed."
     },
     {
-     "player": "Ryan Flournoy",
-     "k": "ryanflournoy",
+     "player": "CeeDee Lamb",
+     "k": "ceedeelamb",
      "team": "DAL",
      "stat": "targets",
-     "mult": 0.8,
+     "mult": 1.05,
      "conf": "low",
-     "eff": 0.935,
-     "reason": "One target over two games despite heavy snaps as Lamb and Pickens soak up the passing looks."
+     "eff": 1.015,
+     "reason": "Turpin, who played last game, is ruled out, leaving even thinner depth behind Lamb and Pickens."
+    },
+    {
+     "player": "George Pickens",
+     "k": "georgepickens",
+     "team": "DAL",
+     "stat": "targets",
+     "mult": 1.05,
+     "conf": "low",
+     "eff": 1.015,
+     "reason": "With Turpin, Mingo and Ferguson all out, Pickens should keep seeing heavy volume as the clear No. 2 option."
     }
    ],
    "calls": [
@@ -1395,6 +1415,13 @@
      "in_tok": 10602,
      "out_tok": 1083,
      "usd": 0.0641
+    },
+    {
+     "at": "2026-12-06T07:20",
+     "model": "claude-opus-5-5",
+     "in_tok": 10376,
+     "out_tok": 1515,
+     "usd": 0.0718
     }
    ]
   }

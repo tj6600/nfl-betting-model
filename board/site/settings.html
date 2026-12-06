@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="betting-model">
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
-<meta name="gg-built" content="2026-12-05T23:32:46Z">
+<meta name="gg-built" content="2026-12-06T07:20:56Z">
 <title>My settings</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,6 +45,12 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(34px, 6vw, 
 .tabs { display: flex; gap: 4px; border-bottom: 2px solid var(--line); overflow-x: auto; }
 .tab { font: 700 18px var(--display); letter-spacing: .03em; text-transform: uppercase; border: 0; background: transparent; color: var(--muted); padding: 8px 14px 10px; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; white-space: nowrap; }
 .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--turf); }
+/* Props dropdown tab: a native select laid over the tab, so phones get their own picker */
+.tabdd { position: relative; display: inline-flex; align-items: baseline; gap: 6px; }
+.tabdd .sub { font-size: .72em; color: var(--turf); letter-spacing: .02em; }
+.tabdd .car { font-size: .8em; }
+.tabdd select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; border: 0; appearance: none; -webkit-appearance: none; }
+.tabdd:focus-within { outline: 2px solid var(--turf); outline-offset: 2px; border-radius: 4px; }
 .range { position: absolute; top: 2px; bottom: 2px; background: var(--bar); border-radius: 3px; }
 .mark { position: absolute; top: -4px; bottom: -4px; width: 3px; border-radius: 2px; background: var(--turf); }
 .line { position: absolute; top: -6px; bottom: -6px; width: 2px; background: var(--tick); }
@@ -400,6 +406,39 @@ table.res tr.hl td { background: var(--turf-soft); font-weight: 600; }
 .simrec .simstat span { font-size: 12px; color: var(--muted); }
 .simrec .simbig { margin: 8px 14px 4px; font-size: 14px; } .simrec td.ok { color: var(--pos); font-weight: 600; } .simrec td.bad { color: var(--neg); font-weight: 600; }
 .simrec .more { margin: 6px 14px 12px; }
+/* Weather tab (2026-12-06) */
+.wxboard { display: flex; flex-direction: column; gap: 14px; }
+.wxhow, .wxhist { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 16px; }
+.wxhow h3, .wxhist h3 { font: 700 20px var(--display); margin: 0 0 6px; letter-spacing: .02em; }
+.wxhow ul { margin: 0 0 8px; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.wxwarn { margin: 0; background: var(--gold-soft); color: var(--ink); border: 1px solid var(--gold); border-radius: var(--r); padding: 8px 12px; font-size: 14px; }
+.wxlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.wxcard { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; gap: 8px; padding-bottom: 12px; }
+.wxcard > .tmu { margin: 10px 10px 0; }
+.wxcard > h3 { margin: 10px 14px 0; font: 700 18px var(--display); }
+.wxsub { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; padding: 0 14px; color: var(--muted); font-size: 13px; }
+.wxroof { font: 600 11px var(--body); text-transform: uppercase; letter-spacing: .06em; padding: 2px 8px; border-radius: 999px; background: var(--turf-soft); color: var(--turf); }
+.wxroof.in { background: var(--line); color: var(--muted); }
+.wxroof.rt { background: var(--gold-soft); color: var(--gold); }
+.wxnow { display: flex; align-items: center; gap: 10px; padding: 0 14px; }
+.wxicon { font-size: 30px; line-height: 1; }
+.wxbig { font: 700 32px/1 var(--display); font-variant-numeric: tabular-nums; }
+.wxfacts { display: flex; flex-direction: column; font-size: 13px; color: var(--muted); }
+.wxfacts span:first-child { color: var(--ink); font-weight: 600; }
+.wxchips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px; }
+.wxchip { font: 600 12px var(--body); padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.wxchip.dn { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
+.wxchip.up { background: var(--turf-soft); border-color: var(--turf); color: var(--turf); }
+.wxtips { margin: 0; padding: 0 14px 0 32px; display: flex; flex-direction: column; gap: 5px; font-size: 14px; }
+.wxcard.indoor .wxtips { color: var(--muted); }
+.wxprops { margin: 0 14px; border-top: 1px solid var(--line); padding-top: 8px; display: flex; flex-direction: column; gap: 5px; }
+.wxprops .k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.wxprop { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; }
+.wxcard > .note { padding: 0 14px; font-size: 12px; }
+.wxhist table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.wxhist th, .wxhist td { text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--line); }
+.wxhist th:first-child, .wxhist td:first-child { text-align: left; }
+.wxhist th { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
 </style>
 <script>
 // Model record: the Simulation tab's predicted final scores against the real finals (simscore.py rows; Thomas, 2026-11-24)
