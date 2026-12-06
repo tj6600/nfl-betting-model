@@ -247,7 +247,7 @@ def _leg_html(L):
                  + 'others: ' + ' · '.join(f'{e(b)} {fmt(a)}' for b, a in sorted(of.items(), key=lambda x: -dec(x[1])) if b != L['book']) + '</div>')
     name = (f'<button type="button" class="pname" data-pk="{e(st["pk"])}" data-st="{e(json.dumps(st))}" data-sport="{e(L["sport"])}" '
             f'data-label="{e(L["label"])}" title="See his games">{e(L["label"])}</button>') if st else f'<b>{e(L["label"])}</b>'
-    return (f'<div class="leg"><div>{name} {mark}<div class="lmeta">{e(L["sport"])} · <span data-tm="{e(str(L["sport"]).lower())}|{e(L["game"])}">{e(L["game"])}</span> · {_et(L["start"])}'
+    return (f'<div class="leg" data-key="{e(str(L.get("day")) + "|" + L["id"])}"><div>{name} <span class="lres">{mark}</span><div class="lmeta">{e(L["sport"])} · <span data-tm="{e(str(L["sport"]).lower())}|{e(L["game"])}">{e(L["game"])}</span> · {_et(L["start"])}'
             f'</div>{note}</div><span class="lprice">{price}</span></div>')
 
 
@@ -268,6 +268,26 @@ def _st_of(L):
 
 
 _PAGE_NOW = None
+
+
+def _check_leg(L):
+    """What the page's Check results button needs to grade a rung leg from ESPN (liveCheck in board/head.html, the record
+    pages' Refresh results): [key, ET date, ESPN lookup, price, p, [], []]. Thomas, 2026-12-06: "a button ... that makes it
+    refresh". It shows the result right away; the ladder itself moves on at the next update (or the Ladder workflow)."""
+    import calib as CAL, csv, glob
+    if L.get('projected') or not L.get('day'): return None
+    try:
+        if L['sport'] == 'NFL':
+            from nflmodel import record as REC
+            x = REC.grade_x(L['day'], L['id'], L['game'], L['label']); x = CAL.compact_x(x) if x else None
+        else:
+            fs = sorted(glob.glob(os.path.join(ROOT, 'odds_log', L['sport'].lower(), 'picks', f"{L['day']}_*.csv")))
+            r = next((r for f in fs for r in csv.DictReader(open(f)) if r['id'] == L['id']), None)
+            x = CAL.compact_x(CAL.csv_x(L['sport'], r)) if r else None
+    except Exception:
+        x = None
+    if not x: return None
+    return [f"{L['day']}|{L['id']}", _et(L['start'], '%Y-%m-%d'), x, L['price'], L['p'], [], []]
 
 
 def _bar(lad, live=False):
@@ -335,8 +355,11 @@ def page1(S, now, sport):
         warn = ('<div class="wait">Wait for real lines before placing this. The pick may change when they post.</div>' if st == 'projected'
                 else f'<div class="go">Bet {_money(R["stake"])} at {e(R["book"])} as a {len(R["legs"])}-leg {"parlay" if len(R["legs"]) > 1 else "straight bet"}.</div>' if st == 'ready'
                 else '<div class="go">Placed. Waiting on results.</div>')
+        chk = [c for c in (_check_leg(L) for L in R['legs']) if c] if st != 'projected' else []
+        btn = (f'<button type="button" class="chkbtn" data-chk="{e(json.dumps(chk))}" data-sport="{e(sport.lower())}"><span class="ico">↻</span> Check results</button>'
+               f'<p class="chkmsg muted" aria-live="polite"></p>') if chk else ''
         card = (f'<section class="card"><div class="chead"><h2>Rung {R["n"]}</h2><span class="muted">{R["p"] * 100:.0f}% to hit · {R["ret"]:.2f}x</span></div>'
-                f'<div class="stages">{bar}</div>' + ''.join(_leg_html(L) for L in R['legs']) + warn + '</section>')
+                f'<div class="stages">{bar}</div>' + ''.join(_leg_html(L) for L in R['legs']) + warn + btn + '</section>')
     else:
         card = f'<section class="card"><h2>Next step</h2><p class="muted">No {sport} bet in the next 7 days pays about 1.4x to 1.6x at a good chance yet. The ladder checks again after every board update.</p></section>'
     cash = ''
@@ -417,6 +440,9 @@ CSS = """
 .minibar span { height: 8px; border-radius: 2px; background: var(--line); } .minibar .w { background: var(--pos); } .minibar .l { background: var(--neg); } .minibar .n { background: var(--gold); }
 .rrow summary { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); cursor: pointer; padding: 4px 0; list-style: none; min-height: 28px; align-items: center; }
 .rrow summary::-webkit-details-marker { display: none; }
+.chkbtn { align-self: flex-start; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: 700 14px var(--display); letter-spacing: .04em; text-transform: uppercase; cursor: pointer; }
+.chkbtn[aria-busy="true"] { opacity: .6; } .chkbtn .ico { font-size: 16px; margin-right: 4px; }
+.chkmsg { font-size: 13px; margin: 0; } .chkmsg.ok { color: var(--pos); } .chkmsg.bad { color: var(--neg); }
 .pname { font: 700 14px var(--body); color: var(--ink); background: none; border: 0; padding: 0; text-align: left; cursor: pointer;
   text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 3px; min-height: 24px; }
 """
@@ -426,6 +452,22 @@ document.querySelectorAll('.league').forEach(sec => sec.querySelectorAll('.tabs 
   sec.querySelector('.t-climb').hidden = b.dataset.t !== 'climb';
   sec.querySelector('.t-rec').hidden = b.dataset.t !== 'rec';
 })));
+// Check results: grade the open rung's legs from ESPN right away (liveCheck in head.html, as the record pages' Refresh results)
+document.querySelectorAll('.chkbtn').forEach((b) => b.addEventListener('click', async () => {
+  if (b.getAttribute('aria-busy') === 'true' || typeof liveCheck !== 'function') return;
+  b.setAttribute('aria-busy', 'true');
+  const card = b.closest('.card'), msg = card.querySelector('.chkmsg'), legs = JSON.parse(b.dataset.chk), store = 'ladder-' + b.dataset.sport;
+  const say = (t, c) => { msg.textContent = t; msg.className = 'chkmsg ' + (c || 'muted'); };
+  try {
+    await liveCheck(b.dataset.sport, { legs: legs.map((l) => l.slice()) }, say, store);
+    const res = (liveLoad(store) || {}).res || {}, rs = legs.map((l) => res[l[0]]);
+    legs.forEach((l, i) => { const el = card.querySelector(`.leg[data-key="${CSS.escape(l[0])}"] .lres`); const r = rs[i];
+      if (el && r) el.innerHTML = r === 'win' ? '<span class="lw">✓</span>' : r === 'loss' ? '<span class="ll">✗</span>' : '<span class="lp">' + r + '</span>'; });
+    if (rs.includes('loss')) say('This rung lost. The ladder starts over at $10 on the next update.', 'bad');
+    else if (rs.length && rs.every((r) => r === 'win' || r === 'push' || r === 'void')) say('This rung won! The next rung is picked on the next update.', 'ok');
+  } catch (e) { console.log('ladder check failed', e && e.message); say('Could not reach ESPN. Check the connection and try again.', 'bad'); }
+  b.setAttribute('aria-busy', 'false');
+}));
 // player card: the leg's player, from his game log (cols/rows as multi.py builds them), on the sport pages' card (player.js)
 (function () {
   const PL = JSON.parse((document.getElementById('lad-players') || {}).textContent || '{}');
