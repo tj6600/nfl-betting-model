@@ -45,6 +45,12 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(34px, 6vw, 
 .tabs { display: flex; gap: 4px; border-bottom: 2px solid var(--line); overflow-x: auto; }
 .tab { font: 700 18px var(--display); letter-spacing: .03em; text-transform: uppercase; border: 0; background: transparent; color: var(--muted); padding: 8px 14px 10px; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; white-space: nowrap; }
 .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--turf); }
+/* Props dropdown tab: a native select laid over the tab, so phones get their own picker */
+.tabdd { position: relative; display: inline-flex; align-items: baseline; gap: 6px; }
+.tabdd .sub { font-size: .72em; color: var(--turf); letter-spacing: .02em; }
+.tabdd .car { font-size: .8em; }
+.tabdd select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; border: 0; appearance: none; -webkit-appearance: none; }
+.tabdd:focus-within { outline: 2px solid var(--turf); outline-offset: 2px; border-radius: 4px; }
 .range { position: absolute; top: 2px; bottom: 2px; background: var(--bar); border-radius: 3px; }
 .mark { position: absolute; top: -4px; bottom: -4px; width: 3px; border-radius: 2px; background: var(--turf); }
 .line { position: absolute; top: -6px; bottom: -6px; width: 2px; background: var(--tick); }
@@ -1060,9 +1066,28 @@ const PASS_FOOT = 'The passing model projects each expected starter from his rec
 const RECS_FOOT = 'The receptions model uses the same inputs as the yards model (recent catches, targets, his share at his position, team expected points and margin, and catches the defense allows to his position), fit on the catch count. Fit on earlier seasons and tested on the next, it missed by 1.40 to 1.45 catches a game in 2024, 2025 and 2026, against 1.44 to 1.48 for his recent average, and its over/under chances were well calibrated. Catches are lopsided too, so unders hit a bit more often than averages suggest. On past DraftKings lines the model alone was overconfident (it said 64% where 53% hit), so the chance shown blends it 50/50 with the books\' no-vig chance. Value needs 60%+ and 5%+ EV at DraftKings\' line and price: on 2025 DraftKings lines (weeks 7 and 12), picks at 60%+ went 37-27 while 57-60% ones gave the profit back. "Small roles" means under 3 targets a game.';
 const YARDS_FOOT = 'The yards model projects each player from his recent yards and usage, his recent role, his team\'s expected points and margin (teams that lead run more), and the opponent\'s yards allowed to his position. It beat each player\'s recent average on 2024 and 2025 games, and its over/under chances were well calibrated there. Yards are lopsided: a few big games pull the average up, so the median is usually below the average and unders win a bit more often than averages suggest. On past DraftKings lines the model alone was overconfident (it said 64% where 53% hit), so the chance shown blends it 50/50 with the books\' no-vig chance. Value needs 60%+ and 5%+ EV at DraftKings\' line and price: on 2025 DraftKings lines (weeks 7 and 12), picks at 60%+ went 37-27 while 57-60% ones gave the profit back. Check role means he missed his last game, the depth chart moved him down, or the model and line are more than 25% apart (the books likely know something). "Small roles" means under 8 carries or 3 targets a game.';
 
+// Rushing, receiving, receptions, passing and milestones share one "Props" dropdown tab (Thomas, 2026-12-06).
+const PROP_TABS = ['rush', 'rec', 'recs', 'pass', 'ms'];
+function propsTab() {
+  const xs = TABS.filter(([k]) => PROP_TABS.includes(k)), on = PROP_TABS.includes(state.tab);
+  const cur = xs.find(([k]) => k === state.tab);
+  const w = el('span', 'tab tabdd'); w.setAttribute('role', 'tab'); w.setAttribute('aria-selected', on);
+  w.append(el('span', null, 'Props'));
+  if (cur) w.append(el('span', 'sub', cur[1].replace(/ yards$/, ' yds')));
+  w.append(el('span', 'car', '\u25BE'));
+  const sel = document.createElement('select'); sel.setAttribute('aria-label', 'Props: pick a prop type');
+  const ph = el('option', null, 'Props'); ph.value = ''; ph.disabled = true; sel.append(ph);
+  for (const [k, label] of xs) { const o = el('option', null, label); o.value = k; sel.append(o); }
+  sel.value = on ? state.tab : '';
+  sel.onchange = () => { const k = sel.value; if (!k || state.tab === k) return; state.tab = k; state.cat = 'all'; state.pos = 'all'; state.sort = null; state.open = null; render(); };
+  w.append(sel);
+  return w;
+}
 function renderTabs() {
   const box = document.getElementById('tabs'); box.replaceChildren();
+  let propsDone = false;
   for (const [k, label] of TABS) {
+    if (PROP_TABS.includes(k)) { if (!propsDone) { box.append(propsTab()); propsDone = true; } continue; }
     const b = el('button', 'tab', label); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', state.tab === k);
     b.onclick = () => { if (state.tab === k) return; state.tab = k; state.cat = 'all'; state.pos = 'all'; state.sort = null; state.open = null; render(); };
     box.append(b);

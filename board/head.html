@@ -30,6 +30,12 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(34px, 6vw, 
 .tabs { display: flex; gap: 4px; border-bottom: 2px solid var(--line); overflow-x: auto; }
 .tab { font: 700 18px var(--display); letter-spacing: .03em; text-transform: uppercase; border: 0; background: transparent; color: var(--muted); padding: 8px 14px 10px; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; white-space: nowrap; }
 .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--turf); }
+/* Props dropdown tab: a native select laid over the tab, so phones get their own picker */
+.tabdd { position: relative; display: inline-flex; align-items: baseline; gap: 6px; }
+.tabdd .sub { font-size: .72em; color: var(--turf); letter-spacing: .02em; }
+.tabdd .car { font-size: .8em; }
+.tabdd select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; border: 0; appearance: none; -webkit-appearance: none; }
+.tabdd:focus-within { outline: 2px solid var(--turf); outline-offset: 2px; border-radius: 4px; }
 .range { position: absolute; top: 2px; bottom: 2px; background: var(--bar); border-radius: 3px; }
 .mark { position: absolute; top: -4px; bottom: -4px; width: 3px; border-radius: 2px; background: var(--turf); }
 .line { position: absolute; top: -6px; bottom: -6px; width: 2px; background: var(--tick); }
