@@ -1,70 +1,163 @@
 {
- "ladders": [
-  {
-   "id": 1,
-   "started": "2026-12-04T16:08Z",
-   "status": "live",
-   "balance": 14.17,
-   "cashed": 0.0,
-   "rungs": [
+ "leagues": {
+  "NFL": {
+   "ladders": [
     {
-     "n": 1,
-     "stake": 10.0,
-     "status": "won",
-     "picked": "2026-12-04T16:08Z",
-     "book": "DraftKings",
-     "p": 0.6977,
-     "ret": 1.4167,
-     "legs": [
+     "id": 1,
+     "started": "2026-12-06T20:33Z",
+     "status": "live",
+     "balance": 10.0,
+     "cashed": 0.0,
+     "rungs": [
       {
-       "sport": "NFL",
-       "day": "2026_wk13",
-       "id": "t-00-0033280",
-       "label": "Christian McCaffrey anytime TD",
-       "kind": "TD",
-       "game": "SF @ NYG",
-       "start": "2026-12-06T18:00:00Z",
-       "price": -240,
-       "p": 0.6977,
+       "n": 1,
+       "stake": 10.0,
+       "status": "ready",
+       "picked": "2026-12-06T20:33Z",
        "book": "DraftKings",
-       "projected": false,
-       "note": null,
-       "sid": "0QA393915666#2387558321_13L88808Q1-1377627368Q20",
-       "fx": null,
-       "result": "win"
+       "p": 0.7243,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NFL",
+         "day": "2026_wk13",
+         "id": "m-00-0037261-Rec-25",
+         "label": "Khalil Shakir 25+ rec yds",
+         "kind": "Milestone",
+         "game": "BUF @ NE",
+         "start": "2026-12-06T21:25:00Z",
+         "price": -260,
+         "p": 0.7243,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA394064263#2388284258_13L88808Q144673524Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -260,
+          "Fanatics": -300,
+          "FanDuel": -310
+         }
+        }
+       ]
       }
-     ],
-     "paid": 1.4167,
-     "settled": "2026-12-06T20:19Z"
-    },
+     ]
+    }
+   ]
+  },
+  "NBA": {
+   "ladders": [
     {
-     "n": 2,
-     "stake": 14.17,
-     "status": "ready",
-     "picked": "2026-12-06T20:19Z",
-     "book": "DraftKings",
-     "p": 0.729,
-     "ret": 1.4065,
-     "legs": [
+     "id": 1,
+     "started": "2026-12-04T16:08Z",
+     "status": "live",
+     "balance": 14.17,
+     "cashed": 0.0,
+     "rungs": [
       {
-       "sport": "NBA",
-       "day": "2026-12-06",
-       "id": "4278585-pts-alt10",
-       "label": "Collin Gillespie 10+ points",
-       "kind": "Alt points",
-       "game": "PHX @ HOU",
-       "start": "2026-12-06T20:30:00Z",
-       "price": -246,
-       "p": 0.729,
+       "n": 1,
+       "stake": 10.0,
+       "status": "won",
+       "picked": "2026-12-04T16:08Z",
        "book": "DraftKings",
-       "projected": false,
-       "note": null,
-       "sid": "0QA395667264#2395372462_13L42648Q1243631508Q20",
-       "fx": null
+       "p": 0.6977,
+       "ret": 1.4167,
+       "legs": [
+        {
+         "sport": "NFL",
+         "day": "2026_wk13",
+         "id": "t-00-0033280",
+         "label": "Christian McCaffrey anytime TD",
+         "kind": "TD",
+         "game": "SF @ NYG",
+         "start": "2026-12-06T18:00:00Z",
+         "price": -240,
+         "p": 0.6977,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA393915666#2387558321_13L88808Q1-1377627368Q20",
+         "fx": null,
+         "result": "win"
+        }
+       ],
+       "paid": 1.4167,
+       "settled": "2026-12-06T20:19Z"
+      },
+      {
+       "n": 2,
+       "stake": 14.17,
+       "status": "placed",
+       "picked": "2026-12-06T20:19Z",
+       "book": "DraftKings",
+       "p": 0.729,
+       "ret": 1.4065,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": "2026-12-06",
+         "id": "4278585-pts-alt10",
+         "label": "Collin Gillespie 10+ points",
+         "kind": "Alt points",
+         "game": "PHX @ HOU",
+         "start": "2026-12-06T20:30:00Z",
+         "price": -246,
+         "p": 0.729,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA395667264#2395372462_13L42648Q1243631508Q20",
+         "fx": null,
+         "result": null
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "NHL": {
+   "ladders": [
+    {
+     "id": 1,
+     "started": "2026-12-06T20:33Z",
+     "status": "live",
+     "balance": 10.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "projected",
+       "picked": "2026-12-06T20:33Z",
+       "book": "Fanatics",
+       "p": 0.6731,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": null,
+         "id": "proj-8480145-sog-1",
+         "label": "Neal Pionk 1+ shots",
+         "kind": "Alt shots",
+         "game": "WPG @ ANA",
+         "start": "2026-12-07T01:00:00Z",
+         "price": -260,
+         "p": 0.6731,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 1.2 shots vs ANA",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null
+        }
+       ]
       }
      ]
     }
    ]
   }
- ]
+ }
 }
