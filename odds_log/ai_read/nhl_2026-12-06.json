@@ -1,0 +1,164 @@
+{
+ "games": {
+  "NSH @ STL": {
+   "at": "2026-12-06T21:15",
+   "model": "claude-opus-5-5",
+   "note": "St. Louis is again without Pavel Buchnevich, a top-six winger and power-play regular, so his shots and minutes shift to other forwards. Nashville's new trade pickup Niederreiter is day-to-day and not priced.",
+   "adj": [
+    {
+     "player": "Jimmy Snuggerud",
+     "k": "jimmysnuggerud",
+     "team": "STL",
+     "stat": "shots",
+     "mult": 1.05,
+     "conf": "low",
+     "eff": 1.015,
+     "reason": "Buchnevich is out a second straight game, so more top-line and power-play shots should go to Snuggerud."
+    },
+    {
+     "player": "Dylan Holloway",
+     "k": "dylanholloway",
+     "team": "STL",
+     "stat": "shots",
+     "mult": 1.04,
+     "conf": "low",
+     "eff": 1.012,
+     "reason": "With Buchnevich out, Holloway should get a few extra top-six and power-play minutes."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-06T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 7326,
+     "out_tok": 760,
+     "usd": 0.0445
+    }
+   ]
+  },
+  "OTT @ MTL": {
+   "at": "2026-12-06T21:15",
+   "model": "claude-opus-5-5",
+   "note": "Both starting goalies are confirmed, and neither team has a fresh injury to a regular shooter. With Guhle and Matheson out, Montreal's remaining defensemen should keep carrying bigger minutes.",
+   "adj": [
+    {
+     "player": "Arber Xhekaj",
+     "k": "arberxhekaj",
+     "team": "MTL",
+     "stat": "toi",
+     "mult": 1.08,
+     "conf": "low",
+     "eff": 1.023,
+     "reason": "Guhle and Matheson are both out, and Xhekaj played 21-22 minutes in two of his last three games."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-06T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 7108,
+     "out_tok": 613,
+     "usd": 0.0407
+    }
+   ]
+  },
+  "EDM @ CHI": {
+   "at": "2026-12-06T21:15",
+   "model": "claude-opus-5-5",
+   "note": "Chicago lost defenseman Kevin Korchinski on Friday, with depth defenseman Ethan Del Mastro stepping in, so their other defensemen may play a few more minutes. Both goalies are confirmed, and Edmonton's lineup looks stable.",
+   "adj": [
+    {
+     "player": "Sam Rinzel",
+     "k": "samrinzel",
+     "team": "CHI",
+     "stat": "toi",
+     "mult": 1.05,
+     "conf": "low",
+     "eff": 1.015,
+     "reason": "Korchinski is out; Rinzel played 25 minutes after Korchinski got hurt Friday. Replacement Del Mastro likely plays less."
+    },
+    {
+     "player": "Artyom Levshunov",
+     "k": "artyomlevshunov",
+     "team": "CHI",
+     "stat": "toi",
+     "mult": 1.05,
+     "conf": "low",
+     "eff": 1.015,
+     "reason": "With Korchinski out, Levshunov rose to 22 minutes Friday and should keep extra ice time."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-06T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 8380,
+     "out_tok": 621,
+     "usd": 0.0459
+    }
+   ]
+  },
+  "WPG @ ANA": {
+   "at": "2026-12-06T21:15",
+   "model": "claude-opus-5-5",
+   "note": "Both starting goalies are confirmed, and neither team lists a new injury affecting the skaters priced here. The main wrinkle is Winnipeg adding defenseman Ilya Lyubushkin by trade, which could squeeze bottom-pair minutes.",
+   "adj": [
+    {
+     "player": "Henry Thrun",
+     "k": "henrythrun",
+     "team": "WPG",
+     "stat": "toi",
+     "mult": 0.85,
+     "conf": "low",
+     "eff": 0.952,
+     "reason": "Jets just traded for defenseman Ilya Lyubushkin, who likely takes bottom-pair minutes from Thrun or costs him his spot."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-06T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 7130,
+     "out_tok": 715,
+     "usd": 0.0428
+    }
+   ]
+  },
+  "BUF @ SEA": {
+   "at": "2026-12-06T21:15",
+   "model": "claude-opus-5-5",
+   "note": "Buffalo just put defenseman Mattias Samuelsson on injured reserve, so his ice time shifts to the remaining blue-liners, especially Zach Metsa. Other injuries on both teams are already reflected in recent games.",
+   "adj": [
+    {
+     "player": "Zach Metsa",
+     "k": "zachmetsa",
+     "team": "BUF",
+     "stat": "toi",
+     "mult": 1.25,
+     "conf": "medium",
+     "eff": 1.143,
+     "reason": "Samuelsson went on injured reserve today; Metsa played 22 minutes last game, well above his 13.8-minute baseline."
+    },
+    {
+     "player": "Louis Crevier",
+     "k": "louiscrevier",
+     "team": "BUF",
+     "stat": "toi",
+     "mult": 1.08,
+     "conf": "low",
+     "eff": 1.023,
+     "reason": "With Samuelsson out, the remaining Buffalo defensemen should each pick up a few extra minutes."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-06T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 7626,
+     "out_tok": 829,
+     "usd": 0.0471
+    }
+   ]
+  }
+ }
+}
