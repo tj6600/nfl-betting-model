@@ -4,13 +4,13 @@
    "id": 1,
    "started": "2026-12-04T16:08Z",
    "status": "live",
-   "balance": 10.0,
+   "balance": 14.17,
    "cashed": 0.0,
    "rungs": [
     {
      "n": 1,
      "stake": 10.0,
-     "status": "placed",
+     "status": "won",
      "picked": "2026-12-04T16:08Z",
      "book": "DraftKings",
      "p": 0.6977,
@@ -31,7 +31,36 @@
        "note": null,
        "sid": "0QA393915666#2387558321_13L88808Q1-1377627368Q20",
        "fx": null,
-       "result": null
+       "result": "win"
+      }
+     ],
+     "paid": 1.4167,
+     "settled": "2026-12-06T20:19Z"
+    },
+    {
+     "n": 2,
+     "stake": 14.17,
+     "status": "ready",
+     "picked": "2026-12-06T20:19Z",
+     "book": "DraftKings",
+     "p": 0.729,
+     "ret": 1.4065,
+     "legs": [
+      {
+       "sport": "NBA",
+       "day": "2026-12-06",
+       "id": "4278585-pts-alt10",
+       "label": "Collin Gillespie 10+ points",
+       "kind": "Alt points",
+       "game": "PHX @ HOU",
+       "start": "2026-12-06T20:30:00Z",
+       "price": -246,
+       "p": 0.729,
+       "book": "DraftKings",
+       "projected": false,
+       "note": null,
+       "sid": "0QA395667264#2395372462_13L42648Q1243631508Q20",
+       "fx": null
       }
      ]
     }
