@@ -4,53 +4,6 @@
    "ladders": [
     {
      "id": 1,
-     "started": "2026-12-06T20:33Z",
-     "status": "live",
-     "balance": 10.0,
-     "cashed": 0.0,
-     "rungs": [
-      {
-       "n": 1,
-       "stake": 10.0,
-       "status": "ready",
-       "picked": "2026-12-06T20:33Z",
-       "book": "DraftKings",
-       "p": 0.7243,
-       "ret": 1.3846,
-       "legs": [
-        {
-         "sport": "NFL",
-         "day": "2026_wk13",
-         "id": "m-00-0037261-Rec-25",
-         "label": "Khalil Shakir 25+ rec yds",
-         "kind": "Milestone",
-         "game": "BUF @ NE",
-         "start": "2026-12-06T21:25:00Z",
-         "price": -260,
-         "p": 0.7243,
-         "book": "DraftKings",
-         "projected": false,
-         "note": null,
-         "sid": "0QA394064263#2388284258_13L88808Q144673524Q20",
-         "fx": null,
-         "fd": null,
-         "offers": {
-          "DraftKings": -260,
-          "Fanatics": -300,
-          "FanDuel": -310
-         },
-         "result": null
-        }
-       ]
-      }
-     ]
-    }
-   ]
-  },
-  "NBA": {
-   "ladders": [
-    {
-     "id": 1,
      "started": "2026-12-04T16:08Z",
      "status": "live",
      "balance": 14.17,
@@ -89,28 +42,118 @@
       {
        "n": 2,
        "stake": 14.17,
-       "status": "placed",
-       "picked": "2026-12-06T20:19Z",
+       "status": "ready",
+       "picked": "2026-12-06T20:43Z",
        "book": "DraftKings",
-       "p": 0.729,
-       "ret": 1.4065,
+       "p": 0.728,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NFL",
+         "day": "2026_wk13",
+         "id": "m-00-0037261-Rec-25",
+         "label": "Khalil Shakir 25+ rec yds",
+         "kind": "Milestone",
+         "game": "BUF @ NE",
+         "start": "2026-12-06T21:25:00Z",
+         "price": -260,
+         "p": 0.728,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA394064263#2388284258_13L88808Q144673524Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -260,
+          "Fanatics": -300,
+          "FanDuel": -310
+         },
+         "st": {
+          "pk": "NFL|00-0037261",
+          "col": 6,
+          "line": 24.5,
+          "side": "Over"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "NBA": {
+   "ladders": [
+    {
+     "id": 1,
+     "started": "2026-12-06T20:43Z",
+     "status": "live",
+     "balance": 10.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "ready",
+       "picked": "2026-12-06T20:43Z",
+       "book": "DraftKings",
+       "p": 0.7121,
+       "ret": 1.4045,
        "legs": [
         {
          "sport": "NBA",
          "day": "2026-12-06",
-         "id": "4278585-pts-alt10",
-         "label": "Collin Gillespie 10+ points",
+         "id": "3908809-pts-alt18",
+         "label": "Donovan Mitchell 18+ points",
          "kind": "Alt points",
-         "game": "PHX @ HOU",
-         "start": "2026-12-06T20:30:00Z",
-         "price": -246,
-         "p": 0.729,
+         "game": "ORL @ CLE",
+         "start": "2026-12-06T23:00:00Z",
+         "price": -553,
+         "p": 0.8491,
          "book": "DraftKings",
          "projected": false,
          "note": null,
-         "sid": "0QA395667264#2395372462_13L42648Q1243631508Q20",
+         "sid": "0QA395569479#2394852488_13L42648Q1-1088221744Q20",
          "fx": null,
-         "result": null
+         "fd": null,
+         "offers": {
+          "DraftKings": -553,
+          "Fanatics": -900
+         },
+         "st": {
+          "pk": "NBA|3908809",
+          "col": 3,
+          "line": 17.5,
+          "side": "Over"
+         }
+        },
+        {
+         "sport": "NBA",
+         "day": "2026-12-06",
+         "id": "4432174-pts-alt8",
+         "label": "Cam Thomas 8+ points",
+         "kind": "Alt points",
+         "game": "MIL @ UTAH",
+         "start": "2026-12-06T22:00:00Z",
+         "price": -528,
+         "p": 0.8386,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA395684413#2395524790_13L42648Q1258387513Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -528,
+          "FanDuel": -600,
+          "Fanatics": -800
+         },
+         "st": {
+          "pk": "NBA|4432174",
+          "col": 3,
+          "line": 7.5,
+          "side": "Over"
+         }
         }
        ]
       }
@@ -131,7 +174,7 @@
        "n": 1,
        "stake": 10.0,
        "status": "projected",
-       "picked": "2026-12-06T20:40Z",
+       "picked": "2026-12-06T20:43Z",
        "book": "Fanatics",
        "p": 0.6731,
        "ret": 1.3846,
@@ -152,7 +195,8 @@
          "sid": null,
          "fx": null,
          "fd": null,
-         "offers": null
+         "offers": null,
+         "st": null
         }
        ]
       }
