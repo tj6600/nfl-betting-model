@@ -74,7 +74,8 @@
           "col": 6,
           "line": 24.5,
           "side": "Over"
-         }
+         },
+         "result": null
         }
        ]
       }
@@ -125,7 +126,8 @@
           "col": 3,
           "line": 17.5,
           "side": "Over"
-         }
+         },
+         "result": null
         },
         {
          "sport": "NBA",
@@ -153,7 +155,8 @@
           "col": 3,
           "line": 7.5,
           "side": "Over"
-         }
+         },
+         "result": null
         }
        ]
       }
@@ -173,30 +176,39 @@
       {
        "n": 1,
        "stake": 10.0,
-       "status": "projected",
-       "picked": "2026-12-06T20:43Z",
-       "book": "Fanatics",
-       "p": 0.6731,
-       "ret": 1.3846,
+       "status": "ready",
+       "picked": "2026-12-06T21:16Z",
+       "book": "DraftKings",
+       "p": 0.6998,
+       "ret": 1.4082,
        "legs": [
         {
          "sport": "NHL",
-         "day": null,
-         "id": "proj-8480145-sog-1",
-         "label": "Neal Pionk 1+ shots",
+         "day": "2026-12-06",
+         "id": "8482077-sog-alt2",
+         "label": "Dylan Holloway 2+ shots",
          "kind": "Alt shots",
-         "game": "WPG @ ANA",
-         "start": "2026-12-07T01:00:00Z",
-         "price": -260,
-         "p": 0.6731,
-         "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 1.2 shots vs ANA",
-         "sid": null,
+         "game": "NSH @ STL",
+         "start": "2026-12-06T22:00:00Z",
+         "price": -245,
+         "p": 0.6998,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA395559832#2394816234_13L42133Q1-2049213758Q20",
          "fx": null,
          "fd": null,
-         "offers": null,
-         "st": null
+         "offers": {
+          "DraftKings": -245,
+          "Fanatics": -275,
+          "FanDuel": -280
+         },
+         "st": {
+          "pk": "NHL|8482077",
+          "col": 3,
+          "line": 1.5,
+          "side": "Over"
+         }
         }
        ]
       }
