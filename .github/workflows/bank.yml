@@ -13,6 +13,7 @@ on:
   push:
     branches: [epa-model]
     paths: ['board/site/index.html', 'board/site/nba.html', 'board/site/nhl.html', 'board/site/cfb.html', 'board/site/tennis.html']
+  workflow_dispatch:   # "Run workflow" on the Actions tab rebuilds the Ladder page right away (no slips logged)
 permissions:
   contents: write
 concurrency:
