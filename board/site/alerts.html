@@ -31,7 +31,12 @@ button.ghost { background: transparent; color: var(--turf); border: 1px solid va
 button:disabled { opacity: .5; cursor: default; }
 .row { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin: 18px 0; }
-label.chk { display: inline-flex; align-items: center; gap: 6px; margin-right: 16px; font-weight: 600; }
+table.pref { border-collapse: collapse; width: 100%; margin: 4px 0 6px; }
+table.pref th, table.pref td { padding: 8px 4px; text-align: center; border-bottom: 1px solid var(--line); font-size: 14px; }
+table.pref tbody th { text-align: left; }
+table.pref thead th { font-size: 12px; color: var(--muted, #777); font-weight: 600; }
+table.pref input { width: 22px; height: 22px; }
+.small { font-size: 13px; padding-left: 18px; } .small li { margin-bottom: 4px; }
 textarea { width: 100%; min-height: 110px; font: 13px/1.4 ui-monospace, Menlo, monospace; border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: var(--bg); color: var(--ink); word-break: break-all; }
 #status { font-weight: 600; } #status.bad { color: #b03a2e; }
 ol li { margin-bottom: 6px; }
@@ -41,15 +46,25 @@ ol li { margin-bottom: 6px; }
 <div class="wrap">
 <span class="eyebrow">betting-model</span>
 <h1>Alerts</h1>
-<p class="muted">Get a notification on this phone when new picks and parlays post. Alerts are sent by the scheduled runs, so they cost no extra Odds API credits.</p>
+<p class="muted">Get a notification on this phone when picks and parlays post, when lines open, and when the Ladder moves. Alerts are sent by the scheduled runs, so they cost no extra Odds API credits.</p>
 
 <div class="card">
-<p style="margin-top:0"><strong>1. Pick sports</strong></p>
-<label class="chk"><input type="checkbox" value="nfl" checked> NFL</label>
-<label class="chk"><input type="checkbox" value="nba" checked> NBA</label>
-<label class="chk"><input type="checkbox" value="nhl" checked> NHL</label>
+<p style="margin-top:0"><strong>1. Pick what to hear about</strong></p>
+<table class="pref">
+<thead><tr><th></th><th>Parlays posted</th><th>Opening lines</th><th>Ladder</th></tr></thead>
+<tbody>
+<tr><th>NFL</th><td><input type="checkbox" value="nfl.picks" aria-label="NFL parlays posted"></td><td><input type="checkbox" value="nfl.open" aria-label="NFL opening lines"></td><td><input type="checkbox" value="ladder.nfl" aria-label="NFL Ladder"></td></tr>
+<tr><th>NBA</th><td><input type="checkbox" value="nba.picks" aria-label="NBA parlays posted"></td><td><input type="checkbox" value="nba.open" aria-label="NBA opening lines"></td><td><input type="checkbox" value="ladder.nba" aria-label="NBA Ladder"></td></tr>
+<tr><th>NHL</th><td><input type="checkbox" value="nhl.picks" aria-label="NHL parlays posted"></td><td><input type="checkbox" value="nhl.open" aria-label="NHL opening lines"></td><td><input type="checkbox" value="ladder.nhl" aria-label="NHL Ladder"></td></tr>
+</tbody>
+</table>
+<ul class="muted small">
+<li><strong>Parlays posted</strong>: the day's picks and parlays are up (NBA ~2:47 PM, NHL ~4:13 PM, NFL Monday and Saturday, and game-day injury re-prices).</li>
+<li><strong>Opening lines</strong>: NFL when the Monday opener picks post, before the lines move. NBA and NHL when the books first post lines for the next day's games.</li>
+<li><strong>Ladder</strong>: a new rung is set, a rung wins or loses, and the $10 cash-out.</li>
+</ul>
 <p><strong>2. Turn on alerts</strong></p>
-<div class="row"><button id="on">Turn on alerts</button><button id="test" class="ghost" disabled>Test on this phone</button></div>
+<div class="row"><button id="on">Turn on alerts</button><button id="save" class="ghost" hidden>Save choices</button><button id="test" class="ghost" disabled>Test on this phone</button></div>
 <p id="status" aria-live="polite"></p>
 </div>
 
@@ -80,17 +95,39 @@ const say = (t, bad) => { $('#status').textContent = t; $('#status').className =
 const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
 const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 if (ios && !standalone) $('#ios').hidden = false;
-// My settings (settings.html): the sports ticked here start from the user's alert sports, and turning alerts on saves them back
-if (window.GGS) { const al = GGS.get().alerts; document.querySelectorAll('.chk input').forEach(i => { i.checked = al.includes(i.value); }); }
+// Alert choices (Thomas, 2026-12-07): per sport "picks" (parlays posted) and "open" (opening lines), plus the Ladder per league.
+// Older codes said only "nfl,nba,nhl": those mean picks + opening lines for each sport and every Ladder.
+const ALL = ['nfl.picks', 'nfl.open', 'nba.picks', 'nba.open', 'nhl.picks', 'nhl.open', 'ladder.nfl', 'ladder.nba', 'ladder.nhl'];
+const expand = list => { list = (list || []).filter(Boolean); if (list.some(x => x.includes('.'))) return list;
+  return list.flatMap(x => [x + '.picks', x + '.open']).concat(['ladder.nfl', 'ladder.nba', 'ladder.nhl']); };
+const boxes = () => [...document.querySelectorAll('table.pref input')];
+const chosen = () => boxes().filter(i => i.checked).map(i => i.value);
+const tick = list => { const on = new Set(expand(list)); boxes().forEach(i => { i.checked = on.has(i.value); }); };
+const readCode = c => { try { return JSON.parse(atob(c.slice(4).replace(/-/g, '+').replace(/_/g, '/'))); } catch (e) { return null; } };
+const makeCode = j => 'gg1.' + b64u(JSON.stringify(j));
+let saved = null; try { saved = localStorage.getItem('gg-alert-code'); } catch (e) {}
+let sj = saved && readCode(saved);
+tick(sj ? String(sj.s || '').split(',') : (window.GGS ? GGS.get().alerts : ALL));
+const note = () => { if (!sj) return; const same = chosen().slice().sort().join() === expand(String(sj.s || '').split(',')).slice().sort().join(); $('#save').hidden = same; if (!same) say('Tap Save choices to use these on this phone.'); else say('Alerts are on for this phone.'); };
+boxes().forEach(i => i.addEventListener('change', note));
+// Changing choices keeps the same phone sign-up: only the list inside the code changes, saved over the old one in the Worker.
+$('#save').onclick = async () => {
+  const pick = chosen(); if (!pick.length) return say('Pick at least one alert, or leave it as it is.', true);
+  const j = Object.assign({}, sj, {s: pick.join(',')}); const code = makeCode(j);
+  $('#save').disabled = true;
+  try { await wpost('/push/subscribe', code); localStorage.setItem('gg-alert-code', code); Object.assign(sj, j); if (window.GGS) GGS.set({alerts: pick}); show(code); $('#save').hidden = true; say('Saved. This phone gets the alerts ticked above.'); }
+  catch (e) { say('Could not save: ' + e.message, true); }
+  $('#save').disabled = false;
+};
 function show(code) { $('#code').value = code; $('#codebox').hidden = false; $('#test').disabled = false; }
-try { const c = localStorage.getItem('gg-alert-code'); if (c) { show(c); say('Alerts are on for this phone.'); wpost('/push/subscribe', c).catch(() => {}); } } catch (e) {}   // re-saves phones set up before the Worker list
+if (saved) { show(saved); say('Alerts are on for this phone.'); wpost('/push/subscribe', saved).catch(() => {}); }   // re-saves phones set up before the Worker list
 
 $('#on').onclick = async () => {
   try {
     if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window))
       return say(ios ? 'Add betting-model to your Home Screen first, then open this page from the icon.' : 'This browser cannot get alerts. Use Chrome, or the installed app.', true);
-    const sports = [...document.querySelectorAll('.chk input:checked')].map(i => i.value);
-    if (!sports.length) return say('Pick at least one sport.', true);
+    const sports = chosen();
+    if (!sports.length) return say('Pick at least one alert.', true);
     if (window.GGS) GGS.set({alerts: sports});
     $('#on').disabled = true; say('Asking for permission...');
     if (await Notification.requestPermission() !== 'granted') { $('#on').disabled = false; return say('Notifications are blocked. Allow them for this app in your phone settings, then try again.', true); }
@@ -104,6 +141,7 @@ $('#on').onclick = async () => {
     const sub = (await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: pub})).toJSON();
     const code = 'gg1.' + b64u(JSON.stringify({d: jwk.d, k: b64u(pub), e: sub.endpoint, a: sub.keys.auth, p: sub.keys.p256dh, s: sports.join(',')}));
     try { localStorage.setItem('gg-alert-code', code); } catch (e) {}
+    saved = code; sj = readCode(code);
     show(code);
     try { await wpost('/push/subscribe', code); say('Alerts are on for this phone. Nothing else to do.'); }
     catch (e) { $('#manual').open = true; say('Alerts are on, but the automatic sign-up failed (' + e.message + '). Send the code below to the site owner once.', true); }

@@ -61,6 +61,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           while true; do
             git pull -q --rebase --autostash origin epa-model || { git rebase --abort || true; git reset -q --hard origin/epa-model; }
+            git show HEAD:odds_log/ladder/ladders.json > /tmp/ladder_before.json 2>/dev/null || true
             set +e; python scripts/nfl_ladder_live.py $ARGS | tee /tmp/out.txt; rc=${PIPESTATUS[0]}; set -e
             if [ "$rc" = 0 ]; then
               git add board/site/bank.html odds_log/ladder odds_log/bank/nfl_results.json
@@ -74,10 +75,8 @@ jobs:
               done
               [ "$ok" = 1 ] || exit 1
               bash scripts/publish_site.sh || echo "Cloudflare upload skipped or failed; Render still gets this push."
-              RUNG=$(sed -n 's/^NEW RUNG: //p' /tmp/out.txt | head -n1)
-              if [ -n "$RUNG" ]; then
-                python scripts/push_alert.py bank "$RUNG" --title "betting-model: next Ladder rung is up" --delay 90 || true
-              fi
+              # Ladder alerts per league (rung won/lost, next rung set) for phones that ticked that league's Ladder
+              python scripts/ladder_alert.py /tmp/ladder_before.json --delay 90 || true
               [ "$MANUAL" = "true" ] && exit 0
             elif [ "$rc" = 2 ]; then
               echo "Nothing left to grade."; exit 0

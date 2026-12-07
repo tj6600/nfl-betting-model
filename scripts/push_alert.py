@@ -16,7 +16,18 @@ import argparse, base64, json, os, re, struct, sys, time, urllib.error, urllib.p
 
 SITE = 'https://nfl-betting-model-u14v.onrender.com'
 PAGES = {'nfl': '/?source=alert', 'nba': '/nba.html?source=alert', 'nhl': '/nhl.html?source=alert', 'bank': '/bank.html?source=alert'}
-TITLES = {'nfl': 'NFL picks are up', 'nba': 'NBA picks are up', 'nhl': 'NHL picks are up', 'bank': 'Bank Builder updated'}
+TITLES = {'nfl': 'NFL picks are up', 'nba': 'NBA picks are up', 'nhl': 'NHL picks are up', 'bank': 'Ladder update'}
+# Alert kinds a phone can pick on alerts.html (Thomas, 2026-12-07): <sport>.picks (parlays posted), <sport>.open (opening
+# lines), ladder.<sport>. Older codes list bare sports ("nfl,nba,nhl"): picks + opening lines for those, and every Ladder.
+KINDS = ['nfl.picks', 'nfl.open', 'nba.picks', 'nba.open', 'nhl.picks', 'nhl.open', 'ladder.nfl', 'ladder.nba', 'ladder.nhl']
+
+
+def wants(code, kind):
+    toks = [t for t in str(code.get('s', 'nfl,nba,nhl')).split(',') if t]
+    if not any('.' in t for t in toks):
+        toks = [f'{t}.{k}' for t in toks for k in ('picks', 'open')] + ['ladder.nfl', 'ladder.nba', 'ladder.nhl']
+    if kind == 'ladder': return any(t.startswith('ladder.') for t in toks)
+    return any(k in toks for k in kind.split('|'))   # "nfl.open|nfl.picks": either choice gets it
 
 
 def b64u(b): return base64.urlsafe_b64encode(b).rstrip(b'=').decode()
@@ -91,11 +102,12 @@ def send(code, msg, ttl=6 * 3600):
 
 
 # which scheduled-run commits announce new picks (grading-only commits stay quiet)
-COMMITS = [(r'^NBA board:', 'nba', "Today's NBA picks and parlays are up."),
-           (r'^NHL board:', 'nhl', "Today's NHL picks and parlays are up."),
-           (r'^Odds log: .*opener', 'nfl', "This week's NFL opener picks are up."),
-           (r'^Odds log: .*Saturday props refresh', 'nfl', 'Sunday props refreshed with the latest lines and injuries.'),
-           (r'^Game-day injuries:', 'nfl', 'Injury news re-priced some games before kickoff.')]
+COMMITS = [(r'^NBA board:', 'nba', 'picks', "Today's NBA picks and parlays are up."),
+           (r'^NHL board:', 'nhl', 'picks', "Today's NHL picks and parlays are up."),
+           (r'^Odds log: .*opener', 'nfl', 'open|nfl.picks', "This week's opening lines are in and the NFL opener picks are up. Get them before the lines move."),
+           (r'^Odds log: .*Saturday props refresh', 'nfl', 'picks', 'Sunday props and parlays refreshed with the latest lines and injuries.'),
+           (r'^Odds log: .*off-schedule', 'nfl', 'picks', "Today's NFL game props and parlays are up."),
+           (r'^Game-day injuries:', 'nfl', 'picks', 'Injury news re-priced some games before kickoff.')]
 
 
 # phones signed up on the bell page are kept by the site's Worker (Thomas, 2026-12-07); GG_PUSH codes still work too
@@ -122,9 +134,9 @@ def worker_codes():
 
 def from_commit(message):
     first = (message or '').strip().splitlines()[0] if (message or '').strip() else ''
-    for pat, sport, body in COMMITS:
-        if re.search(pat, first): return sport, body
-    return None, None
+    for pat, sport, kind, body in COMMITS:
+        if re.search(pat, first): return sport, kind, body
+    return None, None, None
 
 
 def main(argv=None):
@@ -133,10 +145,12 @@ def main(argv=None):
     ap.add_argument('--from-commit', metavar='MESSAGE', help='choose sport and text from a scheduled run commit message; no alert for other commits')
     ap.add_argument('body', nargs='?', default='')
     ap.add_argument('--title')
+    ap.add_argument('--kind', help="which alert this is: picks or open (sport's own), or ladder.<sport>; default picks (ladder for bank)")
+    ap.add_argument('--tag', help='alerts with the same tag replace each other on the phone (default: the sport)')
     ap.add_argument('--delay', type=int, default=150, help='seconds to wait first so Render can publish the pushed board (default 150)')
     a = ap.parse_args(argv)
     if a.from_commit is not None:
-        a.sport, body = from_commit(a.from_commit)
+        a.sport, a.kind, body = from_commit(a.from_commit)
         if not a.sport:
             print('push_alert: not a new-picks commit, no alert'); return 0
         a.body = a.body or body
@@ -145,15 +159,18 @@ def main(argv=None):
     seen = set(); codes = [c for c in codes if not (c['e'] in seen or seen.add(c['e']))]   # a phone in both lists gets one alert
     if not codes:
         print('push_alert: no phones signed up (bell page on the site), no alert sent'); return 0
-    codes = [c for c in codes if a.sport == 'bank' or a.sport in c.get('s', 'nfl,nba,nhl').split(',')]
+    kind = a.kind or ('ladder' if a.sport == 'bank' else 'picks')
+    kind = kind if kind == 'ladder' else '|'.join(k if '.' in k else f'{a.sport}.{k}' for k in kind.split('|'))
+    codes = [c for c in codes if wants(c, kind)]
     if not codes:
-        print(f'push_alert: no phone has {a.sport.upper()} alerts on'); return 0
+        print(f'push_alert: no phone has {kind} alerts on'); return 0
     msg = {'title': a.title or 'betting-model: ' + TITLES[a.sport], 'body': a.body or 'Tap to see the board.',
-           'url': PAGES[a.sport], 'tag': a.sport}
+           'url': PAGES[a.sport], 'tag': a.tag or kind}
     if a.delay > 0: time.sleep(a.delay)
     ok, gone = 0, []
     for i, c in enumerate(codes, 1):
-        st, why = send(c, msg)
+        try: st, why = send(c, msg)
+        except Exception as e: st, why = -1, f'bad alert code ({e})'   # one broken code never stops the others
         host = urllib.parse.urlsplit(c['e']).netloc
         if 200 <= st < 300: ok += 1; print(f'push_alert: phone {i} ({host}) sent')
         elif st in (404, 410): gone.append(c['e']); print(f'push_alert: phone {i} ({host}) is no longer subscribed; removed from the list')

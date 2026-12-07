@@ -1,0 +1,46 @@
+# Opening-lines phone alerts for NBA and NHL (Thomas, 2026-12-07): every 2 hours from about 9 AM to 11 PM ET, check ESPN's
+# free scoreboard and alert phones that ticked "Opening lines" once the books post lines for a day's games.
+# No Odds API credits. Remembers announced days in odds_log/alerts/lines_open.json (committed only when it changes).
+name: Opening lines alerts
+on:
+  schedule:
+    - cron: '17 14,16,18,20,22,0,2,4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: lines-open
+  cancel-in-progress: false
+jobs:
+  lines:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: epa-model
+          sparse-checkout: |
+            scripts
+            odds_log/alerts
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet cryptography
+      - name: Check ESPN for new lines and alert
+        env:
+          GG_PUSH: ${{ secrets.GG_PUSH }}
+          PUSH_KEY: ${{ secrets.PUSH_KEY }}
+        run: |
+          set -u
+          python scripts/lines_open.py
+          git add odds_log/alerts/lines_open.json
+          if git diff --cached --quiet; then echo "No new lines."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Alerts: opening lines $(TZ=America/New_York date +%F)"
+          for i in 1 2 3 4; do
+            git push origin HEAD:epa-model && exit 0
+            git pull --rebase -q origin epa-model || exit 1
+            sleep $((i * 5))
+          done
+          exit 1
