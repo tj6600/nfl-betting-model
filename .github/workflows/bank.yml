@@ -31,12 +31,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install --quiet -r requirements.txt
+      - run: pip install --quiet -r requirements.txt cryptography
       - name: Build Bank Builder and commit it
         env:
           COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+          GG_PUSH: ${{ secrets.GG_PUSH }}
+          PUSH_KEY: ${{ secrets.PUSH_KEY }}
         run: |
           set -u
+          # Ladder phone alerts (Thomas, 2026-12-07): compare the ladder before this run with what gets pushed
+          git show HEAD:odds_log/ladder/ladders.json > /tmp/ladder_before.json 2>/dev/null || true
           SUBJECT=$(printf '%s\n' "$COMMIT_MESSAGE" | head -n1)
           python scripts/cfb_grade.py || echo "CFB grading failed; Bank Builder uses the saved CFB results."
           if printf '%s' "$SUBJECT" | grep -Eq '^(NBA board:|NHL board:|Odds log: .*(opener|Saturday props refresh)|Game-day injuries:)'; then
@@ -50,7 +54,7 @@ jobs:
           if git diff --cached --quiet; then echo "Bank Builder unchanged."; exit 0; fi
           git commit -q -m "Bank Builder: $(TZ=America/New_York date +%F) (after: $SUBJECT)"
           for i in 1 2 3 4; do
-            git push origin HEAD:epa-model && exit 0
+            git push origin HEAD:epa-model && { python scripts/ladder_alert.py /tmp/ladder_before.json --delay 120 || true; exit 0; }
             git pull --rebase --autostash -q origin epa-model || { git rebase --abort || true; git fetch -q origin epa-model; git reset -q --hard origin/epa-model; python scripts/cfb_grade.py || true; python scripts/bank_board.py --no-log; git add board/site/bank.html board/site/bank_old.html board/site/multi.html odds_log/bank odds_log/ladder odds_log/multi odds_log/cfb/leg_results.json odds_log/cfb/grade_report.json cfb_data; git commit -q -m "Bank Builder: $(TZ=America/New_York date +%F) (page refresh)" || exit 0; }
             sleep $((i * 5))
           done

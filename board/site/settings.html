@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="betting-model">
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
-<meta name="gg-built" content="2026-12-07T20:36:57Z">
+<meta name="gg-built" content="2026-12-07T21:10:07Z">
 <title>My settings</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1182,14 +1182,17 @@ function alertCode() {
   try { const c = localStorage.getItem('gg-alert-code'); if (!c) return null; const j = JSON.parse(atob(c.slice(4).replace(/-/g, '+').replace(/_/g, '/'))); return String(j.s || '').split(',').filter(Boolean); } catch (e) { return null; }
 }
 function alertCard(S) {
+  // Alert choices live on the Alerts page now (per sport parlays / opening lines, plus Ladder; Thomas 2026-12-07): this card sums them up.
   const c = h('section', { class: 'st-card' }, h('h2', null, 'Alerts'));
-  const ck = h('div', { class: 'st-checks' }, [['nfl', 'NFL'], ['nba', 'NBA'], ['nhl', 'NHL']].map(([k, t]) => h('label', null, h('input', { type: 'checkbox', checked: S.alerts.includes(k),
-    onchange: (e) => set({ alerts: e.target.checked ? S.alerts.concat([k]) : S.alerts.filter((x) => x !== k) }) }), t)));
   const have = alertCode();
-  const same = have && have.slice().sort().join() === S.alerts.slice().sort().join();
-  c.append(row('Alert me when new picks post for', ck,
-    have ? (same ? `Alerts are on for this phone (${have.map((x) => x.toUpperCase()).join(', ')}).` : `This phone's alerts are set for ${have.map((x) => x.toUpperCase()).join(', ') || 'no sports'}. Turn alerts on again on the Alerts page to switch to these sports.`)
-      : 'Alerts aren\'t on for this phone yet. Bank Builder alerts come with any sport.'));
+  const NAMES = { picks: 'parlays', open: 'opening lines' };
+  const list = have ? (have.some((x) => x.includes('.')) ? have : have.flatMap((x) => [x + '.picks', x + '.open']).concat(['ladder.nfl', 'ladder.nba', 'ladder.nhl'])) : [];
+  const parts = ['nfl', 'nba', 'nhl'].map((sp) => {
+    const kinds = ['picks', 'open'].filter((k) => list.includes(sp + '.' + k)).map((k) => NAMES[k]);
+    if (list.includes('ladder.' + sp)) kinds.push('Ladder');
+    return kinds.length ? sp.toUpperCase() + ': ' + kinds.join(', ') : '';
+  }).filter(Boolean);
+  c.append(h('p', null, have ? (parts.length ? 'This phone gets ' + parts.join('; ') + '.' : 'Alerts are on for this phone, with nothing ticked.') : 'Alerts aren\'t on for this phone yet.'));
   c.append(h('div', null, h('a', { class: 'st-btn', href: 'alerts.html' }, '🔔 Alerts setup')));
   return c;
 }
