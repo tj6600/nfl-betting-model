@@ -158,7 +158,8 @@
           "col": 3,
           "line": 224.5,
           "side": "Over"
-         }
+         },
+         "result": null
         }
        ]
       }
@@ -171,14 +172,14 @@
     {
      "id": 1,
      "started": "2026-12-06T20:43Z",
-     "status": "live",
-     "balance": 10.0,
+     "status": "busted",
+     "balance": 0.0,
      "cashed": 0.0,
      "rungs": [
       {
        "n": 1,
        "stake": 10.0,
-       "status": "placed",
+       "status": "lost",
        "picked": "2026-12-06T20:43Z",
        "book": "DraftKings",
        "p": 0.7121,
@@ -210,7 +211,7 @@
           "line": 17.5,
           "side": "Over"
          },
-         "result": null
+         "result": "win"
         },
         {
          "sport": "NBA",
@@ -239,7 +240,49 @@
           "line": 7.5,
           "side": "Over"
          },
-         "result": null
+         "result": "loss"
+        }
+       ],
+       "settled": "2026-12-07T02:53Z"
+      }
+     ],
+     "ended": "2026-12-07T02:53Z",
+     "lost": 10.0
+    },
+    {
+     "id": 2,
+     "started": "2026-12-07T02:53Z",
+     "status": "live",
+     "balance": 10.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "projected",
+       "picked": "2026-12-07T02:53Z",
+       "book": "Fanatics",
+       "p": 0.674,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": null,
+         "id": "proj-3032977-ast-4",
+         "label": "Giannis Antetokounmpo 4+ assists",
+         "kind": "Alt assists",
+         "game": "MIA @ IND",
+         "start": "2026-12-08T00:00:00Z",
+         "price": -260,
+         "p": 0.674,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 4.7 assists vs IND",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
         }
        ]
       }
@@ -252,14 +295,14 @@
     {
      "id": 1,
      "started": "2026-12-06T20:33Z",
-     "status": "live",
-     "balance": 10.0,
+     "status": "busted",
+     "balance": 0.0,
      "cashed": 0.0,
      "rungs": [
       {
        "n": 1,
        "stake": 10.0,
-       "status": "placed",
+       "status": "lost",
        "picked": "2026-12-06T21:16Z",
        "book": "DraftKings",
        "p": 0.6998,
@@ -292,7 +335,49 @@
           "line": 1.5,
           "side": "Over"
          },
-         "result": null
+         "result": "loss"
+        }
+       ],
+       "settled": "2026-12-07T02:53Z"
+      }
+     ],
+     "ended": "2026-12-07T02:53Z",
+     "lost": 10.0
+    },
+    {
+     "id": 2,
+     "started": "2026-12-07T02:53Z",
+     "status": "live",
+     "balance": 10.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "projected",
+       "picked": "2026-12-07T02:53Z",
+       "book": "Fanatics",
+       "p": 0.6699,
+       "ret": 1.3922,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": null,
+         "id": "proj-8476419-sog-1",
+         "label": "Jean-Gabriel Pageau 1+ shots",
+         "kind": "Alt shots",
+         "game": "COL @ NYI",
+         "start": "2026-12-07T18:00:00Z",
+         "price": -255,
+         "p": 0.6699,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 1.2 shots vs COL",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
         }
        ]
       }
