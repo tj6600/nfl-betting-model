@@ -165,6 +165,11 @@ def step(S, now, cands_fn=None, results=None):
     """Advance every league's ladder."""
     import bank
     res = results if results is not None else bank.results()
+    lf = os.path.join(LOG, 'live_results.json')   # NBA/NHL legs graded early by the Update ladder button (scripts/nfl_ladder_live.py --all)
+    if os.path.exists(lf):
+        for sp, days in json.load(open(lf)).items():
+            for day, m in days.items():
+                for i, r in m.items(): res.setdefault((sp, day, i), r)
     for sp in SPORTS:
         step1(S['leagues'][sp], now, lambda t, sp=sp: [L for L in (cands_fn(t) if cands_fn else candidates(t)) if L['sport'] == sp], res)
     return S
@@ -463,8 +468,19 @@ document.querySelectorAll('.chkbtn').forEach((b) => b.addEventListener('click', 
     const res = (liveLoad(store) || {}).res || {}, rs = legs.map((l) => res[l[0]]);
     legs.forEach((l, i) => { const el = card.querySelector(`.leg[data-key="${CSS.escape(l[0])}"] .lres`); const r = rs[i];
       if (el && r) el.innerHTML = r === 'win' ? '<span class="lw">✓</span>' : r === 'loss' ? '<span class="ll">✗</span>' : '<span class="lp">' + r + '</span>'; });
-    if (rs.includes('loss')) say('This rung lost. The ladder starts over at $10 on the next update.', 'bad');
-    else if (rs.length && rs.every((r) => r === 'win' || r === 'push' || r === 'void')) say('This rung won! The next rung is picked on the next update.', 'ok');
+    const lost = rs.includes('loss'), won = rs.length && rs.every((r) => r === 'win' || r === 'push' || r === 'void');
+    if (lost || won) {   // move the ladder on: the Worker starts the Ladder workflow, which grades, picks the next rung and commits
+      say((lost ? 'This rung lost.' : 'This rung won!') + ' Moving the ladder on…', lost ? 'bad' : 'ok');
+      let note = '';
+      try {
+        const r = await fetch((window.GG_ODDS_WORKER || '') + '/ladder-update', { cache: 'no-store' });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.ok) throw new Error(j.error || r.status);
+        note = ' The next rung is on its way: this page reloads in about 3 minutes.';
+        setTimeout(() => location.reload(), 180000);
+      } catch (e) { note = ' The ladder moves on at the next scheduled update (automatic update is not switched on yet).'; console.log('ladder update', e && e.message); }
+      say((lost ? 'This rung lost. A new ladder starts at $10.' : 'This rung won!') + note, lost ? 'bad' : 'ok');
+    }
   } catch (e) { console.log('ladder check failed', e && e.message); say('Could not reach ESPN. Check the connection and try again.', 'bad'); }
   b.setAttribute('aria-busy', 'false');
 }));

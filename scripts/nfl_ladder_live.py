@@ -7,7 +7,9 @@ is final within minutes. Only the open Ladder rung's NFL legs are graded here; r
 and keeps these results (it only adds to odds_log/bank/nfl_results.json). No Odds API key, no odds credits: the new
 rung is chosen from the prices already on the built boards, and only from games that haven't kicked off (ladder.pick).
 
-  python scripts/nfl_ladder_live.py            # one pass
+  python scripts/nfl_ladder_live.py            # one pass (NFL ladder)
+  python scripts/nfl_ladder_live.py --all      # the website's "Update ladder" button (Thomas, 2026-12-06: "Have the refresh
+                                               # button move onto the next rung also"): NBA and NHL rungs too, then a rebuild
 Exit codes, for .github/workflows/ladder-nfl.yml's retry loop:
   0  a leg was graded and the Ladder page rebuilt (commit it); the new rung is printed as "NEW RUNG: ..."
   2  nothing left to wait for (no started, ungraded NFL leg in the open rung)
@@ -107,9 +109,9 @@ def pending(S, done, now):
     return out
 
 
-def rung_text(S):
+def rung_text(S, leagues=('NFL',)):
     out = []
-    for b, B in ([('NFL', S['leagues']['NFL'])] if 'leagues' in S else [('', S)]):
+    for b, B in ([(sp, S['leagues'][sp]) for sp in leagues] if 'leagues' in S else [('', S)]):
         lad = (B.get('ladders') or [None])[-1]
         if not lad or not lad['rungs']: continue
         R = lad['rungs'][-1]
@@ -119,8 +121,100 @@ def rung_text(S):
     return '; '.join(out)
 
 
+# ---- NBA / NHL rungs (the website's Update ladder button): ESPN box scores, as the page's Check results reads them
+LIVE = os.path.join(ROOT, 'odds_log', 'ladder', 'live_results.json')   # {sport: {day: {id: result}}}, read by ladder.step
+ESPN_SP = {'NBA': 'basketball/nba', 'NHL': 'hockey/nhl'}
+
+
+def _num(x):
+    try: return float(str(x).split('-')[0].split('/')[0])
+    except (TypeError, ValueError): return None
+
+
+def other_box(sport, ev):
+    """(final?, started?, {athlete id: stats}, {normalized name: stats}) from ESPN's summary for one event."""
+    d = _get(f'https://site.api.espn.com/apis/site/v2/sports/{ESPN_SP[sport]}/summary?event={ev}')
+    st = d['header']['competitions'][0]['status']['type']
+    by_id, by_name = {}, {}
+    for t in (d.get('boxscore') or {}).get('players', []):
+        goalie = 0
+        for cat in t.get('statistics', []):
+            keys = cat.get('keys', [])
+            for a in cat.get('athletes', []):
+                v = dict(zip(keys, a.get('stats') or []))
+                rec = by_id.setdefault(str(a['athlete']['id']), {'dnp': False})
+                if a.get('didNotPlay') or not a.get('stats'): rec['dnp'] = True
+                if sport == 'NBA':
+                    rec.update(min=_num(v.get('minutes')) or 0, pts=_num(v.get('points')) or 0, reb=_num(v.get('rebounds')) or 0,
+                               ast=_num(v.get('assists')) or 0, fg3m=_num(v.get('threePointFieldGoalsMade-threePointFieldGoalsAttempted')) or 0)
+                    rec['pra'] = rec['pts'] + rec['reb'] + rec['ast']
+                elif cat.get('name') == 'goalies':
+                    rec.update(saves=_num(v.get('saves')) or 0, starter=goalie == 0); goalie += 1
+                else:
+                    rec['sog'] = _num(v.get('shotsTotal')) or 0
+                k = norm(a['athlete']['displayName'])
+                by_name[k] = 'twice' if k in by_name and by_name[k] is not rec else rec
+    return bool(st.get('completed')), st.get('state') != 'pre', by_id, by_name
+
+
+def grade_other(leg, boxes):
+    """'win' | 'loss' | 'push' | 'void' | None for an NBA/NHL rung leg; before the final only a clinched Over counts."""
+    c = ladder._check_leg(leg)
+    if not c: return None
+    ev, m, stat, side, line, who, _ = c[2]
+    if m != 'stat' or not ev: return None
+    if ev not in boxes:
+        try: boxes[ev] = other_box(leg['sport'], ev)
+        except Exception as e: print('ESPN failed for', leg['game'], e); boxes[ev] = None
+    b = boxes[ev]
+    if not b or not b[1]: return None
+    final, _, by_id, by_name = b
+    p = (by_id.get(str(who)) if leg['sport'] == 'NBA' else None) or by_name.get(norm(who))
+    if p == 'twice' or p is None: return None
+    v = None if p.get('dnp') else p.get(stat)
+    if leg['sport'] == 'NBA' and not (p.get('min') or 0) > 0: v = None
+    if stat == 'saves' and not p.get('starter'): v = None
+    if v is None: return 'void' if final else None
+    x = (v - line) * (1 if side == 'Over' else -1)
+    r = 'win' if x > 0 else 'loss' if x < 0 else 'push'
+    return r if final or (r == 'win' and side == 'Over') else None
+
+
+def other_leagues(now):
+    """Grade the NBA and NHL ladders' open rungs; returns how many legs got a result."""
+    S = ladder.load()
+    live = json.load(open(LIVE)) if os.path.exists(LIVE) else {}
+    import bank
+    known = bank.results()
+    boxes, new = {}, 0
+    for sp in ('NBA', 'NHL'):
+        lads = S['leagues'][sp]['ladders']
+        if not lads or lads[-1]['status'] != 'live' or not lads[-1]['rungs']: continue
+        R_ = lads[-1]['rungs'][-1]
+        if R_['status'] not in ('ready', 'placed'): continue
+        for L in R_['legs']:
+            if L.get('projected') or ladder._t(L['start']) > now: continue
+            if known.get((sp, L['day'], L['id'])) or live.get(sp, {}).get(L['day'], {}).get(L['id']): continue
+            r = grade_other(L, boxes)
+            print(f"{sp} {L['label']}: {r or 'not settled yet'}")
+            if r: live.setdefault(sp, {}).setdefault(L['day'], {})[L['id']] = r; new += 1
+    if new: json.dump(live, open(LIVE, 'w'))
+    return new
+
+
 def main():
     now = ladder._now()
+    if '--all' in sys.argv:   # the website's Update ladder button: every league, then always rebuild the page
+        rc = nfl_pass(now)
+        n = other_leagues(now)
+        S = ladder.build(now)
+        t = rung_text(S, ladder.SPORTS)
+        if t: print('NEW RUNG:', t)
+        return 0
+    return nfl_pass(now)
+
+
+def nfl_pass(now):
     S = ladder.load()
     done = json.load(open(RES)) if os.path.exists(RES) else {}
     legs = pending(S, done, now)

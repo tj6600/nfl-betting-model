@@ -9,6 +9,9 @@
 # Clinched legs (Thomas, 2026-12-06): a TD already scored, an Over already past its line or an alt rung already reached
 # counts as won mid-game, so quick single checks at about 2:45 and 3:15 PM ET can post the next rung earlier.
 # A start outside 2:30-4:24 PM ET exits at once; before 3:40 it checks once instead of looping.
+# Update ladder button (Thomas, 2026-12-06: "Have the refresh button move onto the next rung also"): the Ladder page asks the
+# gooner-odds Worker (/ladder-update), which starts this workflow by hand (workflow_dispatch). A manual run grades every
+# league's open rung from ESPN (nfl_ladder_live.py --all), rebuilds the page and commits once.
 name: Ladder Sunday 4 PM
 on:
   schedule:
@@ -52,18 +55,20 @@ jobs:
           if [ "$MANUAL" != "true" ] && { [ "$(et)" -lt 1430 ] || [ "$(et)" -gt 1624 ]; }; then
             echo "Not 2:30-4:24 PM ET ($(et)); nothing to do."; exit 0
           fi
+          ARGS=""; [ "$MANUAL" = "true" ] && ARGS="--all"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           while true; do
             git pull -q --rebase --autostash origin epa-model || { git rebase --abort || true; git reset -q --hard origin/epa-model; }
-            set +e; python scripts/nfl_ladder_live.py | tee /tmp/out.txt; rc=${PIPESTATUS[0]}; set -e
+            set +e; python scripts/nfl_ladder_live.py $ARGS | tee /tmp/out.txt; rc=${PIPESTATUS[0]}; set -e
             if [ "$rc" = 0 ]; then
               git add board/site/bank.html odds_log/ladder odds_log/bank/nfl_results.json
-              git commit -q -m "Ladder: Sunday 4 PM NFL update $(TZ=America/New_York date +%F)" || true
+              if git diff --cached --quiet; then echo "Ladder unchanged."; [ "$MANUAL" = "true" ] && exit 0; sleep 90; continue; fi
+              git commit -q -m "Ladder: $([ "$MANUAL" = "true" ] && echo "update from the page" || echo "Sunday 4 PM NFL update") $(TZ=America/New_York date +%F)" || true
               ok=0
               for i in 1 2 3 4; do
                 git push origin HEAD:epa-model && { ok=1; break; }
-                git pull --rebase -q origin epa-model || { git rebase --abort || true; git fetch -q origin epa-model; git reset -q --hard origin/epa-model; python scripts/nfl_ladder_live.py > /tmp/out.txt; git add board/site/bank.html odds_log/ladder odds_log/bank/nfl_results.json; git commit -q -m "Ladder: Sunday 4 PM NFL update $(TZ=America/New_York date +%F)" || true; }
+                git pull --rebase -q origin epa-model || { git rebase --abort || true; git fetch -q origin epa-model; git reset -q --hard origin/epa-model; python scripts/nfl_ladder_live.py $ARGS > /tmp/out.txt; git add board/site/bank.html odds_log/ladder odds_log/bank/nfl_results.json; git commit -q -m "Ladder: Sunday 4 PM NFL update $(TZ=America/New_York date +%F)" || true; }
                 sleep $((i * 5))
               done
               [ "$ok" = 1 ] || exit 1
@@ -72,6 +77,7 @@ jobs:
               if [ -n "$RUNG" ]; then
                 python scripts/push_alert.py bank "$RUNG" --title "betting-model: next Ladder rung is up" --delay 90 || true
               fi
+              [ "$MANUAL" = "true" ] && exit 0
             elif [ "$rc" = 2 ]; then
               echo "Nothing left to grade."; exit 0
             elif [ "$rc" != 3 ]; then
