@@ -1,0 +1,646 @@
+id,gid,game,kind,market,side,line,pid,team,label,price,p,pm,pb,edge,ev,cat,book,ai_p,alt,flagged,suggested,likely
+401937103-sp-IND,401937103,MIA @ IND,Spread,spread,IND,-2.5,,,IND -2.5,-105,0.4892,0.2908,0.4892,-2.3,-4.5,,Fanatics,,False,False,False,False
+401937103-sp-MIA,401937103,MIA @ IND,Spread,spread,MIA,2.5,,,MIA +2.5,-115,0.5108,0.7092,0.5108,-2.4,-4.5,,Fanatics,,False,False,False,False
+401937103-to-Over,401937103,MIA @ IND,Total,total,Over,235.0,,,Over 235,-110,0.5,0.3819,0.5,-2.4,-4.5,,Fanatics,,False,False,False,False
+401937103-to-Under,401937103,MIA @ IND,Total,total,Under,235.0,,,Under 235,-110,0.5,0.6181,0.5,-2.4,-4.5,,Fanatics,,False,False,False,False
+401937103-ml-IND,401937103,MIA @ IND,Moneyline,moneyline,IND,,,,IND to win,-140,0.5564,0.3621,0.5564,-2.7,-4.6,,Fanatics,,False,False,False,True
+401937103-ml-MIA,401937103,MIA @ IND,Moneyline,moneyline,MIA,,,,MIA to win,115,0.4436,0.6379,0.4436,-2.1,-4.6,,Fanatics,,False,False,False,False
+401937104-sp-TOR,401937104,CHA @ TOR,Spread,spread,TOR,-6.5,,,TOR -6.5,-110,0.5,0.5757,0.5,-2.4,-4.5,,Fanatics,,False,False,False,False
+401937104-sp-CHA,401937104,CHA @ TOR,Spread,spread,CHA,6.5,,,CHA +6.5,-110,0.5,0.4243,0.5,-2.4,-4.5,,Fanatics,,False,False,False,False
+401937104-to-Over,401937104,CHA @ TOR,Total,total,Over,208.0,,,Over 208,-110,0.5,0.61,0.5,-2.4,-4.5,,Fanatics,,False,False,False,False
+401937104-to-Under,401937104,CHA @ TOR,Total,total,Under,208.0,,,Under 208,-110,0.5,0.39,0.5,-2.4,-4.5,,Fanatics,,False,False,False,False
+401937104-ml-TOR,401937104,CHA @ TOR,Moneyline,moneyline,TOR,,,,TOR to win,-245,0.6806,0.7601,0.6806,-3.0,-4.2,,Fanatics,,False,False,False,False
+401937104-ml-CHA,401937104,CHA @ TOR,Moneyline,moneyline,CHA,,,,CHA to win,200,0.3194,0.2399,0.3194,-1.4,-4.2,,Fanatics,,False,False,False,False
+401937105-sp-CHI,401937105,BKN @ CHI,Spread,spread,CHI,-3.0,,,CHI -3,-110,0.5,0.5283,0.5,-2.4,-4.5,,Fanatics,,False,False,False,False
+401937105-sp-BKN,401937105,BKN @ CHI,Spread,spread,BKN,3.0,,,BKN +3,-110,0.5,0.4717,0.5,-2.4,-4.5,,Fanatics,,False,False,False,False
+401937105-to-Over,401937105,BKN @ CHI,Total,total,Over,228.5,,,Over 228.5,-110,0.5,0.586,0.5,-2.4,-4.5,,Fanatics,,False,False,False,False
+401937105-to-Under,401937105,BKN @ CHI,Total,total,Under,228.5,,,Under 228.5,-110,0.5,0.414,0.5,-2.4,-4.5,,Fanatics,,False,False,False,False
+401937105-ml-CHI,401937105,BKN @ CHI,Moneyline,moneyline,CHI,,,,CHI to win,-150,0.5745,0.6213,0.5745,-2.6,-4.3,,Fanatics,,False,False,False,True
+401937105-ml-BKN,401937105,BKN @ CHI,Moneyline,moneyline,BKN,,,,BKN to win,125,0.4255,0.3787,0.4255,-1.9,-4.3,,Fanatics,,False,False,False,False
+401937106-sp-NO,401937106,GS @ NO,Spread,spread,NO,3.5,,,NO +3.5,-115,0.5108,0.4593,0.5108,-2.4,-4.5,,Fanatics,,False,False,False,False
+401937106-sp-GS,401937106,GS @ NO,Spread,spread,GS,-3.5,,,GS -3.5,-105,0.4892,0.5407,0.4892,-2.3,-4.5,,Fanatics,,False,False,False,False
+401937106-to-Over,401937106,GS @ NO,Total,total,Over,232.5,,,Over 232.5,-110,0.5,0.3564,0.5,-2.4,-4.5,,Fanatics,,False,False,False,False
+401937106-to-Under,401937106,GS @ NO,Total,total,Under,232.5,,,Under 232.5,-110,0.5,0.6436,0.5,-2.4,-4.5,,Fanatics,,False,False,False,False
+401937106-ml-NO,401937106,GS @ NO,Moneyline,moneyline,NO,,,,NO to win,130,0.417,0.352,0.417,-1.8,-4.1,,Fanatics,,False,False,False,False
+401937106-ml-GS,401937106,GS @ NO,Moneyline,moneyline,GS,,,,GS to win,-155,0.583,0.648,0.583,-2.5,-4.1,,Fanatics,,False,False,False,True
+3213-pts-alt5,401937106,GS @ NO,Alt points,pts,Over,4.5,3213.0,GS,Al Horford 5+ points,-170,0.594,0.4939,0.594,-3.6,-5.7,,Fanatics,,True,False,False,False
+3213-reb-alt2,401937106,GS @ NO,Alt rebounds,reb,Over,1.5,3213.0,GS,Al Horford 2+ rebounds,-1100,0.8648,0.8246,0.8648,-5.2,-5.7,,Fanatics,,True,False,False,False
+3213-reb-alt3,401937106,GS @ NO,Alt rebounds,reb,Over,2.5,3213.0,GS,Al Horford 3+ rebounds,-320,0.7188,0.7602,0.7188,-4.3,-5.7,,Fanatics,,True,False,False,True
+3213-reb-alt4,401937106,GS @ NO,Alt rebounds,reb,Over,3.5,3213.0,GS,Al Horford 4+ rebounds,-125,0.5241,0.6434,0.5241,-3.1,-5.7,,Fanatics,,True,False,False,False
+3213-ast-alt2,401937106,GS @ NO,Alt assists,ast,Over,1.5,3213.0,GS,Al Horford 2+ assists,-155,0.5734,0.5049,0.5734,-3.4,-5.7,,Fanatics,,True,False,False,False
+6475-pts-alt6,401937103,MIA @ IND,Alt points,pts,Over,5.5,6475.0,MIA,Klay Thompson 6+ points,-2500,0.9071,0.8998,0.9071,-5.4,-5.7,,Fanatics,,True,True,False,False
+6475-pts-alt7,401937103,MIA @ IND,Alt points,pts,Over,6.5,6475.0,MIA,Klay Thompson 7+ points,-1400,0.8805,0.8869,0.8805,-5.3,-5.7,,Fanatics,,True,True,False,False
+6475-pts-alt8,401937103,MIA @ IND,Alt points,pts,Over,7.5,6475.0,MIA,Klay Thompson 8+ points,-1100,0.8648,0.8723,0.8648,-5.2,-5.7,,Fanatics,,True,True,False,False
+6475-pts-alt9,401937103,MIA @ IND,Alt points,pts,Over,8.5,6475.0,MIA,Klay Thompson 9+ points,-750,0.8324,0.8541,0.8324,-5.0,-5.7,,Fanatics,,True,True,False,False
+6475-pts-alt10,401937103,MIA @ IND,Alt points,pts,Over,9.5,6475.0,MIA,Klay Thompson 10+ points,-525,0.7925,0.8312,0.7925,-4.8,-5.7,,Fanatics,,True,True,False,False
+6475-pts-alt11,401937103,MIA @ IND,Alt points,pts,Over,10.5,6475.0,MIA,Klay Thompson 11+ points,-400,0.7547,0.8087,0.7547,-4.5,-5.7,,Fanatics,,True,True,False,False
+6475-pts-alt12,401937103,MIA @ IND,Alt points,pts,Over,11.5,6475.0,MIA,Klay Thompson 12+ points,-300,0.7075,0.7803,0.7075,-4.2,-5.7,,Fanatics,,True,True,False,False
+6475-pts-alt13,401937103,MIA @ IND,Alt points,pts,Over,12.5,6475.0,MIA,Klay Thompson 13+ points,-220,0.6486,0.7491,0.6486,-3.9,-5.7,,Fanatics,,True,True,False,False
+6475-pts-alt14,401937103,MIA @ IND,Alt points,pts,Over,13.5,6475.0,MIA,Klay Thompson 14+ points,-180,0.6065,0.7154,0.6065,-3.6,-5.7,,Fanatics,,True,True,False,False
+6475-pts-alt15,401937103,MIA @ IND,Alt points,pts,Over,14.5,6475.0,MIA,Klay Thompson 15+ points,-140,0.5503,0.6783,0.5503,-3.3,-5.7,,Fanatics,,True,True,False,False
+6475-reb-alt2,401937103,MIA @ IND,Alt rebounds,reb,Over,1.5,6475.0,MIA,Klay Thompson 2+ rebounds,-235,0.6618,0.6554,0.6618,-4.0,-5.7,,Fanatics,,True,True,False,False
+6475-ast-alt2,401937103,MIA @ IND,Alt assists,ast,Over,1.5,6475.0,MIA,Klay Thompson 2+ assists,-185,0.6124,0.6676,0.6124,-3.7,-5.7,,Fanatics,,True,True,False,False
+6589-pts-alt5,401937106,GS @ NO,Alt points,pts,Over,4.5,6589.0,GS,Draymond Green 5+ points,-125,0.5241,0.5232,0.5241,-3.1,-5.7,,Fanatics,,True,False,False,False
+6589-reb-alt2,401937106,GS @ NO,Alt rebounds,reb,Over,1.5,6589.0,GS,Draymond Green 2+ rebounds,-2500,0.9071,0.8166,0.9071,-5.4,-5.7,,Fanatics,,True,False,False,False
+6589-reb-alt3,401937106,GS @ NO,Alt rebounds,reb,Over,2.5,6589.0,GS,Draymond Green 3+ rebounds,-700,0.8255,0.7487,0.8255,-5.0,-5.7,,Fanatics,,True,False,False,False
+6589-reb-alt4,401937106,GS @ NO,Alt rebounds,reb,Over,3.5,6589.0,GS,Draymond Green 4+ rebounds,-255,0.6777,0.6318,0.6777,-4.1,-5.7,,Fanatics,,True,False,False,True
+6589-reb-alt5,401937106,GS @ NO,Alt rebounds,reb,Over,4.5,6589.0,GS,Draymond Green 5+ rebounds,-115,0.5046,0.5097,0.5046,-3.0,-5.7,,Fanatics,,True,False,False,False
+6589-ast-alt3,401937106,GS @ NO,Alt assists,ast,Over,2.5,6589.0,GS,Draymond Green 3+ assists,-2800,0.9109,0.7416,0.9109,-5.5,-5.7,,Fanatics,,True,False,False,False
+6589-ast-alt4,401937106,GS @ NO,Alt assists,ast,Over,3.5,6589.0,GS,Draymond Green 4+ assists,-800,0.8386,0.6306,0.8386,-5.0,-5.7,,Fanatics,,True,False,False,False
+6589-ast-alt5,401937106,GS @ NO,Alt assists,ast,Over,4.5,6589.0,GS,Draymond Green 5+ assists,-320,0.7188,0.4933,0.7188,-4.3,-5.7,,Fanatics,,True,False,False,True
+6589-ast-alt6,401937106,GS @ NO,Alt assists,ast,Over,5.5,6589.0,GS,Draymond Green 6+ assists,-155,0.5734,0.3722,0.5734,-3.4,-5.7,,Fanatics,,True,False,False,False
+2990984-pts-alt6,401937105,BKN @ CHI,Alt points,pts,Over,5.5,2990984.0,CHI,Buddy Hield 6+ points,-2000,0.8985,0.8239,0.8985,-5.4,-5.7,,Fanatics,0.8259,True,False,False,False
+2990984-pts-alt7,401937105,BKN @ CHI,Alt points,pts,Over,6.5,2990984.0,CHI,Buddy Hield 7+ points,-1200,0.8708,0.7884,0.8708,-5.2,-5.7,,Fanatics,0.7913,True,False,False,False
+2990984-pts-alt8,401937105,BKN @ CHI,Alt points,pts,Over,7.5,2990984.0,CHI,Buddy Hield 8+ points,-850,0.8441,0.7466,0.8441,-5.1,-5.7,,Fanatics,0.7521,True,False,False,False
+2990984-pts-alt9,401937105,BKN @ CHI,Alt points,pts,Over,8.5,2990984.0,CHI,Buddy Hield 9+ points,-550,0.7983,0.6971,0.7983,-4.8,-5.7,,Fanatics,0.7051,True,False,False,False
+2990984-pts-alt10,401937105,BKN @ CHI,Alt points,pts,Over,9.5,2990984.0,CHI,Buddy Hield 10+ points,-400,0.7547,0.6526,0.7547,-4.5,-5.7,,Fanatics,0.6613,True,False,True,True
+2990984-pts-alt11,401937105,BKN @ CHI,Alt points,pts,Over,10.5,2990984.0,CHI,Buddy Hield 11+ points,-300,0.7075,0.5974,0.7075,-4.2,-5.7,,Fanatics,0.6082,True,False,False,True
+2990984-pts-alt12,401937105,BKN @ CHI,Alt points,pts,Over,11.5,2990984.0,CHI,Buddy Hield 12+ points,-220,0.6486,0.5416,0.6486,-3.9,-5.7,,Fanatics,0.5511,True,False,False,True
+2990984-pts-alt13,401937105,BKN @ CHI,Alt points,pts,Over,12.5,2990984.0,CHI,Buddy Hield 13+ points,-170,0.594,0.4857,0.594,-3.6,-5.7,,Fanatics,0.4972,True,False,False,False
+2990984-pts-alt14,401937105,BKN @ CHI,Alt points,pts,Over,13.5,2990984.0,CHI,Buddy Hield 14+ points,-135,0.542,0.4328,0.542,-3.3,-5.7,,Fanatics,0.4438,True,False,False,False
+2990984-reb-alt2,401937105,BKN @ CHI,Alt rebounds,reb,Over,1.5,2990984.0,CHI,Buddy Hield 2+ rebounds,-1300,0.876,0.7816,0.876,-5.3,-5.7,,Fanatics,0.7844,True,False,False,False
+2990984-reb-alt3,401937105,BKN @ CHI,Alt rebounds,reb,Over,2.5,2990984.0,CHI,Buddy Hield 3+ rebounds,-400,0.7547,0.6219,0.7547,-4.5,-5.7,,Fanatics,0.6262,True,False,False,True
+2990984-reb-alt4,401937105,BKN @ CHI,Alt rebounds,reb,Over,3.5,2990984.0,CHI,Buddy Hield 4+ rebounds,-165,0.5874,0.4479,0.5874,-3.5,-5.7,,Fanatics,0.4554,True,False,False,False
+2990984-ast-alt2,401937105,BKN @ CHI,Alt assists,ast,Over,1.5,2990984.0,CHI,Buddy Hield 2+ assists,-400,0.7547,0.6659,0.7547,-4.5,-5.7,,Fanatics,0.6676,True,False,False,True
+2990984-ast-alt3,401937105,BKN @ CHI,Alt assists,ast,Over,2.5,2990984.0,CHI,Buddy Hield 3+ assists,-140,0.5503,0.466,0.5503,-3.3,-5.7,,Fanatics,0.476,True,False,False,False
+3064514-pts-alt12,401937105,BKN @ CHI,Alt points,pts,Over,11.5,3064514.0,BKN,Julius Randle 12+ points,-2800,0.9109,0.8506,0.9109,-5.5,-5.7,,Fanatics,,True,False,False,False
+3064514-pts-alt13,401937105,BKN @ CHI,Alt points,pts,Over,12.5,3064514.0,BKN,Julius Randle 13+ points,-1800,0.8937,0.833,0.8937,-5.4,-5.7,,Fanatics,,True,False,False,False
+3064514-pts-alt14,401937105,BKN @ CHI,Alt points,pts,Over,13.5,3064514.0,BKN,Julius Randle 14+ points,-1200,0.8708,0.8091,0.8708,-5.2,-5.7,,Fanatics,,True,False,False,False
+3064514-pts-alt15,401937105,BKN @ CHI,Alt points,pts,Over,14.5,3064514.0,BKN,Julius Randle 15+ points,-850,0.8441,0.783,0.8441,-5.1,-5.7,,Fanatics,,True,False,False,False
+3064514-pts-alt16,401937105,BKN @ CHI,Alt points,pts,Over,15.5,3064514.0,BKN,Julius Randle 16+ points,-600,0.8086,0.7503,0.8086,-4.9,-5.7,,Fanatics,,True,False,False,False
+3064514-pts-alt17,401937105,BKN @ CHI,Alt points,pts,Over,16.5,3064514.0,BKN,Julius Randle 17+ points,-475,0.7793,0.712,0.7793,-4.7,-5.7,,Fanatics,,True,False,False,False
+3064514-pts-alt18,401937105,BKN @ CHI,Alt points,pts,Over,17.5,3064514.0,BKN,Julius Randle 18+ points,-375,0.7448,0.669,0.7448,-4.5,-5.7,,Fanatics,,True,False,False,True
+3064514-pts-alt19,401937105,BKN @ CHI,Alt points,pts,Over,18.5,3064514.0,BKN,Julius Randle 19+ points,-280,0.6951,0.6255,0.6951,-4.2,-5.7,,Fanatics,,True,False,False,True
+3064514-pts-alt20,401937105,BKN @ CHI,Alt points,pts,Over,19.5,3064514.0,BKN,Julius Randle 20+ points,-220,0.6486,0.584,0.6486,-3.9,-5.7,,Fanatics,,True,False,False,True
+3064514-pts-alt21,401937105,BKN @ CHI,Alt points,pts,Over,20.5,3064514.0,BKN,Julius Randle 21+ points,-170,0.594,0.5351,0.594,-3.6,-5.7,,Fanatics,,True,False,False,False
+3064514-pts-alt22,401937105,BKN @ CHI,Alt points,pts,Over,21.5,3064514.0,BKN,Julius Randle 22+ points,-135,0.542,0.4884,0.542,-3.3,-5.7,,Fanatics,,True,False,False,False
+3064514-reb-alt3,401937105,BKN @ CHI,Alt rebounds,reb,Over,2.5,3064514.0,BKN,Julius Randle 3+ rebounds,-2000,0.8985,0.8269,0.8985,-5.4,-5.7,,Fanatics,,True,False,False,False
+3064514-reb-alt4,401937105,BKN @ CHI,Alt rebounds,reb,Over,3.5,3064514.0,BKN,Julius Randle 4+ rebounds,-700,0.8255,0.7652,0.8255,-5.0,-5.7,,Fanatics,,True,False,False,False
+3064514-reb-alt5,401937105,BKN @ CHI,Alt rebounds,reb,Over,4.5,3064514.0,BKN,Julius Randle 5+ rebounds,-300,0.7075,0.6755,0.7075,-4.2,-5.7,,Fanatics,,True,False,False,True
+3064514-reb-alt6,401937105,BKN @ CHI,Alt rebounds,reb,Over,5.5,3064514.0,BKN,Julius Randle 6+ rebounds,-150,0.566,0.5689,0.566,-3.4,-5.7,,Fanatics,,True,False,False,False
+3064514-ast-alt2,401937105,BKN @ CHI,Alt assists,ast,Over,1.5,3064514.0,BKN,Julius Randle 2+ assists,-3000,0.913,0.8207,0.913,-5.5,-5.7,,Fanatics,,True,False,False,False
+3064514-ast-alt3,401937105,BKN @ CHI,Alt assists,ast,Over,2.5,3064514.0,BKN,Julius Randle 3+ assists,-850,0.8441,0.686,0.8441,-5.1,-5.7,,Fanatics,,True,False,False,False
+3064514-ast-alt4,401937105,BKN @ CHI,Alt assists,ast,Over,3.5,3064514.0,BKN,Julius Randle 4+ assists,-320,0.7188,0.5175,0.7188,-4.3,-5.7,,Fanatics,,True,False,False,True
+3064514-ast-alt5,401937105,BKN @ CHI,Alt assists,ast,Over,4.5,3064514.0,BKN,Julius Randle 5+ assists,-150,0.566,0.3769,0.566,-3.4,-5.7,,Fanatics,,True,False,False,False
+3133603-pts-alt5,401937103,MIA @ IND,Alt points,pts,Over,4.5,3133603.0,IND,Kelly Oubre Jr. 5+ points,-900,0.8491,0.867,0.8491,-5.1,-5.7,,Fanatics,,True,False,False,False
+3133603-pts-alt6,401937103,MIA @ IND,Alt points,pts,Over,5.5,3133603.0,IND,Kelly Oubre Jr. 6+ points,-650,0.8176,0.842,0.8176,-4.9,-5.7,,Fanatics,,True,False,False,False
+3133603-pts-alt7,401937103,MIA @ IND,Alt points,pts,Over,6.5,3133603.0,IND,Kelly Oubre Jr. 7+ points,-475,0.7793,0.8138,0.7793,-4.7,-5.7,,Fanatics,,True,False,False,False
+3133603-pts-alt8,401937103,MIA @ IND,Alt points,pts,Over,7.5,3133603.0,IND,Kelly Oubre Jr. 8+ points,-350,0.7338,0.7802,0.7338,-4.4,-5.7,,Fanatics,,True,False,False,True
+3133603-pts-alt9,401937103,MIA @ IND,Alt points,pts,Over,8.5,3133603.0,IND,Kelly Oubre Jr. 9+ points,-265,0.6849,0.7405,0.6849,-4.1,-5.7,,Fanatics,,True,False,False,True
+3133603-pts-alt10,401937103,MIA @ IND,Alt points,pts,Over,9.5,3133603.0,IND,Kelly Oubre Jr. 10+ points,-205,0.6341,0.6945,0.6341,-3.8,-5.7,,Fanatics,,True,False,False,True
+3133603-pts-alt11,401937103,MIA @ IND,Alt points,pts,Over,10.5,3133603.0,IND,Kelly Oubre Jr. 11+ points,-155,0.5734,0.6545,0.5734,-3.4,-5.7,,Fanatics,,True,False,False,False
+3133603-pts-alt12,401937103,MIA @ IND,Alt points,pts,Over,11.5,3133603.0,IND,Kelly Oubre Jr. 12+ points,-125,0.5241,0.607,0.5241,-3.1,-5.7,,Fanatics,,True,False,False,False
+3133603-reb-alt2,401937103,MIA @ IND,Alt rebounds,reb,Over,1.5,3133603.0,IND,Kelly Oubre Jr. 2+ rebounds,-750,0.8324,0.8056,0.8324,-5.0,-5.7,,Fanatics,,True,False,False,False
+3133603-reb-alt3,401937103,MIA @ IND,Alt rebounds,reb,Over,2.5,3133603.0,IND,Kelly Oubre Jr. 3+ rebounds,-320,0.7188,0.6613,0.7188,-4.3,-5.7,,Fanatics,,True,False,False,True
+3133603-reb-alt4,401937103,MIA @ IND,Alt rebounds,reb,Over,3.5,3133603.0,IND,Kelly Oubre Jr. 4+ rebounds,-155,0.5734,0.5258,0.5734,-3.4,-5.7,,Fanatics,,True,False,False,False
+3134908-pts-alt5,401937104,CHA @ TOR,Alt points,pts,Over,4.5,3134908.0,TOR,Jakob Poeltl 5+ points,-900,0.8491,0.7544,0.8491,-5.1,-5.7,,Fanatics,,True,False,False,False
+3134908-pts-alt6,401937104,CHA @ TOR,Alt points,pts,Over,5.5,3134908.0,TOR,Jakob Poeltl 6+ points,-600,0.8086,0.706,0.8086,-4.9,-5.7,,Fanatics,,True,False,False,False
+3134908-pts-alt7,401937104,CHA @ TOR,Alt points,pts,Over,6.5,3134908.0,TOR,Jakob Poeltl 7+ points,-320,0.7188,0.6514,0.7188,-4.3,-5.7,,Fanatics,,True,False,False,True
+3134908-pts-alt8,401937104,CHA @ TOR,Alt points,pts,Over,7.5,3134908.0,TOR,Jakob Poeltl 8+ points,-235,0.6618,0.5917,0.6618,-4.0,-5.7,,Fanatics,,True,False,False,True
+3134908-pts-alt9,401937104,CHA @ TOR,Alt points,pts,Over,8.5,3134908.0,TOR,Jakob Poeltl 9+ points,-150,0.566,0.528,0.566,-3.4,-5.7,,Fanatics,,True,False,False,False
+3134908-pts-alt10,401937104,CHA @ TOR,Alt points,pts,Over,9.5,3134908.0,TOR,Jakob Poeltl 10+ points,-115,0.5046,0.4685,0.5046,-3.0,-5.7,,Fanatics,,True,False,False,False
+3134908-reb-alt4,401937104,CHA @ TOR,Alt rebounds,reb,Over,3.5,3134908.0,TOR,Jakob Poeltl 4+ rebounds,-1300,0.876,0.829,0.876,-5.3,-5.7,,Fanatics,,True,False,False,False
+3134908-reb-alt5,401937104,CHA @ TOR,Alt rebounds,reb,Over,4.5,3134908.0,TOR,Jakob Poeltl 5+ rebounds,-575,0.8036,0.7731,0.8036,-4.8,-5.7,,Fanatics,,True,False,False,False
+3134908-reb-alt6,401937104,CHA @ TOR,Alt rebounds,reb,Over,5.5,3134908.0,TOR,Jakob Poeltl 6+ rebounds,-280,0.6951,0.6958,0.6951,-4.2,-5.7,,Fanatics,,True,False,False,True
+3134908-reb-alt7,401937104,CHA @ TOR,Alt rebounds,reb,Over,6.5,3134908.0,TOR,Jakob Poeltl 7+ rebounds,-155,0.5734,0.5969,0.5734,-3.4,-5.7,,Fanatics,,True,False,False,False
+3134908-ast-alt2,401937104,CHA @ TOR,Alt assists,ast,Over,1.5,3134908.0,TOR,Jakob Poeltl 2+ assists,-150,0.566,0.5286,0.566,-3.4,-5.7,,Fanatics,,True,False,False,False
+3135045-pts-alt5,401937104,CHA @ TOR,Alt points,pts,Over,4.5,3135045.0,CHA,Grayson Allen 5+ points,-2200,0.9024,0.8608,0.9024,-5.4,-5.7,,Fanatics,,True,False,False,False
+3135045-pts-alt6,401937104,CHA @ TOR,Alt points,pts,Over,5.5,3135045.0,CHA,Grayson Allen 6+ points,-1200,0.8708,0.8347,0.8708,-5.2,-5.7,,Fanatics,,True,False,False,False
+3135045-pts-alt7,401937104,CHA @ TOR,Alt points,pts,Over,6.5,3135045.0,CHA,Grayson Allen 7+ points,-750,0.8324,0.8045,0.8324,-5.0,-5.7,,Fanatics,,True,False,False,False
+3135045-pts-alt8,401937104,CHA @ TOR,Alt points,pts,Over,7.5,3135045.0,CHA,Grayson Allen 8+ points,-500,0.7862,0.77,0.7862,-4.7,-5.7,,Fanatics,,True,False,False,False
+3135045-pts-alt9,401937104,CHA @ TOR,Alt points,pts,Over,8.5,3135045.0,CHA,Grayson Allen 9+ points,-350,0.7338,0.7276,0.7338,-4.4,-5.7,,Fanatics,,True,False,False,True
+3135045-pts-alt10,401937104,CHA @ TOR,Alt points,pts,Over,9.5,3135045.0,CHA,Grayson Allen 10+ points,-245,0.6699,0.6822,0.6699,-4.0,-5.7,,Fanatics,,True,False,False,True
+3135045-pts-alt11,401937104,CHA @ TOR,Alt points,pts,Over,10.5,3135045.0,CHA,Grayson Allen 11+ points,-185,0.6124,0.6361,0.6124,-3.7,-5.7,,Fanatics,,True,False,False,True
+3135045-pts-alt12,401937104,CHA @ TOR,Alt points,pts,Over,11.5,3135045.0,CHA,Grayson Allen 12+ points,-135,0.542,0.583,0.542,-3.3,-5.7,,Fanatics,,True,False,False,False
+3135045-reb-alt2,401937104,CHA @ TOR,Alt rebounds,reb,Over,1.5,3135045.0,CHA,Grayson Allen 2+ rebounds,-525,0.7925,0.6833,0.7925,-4.8,-5.7,,Fanatics,,True,False,False,False
+3135045-reb-alt3,401937104,CHA @ TOR,Alt rebounds,reb,Over,2.5,3135045.0,CHA,Grayson Allen 3+ rebounds,-165,0.5874,0.5319,0.5874,-3.5,-5.7,,Fanatics,,True,False,False,False
+3135045-ast-alt2,401937104,CHA @ TOR,Alt assists,ast,Over,1.5,3135045.0,CHA,Grayson Allen 2+ assists,-475,0.7793,0.699,0.7793,-4.7,-5.7,,Fanatics,,True,False,False,False
+3135045-ast-alt3,401937104,CHA @ TOR,Alt assists,ast,Over,2.5,3135045.0,CHA,Grayson Allen 3+ assists,-155,0.5734,0.5764,0.5734,-3.4,-5.7,,Fanatics,,True,False,False,False
+3149673-pts-alt12,401937103,MIA @ IND,Alt points,pts,Over,11.5,3149673.0,IND,Pascal Siakam 12+ points,-4000,0.9204,0.8692,0.9204,-5.5,-5.7,,Fanatics,,True,False,False,False
+3149673-pts-alt13,401937103,MIA @ IND,Alt points,pts,Over,12.5,3149673.0,IND,Pascal Siakam 13+ points,-2200,0.9024,0.8542,0.9024,-5.4,-5.7,,Fanatics,,True,False,False,False
+3149673-pts-alt14,401937103,MIA @ IND,Alt points,pts,Over,13.5,3149673.0,IND,Pascal Siakam 14+ points,-1500,0.8844,0.8382,0.8844,-5.3,-5.7,,Fanatics,,True,False,False,False
+3149673-pts-alt15,401937103,MIA @ IND,Alt points,pts,Over,14.5,3149673.0,IND,Pascal Siakam 15+ points,-1100,0.8648,0.8188,0.8648,-5.2,-5.7,,Fanatics,,True,False,False,False
+3149673-pts-alt16,401937103,MIA @ IND,Alt points,pts,Over,15.5,3149673.0,IND,Pascal Siakam 16+ points,-800,0.8386,0.7948,0.8386,-5.0,-5.7,,Fanatics,,True,False,False,False
+3149673-pts-alt17,401937103,MIA @ IND,Alt points,pts,Over,16.5,3149673.0,IND,Pascal Siakam 17+ points,-575,0.8036,0.7669,0.8036,-4.8,-5.7,,Fanatics,,True,False,False,False
+3149673-pts-alt18,401937103,MIA @ IND,Alt points,pts,Over,17.5,3149673.0,IND,Pascal Siakam 18+ points,-425,0.7637,0.7365,0.7637,-4.6,-5.7,,Fanatics,,True,False,False,False
+3149673-pts-alt19,401937103,MIA @ IND,Alt points,pts,Over,18.5,3149673.0,IND,Pascal Siakam 19+ points,-330,0.724,0.7015,0.724,-4.3,-5.7,,Fanatics,,True,False,False,True
+3149673-pts-alt20,401937103,MIA @ IND,Alt points,pts,Over,19.5,3149673.0,IND,Pascal Siakam 20+ points,-255,0.6777,0.6629,0.6777,-4.1,-5.7,,Fanatics,,True,False,False,True
+3149673-pts-alt21,401937103,MIA @ IND,Alt points,pts,Over,20.5,3149673.0,IND,Pascal Siakam 21+ points,-195,0.6236,0.6233,0.6236,-3.7,-5.7,,Fanatics,,True,False,False,True
+3149673-pts-alt22,401937103,MIA @ IND,Alt points,pts,Over,21.5,3149673.0,IND,Pascal Siakam 22+ points,-155,0.5734,0.5865,0.5734,-3.4,-5.7,,Fanatics,,True,False,False,False
+3149673-pts-alt23,401937103,MIA @ IND,Alt points,pts,Over,22.5,3149673.0,IND,Pascal Siakam 23+ points,-125,0.5241,0.5401,0.5241,-3.1,-5.7,,Fanatics,,True,False,False,False
+3149673-reb-alt3,401937103,MIA @ IND,Alt rebounds,reb,Over,2.5,3149673.0,IND,Pascal Siakam 3+ rebounds,-2500,0.9071,0.8223,0.9071,-5.4,-5.7,,Fanatics,,True,False,False,False
+3149673-reb-alt4,401937103,MIA @ IND,Alt rebounds,reb,Over,3.5,3149673.0,IND,Pascal Siakam 4+ rebounds,-800,0.8386,0.76,0.8386,-5.0,-5.7,,Fanatics,,True,False,False,False
+3149673-reb-alt5,401937103,MIA @ IND,Alt rebounds,reb,Over,4.5,3149673.0,IND,Pascal Siakam 5+ rebounds,-340,0.729,0.6701,0.729,-4.4,-5.7,,Fanatics,,True,False,False,True
+3149673-reb-alt6,401937103,MIA @ IND,Alt rebounds,reb,Over,5.5,3149673.0,IND,Pascal Siakam 6+ rebounds,-170,0.594,0.561,0.594,-3.6,-5.7,,Fanatics,,True,False,False,False
+3149673-ast-alt2,401937103,MIA @ IND,Alt assists,ast,Over,1.5,3149673.0,IND,Pascal Siakam 2+ assists,-650,0.8176,0.8057,0.8176,-4.9,-5.7,,Fanatics,,True,False,False,False
+3149673-ast-alt3,401937103,MIA @ IND,Alt assists,ast,Over,2.5,3149673.0,IND,Pascal Siakam 3+ assists,-230,0.6575,0.6348,0.6575,-3.9,-5.7,,Fanatics,,True,False,False,True
+4017837-pts-alt5,401937103,MIA @ IND,Alt points,pts,Over,4.5,4017837.0,IND,Ivica Zubac 5+ points,-2500,0.9071,0.7866,0.9071,-5.4,-5.7,,Fanatics,,True,False,False,False
+4017837-pts-alt6,401937103,MIA @ IND,Alt points,pts,Over,5.5,4017837.0,IND,Ivica Zubac 6+ points,-1500,0.8844,0.7495,0.8844,-5.3,-5.7,,Fanatics,,True,False,False,False
+4017837-pts-alt7,401937103,MIA @ IND,Alt points,pts,Over,6.5,4017837.0,IND,Ivica Zubac 7+ points,-850,0.8441,0.7084,0.8441,-5.1,-5.7,,Fanatics,,True,False,False,False
+4017837-pts-alt8,401937103,MIA @ IND,Alt points,pts,Over,7.5,4017837.0,IND,Ivica Zubac 8+ points,-550,0.7983,0.6628,0.7983,-4.8,-5.7,,Fanatics,,True,False,False,False
+4017837-pts-alt9,401937103,MIA @ IND,Alt points,pts,Over,8.5,4017837.0,IND,Ivica Zubac 9+ points,-375,0.7448,0.6136,0.7448,-4.5,-5.7,,Fanatics,,True,False,False,True
+4017837-pts-alt10,401937103,MIA @ IND,Alt points,pts,Over,9.5,4017837.0,IND,Ivica Zubac 10+ points,-255,0.6777,0.5653,0.6777,-4.1,-5.7,,Fanatics,,True,False,False,True
+4017837-pts-alt11,401937103,MIA @ IND,Alt points,pts,Over,10.5,4017837.0,IND,Ivica Zubac 11+ points,-185,0.6124,0.5128,0.6124,-3.7,-5.7,,Fanatics,,True,False,False,True
+4017837-pts-alt12,401937103,MIA @ IND,Alt points,pts,Over,11.5,4017837.0,IND,Ivica Zubac 12+ points,-135,0.542,0.4601,0.542,-3.3,-5.7,,Fanatics,,True,False,False,False
+4017837-reb-alt6,401937103,MIA @ IND,Alt rebounds,reb,Over,5.5,4017837.0,IND,Ivica Zubac 6+ rebounds,-1800,0.8937,0.8334,0.8937,-5.4,-5.7,,Fanatics,,True,False,False,False
+4017837-reb-alt7,401937103,MIA @ IND,Alt rebounds,reb,Over,6.5,4017837.0,IND,Ivica Zubac 7+ rebounds,-900,0.8491,0.7824,0.8491,-5.1,-5.7,,Fanatics,,True,False,False,False
+4017837-reb-alt8,401937103,MIA @ IND,Alt rebounds,reb,Over,7.5,4017837.0,IND,Ivica Zubac 8+ rebounds,-475,0.7793,0.7247,0.7793,-4.7,-5.7,,Fanatics,,True,False,False,False
+4017837-reb-alt9,401937103,MIA @ IND,Alt rebounds,reb,Over,8.5,4017837.0,IND,Ivica Zubac 9+ rebounds,-300,0.7075,0.6496,0.7075,-4.2,-5.7,,Fanatics,,True,False,False,True
+4017837-reb-alt10,401937103,MIA @ IND,Alt rebounds,reb,Over,9.5,4017837.0,IND,Ivica Zubac 10+ rebounds,-180,0.6065,0.5737,0.6065,-3.6,-5.7,,Fanatics,,True,False,False,True
+4017837-reb-alt11,401937103,MIA @ IND,Alt rebounds,reb,Over,10.5,4017837.0,IND,Ivica Zubac 11+ rebounds,-120,0.5146,0.4981,0.5146,-3.1,-5.7,,Fanatics,,True,False,False,False
+4017837-ast-alt2,401937103,MIA @ IND,Alt assists,ast,Over,1.5,4017837.0,IND,Ivica Zubac 2+ assists,-185,0.6124,0.488,0.6124,-3.7,-5.7,,Fanatics,,True,False,False,True
+4066218-pts-alt5,401937104,CHA @ TOR,Alt points,pts,Over,4.5,4066218.0,CHA,Grant Williams 5+ points,-265,0.6849,0.6075,0.6849,-4.1,-5.7,,Fanatics,,True,False,False,True
+4066218-pts-alt6,401937104,CHA @ TOR,Alt points,pts,Over,5.5,4066218.0,CHA,Grant Williams 6+ points,-170,0.594,0.5458,0.594,-3.6,-5.7,,Fanatics,,True,False,False,False
+4066218-reb-alt2,401937104,CHA @ TOR,Alt rebounds,reb,Over,1.5,4066218.0,CHA,Grant Williams 2+ rebounds,-700,0.8255,0.7991,0.8255,-5.0,-5.7,,Fanatics,,True,False,False,False
+4066218-reb-alt3,401937104,CHA @ TOR,Alt rebounds,reb,Over,2.5,4066218.0,CHA,Grant Williams 3+ rebounds,-235,0.6618,0.6483,0.6618,-4.0,-5.7,,Fanatics,,True,False,False,True
+4066261-pts-alt10,401937103,MIA @ IND,Alt points,pts,Over,9.5,4066261.0,MIA,Bam Adebayo 10+ points,-2800,0.9109,0.8953,0.9109,-5.5,-5.7,,Fanatics,,True,True,False,False
+4066261-pts-alt11,401937103,MIA @ IND,Alt points,pts,Over,10.5,4066261.0,MIA,Bam Adebayo 11+ points,-1800,0.8937,0.8866,0.8937,-5.4,-5.7,,Fanatics,,True,True,False,False
+4066261-pts-alt12,401937103,MIA @ IND,Alt points,pts,Over,11.5,4066261.0,MIA,Bam Adebayo 12+ points,-1200,0.8708,0.8753,0.8708,-5.2,-5.7,,Fanatics,,True,True,False,False
+4066261-pts-alt13,401937103,MIA @ IND,Alt points,pts,Over,12.5,4066261.0,MIA,Bam Adebayo 13+ points,-850,0.8441,0.8637,0.8441,-5.1,-5.7,,Fanatics,,True,True,False,False
+4066261-pts-alt14,401937103,MIA @ IND,Alt points,pts,Over,13.5,4066261.0,MIA,Bam Adebayo 14+ points,-650,0.8176,0.8484,0.8176,-4.9,-5.7,,Fanatics,,True,True,False,False
+4066261-pts-alt15,401937103,MIA @ IND,Alt points,pts,Over,14.5,4066261.0,MIA,Bam Adebayo 15+ points,-475,0.7793,0.834,0.7793,-4.7,-5.7,,Fanatics,,True,True,False,False
+4066261-pts-alt16,401937103,MIA @ IND,Alt points,pts,Over,15.5,4066261.0,MIA,Bam Adebayo 16+ points,-350,0.7338,0.813,0.7338,-4.4,-5.7,,Fanatics,,True,True,False,False
+4066261-pts-alt17,401937103,MIA @ IND,Alt points,pts,Over,16.5,4066261.0,MIA,Bam Adebayo 17+ points,-265,0.6849,0.7921,0.6849,-4.1,-5.7,,Fanatics,,True,True,False,False
+4066261-pts-alt18,401937103,MIA @ IND,Alt points,pts,Over,17.5,4066261.0,MIA,Bam Adebayo 18+ points,-205,0.6341,0.7644,0.6341,-3.8,-5.7,,Fanatics,,True,True,False,False
+4066261-pts-alt19,401937103,MIA @ IND,Alt points,pts,Over,18.5,4066261.0,MIA,Bam Adebayo 19+ points,-155,0.5734,0.7337,0.5734,-3.4,-5.7,,Fanatics,,True,True,False,False
+4066261-pts-alt20,401937103,MIA @ IND,Alt points,pts,Over,19.5,4066261.0,MIA,Bam Adebayo 20+ points,-125,0.5241,0.7015,0.5241,-3.1,-5.7,,Fanatics,,True,True,False,False
+4066261-reb-alt5,401937103,MIA @ IND,Alt rebounds,reb,Over,4.5,4066261.0,MIA,Bam Adebayo 5+ rebounds,-2200,0.9024,0.8933,0.9024,-5.4,-5.7,,Fanatics,,True,True,False,False
+4066261-reb-alt6,401937103,MIA @ IND,Alt rebounds,reb,Over,5.5,4066261.0,MIA,Bam Adebayo 6+ rebounds,-1100,0.8648,0.8723,0.8648,-5.2,-5.7,,Fanatics,,True,True,False,False
+4066261-reb-alt7,401937103,MIA @ IND,Alt rebounds,reb,Over,6.5,4066261.0,MIA,Bam Adebayo 7+ rebounds,-525,0.7925,0.8388,0.7925,-4.8,-5.7,,Fanatics,,True,True,False,False
+4066261-reb-alt8,401937103,MIA @ IND,Alt rebounds,reb,Over,7.5,4066261.0,MIA,Bam Adebayo 8+ rebounds,-300,0.7075,0.8043,0.7075,-4.2,-5.7,,Fanatics,,True,True,False,False
+4066261-reb-alt9,401937103,MIA @ IND,Alt rebounds,reb,Over,8.5,4066261.0,MIA,Bam Adebayo 9+ rebounds,-170,0.594,0.7567,0.594,-3.6,-5.7,,Fanatics,,True,True,False,False
+4066261-ast-alt2,401937103,MIA @ IND,Alt assists,ast,Over,1.5,4066261.0,MIA,Bam Adebayo 2+ assists,-950,0.8535,0.8207,0.8535,-5.1,-5.7,,Fanatics,,True,True,False,False
+4066261-ast-alt3,401937103,MIA @ IND,Alt assists,ast,Over,2.5,4066261.0,MIA,Bam Adebayo 3+ assists,-300,0.7075,0.6893,0.7075,-4.2,-5.7,,Fanatics,,True,True,False,False
+4066261-ast-alt4,401937103,MIA @ IND,Alt assists,ast,Over,3.5,4066261.0,MIA,Bam Adebayo 4+ assists,-125,0.5241,0.5223,0.5241,-3.1,-5.7,,Fanatics,,True,True,False,False
+4066436-pts-alt5,401937106,GS @ NO,Alt points,pts,Over,4.5,4066436.0,GS,De'Anthony Melton 5+ points,-750,0.8324,0.786,0.8324,-5.0,-5.7,,Fanatics,0.7833,True,False,False,False
+4066436-pts-alt6,401937106,GS @ NO,Alt points,pts,Over,5.5,4066436.0,GS,De'Anthony Melton 6+ points,-475,0.7793,0.7472,0.7793,-4.7,-5.7,,Fanatics,0.7412,True,False,False,False
+4066436-pts-alt7,401937106,GS @ NO,Alt points,pts,Over,6.5,4066436.0,GS,De'Anthony Melton 7+ points,-300,0.7075,0.7062,0.7075,-4.2,-5.7,,Fanatics,0.7,True,False,False,True
+4066436-pts-alt8,401937106,GS @ NO,Alt points,pts,Over,7.5,4066436.0,GS,De'Anthony Melton 8+ points,-205,0.6341,0.6605,0.6341,-3.8,-5.7,,Fanatics,0.6516,True,False,False,True
+4066436-pts-alt9,401937106,GS @ NO,Alt points,pts,Over,8.5,4066436.0,GS,De'Anthony Melton 9+ points,-140,0.5503,0.6103,0.5503,-3.3,-5.7,,Fanatics,0.5999,True,False,False,False
+4066436-reb-alt2,401937106,GS @ NO,Alt rebounds,reb,Over,1.5,4066436.0,GS,De'Anthony Melton 2+ rebounds,-900,0.8491,0.7827,0.8491,-5.1,-5.7,,Fanatics,0.7776,True,False,False,False
+4066436-reb-alt3,401937106,GS @ NO,Alt rebounds,reb,Over,2.5,4066436.0,GS,De'Anthony Melton 3+ rebounds,-275,0.6918,0.6238,0.6918,-4.2,-5.7,,Fanatics,0.6162,True,False,False,True
+4066436-ast-alt2,401937106,GS @ NO,Alt assists,ast,Over,1.5,4066436.0,GS,De'Anthony Melton 2+ assists,-575,0.8036,0.8207,0.8036,-4.8,-5.7,,Fanatics,0.8207,True,False,False,False
+4066436-ast-alt3,401937106,GS @ NO,Alt assists,ast,Over,2.5,4066436.0,GS,De'Anthony Melton 3+ assists,-170,0.594,0.6709,0.594,-3.6,-5.7,,Fanatics,0.6611,True,False,False,False
+4278053-pts-alt6,401937103,MIA @ IND,Alt points,pts,Over,5.5,4278053.0,MIA,Davion Mitchell 6+ points,-2500,0.9071,0.9008,0.9071,-5.4,-5.7,,Fanatics,,True,True,False,False
+4278053-pts-alt7,401937103,MIA @ IND,Alt points,pts,Over,6.5,4278053.0,MIA,Davion Mitchell 7+ points,-1500,0.8844,0.8885,0.8844,-5.3,-5.7,,Fanatics,,True,True,False,False
+4278053-pts-alt8,401937103,MIA @ IND,Alt points,pts,Over,7.5,4278053.0,MIA,Davion Mitchell 8+ points,-900,0.8491,0.8749,0.8491,-5.1,-5.7,,Fanatics,,True,True,False,False
+4278053-pts-alt9,401937103,MIA @ IND,Alt points,pts,Over,8.5,4278053.0,MIA,Davion Mitchell 9+ points,-650,0.8176,0.8571,0.8176,-4.9,-5.7,,Fanatics,,True,True,False,False
+4278053-pts-alt10,401937103,MIA @ IND,Alt points,pts,Over,9.5,4278053.0,MIA,Davion Mitchell 10+ points,-450,0.7719,0.8367,0.7719,-4.6,-5.7,,Fanatics,,True,True,False,False
+4278053-pts-alt11,401937103,MIA @ IND,Alt points,pts,Over,10.5,4278053.0,MIA,Davion Mitchell 11+ points,-320,0.7188,0.815,0.7188,-4.3,-5.7,,Fanatics,,True,True,False,False
+4278053-pts-alt12,401937103,MIA @ IND,Alt points,pts,Over,11.5,4278053.0,MIA,Davion Mitchell 12+ points,-230,0.6575,0.7895,0.6575,-3.9,-5.7,,Fanatics,,True,True,False,False
+4278053-pts-alt13,401937103,MIA @ IND,Alt points,pts,Over,12.5,4278053.0,MIA,Davion Mitchell 13+ points,-170,0.594,0.7598,0.594,-3.6,-5.7,,Fanatics,,True,True,False,False
+4278053-pts-alt14,401937103,MIA @ IND,Alt points,pts,Over,13.5,4278053.0,MIA,Davion Mitchell 14+ points,-135,0.542,0.7266,0.542,-3.3,-5.7,,Fanatics,,True,True,False,False
+4278053-reb-alt2,401937103,MIA @ IND,Alt rebounds,reb,Over,1.5,4278053.0,MIA,Davion Mitchell 2+ rebounds,-450,0.7719,0.7636,0.7719,-4.6,-5.7,,Fanatics,,True,True,False,False
+4278053-reb-alt3,401937103,MIA @ IND,Alt rebounds,reb,Over,2.5,4278053.0,MIA,Davion Mitchell 3+ rebounds,-150,0.566,0.5876,0.566,-3.4,-5.7,,Fanatics,,True,True,False,False
+4278053-ast-alt5,401937103,MIA @ IND,Alt assists,ast,Over,4.5,4278053.0,MIA,Davion Mitchell 5+ assists,-1500,0.8844,0.8515,0.8844,-5.3,-5.7,,Fanatics,,True,True,False,False
+4278053-ast-alt6,401937103,MIA @ IND,Alt assists,ast,Over,5.5,4278053.0,MIA,Davion Mitchell 6+ assists,-650,0.8176,0.812,0.8176,-4.9,-5.7,,Fanatics,,True,True,False,False
+4278053-ast-alt7,401937103,MIA @ IND,Alt assists,ast,Over,6.5,4278053.0,MIA,Davion Mitchell 7+ assists,-340,0.729,0.7462,0.729,-4.4,-5.7,,Fanatics,,True,True,False,False
+4278053-ast-alt8,401937103,MIA @ IND,Alt assists,ast,Over,7.5,4278053.0,MIA,Davion Mitchell 8+ assists,-195,0.6236,0.6711,0.6236,-3.7,-5.7,,Fanatics,,True,True,False,False
+4278053-ast-alt9,401937103,MIA @ IND,Alt assists,ast,Over,8.5,4278053.0,MIA,Davion Mitchell 9+ assists,-115,0.5046,0.5856,0.5046,-3.0,-5.7,,Fanatics,,True,True,False,False
+4278104-pts-alt11,401937105,BKN @ CHI,Alt points,pts,Over,10.5,4278104.0,BKN,Michael Porter Jr. 11+ points,-3000,0.913,0.8716,0.913,-5.5,-5.7,,Fanatics,,True,False,False,False
+4278104-pts-alt12,401937105,BKN @ CHI,Alt points,pts,Over,11.5,4278104.0,BKN,Michael Porter Jr. 12+ points,-2000,0.8985,0.8554,0.8985,-5.4,-5.7,,Fanatics,,True,False,False,False
+4278104-pts-alt13,401937105,BKN @ CHI,Alt points,pts,Over,12.5,4278104.0,BKN,Michael Porter Jr. 13+ points,-1400,0.8805,0.839,0.8805,-5.3,-5.7,,Fanatics,,True,False,False,False
+4278104-pts-alt14,401937105,BKN @ CHI,Alt points,pts,Over,13.5,4278104.0,BKN,Michael Porter Jr. 14+ points,-950,0.8535,0.818,0.8535,-5.1,-5.7,,Fanatics,,True,False,False,False
+4278104-pts-alt15,401937105,BKN @ CHI,Alt points,pts,Over,14.5,4278104.0,BKN,Michael Porter Jr. 15+ points,-650,0.8176,0.7929,0.8176,-4.9,-5.7,,Fanatics,,True,False,False,False
+4278104-pts-alt16,401937105,BKN @ CHI,Alt points,pts,Over,15.5,4278104.0,BKN,Michael Porter Jr. 16+ points,-500,0.7862,0.763,0.7862,-4.7,-5.7,,Fanatics,,True,False,False,False
+4278104-pts-alt17,401937105,BKN @ CHI,Alt points,pts,Over,16.5,4278104.0,BKN,Michael Porter Jr. 17+ points,-400,0.7547,0.7272,0.7547,-4.5,-5.7,,Fanatics,,True,False,False,True
+4278104-pts-alt18,401937105,BKN @ CHI,Alt points,pts,Over,17.5,4278104.0,BKN,Michael Porter Jr. 18+ points,-300,0.7075,0.6866,0.7075,-4.2,-5.7,,Fanatics,,True,False,False,True
+4278104-pts-alt19,401937105,BKN @ CHI,Alt points,pts,Over,18.5,4278104.0,BKN,Michael Porter Jr. 19+ points,-230,0.6575,0.6443,0.6575,-3.9,-5.7,,Fanatics,,True,False,False,True
+4278104-pts-alt20,401937105,BKN @ CHI,Alt points,pts,Over,19.5,4278104.0,BKN,Michael Porter Jr. 20+ points,-180,0.6065,0.6036,0.6065,-3.6,-5.7,,Fanatics,,True,False,False,True
+4278104-pts-alt21,401937105,BKN @ CHI,Alt points,pts,Over,20.5,4278104.0,BKN,Michael Porter Jr. 21+ points,-140,0.5503,0.5587,0.5503,-3.3,-5.7,,Fanatics,,True,False,False,False
+4278104-pts-alt22,401937105,BKN @ CHI,Alt points,pts,Over,21.5,4278104.0,BKN,Michael Porter Jr. 22+ points,-115,0.5046,0.5102,0.5046,-3.0,-5.7,,Fanatics,,True,False,False,False
+4278104-reb-alt4,401937105,BKN @ CHI,Alt rebounds,reb,Over,3.5,4278104.0,BKN,Michael Porter Jr. 4+ rebounds,-1400,0.8805,0.807,0.8805,-5.3,-5.7,,Fanatics,,True,False,False,False
+4278104-reb-alt5,401937105,BKN @ CHI,Alt rebounds,reb,Over,4.5,4278104.0,BKN,Michael Porter Jr. 5+ rebounds,-575,0.8036,0.7173,0.8036,-4.8,-5.7,,Fanatics,,True,False,False,False
+4278104-reb-alt6,401937105,BKN @ CHI,Alt rebounds,reb,Over,5.5,4278104.0,BKN,Michael Porter Jr. 6+ rebounds,-275,0.6918,0.6116,0.6918,-4.2,-5.7,,Fanatics,,True,False,False,True
+4278104-reb-alt7,401937105,BKN @ CHI,Alt rebounds,reb,Over,6.5,4278104.0,BKN,Michael Porter Jr. 7+ rebounds,-150,0.566,0.4907,0.566,-3.4,-5.7,,Fanatics,,True,False,False,False
+4278104-ast-alt2,401937105,BKN @ CHI,Alt assists,ast,Over,1.5,4278104.0,BKN,Michael Porter Jr. 2+ assists,-320,0.7188,0.6258,0.7188,-4.3,-5.7,,Fanatics,,True,False,False,True
+4278355-pts-alt5,401937103,MIA @ IND,Alt points,pts,Over,4.5,4278355.0,IND,Obi Toppin 5+ points,-575,0.8036,0.785,0.8036,-4.8,-5.7,,Fanatics,,True,False,False,False
+4278355-pts-alt6,401937103,MIA @ IND,Alt points,pts,Over,5.5,4278355.0,IND,Obi Toppin 6+ points,-375,0.7448,0.7445,0.7448,-4.5,-5.7,,Fanatics,,True,False,False,True
+4278355-pts-alt7,401937103,MIA @ IND,Alt points,pts,Over,6.5,4278355.0,IND,Obi Toppin 7+ points,-280,0.6951,0.704,0.6951,-4.2,-5.7,,Fanatics,,True,False,False,True
+4278355-pts-alt8,401937103,MIA @ IND,Alt points,pts,Over,7.5,4278355.0,IND,Obi Toppin 8+ points,-195,0.6236,0.657,0.6236,-3.7,-5.7,,Fanatics,,True,False,False,True
+4278355-pts-alt9,401937103,MIA @ IND,Alt points,pts,Over,8.5,4278355.0,IND,Obi Toppin 9+ points,-150,0.566,0.6062,0.566,-3.4,-5.7,,Fanatics,,True,False,False,False
+4278355-reb-alt2,401937103,MIA @ IND,Alt rebounds,reb,Over,1.5,4278355.0,IND,Obi Toppin 2+ rebounds,-550,0.7983,0.8056,0.7983,-4.8,-5.7,,Fanatics,,True,False,False,False
+4278355-reb-alt3,401937103,MIA @ IND,Alt rebounds,reb,Over,2.5,4278355.0,IND,Obi Toppin 3+ rebounds,-220,0.6486,0.7154,0.6486,-3.9,-5.7,,Fanatics,,True,False,False,True
+4395626-pts-alt5,401937105,BKN @ CHI,Alt points,pts,Over,4.5,4395626.0,CHI,Tre Jones 5+ points,-2000,0.8985,0.8565,0.8985,-5.4,-5.7,,Fanatics,0.8719,True,False,False,False
+4395626-pts-alt6,401937105,BKN @ CHI,Alt points,pts,Over,5.5,4395626.0,CHI,Tre Jones 6+ points,-1300,0.876,0.8269,0.876,-5.3,-5.7,,Fanatics,0.8479,True,False,False,False
+4395626-pts-alt7,401937105,BKN @ CHI,Alt points,pts,Over,6.5,4395626.0,CHI,Tre Jones 7+ points,-800,0.8386,0.796,0.8386,-5.0,-5.7,,Fanatics,0.8203,True,False,False,False
+4395626-pts-alt8,401937105,BKN @ CHI,Alt points,pts,Over,7.5,4395626.0,CHI,Tre Jones 8+ points,-550,0.7983,0.7583,0.7983,-4.8,-5.7,,Fanatics,0.7876,True,False,False,False
+4395626-pts-alt9,401937105,BKN @ CHI,Alt points,pts,Over,8.5,4395626.0,CHI,Tre Jones 9+ points,-375,0.7448,0.7119,0.7448,-4.5,-5.7,,Fanatics,0.7516,True,False,False,True
+4395626-pts-alt10,401937105,BKN @ CHI,Alt points,pts,Over,9.5,4395626.0,CHI,Tre Jones 10+ points,-275,0.6918,0.6684,0.6918,-4.2,-5.7,,Fanatics,0.7112,True,False,False,True
+4395626-pts-alt11,401937105,BKN @ CHI,Alt points,pts,Over,10.5,4395626.0,CHI,Tre Jones 11+ points,-195,0.6236,0.6176,0.6236,-3.7,-5.7,,Fanatics,0.6728,True,False,False,True
+4395626-pts-alt12,401937105,BKN @ CHI,Alt points,pts,Over,11.5,4395626.0,CHI,Tre Jones 12+ points,-150,0.566,0.5614,0.566,-3.4,-5.7,,Fanatics,0.627,True,False,False,False
+4395626-reb-alt2,401937105,BKN @ CHI,Alt rebounds,reb,Over,1.5,4395626.0,CHI,Tre Jones 2+ rebounds,-265,0.6849,0.6628,0.6849,-4.1,-5.7,,Fanatics,0.678,True,False,False,True
+4395626-ast-alt2,401937105,BKN @ CHI,Alt assists,ast,Over,1.5,4395626.0,CHI,Tre Jones 2+ assists,-2500,0.9071,0.8897,0.9071,-5.4,-5.7,,Fanatics,0.8912,True,False,False,False
+4395626-ast-alt3,401937105,BKN @ CHI,Alt assists,ast,Over,2.5,4395626.0,CHI,Tre Jones 3+ assists,-750,0.8324,0.8141,0.8324,-5.0,-5.7,,Fanatics,0.8341,True,False,False,False
+4395626-ast-alt4,401937105,BKN @ CHI,Alt assists,ast,Over,3.5,4395626.0,CHI,Tre Jones 4+ assists,-330,0.724,0.693,0.724,-4.3,-5.7,,Fanatics,0.7291,True,False,False,True
+4395626-ast-alt5,401937105,BKN @ CHI,Alt assists,ast,Over,4.5,4395626.0,CHI,Tre Jones 5+ assists,-165,0.5874,0.5564,0.5874,-3.5,-5.7,,Fanatics,0.6084,True,False,False,False
+4395628-pts-alt12,401937106,GS @ NO,Alt points,pts,Over,11.5,4395628.0,NO,Zion Williamson 12+ points,-2800,0.9109,0.8623,0.9109,-5.5,-5.7,,Fanatics,,True,False,False,False
+4395628-pts-alt13,401937106,GS @ NO,Alt points,pts,Over,12.5,4395628.0,NO,Zion Williamson 13+ points,-1800,0.8937,0.8443,0.8937,-5.4,-5.7,,Fanatics,,True,False,False,False
+4395628-pts-alt14,401937106,GS @ NO,Alt points,pts,Over,13.5,4395628.0,NO,Zion Williamson 14+ points,-1200,0.8708,0.8259,0.8708,-5.2,-5.7,,Fanatics,,True,False,False,False
+4395628-pts-alt15,401937106,GS @ NO,Alt points,pts,Over,14.5,4395628.0,NO,Zion Williamson 15+ points,-800,0.8386,0.8029,0.8386,-5.0,-5.7,,Fanatics,,True,False,False,False
+4395628-pts-alt16,401937106,GS @ NO,Alt points,pts,Over,15.5,4395628.0,NO,Zion Williamson 16+ points,-575,0.8036,0.7778,0.8036,-4.8,-5.7,,Fanatics,,True,False,False,False
+4395628-pts-alt17,401937106,GS @ NO,Alt points,pts,Over,16.5,4395628.0,NO,Zion Williamson 17+ points,-425,0.7637,0.746,0.7637,-4.6,-5.7,,Fanatics,,True,False,False,False
+4395628-pts-alt18,401937106,GS @ NO,Alt points,pts,Over,17.5,4395628.0,NO,Zion Williamson 18+ points,-320,0.7188,0.7096,0.7188,-4.3,-5.7,,Fanatics,,True,False,False,True
+4395628-pts-alt19,401937106,GS @ NO,Alt points,pts,Over,18.5,4395628.0,NO,Zion Williamson 19+ points,-245,0.6699,0.6692,0.6699,-4.0,-5.7,,Fanatics,,True,False,False,True
+4395628-pts-alt20,401937106,GS @ NO,Alt points,pts,Over,19.5,4395628.0,NO,Zion Williamson 20+ points,-180,0.6065,0.6291,0.6065,-3.6,-5.7,,Fanatics,,True,False,False,True
+4395628-pts-alt21,401937106,GS @ NO,Alt points,pts,Over,20.5,4395628.0,NO,Zion Williamson 21+ points,-135,0.542,0.5897,0.542,-3.3,-5.7,,Fanatics,,True,False,False,False
+4395628-reb-alt3,401937106,GS @ NO,Alt rebounds,reb,Over,2.5,4395628.0,NO,Zion Williamson 3+ rebounds,-1500,0.8844,0.8177,0.8844,-5.3,-5.7,,Fanatics,,True,False,False,False
+4395628-reb-alt4,401937106,GS @ NO,Alt rebounds,reb,Over,3.5,4395628.0,NO,Zion Williamson 4+ rebounds,-550,0.7983,0.7483,0.7983,-4.8,-5.7,,Fanatics,,True,False,False,False
+4395628-reb-alt5,401937106,GS @ NO,Alt rebounds,reb,Over,4.5,4395628.0,NO,Zion Williamson 5+ rebounds,-245,0.6699,0.6507,0.6699,-4.0,-5.7,,Fanatics,,True,False,False,True
+4395628-reb-alt6,401937106,GS @ NO,Alt rebounds,reb,Over,5.5,4395628.0,NO,Zion Williamson 6+ rebounds,-125,0.5241,0.5403,0.5241,-3.1,-5.7,,Fanatics,,True,False,False,False
+4395628-ast-alt2,401937106,GS @ NO,Alt assists,ast,Over,1.5,4395628.0,NO,Zion Williamson 2+ assists,-650,0.8176,0.6847,0.8176,-4.9,-5.7,,Fanatics,,True,False,False,False
+4395628-ast-alt3,401937106,GS @ NO,Alt assists,ast,Over,2.5,4395628.0,NO,Zion Williamson 3+ assists,-210,0.6391,0.5637,0.6391,-3.8,-5.7,,Fanatics,,True,False,False,True
+4395651-pts-alt9,401937104,CHA @ TOR,Alt points,pts,Over,8.5,4395651.0,CHA,Coby White 9+ points,-2200,0.9024,0.8491,0.9024,-5.4,-5.7,,Fanatics,,True,True,False,False
+4395651-pts-alt10,401937104,CHA @ TOR,Alt points,pts,Over,9.5,4395651.0,CHA,Coby White 10+ points,-1500,0.8844,0.826,0.8844,-5.3,-5.7,,Fanatics,,True,True,False,False
+4395651-pts-alt11,401937104,CHA @ TOR,Alt points,pts,Over,10.5,4395651.0,CHA,Coby White 11+ points,-950,0.8535,0.8037,0.8535,-5.1,-5.7,,Fanatics,,True,True,False,False
+4395651-pts-alt12,401937104,CHA @ TOR,Alt points,pts,Over,11.5,4395651.0,CHA,Coby White 12+ points,-700,0.8255,0.7716,0.8255,-5.0,-5.7,,Fanatics,,True,True,False,False
+4395651-pts-alt13,401937104,CHA @ TOR,Alt points,pts,Over,12.5,4395651.0,CHA,Coby White 13+ points,-500,0.7862,0.7367,0.7862,-4.7,-5.7,,Fanatics,,True,True,False,False
+4395651-pts-alt14,401937104,CHA @ TOR,Alt points,pts,Over,13.5,4395651.0,CHA,Coby White 14+ points,-375,0.7448,0.7035,0.7448,-4.5,-5.7,,Fanatics,,True,True,False,False
+4395651-pts-alt15,401937104,CHA @ TOR,Alt points,pts,Over,14.5,4395651.0,CHA,Coby White 15+ points,-280,0.6951,0.665,0.6951,-4.2,-5.7,,Fanatics,,True,True,False,False
+4395651-pts-alt16,401937104,CHA @ TOR,Alt points,pts,Over,15.5,4395651.0,CHA,Coby White 16+ points,-220,0.6486,0.6241,0.6486,-3.9,-5.7,,Fanatics,,True,True,False,False
+4395651-pts-alt17,401937104,CHA @ TOR,Alt points,pts,Over,16.5,4395651.0,CHA,Coby White 17+ points,-180,0.6065,0.5793,0.6065,-3.6,-5.7,,Fanatics,,True,True,False,False
+4395651-pts-alt18,401937104,CHA @ TOR,Alt points,pts,Over,17.5,4395651.0,CHA,Coby White 18+ points,-135,0.542,0.529,0.542,-3.3,-5.7,,Fanatics,,True,True,False,False
+4395651-reb-alt2,401937104,CHA @ TOR,Alt rebounds,reb,Over,1.5,4395651.0,CHA,Coby White 2+ rebounds,-475,0.7793,0.6766,0.7793,-4.7,-5.7,,Fanatics,,True,True,False,False
+4395651-reb-alt3,401937104,CHA @ TOR,Alt rebounds,reb,Over,2.5,4395651.0,CHA,Coby White 3+ rebounds,-165,0.5874,0.5228,0.5874,-3.5,-5.7,,Fanatics,,True,True,False,False
+4395651-ast-alt2,401937104,CHA @ TOR,Alt assists,ast,Over,1.5,4395651.0,CHA,Coby White 2+ assists,-1200,0.8708,0.8207,0.8708,-5.2,-5.7,,Fanatics,,True,True,False,False
+4395651-ast-alt3,401937104,CHA @ TOR,Alt assists,ast,Over,2.5,4395651.0,CHA,Coby White 3+ assists,-340,0.729,0.6725,0.729,-4.4,-5.7,,Fanatics,,True,True,False,False
+4395651-ast-alt4,401937104,CHA @ TOR,Alt assists,ast,Over,3.5,4395651.0,CHA,Coby White 4+ assists,-150,0.566,0.5026,0.566,-3.4,-5.7,,Fanatics,,True,True,False,False
+4395712-pts-alt7,401937103,MIA @ IND,Alt points,pts,Over,6.5,4395712.0,IND,Andrew Nembhard 7+ points,-2200,0.9024,0.8302,0.9024,-5.4,-5.7,,Fanatics,,True,False,False,False
+4395712-pts-alt8,401937103,MIA @ IND,Alt points,pts,Over,7.5,4395712.0,IND,Andrew Nembhard 8+ points,-1300,0.876,0.806,0.876,-5.3,-5.7,,Fanatics,,True,False,False,False
+4395712-pts-alt9,401937103,MIA @ IND,Alt points,pts,Over,8.5,4395712.0,IND,Andrew Nembhard 9+ points,-900,0.8491,0.7775,0.8491,-5.1,-5.7,,Fanatics,,True,False,False,False
+4395712-pts-alt10,401937103,MIA @ IND,Alt points,pts,Over,9.5,4395712.0,IND,Andrew Nembhard 10+ points,-600,0.8086,0.7405,0.8086,-4.9,-5.7,,Fanatics,,True,False,False,False
+4395712-pts-alt11,401937103,MIA @ IND,Alt points,pts,Over,10.5,4395712.0,IND,Andrew Nembhard 11+ points,-450,0.7719,0.6986,0.7719,-4.6,-5.7,,Fanatics,,True,False,False,False
+4395712-pts-alt12,401937103,MIA @ IND,Alt points,pts,Over,11.5,4395712.0,IND,Andrew Nembhard 12+ points,-320,0.7188,0.6652,0.7188,-4.3,-5.7,,Fanatics,,True,False,False,True
+4395712-pts-alt13,401937103,MIA @ IND,Alt points,pts,Over,12.5,4395712.0,IND,Andrew Nembhard 13+ points,-230,0.6575,0.6225,0.6575,-3.9,-5.7,,Fanatics,,True,False,False,True
+4395712-pts-alt14,401937103,MIA @ IND,Alt points,pts,Over,13.5,4395712.0,IND,Andrew Nembhard 14+ points,-170,0.594,0.5767,0.594,-3.6,-5.7,,Fanatics,,True,False,False,False
+4395712-pts-alt15,401937103,MIA @ IND,Alt points,pts,Over,14.5,4395712.0,IND,Andrew Nembhard 15+ points,-135,0.542,0.5295,0.542,-3.3,-5.7,,Fanatics,,True,False,False,False
+4395712-reb-alt2,401937103,MIA @ IND,Alt rebounds,reb,Over,1.5,4395712.0,IND,Andrew Nembhard 2+ rebounds,-350,0.7338,0.6622,0.7338,-4.4,-5.7,,Fanatics,,True,False,False,True
+4395712-reb-alt3,401937103,MIA @ IND,Alt rebounds,reb,Over,2.5,4395712.0,IND,Andrew Nembhard 3+ rebounds,-120,0.5146,0.48,0.5146,-3.1,-5.7,,Fanatics,,True,False,False,False
+4395712-ast-alt3,401937103,MIA @ IND,Alt assists,ast,Over,2.5,4395712.0,IND,Andrew Nembhard 3+ assists,-1800,0.8937,0.9008,0.8937,-5.4,-5.7,,Fanatics,,True,False,False,False
+4395712-ast-alt4,401937103,MIA @ IND,Alt assists,ast,Over,3.5,4395712.0,IND,Andrew Nembhard 4+ assists,-650,0.8176,0.8762,0.8176,-4.9,-5.7,,Fanatics,,True,False,False,False
+4395712-ast-alt5,401937103,MIA @ IND,Alt assists,ast,Over,4.5,4395712.0,IND,Andrew Nembhard 5+ assists,-280,0.6951,0.8346,0.6951,-4.2,-5.7,,Fanatics,,True,False,False,True
+4395712-ast-alt6,401937103,MIA @ IND,Alt assists,ast,Over,5.5,4395712.0,IND,Andrew Nembhard 6+ assists,-150,0.566,0.7607,0.566,-3.4,-5.7,,Fanatics,,True,False,False,False
+4395724-pts-alt8,401937104,CHA @ TOR,Alt points,pts,Over,7.5,4395724.0,TOR,Immanuel Quickley 8+ points,-2800,0.9109,0.8509,0.9109,-5.5,-5.7,,Fanatics,,True,False,False,False
+4395724-pts-alt9,401937104,CHA @ TOR,Alt points,pts,Over,8.5,4395724.0,TOR,Immanuel Quickley 9+ points,-1800,0.8937,0.8249,0.8937,-5.4,-5.7,,Fanatics,,True,False,False,False
+4395724-pts-alt10,401937104,CHA @ TOR,Alt points,pts,Over,9.5,4395724.0,TOR,Immanuel Quickley 10+ points,-1100,0.8648,0.7985,0.8648,-5.2,-5.7,,Fanatics,,True,False,False,False
+4395724-pts-alt11,401937104,CHA @ TOR,Alt points,pts,Over,10.5,4395724.0,TOR,Immanuel Quickley 11+ points,-750,0.8324,0.7631,0.8324,-5.0,-5.7,,Fanatics,,True,False,False,False
+4395724-pts-alt12,401937104,CHA @ TOR,Alt points,pts,Over,11.5,4395724.0,TOR,Immanuel Quickley 12+ points,-550,0.7983,0.7246,0.7983,-4.8,-5.7,,Fanatics,,True,False,False,False
+4395724-pts-alt13,401937104,CHA @ TOR,Alt points,pts,Over,12.5,4395724.0,TOR,Immanuel Quickley 13+ points,-375,0.7448,0.6833,0.7448,-4.5,-5.7,,Fanatics,,True,False,False,True
+4395724-pts-alt14,401937104,CHA @ TOR,Alt points,pts,Over,13.5,4395724.0,TOR,Immanuel Quickley 14+ points,-280,0.6951,0.6396,0.6951,-4.2,-5.7,,Fanatics,,True,False,False,True
+4395724-pts-alt15,401937104,CHA @ TOR,Alt points,pts,Over,14.5,4395724.0,TOR,Immanuel Quickley 15+ points,-210,0.6391,0.589,0.6391,-3.8,-5.7,,Fanatics,,True,False,False,True
+4395724-pts-alt16,401937104,CHA @ TOR,Alt points,pts,Over,15.5,4395724.0,TOR,Immanuel Quickley 16+ points,-165,0.5874,0.5333,0.5874,-3.5,-5.7,,Fanatics,,True,False,False,False
+4395724-pts-alt17,401937104,CHA @ TOR,Alt points,pts,Over,16.5,4395724.0,TOR,Immanuel Quickley 17+ points,-125,0.5241,0.481,0.5241,-3.1,-5.7,,Fanatics,,True,False,False,False
+4395724-reb-alt2,401937104,CHA @ TOR,Alt rebounds,reb,Over,1.5,4395724.0,TOR,Immanuel Quickley 2+ rebounds,-750,0.8324,0.7751,0.8324,-5.0,-5.7,,Fanatics,,True,False,False,False
+4395724-reb-alt3,401937104,CHA @ TOR,Alt rebounds,reb,Over,2.5,4395724.0,TOR,Immanuel Quickley 3+ rebounds,-230,0.6575,0.6118,0.6575,-3.9,-5.7,,Fanatics,,True,False,False,True
+4395724-ast-alt3,401937104,CHA @ TOR,Alt assists,ast,Over,2.5,4395724.0,TOR,Immanuel Quickley 3+ assists,-2800,0.9109,0.8895,0.9109,-5.5,-5.7,,Fanatics,,True,False,False,False
+4395724-ast-alt4,401937104,CHA @ TOR,Alt assists,ast,Over,3.5,4395724.0,TOR,Immanuel Quickley 4+ assists,-900,0.8491,0.837,0.8491,-5.1,-5.7,,Fanatics,,True,False,False,False
+4395724-ast-alt5,401937104,CHA @ TOR,Alt assists,ast,Over,4.5,4395724.0,TOR,Immanuel Quickley 5+ assists,-400,0.7547,0.7466,0.7547,-4.5,-5.7,,Fanatics,,True,False,True,True
+4395724-ast-alt6,401937104,CHA @ TOR,Alt assists,ast,Over,5.5,4395724.0,TOR,Immanuel Quickley 6+ assists,-195,0.6236,0.6409,0.6236,-3.7,-5.7,,Fanatics,,True,False,False,True
+4396909-pts-alt6,401937103,MIA @ IND,Alt points,pts,Over,5.5,4396909.0,IND,Aaron Nesmith 6+ points,-1800,0.8937,0.8299,0.8937,-5.4,-5.7,,Fanatics,,True,False,False,False
+4396909-pts-alt7,401937103,MIA @ IND,Alt points,pts,Over,6.5,4396909.0,IND,Aaron Nesmith 7+ points,-1100,0.8648,0.8004,0.8648,-5.2,-5.7,,Fanatics,,True,False,False,False
+4396909-pts-alt8,401937103,MIA @ IND,Alt points,pts,Over,7.5,4396909.0,IND,Aaron Nesmith 8+ points,-650,0.8176,0.7648,0.8176,-4.9,-5.7,,Fanatics,,True,False,False,False
+4396909-pts-alt9,401937103,MIA @ IND,Alt points,pts,Over,8.5,4396909.0,IND,Aaron Nesmith 9+ points,-450,0.7719,0.719,0.7719,-4.6,-5.7,,Fanatics,,True,False,False,False
+4396909-pts-alt10,401937103,MIA @ IND,Alt points,pts,Over,9.5,4396909.0,IND,Aaron Nesmith 10+ points,-320,0.7188,0.6752,0.7188,-4.3,-5.7,,Fanatics,,True,False,False,True
+4396909-pts-alt11,401937103,MIA @ IND,Alt points,pts,Over,10.5,4396909.0,IND,Aaron Nesmith 11+ points,-230,0.6575,0.6261,0.6575,-3.9,-5.7,,Fanatics,,True,False,False,True
+4396909-pts-alt12,401937103,MIA @ IND,Alt points,pts,Over,11.5,4396909.0,IND,Aaron Nesmith 12+ points,-165,0.5874,0.5724,0.5874,-3.5,-5.7,,Fanatics,,True,False,False,False
+4396909-pts-alt13,401937103,MIA @ IND,Alt points,pts,Over,12.5,4396909.0,IND,Aaron Nesmith 13+ points,-125,0.5241,0.5194,0.5241,-3.1,-5.7,,Fanatics,,True,False,False,False
+4396909-reb-alt2,401937103,MIA @ IND,Alt rebounds,reb,Over,1.5,4396909.0,IND,Aaron Nesmith 2+ rebounds,-1400,0.8805,0.7996,0.8805,-5.3,-5.7,,Fanatics,,True,False,False,False
+4396909-reb-alt3,401937103,MIA @ IND,Alt rebounds,reb,Over,2.5,4396909.0,IND,Aaron Nesmith 3+ rebounds,-400,0.7547,0.6499,0.7547,-4.5,-5.7,,Fanatics,,True,False,True,True
+4396909-reb-alt4,401937103,MIA @ IND,Alt rebounds,reb,Over,3.5,4396909.0,IND,Aaron Nesmith 4+ rebounds,-155,0.5734,0.5023,0.5734,-3.4,-5.7,,Fanatics,,True,False,False,False
+4396909-ast-alt2,401937103,MIA @ IND,Alt assists,ast,Over,1.5,4396909.0,IND,Aaron Nesmith 2+ assists,-155,0.5734,0.6676,0.5734,-3.4,-5.7,,Fanatics,,True,False,False,False
+4396971-pts-alt7,401937104,CHA @ TOR,Alt points,pts,Over,6.5,4396971.0,CHA,Naz Reid 7+ points,-3000,0.913,0.8326,0.913,-5.5,-5.7,,Fanatics,,True,False,False,False
+4396971-pts-alt8,401937104,CHA @ TOR,Alt points,pts,Over,7.5,4396971.0,CHA,Naz Reid 8+ points,-2000,0.8985,0.8077,0.8985,-5.4,-5.7,,Fanatics,,True,False,False,False
+4396971-pts-alt9,401937104,CHA @ TOR,Alt points,pts,Over,8.5,4396971.0,CHA,Naz Reid 9+ points,-1400,0.8805,0.7795,0.8805,-5.3,-5.7,,Fanatics,,True,False,False,False
+4396971-pts-alt10,401937104,CHA @ TOR,Alt points,pts,Over,9.5,4396971.0,CHA,Naz Reid 10+ points,-900,0.8491,0.7426,0.8491,-5.1,-5.7,,Fanatics,,True,False,False,False
+4396971-pts-alt11,401937104,CHA @ TOR,Alt points,pts,Over,10.5,4396971.0,CHA,Naz Reid 11+ points,-600,0.8086,0.7039,0.8086,-4.9,-5.7,,Fanatics,,True,False,False,False
+4396971-pts-alt12,401937104,CHA @ TOR,Alt points,pts,Over,11.5,4396971.0,CHA,Naz Reid 12+ points,-425,0.7637,0.6699,0.7637,-4.6,-5.7,,Fanatics,,True,False,False,False
+4396971-pts-alt13,401937104,CHA @ TOR,Alt points,pts,Over,12.5,4396971.0,CHA,Naz Reid 13+ points,-320,0.7188,0.6279,0.7188,-4.3,-5.7,,Fanatics,,True,False,False,True
+4396971-pts-alt14,401937104,CHA @ TOR,Alt points,pts,Over,13.5,4396971.0,CHA,Naz Reid 14+ points,-245,0.6699,0.5818,0.6699,-4.0,-5.7,,Fanatics,,True,False,False,True
+4396971-pts-alt15,401937104,CHA @ TOR,Alt points,pts,Over,14.5,4396971.0,CHA,Naz Reid 15+ points,-180,0.6065,0.5357,0.6065,-3.6,-5.7,,Fanatics,,True,False,False,True
+4396971-pts-alt16,401937104,CHA @ TOR,Alt points,pts,Over,15.5,4396971.0,CHA,Naz Reid 16+ points,-135,0.542,0.4912,0.542,-3.3,-5.7,,Fanatics,,True,False,False,False
+4396971-reb-alt4,401937104,CHA @ TOR,Alt rebounds,reb,Over,3.5,4396971.0,CHA,Naz Reid 4+ rebounds,-1400,0.8805,0.8427,0.8805,-5.3,-5.7,,Fanatics,,True,False,False,False
+4396971-reb-alt5,401937104,CHA @ TOR,Alt rebounds,reb,Over,4.5,4396971.0,CHA,Naz Reid 5+ rebounds,-600,0.8086,0.7936,0.8086,-4.9,-5.7,,Fanatics,,True,False,False,False
+4396971-reb-alt6,401937104,CHA @ TOR,Alt rebounds,reb,Over,5.5,4396971.0,CHA,Naz Reid 6+ rebounds,-300,0.7075,0.7139,0.7075,-4.2,-5.7,,Fanatics,,True,False,False,True
+4396971-reb-alt7,401937104,CHA @ TOR,Alt rebounds,reb,Over,6.5,4396971.0,CHA,Naz Reid 7+ rebounds,-155,0.5734,0.6222,0.5734,-3.4,-5.7,,Fanatics,,True,False,False,False
+4396971-ast-alt2,401937104,CHA @ TOR,Alt assists,ast,Over,1.5,4396971.0,CHA,Naz Reid 2+ assists,-275,0.6918,0.603,0.6918,-4.2,-5.7,,Fanatics,,True,False,False,True
+4396993-pts-alt5,401937103,MIA @ IND,Alt points,pts,Over,4.5,4396993.0,IND,Tyrese Haliburton 5+ points,-2800,0.9109,0.9061,0.9109,-5.5,-5.7,,Fanatics,0.8747,True,False,False,False
+4396993-pts-alt6,401937103,MIA @ IND,Alt points,pts,Over,5.5,4396993.0,IND,Tyrese Haliburton 6+ points,-1500,0.8844,0.8939,0.8844,-5.3,-5.7,,Fanatics,0.8533,True,False,False,False
+4396993-pts-alt7,401937103,MIA @ IND,Alt points,pts,Over,6.5,4396993.0,IND,Tyrese Haliburton 7+ points,-950,0.8535,0.8796,0.8535,-5.1,-5.7,,Fanatics,0.8262,True,False,False,False
+4396993-pts-alt8,401937103,MIA @ IND,Alt points,pts,Over,7.5,4396993.0,IND,Tyrese Haliburton 8+ points,-650,0.8176,0.8633,0.8176,-4.9,-5.7,,Fanatics,0.7998,True,False,False,False
+4396993-pts-alt9,401937103,MIA @ IND,Alt points,pts,Over,8.5,4396993.0,IND,Tyrese Haliburton 9+ points,-450,0.7719,0.8435,0.7719,-4.6,-5.7,,Fanatics,0.7682,True,False,False,False
+4396993-pts-alt10,401937103,MIA @ IND,Alt points,pts,Over,9.5,4396993.0,IND,Tyrese Haliburton 10+ points,-300,0.7075,0.8194,0.7075,-4.2,-5.7,,Fanatics,0.7302,True,False,False,True
+4396993-pts-alt11,401937103,MIA @ IND,Alt points,pts,Over,10.5,4396993.0,IND,Tyrese Haliburton 11+ points,-230,0.6575,0.7929,0.6575,-3.9,-5.7,,Fanatics,0.6897,True,False,False,True
+4396993-pts-alt12,401937103,MIA @ IND,Alt points,pts,Over,11.5,4396993.0,IND,Tyrese Haliburton 12+ points,-170,0.594,0.7602,0.594,-3.6,-5.7,,Fanatics,0.6507,True,False,False,False
+4396993-pts-alt13,401937103,MIA @ IND,Alt points,pts,Over,12.5,4396993.0,IND,Tyrese Haliburton 13+ points,-135,0.542,0.7239,0.542,-3.3,-5.7,,Fanatics,0.6061,True,False,False,False
+4396993-reb-alt2,401937103,MIA @ IND,Alt rebounds,reb,Over,1.5,4396993.0,IND,Tyrese Haliburton 2+ rebounds,-400,0.7547,0.8049,0.7547,-4.5,-5.7,,Fanatics,0.782,True,False,False,True
+4396993-reb-alt3,401937103,MIA @ IND,Alt rebounds,reb,Over,2.5,4396993.0,IND,Tyrese Haliburton 3+ rebounds,-135,0.542,0.6581,0.542,-3.3,-5.7,,Fanatics,0.6223,True,False,False,False
+4396993-ast-alt3,401937103,MIA @ IND,Alt assists,ast,Over,2.5,4396993.0,IND,Tyrese Haliburton 3+ assists,-3000,0.913,0.8972,0.913,-5.5,-5.7,,Fanatics,0.8939,True,False,False,False
+4396993-ast-alt4,401937103,MIA @ IND,Alt assists,ast,Over,3.5,4396993.0,IND,Tyrese Haliburton 4+ assists,-1200,0.8708,0.8737,0.8708,-5.2,-5.7,,Fanatics,0.8479,True,False,False,False
+4396993-ast-alt5,401937103,MIA @ IND,Alt assists,ast,Over,4.5,4396993.0,IND,Tyrese Haliburton 5+ assists,-525,0.7925,0.8297,0.7925,-4.8,-5.7,,Fanatics,0.7745,True,False,False,False
+4396993-ast-alt6,401937103,MIA @ IND,Alt assists,ast,Over,5.5,4396993.0,IND,Tyrese Haliburton 6+ assists,-255,0.6777,0.7559,0.6777,-4.1,-5.7,,Fanatics,0.6844,True,False,False,True
+4396993-ast-alt7,401937103,MIA @ IND,Alt assists,ast,Over,6.5,4396993.0,IND,Tyrese Haliburton 7+ assists,-150,0.566,0.6715,0.566,-3.4,-5.7,,Fanatics,0.5787,True,False,False,False
+4397136-pts-alt5,401937106,GS @ NO,Alt points,pts,Over,4.5,4397136.0,NO,Saddiq Bey 5+ points,-3000,0.913,0.9029,0.913,-5.5,-5.7,,Fanatics,,True,False,False,False
+4397136-pts-alt6,401937106,GS @ NO,Alt points,pts,Over,5.5,4397136.0,NO,Saddiq Bey 6+ points,-1800,0.8937,0.8889,0.8937,-5.4,-5.7,,Fanatics,,True,False,False,False
+4397136-pts-alt7,401937106,GS @ NO,Alt points,pts,Over,6.5,4397136.0,NO,Saddiq Bey 7+ points,-1100,0.8648,0.8733,0.8648,-5.2,-5.7,,Fanatics,,True,False,False,False
+4397136-pts-alt8,401937106,GS @ NO,Alt points,pts,Over,7.5,4397136.0,NO,Saddiq Bey 8+ points,-650,0.8176,0.8519,0.8176,-4.9,-5.7,,Fanatics,,True,False,False,False
+4397136-pts-alt9,401937106,GS @ NO,Alt points,pts,Over,8.5,4397136.0,NO,Saddiq Bey 9+ points,-450,0.7719,0.826,0.7719,-4.6,-5.7,,Fanatics,,True,False,False,False
+4397136-pts-alt10,401937106,GS @ NO,Alt points,pts,Over,9.5,4397136.0,NO,Saddiq Bey 10+ points,-300,0.7075,0.8011,0.7075,-4.2,-5.7,,Fanatics,,True,False,False,True
+4397136-pts-alt11,401937106,GS @ NO,Alt points,pts,Over,10.5,4397136.0,NO,Saddiq Bey 11+ points,-220,0.6486,0.7644,0.6486,-3.9,-5.7,,Fanatics,,True,False,False,True
+4397136-pts-alt12,401937106,GS @ NO,Alt points,pts,Over,11.5,4397136.0,NO,Saddiq Bey 12+ points,-165,0.5874,0.7269,0.5874,-3.5,-5.7,,Fanatics,,True,False,False,False
+4397136-pts-alt13,401937106,GS @ NO,Alt points,pts,Over,12.5,4397136.0,NO,Saddiq Bey 13+ points,-120,0.5146,0.6856,0.5146,-3.1,-5.7,,Fanatics,,True,False,False,False
+4397136-reb-alt2,401937106,GS @ NO,Alt rebounds,reb,Over,1.5,4397136.0,NO,Saddiq Bey 2+ rebounds,-1500,0.8844,0.8771,0.8844,-5.3,-5.7,,Fanatics,,True,False,False,False
+4397136-reb-alt3,401937106,GS @ NO,Alt rebounds,reb,Over,2.5,4397136.0,NO,Saddiq Bey 3+ rebounds,-450,0.7719,0.7883,0.7719,-4.6,-5.7,,Fanatics,,True,False,False,False
+4397136-reb-alt4,401937106,GS @ NO,Alt rebounds,reb,Over,3.5,4397136.0,NO,Saddiq Bey 4+ rebounds,-180,0.6065,0.6763,0.6065,-3.6,-5.7,,Fanatics,,True,False,False,True
+4397136-ast-alt2,401937106,GS @ NO,Alt assists,ast,Over,1.5,4397136.0,NO,Saddiq Bey 2+ assists,-245,0.6699,0.6676,0.6699,-4.0,-5.7,,Fanatics,,True,False,False,True
+4397189-pts-alt7,401937105,BKN @ CHI,Alt points,pts,Over,6.5,4397189.0,CHI,Jalen Smith 7+ points,-2000,0.8985,0.8209,0.8985,-5.4,-5.7,,Fanatics,,True,False,False,False
+4397189-pts-alt8,401937105,BKN @ CHI,Alt points,pts,Over,7.5,4397189.0,CHI,Jalen Smith 8+ points,-1200,0.8708,0.7886,0.8708,-5.2,-5.7,,Fanatics,,True,False,False,False
+4397189-pts-alt9,401937105,BKN @ CHI,Alt points,pts,Over,8.5,4397189.0,CHI,Jalen Smith 9+ points,-800,0.8386,0.7546,0.8386,-5.0,-5.7,,Fanatics,,True,False,False,False
+4397189-pts-alt10,401937105,BKN @ CHI,Alt points,pts,Over,9.5,4397189.0,CHI,Jalen Smith 10+ points,-575,0.8036,0.714,0.8036,-4.8,-5.7,,Fanatics,,True,False,False,False
+4397189-pts-alt11,401937105,BKN @ CHI,Alt points,pts,Over,10.5,4397189.0,CHI,Jalen Smith 11+ points,-400,0.7547,0.6744,0.7547,-4.5,-5.7,,Fanatics,,True,False,False,True
+4397189-pts-alt12,401937105,BKN @ CHI,Alt points,pts,Over,11.5,4397189.0,CHI,Jalen Smith 12+ points,-300,0.7075,0.6296,0.7075,-4.2,-5.7,,Fanatics,,True,False,False,True
+4397189-pts-alt13,401937105,BKN @ CHI,Alt points,pts,Over,12.5,4397189.0,CHI,Jalen Smith 13+ points,-220,0.6486,0.5804,0.6486,-3.9,-5.7,,Fanatics,,True,False,False,True
+4397189-pts-alt14,401937105,BKN @ CHI,Alt points,pts,Over,13.5,4397189.0,CHI,Jalen Smith 14+ points,-165,0.5874,0.5304,0.5874,-3.5,-5.7,,Fanatics,,True,False,False,False
+4397189-pts-alt15,401937105,BKN @ CHI,Alt points,pts,Over,14.5,4397189.0,CHI,Jalen Smith 15+ points,-125,0.5241,0.4824,0.5241,-3.1,-5.7,,Fanatics,,True,False,False,False
+4397189-reb-alt4,401937105,BKN @ CHI,Alt rebounds,reb,Over,3.5,4397189.0,CHI,Jalen Smith 4+ rebounds,-2500,0.9071,0.8119,0.9071,-5.4,-5.7,,Fanatics,,True,False,False,False
+4397189-reb-alt5,401937105,BKN @ CHI,Alt rebounds,reb,Over,4.5,4397189.0,CHI,Jalen Smith 5+ rebounds,-950,0.8535,0.7245,0.8535,-5.1,-5.7,,Fanatics,,True,False,False,False
+4397189-reb-alt6,401937105,BKN @ CHI,Alt rebounds,reb,Over,5.5,4397189.0,CHI,Jalen Smith 6+ rebounds,-475,0.7793,0.6239,0.7793,-4.7,-5.7,,Fanatics,,True,False,False,False
+4397189-reb-alt7,401937105,BKN @ CHI,Alt rebounds,reb,Over,6.5,4397189.0,CHI,Jalen Smith 7+ rebounds,-255,0.6777,0.5073,0.6777,-4.1,-5.7,,Fanatics,,True,False,False,True
+4397189-reb-alt8,401937105,BKN @ CHI,Alt rebounds,reb,Over,7.5,4397189.0,CHI,Jalen Smith 8+ rebounds,-150,0.566,0.4024,0.566,-3.4,-5.7,,Fanatics,,True,False,False,False
+4397189-ast-alt2,401937105,BKN @ CHI,Alt assists,ast,Over,1.5,4397189.0,CHI,Jalen Smith 2+ assists,-220,0.6486,0.5957,0.6486,-3.9,-5.7,,Fanatics,,True,False,False,True
+4397688-pts-alt8,401937106,GS @ NO,Alt points,pts,Over,7.5,4397688.0,NO,Trey Murphy III 8+ points,-4000,0.9204,0.8744,0.9204,-5.5,-5.7,,Fanatics,,True,False,False,False
+4397688-pts-alt9,401937106,GS @ NO,Alt points,pts,Over,8.5,4397688.0,NO,Trey Murphy III 9+ points,-2000,0.8985,0.8565,0.8985,-5.4,-5.7,,Fanatics,,True,False,False,False
+4397688-pts-alt10,401937106,GS @ NO,Alt points,pts,Over,9.5,4397688.0,NO,Trey Murphy III 10+ points,-1300,0.876,0.835,0.876,-5.3,-5.7,,Fanatics,,True,False,False,False
+4397688-pts-alt11,401937106,GS @ NO,Alt points,pts,Over,10.5,4397688.0,NO,Trey Murphy III 11+ points,-850,0.8441,0.8133,0.8441,-5.1,-5.7,,Fanatics,,True,False,False,False
+4397688-pts-alt12,401937106,GS @ NO,Alt points,pts,Over,11.5,4397688.0,NO,Trey Murphy III 12+ points,-600,0.8086,0.7857,0.8086,-4.9,-5.7,,Fanatics,,True,False,False,False
+4397688-pts-alt13,401937106,GS @ NO,Alt points,pts,Over,12.5,4397688.0,NO,Trey Murphy III 13+ points,-425,0.7637,0.7564,0.7637,-4.6,-5.7,,Fanatics,,True,False,False,False
+4397688-pts-alt14,401937106,GS @ NO,Alt points,pts,Over,13.5,4397688.0,NO,Trey Murphy III 14+ points,-320,0.7188,0.7227,0.7188,-4.3,-5.7,,Fanatics,,True,False,False,True
+4397688-pts-alt15,401937106,GS @ NO,Alt points,pts,Over,14.5,4397688.0,NO,Trey Murphy III 15+ points,-235,0.6618,0.686,0.6618,-4.0,-5.7,,Fanatics,,True,False,False,True
+4397688-pts-alt16,401937106,GS @ NO,Alt points,pts,Over,15.5,4397688.0,NO,Trey Murphy III 16+ points,-170,0.594,0.6488,0.594,-3.6,-5.7,,Fanatics,,True,False,False,False
+4397688-pts-alt17,401937106,GS @ NO,Alt points,pts,Over,16.5,4397688.0,NO,Trey Murphy III 17+ points,-135,0.542,0.6072,0.542,-3.3,-5.7,,Fanatics,,True,False,False,False
+4397688-reb-alt2,401937106,GS @ NO,Alt rebounds,reb,Over,1.5,4397688.0,NO,Trey Murphy III 2+ rebounds,-2800,0.9109,0.8809,0.9109,-5.5,-5.7,,Fanatics,,True,False,False,False
+4397688-reb-alt3,401937106,GS @ NO,Alt rebounds,reb,Over,2.5,4397688.0,NO,Trey Murphy III 3+ rebounds,-750,0.8324,0.7981,0.8324,-5.0,-5.7,,Fanatics,,True,False,False,False
+4397688-reb-alt4,401937106,GS @ NO,Alt rebounds,reb,Over,3.5,4397688.0,NO,Trey Murphy III 4+ rebounds,-275,0.6918,0.6899,0.6918,-4.2,-5.7,,Fanatics,,True,False,False,True
+4397688-reb-alt5,401937106,GS @ NO,Alt rebounds,reb,Over,4.5,4397688.0,NO,Trey Murphy III 5+ rebounds,-125,0.5241,0.5666,0.5241,-3.1,-5.7,,Fanatics,,True,False,False,False
+4397688-ast-alt2,401937106,GS @ NO,Alt assists,ast,Over,1.5,4397688.0,NO,Trey Murphy III 2+ assists,-475,0.7793,0.6854,0.7793,-4.7,-5.7,,Fanatics,,True,False,False,False
+4397688-ast-alt3,401937106,GS @ NO,Alt assists,ast,Over,2.5,4397688.0,NO,Trey Murphy III 3+ assists,-150,0.566,0.5647,0.566,-3.4,-5.7,,Fanatics,,True,False,False,False
+4397886-pts-alt5,401937106,GS @ NO,Alt points,pts,Over,4.5,4397886.0,GS,Charles Bassey 5+ points,-1800,0.8937,0.7633,0.8937,-5.4,-5.7,,Fanatics,,True,False,False,False
+4397886-pts-alt6,401937106,GS @ NO,Alt points,pts,Over,5.5,4397886.0,GS,Charles Bassey 6+ points,-950,0.8535,0.7181,0.8535,-5.1,-5.7,,Fanatics,,True,False,False,False
+4397886-pts-alt7,401937106,GS @ NO,Alt points,pts,Over,6.5,4397886.0,GS,Charles Bassey 7+ points,-550,0.7983,0.6647,0.7983,-4.8,-5.7,,Fanatics,,True,False,False,False
+4397886-pts-alt8,401937106,GS @ NO,Alt points,pts,Over,7.5,4397886.0,GS,Charles Bassey 8+ points,-350,0.7338,0.6101,0.7338,-4.4,-5.7,,Fanatics,,True,False,False,True
+4397886-pts-alt9,401937106,GS @ NO,Alt points,pts,Over,8.5,4397886.0,GS,Charles Bassey 9+ points,-230,0.6575,0.5512,0.6575,-3.9,-5.7,,Fanatics,,True,False,False,True
+4397886-pts-alt10,401937106,GS @ NO,Alt points,pts,Over,9.5,4397886.0,GS,Charles Bassey 10+ points,-155,0.5734,0.4923,0.5734,-3.4,-5.7,,Fanatics,,True,False,False,False
+4397886-reb-alt4,401937106,GS @ NO,Alt rebounds,reb,Over,3.5,4397886.0,GS,Charles Bassey 4+ rebounds,-3000,0.913,0.8412,0.913,-5.5,-5.7,,Fanatics,,True,False,False,False
+4397886-reb-alt5,401937106,GS @ NO,Alt rebounds,reb,Over,4.5,4397886.0,GS,Charles Bassey 5+ rebounds,-1100,0.8648,0.7912,0.8648,-5.2,-5.7,,Fanatics,,True,False,False,False
+4397886-reb-alt6,401937106,GS @ NO,Alt rebounds,reb,Over,5.5,4397886.0,GS,Charles Bassey 6+ rebounds,-500,0.7862,0.7117,0.7862,-4.7,-5.7,,Fanatics,,True,False,False,False
+4397886-reb-alt7,401937106,GS @ NO,Alt rebounds,reb,Over,6.5,4397886.0,GS,Charles Bassey 7+ rebounds,-255,0.6777,0.6195,0.6777,-4.1,-5.7,,Fanatics,,True,False,False,True
+4397886-reb-alt8,401937106,GS @ NO,Alt rebounds,reb,Over,7.5,4397886.0,GS,Charles Bassey 8+ rebounds,-140,0.5503,0.511,0.5503,-3.3,-5.7,,Fanatics,,True,False,False,False
+4431687-pts-alt5,401937105,BKN @ CHI,Alt points,pts,Over,4.5,4431687.0,CHI,Patrick Williams 5+ points,-170,0.594,0.5849,0.594,-3.6,-5.7,,Fanatics,,True,False,False,False
+4431687-pts-alt6,401937105,BKN @ CHI,Alt points,pts,Over,5.5,4431687.0,CHI,Patrick Williams 6+ points,-115,0.5046,0.5167,0.5046,-3.0,-5.7,,Fanatics,,True,False,False,False
+4431687-reb-alt2,401937105,BKN @ CHI,Alt rebounds,reb,Over,1.5,4431687.0,CHI,Patrick Williams 2+ rebounds,-245,0.6699,0.6934,0.6699,-4.0,-5.7,,Fanatics,,True,False,False,True
+4432194-pts-alt5,401937105,BKN @ CHI,Alt points,pts,Over,4.5,4432194.0,BKN,Day'Ron Sharpe 5+ points,-2000,0.8985,0.7825,0.8985,-5.4,-5.7,,Fanatics,,True,False,False,False
+4432194-pts-alt6,401937105,BKN @ CHI,Alt points,pts,Over,5.5,4432194.0,BKN,Day'Ron Sharpe 6+ points,-1300,0.876,0.7395,0.876,-5.3,-5.7,,Fanatics,,True,False,False,False
+4432194-pts-alt7,401937105,BKN @ CHI,Alt points,pts,Over,6.5,4432194.0,BKN,Day'Ron Sharpe 7+ points,-700,0.8255,0.6973,0.8255,-5.0,-5.7,,Fanatics,,True,False,False,False
+4432194-pts-alt8,401937105,BKN @ CHI,Alt points,pts,Over,7.5,4432194.0,BKN,Day'Ron Sharpe 8+ points,-475,0.7793,0.6482,0.7793,-4.7,-5.7,,Fanatics,,True,False,False,False
+4432194-pts-alt9,401937105,BKN @ CHI,Alt points,pts,Over,8.5,4432194.0,BKN,Day'Ron Sharpe 9+ points,-300,0.7075,0.5968,0.7075,-4.2,-5.7,,Fanatics,,True,False,False,True
+4432194-pts-alt10,401937105,BKN @ CHI,Alt points,pts,Over,9.5,4432194.0,BKN,Day'Ron Sharpe 10+ points,-220,0.6486,0.5407,0.6486,-3.9,-5.7,,Fanatics,,True,False,False,True
+4432194-pts-alt11,401937105,BKN @ CHI,Alt points,pts,Over,10.5,4432194.0,BKN,Day'Ron Sharpe 11+ points,-150,0.566,0.4885,0.566,-3.4,-5.7,,Fanatics,,True,False,False,False
+4432194-pts-alt12,401937105,BKN @ CHI,Alt points,pts,Over,11.5,4432194.0,BKN,Day'Ron Sharpe 12+ points,-115,0.5046,0.4388,0.5046,-3.0,-5.7,,Fanatics,,True,False,False,False
+4432194-reb-alt5,401937105,BKN @ CHI,Alt rebounds,reb,Over,4.5,4432194.0,BKN,Day'Ron Sharpe 5+ rebounds,-1300,0.876,0.8282,0.876,-5.3,-5.7,,Fanatics,,True,False,False,False
+4432194-reb-alt6,401937105,BKN @ CHI,Alt rebounds,reb,Over,5.5,4432194.0,BKN,Day'Ron Sharpe 6+ rebounds,-650,0.8176,0.759,0.8176,-4.9,-5.7,,Fanatics,,True,False,False,False
+4432194-reb-alt7,401937105,BKN @ CHI,Alt rebounds,reb,Over,6.5,4432194.0,BKN,Day'Ron Sharpe 7+ rebounds,-350,0.7338,0.6674,0.7338,-4.4,-5.7,,Fanatics,,True,False,False,True
+4432194-reb-alt8,401937105,BKN @ CHI,Alt rebounds,reb,Over,7.5,4432194.0,BKN,Day'Ron Sharpe 8+ rebounds,-195,0.6236,0.5768,0.6236,-3.7,-5.7,,Fanatics,,True,False,False,True
+4432194-reb-alt9,401937105,BKN @ CHI,Alt rebounds,reb,Over,8.5,4432194.0,BKN,Day'Ron Sharpe 9+ rebounds,-115,0.5046,0.4749,0.5046,-3.0,-5.7,,Fanatics,,True,False,False,False
+4432194-ast-alt2,401937105,BKN @ CHI,Alt assists,ast,Over,1.5,4432194.0,BKN,Day'Ron Sharpe 2+ assists,-1300,0.876,0.8067,0.876,-5.3,-5.7,,Fanatics,,True,False,False,False
+4432194-ast-alt3,401937105,BKN @ CHI,Alt assists,ast,Over,2.5,4432194.0,BKN,Day'Ron Sharpe 3+ assists,-400,0.7547,0.6363,0.7547,-4.5,-5.7,,Fanatics,,True,False,False,True
+4432194-ast-alt4,401937105,BKN @ CHI,Alt assists,ast,Over,3.5,4432194.0,BKN,Day'Ron Sharpe 4+ assists,-170,0.594,0.4676,0.594,-3.6,-5.7,,Fanatics,,True,False,False,False
+4432822-pts-alt5,401937105,BKN @ CHI,Alt points,pts,Over,4.5,4432822.0,CHI,Isaac Okoro 5+ points,-600,0.8086,0.7348,0.8086,-4.9,-5.7,,Fanatics,,True,False,False,False
+4432822-pts-alt6,401937105,BKN @ CHI,Alt points,pts,Over,5.5,4432822.0,CHI,Isaac Okoro 6+ points,-350,0.7338,0.6747,0.7338,-4.4,-5.7,,Fanatics,,True,False,False,True
+4432822-pts-alt7,401937105,BKN @ CHI,Alt points,pts,Over,6.5,4432822.0,CHI,Isaac Okoro 7+ points,-235,0.6618,0.6141,0.6618,-4.0,-5.7,,Fanatics,,True,False,False,True
+4432822-pts-alt8,401937105,BKN @ CHI,Alt points,pts,Over,7.5,4432822.0,CHI,Isaac Okoro 8+ points,-165,0.5874,0.5462,0.5874,-3.5,-5.7,,Fanatics,,True,False,False,False
+4432822-pts-alt9,401937105,BKN @ CHI,Alt points,pts,Over,8.5,4432822.0,CHI,Isaac Okoro 9+ points,-115,0.5046,0.4802,0.5046,-3.0,-5.7,,Fanatics,,True,False,False,False
+4432822-reb-alt2,401937105,BKN @ CHI,Alt rebounds,reb,Over,1.5,4432822.0,CHI,Isaac Okoro 2+ rebounds,-375,0.7448,0.6961,0.7448,-4.5,-5.7,,Fanatics,,True,False,False,True
+4432822-reb-alt3,401937105,BKN @ CHI,Alt rebounds,reb,Over,2.5,4432822.0,CHI,Isaac Okoro 3+ rebounds,-125,0.5241,0.5556,0.5241,-3.1,-5.7,,Fanatics,,True,False,False,False
+4432822-ast-alt2,401937105,BKN @ CHI,Alt assists,ast,Over,1.5,4432822.0,CHI,Isaac Okoro 2+ assists,-140,0.5503,0.4841,0.5503,-3.3,-5.7,,Fanatics,,True,False,False,False
+4433134-pts-alt14,401937104,CHA @ TOR,Alt points,pts,Over,13.5,4433134.0,TOR,Scottie Barnes 14+ points,-2800,0.9109,0.8378,0.9109,-5.5,-5.7,,Fanatics,,True,False,False,False
+4433134-pts-alt15,401937104,CHA @ TOR,Alt points,pts,Over,14.5,4433134.0,TOR,Scottie Barnes 15+ points,-1800,0.8937,0.818,0.8937,-5.4,-5.7,,Fanatics,,True,False,False,False
+4433134-pts-alt16,401937104,CHA @ TOR,Alt points,pts,Over,15.5,4433134.0,TOR,Scottie Barnes 16+ points,-1300,0.876,0.7942,0.876,-5.3,-5.7,,Fanatics,,True,False,False,False
+4433134-pts-alt17,401937104,CHA @ TOR,Alt points,pts,Over,16.5,4433134.0,TOR,Scottie Barnes 17+ points,-900,0.8491,0.766,0.8491,-5.1,-5.7,,Fanatics,,True,False,False,False
+4433134-pts-alt18,401937104,CHA @ TOR,Alt points,pts,Over,17.5,4433134.0,TOR,Scottie Barnes 18+ points,-650,0.8176,0.7337,0.8176,-4.9,-5.7,,Fanatics,,True,False,False,False
+4433134-pts-alt19,401937104,CHA @ TOR,Alt points,pts,Over,18.5,4433134.0,TOR,Scottie Barnes 19+ points,-475,0.7793,0.6997,0.7793,-4.7,-5.7,,Fanatics,,True,False,False,False
+4433134-pts-alt20,401937104,CHA @ TOR,Alt points,pts,Over,19.5,4433134.0,TOR,Scottie Barnes 20+ points,-375,0.7448,0.6617,0.7448,-4.5,-5.7,,Fanatics,,True,False,False,True
+4433134-pts-alt21,401937104,CHA @ TOR,Alt points,pts,Over,20.5,4433134.0,TOR,Scottie Barnes 21+ points,-280,0.6951,0.6223,0.6951,-4.2,-5.7,,Fanatics,,True,False,False,True
+4433134-pts-alt22,401937104,CHA @ TOR,Alt points,pts,Over,21.5,4433134.0,TOR,Scottie Barnes 22+ points,-220,0.6486,0.5832,0.6486,-3.9,-5.7,,Fanatics,,True,False,False,True
+4433134-pts-alt23,401937104,CHA @ TOR,Alt points,pts,Over,22.5,4433134.0,TOR,Scottie Barnes 23+ points,-180,0.6065,0.5385,0.6065,-3.6,-5.7,,Fanatics,,True,False,False,True
+4433134-pts-alt24,401937104,CHA @ TOR,Alt points,pts,Over,23.5,4433134.0,TOR,Scottie Barnes 24+ points,-140,0.5503,0.495,0.5503,-3.3,-5.7,,Fanatics,,True,False,False,False
+4433134-pts-alt25,401937104,CHA @ TOR,Alt points,pts,Over,24.5,4433134.0,TOR,Scottie Barnes 25+ points,-115,0.5046,0.4566,0.5046,-3.0,-5.7,,Fanatics,,True,False,False,False
+4433134-reb-alt3,401937104,CHA @ TOR,Alt rebounds,reb,Over,2.5,4433134.0,TOR,Scottie Barnes 3+ rebounds,-2200,0.9024,0.8177,0.9024,-5.4,-5.7,,Fanatics,,True,False,False,False
+4433134-reb-alt4,401937104,CHA @ TOR,Alt rebounds,reb,Over,3.5,4433134.0,TOR,Scottie Barnes 4+ rebounds,-750,0.8324,0.7365,0.8324,-5.0,-5.7,,Fanatics,,True,False,False,False
+4433134-reb-alt5,401937104,CHA @ TOR,Alt rebounds,reb,Over,4.5,4433134.0,TOR,Scottie Barnes 5+ rebounds,-320,0.7188,0.6334,0.7188,-4.3,-5.7,,Fanatics,,True,False,False,True
+4433134-reb-alt6,401937104,CHA @ TOR,Alt rebounds,reb,Over,5.5,4433134.0,TOR,Scottie Barnes 6+ rebounds,-165,0.5874,0.5246,0.5874,-3.5,-5.7,,Fanatics,,True,False,False,False
+4433134-ast-alt3,401937104,CHA @ TOR,Alt assists,ast,Over,2.5,4433134.0,TOR,Scottie Barnes 3+ assists,-900,0.8491,0.8261,0.8491,-5.1,-5.7,,Fanatics,,True,False,False,False
+4433134-ast-alt4,401937104,CHA @ TOR,Alt assists,ast,Over,3.5,4433134.0,TOR,Scottie Barnes 4+ assists,-350,0.7338,0.712,0.7338,-4.4,-5.7,,Fanatics,,True,False,False,True
+4433134-ast-alt5,401937104,CHA @ TOR,Alt assists,ast,Over,4.5,4433134.0,TOR,Scottie Barnes 5+ assists,-170,0.594,0.5807,0.594,-3.6,-5.7,,Fanatics,,True,False,False,False
+4433249-pts-alt5,401937104,CHA @ TOR,Alt points,pts,Over,4.5,4433249.0,CHA,Moussa Diabate 5+ points,-650,0.8176,0.7321,0.8176,-4.9,-5.7,,Fanatics,,True,False,False,False
+4433249-pts-alt6,401937104,CHA @ TOR,Alt points,pts,Over,5.5,4433249.0,CHA,Moussa Diabate 6+ points,-475,0.7793,0.6716,0.7793,-4.7,-5.7,,Fanatics,,True,False,False,False
+4433249-pts-alt7,401937104,CHA @ TOR,Alt points,pts,Over,6.5,4433249.0,CHA,Moussa Diabate 7+ points,-245,0.6699,0.6098,0.6699,-4.0,-5.7,,Fanatics,,True,False,False,True
+4433249-pts-alt8,401937104,CHA @ TOR,Alt points,pts,Over,7.5,4433249.0,CHA,Moussa Diabate 8+ points,-185,0.6124,0.5405,0.6124,-3.7,-5.7,,Fanatics,,True,False,False,True
+4433249-pts-alt9,401937104,CHA @ TOR,Alt points,pts,Over,8.5,4433249.0,CHA,Moussa Diabate 9+ points,-115,0.5046,0.4735,0.5046,-3.0,-5.7,,Fanatics,,True,False,False,False
+4433249-reb-alt5,401937104,CHA @ TOR,Alt rebounds,reb,Over,4.5,4433249.0,CHA,Moussa Diabate 5+ rebounds,-2000,0.8985,0.8298,0.8985,-5.4,-5.7,,Fanatics,,True,False,False,False
+4433249-reb-alt6,401937104,CHA @ TOR,Alt rebounds,reb,Over,5.5,4433249.0,CHA,Moussa Diabate 6+ rebounds,-900,0.8491,0.7616,0.8491,-5.1,-5.7,,Fanatics,,True,False,False,False
+4433249-reb-alt7,401937104,CHA @ TOR,Alt rebounds,reb,Over,6.5,4433249.0,CHA,Moussa Diabate 7+ rebounds,-475,0.7793,0.6734,0.7793,-4.7,-5.7,,Fanatics,,True,False,False,False
+4433249-reb-alt8,401937104,CHA @ TOR,Alt rebounds,reb,Over,7.5,4433249.0,CHA,Moussa Diabate 8+ rebounds,-265,0.6849,0.5818,0.6849,-4.1,-5.7,,Fanatics,,True,False,False,True
+4433249-reb-alt9,401937104,CHA @ TOR,Alt rebounds,reb,Over,8.5,4433249.0,CHA,Moussa Diabate 9+ rebounds,-155,0.5734,0.4866,0.5734,-3.4,-5.7,,Fanatics,,True,False,False,False
+4433249-ast-alt2,401937104,CHA @ TOR,Alt assists,ast,Over,1.5,4433249.0,CHA,Moussa Diabate 2+ assists,-195,0.6236,0.6079,0.6236,-3.7,-5.7,,Fanatics,,True,False,False,True
+4433287-pts-alt10,401937104,CHA @ TOR,Alt points,pts,Over,9.5,4433287.0,CHA,Brandon Miller 10+ points,-2500,0.9071,0.8186,0.9071,-5.4,-5.7,,Fanatics,,True,False,False,False
+4433287-pts-alt11,401937104,CHA @ TOR,Alt points,pts,Over,10.5,4433287.0,CHA,Brandon Miller 11+ points,-1500,0.8844,0.792,0.8844,-5.3,-5.7,,Fanatics,,True,False,False,False
+4433287-pts-alt12,401937104,CHA @ TOR,Alt points,pts,Over,11.5,4433287.0,CHA,Brandon Miller 12+ points,-1100,0.8648,0.7592,0.8648,-5.2,-5.7,,Fanatics,,True,False,False,False
+4433287-pts-alt13,401937104,CHA @ TOR,Alt points,pts,Over,12.5,4433287.0,CHA,Brandon Miller 13+ points,-750,0.8324,0.7227,0.8324,-5.0,-5.7,,Fanatics,,True,False,False,False
+4433287-pts-alt14,401937104,CHA @ TOR,Alt points,pts,Over,13.5,4433287.0,CHA,Brandon Miller 14+ points,-550,0.7983,0.6842,0.7983,-4.8,-5.7,,Fanatics,,True,False,False,False
+4433287-pts-alt15,401937104,CHA @ TOR,Alt points,pts,Over,14.5,4433287.0,CHA,Brandon Miller 15+ points,-425,0.7637,0.6432,0.7637,-4.6,-5.7,,Fanatics,,True,False,False,False
+4433287-pts-alt16,401937104,CHA @ TOR,Alt points,pts,Over,15.5,4433287.0,CHA,Brandon Miller 16+ points,-320,0.7188,0.5975,0.7188,-4.3,-5.7,,Fanatics,,True,False,False,True
+4433287-pts-alt17,401937104,CHA @ TOR,Alt points,pts,Over,16.5,4433287.0,CHA,Brandon Miller 17+ points,-235,0.6618,0.5472,0.6618,-4.0,-5.7,,Fanatics,,True,False,False,True
+4433287-pts-alt18,401937104,CHA @ TOR,Alt points,pts,Over,17.5,4433287.0,CHA,Brandon Miller 18+ points,-185,0.6124,0.4948,0.6124,-3.7,-5.7,,Fanatics,,True,False,False,True
+4433287-pts-alt19,401937104,CHA @ TOR,Alt points,pts,Over,18.5,4433287.0,CHA,Brandon Miller 19+ points,-150,0.566,0.4498,0.566,-3.4,-5.7,,Fanatics,,True,False,False,False
+4433287-pts-alt20,401937104,CHA @ TOR,Alt points,pts,Over,19.5,4433287.0,CHA,Brandon Miller 20+ points,-115,0.5046,0.4006,0.5046,-3.0,-5.7,,Fanatics,,True,False,False,False
+4433287-reb-alt2,401937104,CHA @ TOR,Alt rebounds,reb,Over,1.5,4433287.0,CHA,Brandon Miller 2+ rebounds,-1400,0.8805,0.8056,0.8805,-5.3,-5.7,,Fanatics,,True,False,False,False
+4433287-reb-alt3,401937104,CHA @ TOR,Alt rebounds,reb,Over,2.5,4433287.0,CHA,Brandon Miller 3+ rebounds,-400,0.7547,0.7095,0.7547,-4.5,-5.7,,Fanatics,,True,False,False,True
+4433287-reb-alt4,401937104,CHA @ TOR,Alt rebounds,reb,Over,3.5,4433287.0,CHA,Brandon Miller 4+ rebounds,-165,0.5874,0.578,0.5874,-3.5,-5.7,,Fanatics,,True,False,False,False
+4433287-ast-alt2,401937104,CHA @ TOR,Alt assists,ast,Over,1.5,4433287.0,CHA,Brandon Miller 2+ assists,-475,0.7793,0.6617,0.7793,-4.7,-5.7,,Fanatics,,True,False,False,False
+4433287-ast-alt3,401937104,CHA @ TOR,Alt assists,ast,Over,2.5,4433287.0,CHA,Brandon Miller 3+ assists,-165,0.5874,0.4574,0.5874,-3.5,-5.7,,Fanatics,,True,False,False,False
+4576060-reb-alt2,401937104,CHA @ TOR,Alt rebounds,reb,Over,1.5,4576060.0,CHA,Ryan Kalkbrenner 2+ rebounds,-600,0.8086,0.8809,0.8086,-4.9,-5.7,,Fanatics,,True,False,False,False
+4576060-reb-alt3,401937104,CHA @ TOR,Alt rebounds,reb,Over,2.5,4576060.0,CHA,Ryan Kalkbrenner 3+ rebounds,-245,0.6699,0.8035,0.6699,-4.0,-5.7,,Fanatics,,True,False,False,True
+4576060-reb-alt4,401937104,CHA @ TOR,Alt rebounds,reb,Over,3.5,4576060.0,CHA,Ryan Kalkbrenner 4+ rebounds,-120,0.5146,0.6981,0.5146,-3.1,-5.7,,Fanatics,,True,False,False,False
+4601025-pts-alt5,401937103,MIA @ IND,Alt points,pts,Over,4.5,4601025.0,MIA,Pelle Larsson 5+ points,-750,0.8324,0.8596,0.8324,-5.0,-5.7,,Fanatics,,True,True,False,False
+4601025-pts-alt6,401937103,MIA @ IND,Alt points,pts,Over,5.5,4601025.0,MIA,Pelle Larsson 6+ points,-475,0.7793,0.833,0.7793,-4.7,-5.7,,Fanatics,,True,True,False,False
+4601025-pts-alt7,401937103,MIA @ IND,Alt points,pts,Over,6.5,4601025.0,MIA,Pelle Larsson 7+ points,-320,0.7188,0.8036,0.7188,-4.3,-5.7,,Fanatics,,True,True,False,False
+4601025-pts-alt8,401937103,MIA @ IND,Alt points,pts,Over,7.5,4601025.0,MIA,Pelle Larsson 8+ points,-230,0.6575,0.768,0.6575,-3.9,-5.7,,Fanatics,,True,True,False,False
+4601025-pts-alt9,401937103,MIA @ IND,Alt points,pts,Over,8.5,4601025.0,MIA,Pelle Larsson 9+ points,-165,0.5874,0.725,0.5874,-3.5,-5.7,,Fanatics,,True,True,False,False
+4601025-pts-alt10,401937103,MIA @ IND,Alt points,pts,Over,9.5,4601025.0,MIA,Pelle Larsson 10+ points,-120,0.5146,0.68,0.5146,-3.1,-5.7,,Fanatics,,True,True,False,False
+4601025-reb-alt2,401937103,MIA @ IND,Alt rebounds,reb,Over,1.5,4601025.0,MIA,Pelle Larsson 2+ rebounds,-450,0.7719,0.7836,0.7719,-4.6,-5.7,,Fanatics,,True,True,False,False
+4601025-reb-alt3,401937103,MIA @ IND,Alt rebounds,reb,Over,2.5,4601025.0,MIA,Pelle Larsson 3+ rebounds,-155,0.5734,0.625,0.5734,-3.4,-5.7,,Fanatics,,True,True,False,False
+4601025-ast-alt2,401937103,MIA @ IND,Alt assists,ast,Over,1.5,4601025.0,MIA,Pelle Larsson 2+ assists,-450,0.7719,0.8207,0.7719,-4.6,-5.7,,Fanatics,,True,True,False,False
+4601025-ast-alt3,401937103,MIA @ IND,Alt assists,ast,Over,2.5,4601025.0,MIA,Pelle Larsson 3+ assists,-155,0.5734,0.6682,0.5734,-3.4,-5.7,,Fanatics,,True,True,False,False
+4684272-pts-alt5,401937104,CHA @ TOR,Alt points,pts,Over,4.5,4684272.0,TOR,Ja'Kobe Walter 5+ points,-1300,0.876,0.78,0.876,-5.3,-5.7,,Fanatics,,True,False,False,False
+4684272-pts-alt6,401937104,CHA @ TOR,Alt points,pts,Over,5.5,4684272.0,TOR,Ja'Kobe Walter 6+ points,-750,0.8324,0.7365,0.8324,-5.0,-5.7,,Fanatics,,True,False,False,False
+4684272-pts-alt7,401937104,CHA @ TOR,Alt points,pts,Over,6.5,4684272.0,TOR,Ja'Kobe Walter 7+ points,-475,0.7793,0.6915,0.7793,-4.7,-5.7,,Fanatics,,True,False,False,False
+4684272-pts-alt8,401937104,CHA @ TOR,Alt points,pts,Over,7.5,4684272.0,TOR,Ja'Kobe Walter 8+ points,-330,0.724,0.6415,0.724,-4.3,-5.7,,Fanatics,,True,False,False,True
+4684272-pts-alt9,401937104,CHA @ TOR,Alt points,pts,Over,8.5,4684272.0,TOR,Ja'Kobe Walter 9+ points,-220,0.6486,0.5876,0.6486,-3.9,-5.7,,Fanatics,,True,False,False,True
+4684272-pts-alt10,401937104,CHA @ TOR,Alt points,pts,Over,9.5,4684272.0,TOR,Ja'Kobe Walter 10+ points,-165,0.5874,0.5308,0.5874,-3.5,-5.7,,Fanatics,,True,False,False,False
+4684272-pts-alt11,401937104,CHA @ TOR,Alt points,pts,Over,10.5,4684272.0,TOR,Ja'Kobe Walter 11+ points,-120,0.5146,0.4779,0.5146,-3.1,-5.7,,Fanatics,,True,False,False,False
+4684272-reb-alt2,401937104,CHA @ TOR,Alt rebounds,reb,Over,1.5,4684272.0,TOR,Ja'Kobe Walter 2+ rebounds,-950,0.8535,0.7009,0.8535,-5.1,-5.7,,Fanatics,,True,False,False,False
+4684272-reb-alt3,401937104,CHA @ TOR,Alt rebounds,reb,Over,2.5,4684272.0,TOR,Ja'Kobe Walter 3+ rebounds,-280,0.6951,0.5635,0.6951,-4.2,-5.7,,Fanatics,,True,False,False,True
+4684272-reb-alt4,401937104,CHA @ TOR,Alt rebounds,reb,Over,3.5,4684272.0,TOR,Ja'Kobe Walter 4+ rebounds,-115,0.5046,0.4321,0.5046,-3.0,-5.7,,Fanatics,,True,False,False,False
+4684272-ast-alt2,401937104,CHA @ TOR,Alt assists,ast,Over,1.5,4684272.0,TOR,Ja'Kobe Walter 2+ assists,-155,0.5734,0.5234,0.5734,-3.4,-5.7,,Fanatics,,True,False,False,False
+4709138-pts-alt7,401937106,GS @ NO,Alt points,pts,Over,6.5,4709138.0,GS,Brandin Podziemski 7+ points,-3000,0.913,0.8816,0.913,-5.5,-5.7,,Fanatics,0.8802,True,False,False,False
+4709138-pts-alt8,401937106,GS @ NO,Alt points,pts,Over,7.5,4709138.0,GS,Brandin Podziemski 8+ points,-1800,0.8937,0.8647,0.8937,-5.4,-5.7,,Fanatics,0.8637,True,False,False,False
+4709138-pts-alt9,401937106,GS @ NO,Alt points,pts,Over,8.5,4709138.0,GS,Brandin Podziemski 9+ points,-1100,0.8648,0.8456,0.8648,-5.2,-5.7,,Fanatics,0.8436,True,False,False,False
+4709138-pts-alt10,401937106,GS @ NO,Alt points,pts,Over,9.5,4709138.0,GS,Brandin Podziemski 10+ points,-700,0.8255,0.8229,0.8255,-5.0,-5.7,,Fanatics,0.8203,True,False,False,False
+4709138-pts-alt11,401937106,GS @ NO,Alt points,pts,Over,10.5,4709138.0,GS,Brandin Podziemski 11+ points,-500,0.7862,0.7981,0.7862,-4.7,-5.7,,Fanatics,0.7946,True,False,False,False
+4709138-pts-alt12,401937106,GS @ NO,Alt points,pts,Over,11.5,4709138.0,GS,Brandin Podziemski 12+ points,-350,0.7338,0.7651,0.7338,-4.4,-5.7,,Fanatics,0.762,True,False,False,True
+4709138-pts-alt13,401937106,GS @ NO,Alt points,pts,Over,12.5,4709138.0,GS,Brandin Podziemski 13+ points,-255,0.6777,0.7323,0.6777,-4.1,-5.7,,Fanatics,0.7254,True,False,False,True
+4709138-pts-alt14,401937106,GS @ NO,Alt points,pts,Over,13.5,4709138.0,GS,Brandin Podziemski 14+ points,-195,0.6236,0.6922,0.6236,-3.7,-5.7,,Fanatics,0.6866,True,False,False,True
+4709138-pts-alt15,401937106,GS @ NO,Alt points,pts,Over,14.5,4709138.0,GS,Brandin Podziemski 15+ points,-150,0.566,0.6525,0.566,-3.4,-5.7,,Fanatics,0.6465,True,False,False,False
+4709138-pts-alt16,401937106,GS @ NO,Alt points,pts,Over,15.5,4709138.0,GS,Brandin Podziemski 16+ points,-115,0.5046,0.611,0.5046,-3.0,-5.7,,Fanatics,0.6015,True,False,False,False
+4709138-reb-alt2,401937106,GS @ NO,Alt rebounds,reb,Over,1.5,4709138.0,GS,Brandin Podziemski 2+ rebounds,-2800,0.9109,0.8056,0.9109,-5.5,-5.7,,Fanatics,0.8056,True,False,False,False
+4709138-reb-alt3,401937106,GS @ NO,Alt rebounds,reb,Over,2.5,4709138.0,GS,Brandin Podziemski 3+ rebounds,-750,0.8324,0.6888,0.8324,-5.0,-5.7,,Fanatics,0.6822,True,False,False,False
+4709138-reb-alt4,401937106,GS @ NO,Alt rebounds,reb,Over,3.5,4709138.0,GS,Brandin Podziemski 4+ rebounds,-300,0.7075,0.5552,0.7075,-4.2,-5.7,,Fanatics,0.5474,True,False,False,True
+4709138-reb-alt5,401937106,GS @ NO,Alt rebounds,reb,Over,4.5,4709138.0,GS,Brandin Podziemski 5+ rebounds,-135,0.542,0.4189,0.542,-3.3,-5.7,,Fanatics,0.4125,True,False,False,False
+4709138-ast-alt2,401937106,GS @ NO,Alt assists,ast,Over,1.5,4709138.0,GS,Brandin Podziemski 2+ assists,-1200,0.8708,0.8207,0.8708,-5.2,-5.7,,Fanatics,0.8207,True,False,False,False
+4709138-ast-alt3,401937106,GS @ NO,Alt assists,ast,Over,2.5,4709138.0,GS,Brandin Podziemski 3+ assists,-350,0.7338,0.6936,0.7338,-4.4,-5.7,,Fanatics,0.6893,True,False,False,True
+4709138-ast-alt4,401937106,GS @ NO,Alt assists,ast,Over,3.5,4709138.0,GS,Brandin Podziemski 4+ assists,-125,0.5241,0.5276,0.5241,-3.1,-5.7,,Fanatics,0.5223,True,False,False,False
+4711294-pts-alt9,401937105,BKN @ CHI,Alt points,pts,Over,8.5,4711294.0,CHI,Matas Buzelis 9+ points,-3000,0.913,0.8527,0.913,-5.5,-5.7,,Fanatics,,True,False,False,False
+4711294-pts-alt10,401937105,BKN @ CHI,Alt points,pts,Over,9.5,4711294.0,CHI,Matas Buzelis 10+ points,-2000,0.8985,0.8302,0.8985,-5.4,-5.7,,Fanatics,,True,False,False,False
+4711294-pts-alt11,401937105,BKN @ CHI,Alt points,pts,Over,10.5,4711294.0,CHI,Matas Buzelis 11+ points,-1300,0.876,0.808,0.876,-5.3,-5.7,,Fanatics,,True,False,False,False
+4711294-pts-alt12,401937105,BKN @ CHI,Alt points,pts,Over,11.5,4711294.0,CHI,Matas Buzelis 12+ points,-900,0.8491,0.7777,0.8491,-5.1,-5.7,,Fanatics,,True,False,False,False
+4711294-pts-alt13,401937105,BKN @ CHI,Alt points,pts,Over,12.5,4711294.0,CHI,Matas Buzelis 13+ points,-650,0.8176,0.7448,0.8176,-4.9,-5.7,,Fanatics,,True,False,False,False
+4711294-pts-alt14,401937105,BKN @ CHI,Alt points,pts,Over,13.5,4711294.0,CHI,Matas Buzelis 14+ points,-475,0.7793,0.711,0.7793,-4.7,-5.7,,Fanatics,,True,False,False,False
+4711294-pts-alt15,401937105,BKN @ CHI,Alt points,pts,Over,14.5,4711294.0,CHI,Matas Buzelis 15+ points,-350,0.7338,0.6753,0.7338,-4.4,-5.7,,Fanatics,,True,False,False,True
+4711294-pts-alt16,401937105,BKN @ CHI,Alt points,pts,Over,15.5,4711294.0,CHI,Matas Buzelis 16+ points,-275,0.6918,0.6356,0.6918,-4.2,-5.7,,Fanatics,,True,False,False,True
+4711294-pts-alt17,401937105,BKN @ CHI,Alt points,pts,Over,16.5,4711294.0,CHI,Matas Buzelis 17+ points,-205,0.6341,0.5932,0.6341,-3.8,-5.7,,Fanatics,,True,False,False,True
+4711294-pts-alt18,401937105,BKN @ CHI,Alt points,pts,Over,17.5,4711294.0,CHI,Matas Buzelis 18+ points,-165,0.5874,0.5446,0.5874,-3.5,-5.7,,Fanatics,,True,False,False,False
+4711294-pts-alt19,401937105,BKN @ CHI,Alt points,pts,Over,18.5,4711294.0,CHI,Matas Buzelis 19+ points,-125,0.5241,0.4941,0.5241,-3.1,-5.7,,Fanatics,,True,False,False,False
+4711294-reb-alt3,401937105,BKN @ CHI,Alt rebounds,reb,Over,2.5,4711294.0,CHI,Matas Buzelis 3+ rebounds,-1100,0.8648,0.8119,0.8648,-5.2,-5.7,,Fanatics,,True,False,False,False
+4711294-reb-alt4,401937105,BKN @ CHI,Alt rebounds,reb,Over,3.5,4711294.0,CHI,Matas Buzelis 4+ rebounds,-375,0.7448,0.7107,0.7448,-4.5,-5.7,,Fanatics,,True,False,False,True
+4711294-reb-alt5,401937105,BKN @ CHI,Alt rebounds,reb,Over,4.5,4711294.0,CHI,Matas Buzelis 5+ rebounds,-180,0.6065,0.5902,0.6065,-3.6,-5.7,,Fanatics,,True,False,False,True
+4711294-ast-alt2,401937105,BKN @ CHI,Alt assists,ast,Over,1.5,4711294.0,CHI,Matas Buzelis 2+ assists,-180,0.6065,0.4969,0.6065,-3.6,-5.7,,Fanatics,,True,False,False,True
+4712896-pts-alt5,401937105,BKN @ CHI,Alt points,pts,Over,4.5,4712896.0,BKN,Noah Clowney 5+ points,-525,0.7925,0.757,0.7925,-4.8,-5.7,,Fanatics,,True,False,False,False
+4712896-pts-alt6,401937105,BKN @ CHI,Alt points,pts,Over,5.5,4712896.0,BKN,Noah Clowney 6+ points,-320,0.7188,0.7098,0.7188,-4.3,-5.7,,Fanatics,,True,False,False,True
+4712896-pts-alt7,401937105,BKN @ CHI,Alt points,pts,Over,6.5,4712896.0,BKN,Noah Clowney 7+ points,-220,0.6486,0.6564,0.6486,-3.9,-5.7,,Fanatics,,True,False,False,True
+4712896-pts-alt8,401937105,BKN @ CHI,Alt points,pts,Over,7.5,4712896.0,BKN,Noah Clowney 8+ points,-150,0.566,0.598,0.566,-3.4,-5.7,,Fanatics,,True,False,False,False
+4712896-reb-alt2,401937105,BKN @ CHI,Alt rebounds,reb,Over,1.5,4712896.0,BKN,Noah Clowney 2+ rebounds,-1200,0.8708,0.8056,0.8708,-5.2,-5.7,,Fanatics,,True,False,False,False
+4712896-reb-alt3,401937105,BKN @ CHI,Alt rebounds,reb,Over,2.5,4712896.0,BKN,Noah Clowney 3+ rebounds,-375,0.7448,0.7168,0.7448,-4.5,-5.7,,Fanatics,,True,False,False,True
+4712896-reb-alt4,401937105,BKN @ CHI,Alt rebounds,reb,Over,3.5,4712896.0,BKN,Noah Clowney 4+ rebounds,-155,0.5734,0.5897,0.5734,-3.4,-5.7,,Fanatics,,True,False,False,False
+4869780-pts-alt5,401937106,GS @ NO,Alt points,pts,Over,4.5,4869780.0,NO,Derik Queen 5+ points,-950,0.8535,0.784,0.8535,-5.1,-5.7,,Fanatics,,True,False,False,False
+4869780-pts-alt6,401937106,GS @ NO,Alt points,pts,Over,5.5,4869780.0,NO,Derik Queen 6+ points,-575,0.8036,0.7425,0.8036,-4.8,-5.7,,Fanatics,,True,False,False,False
+4869780-pts-alt7,401937106,GS @ NO,Alt points,pts,Over,6.5,4869780.0,NO,Derik Queen 7+ points,-350,0.7338,0.7015,0.7338,-4.4,-5.7,,Fanatics,,True,False,False,True
+4869780-pts-alt8,401937106,GS @ NO,Alt points,pts,Over,7.5,4869780.0,NO,Derik Queen 8+ points,-220,0.6486,0.6535,0.6486,-3.9,-5.7,,Fanatics,,True,False,False,True
+4869780-pts-alt9,401937106,GS @ NO,Alt points,pts,Over,8.5,4869780.0,NO,Derik Queen 9+ points,-155,0.5734,0.603,0.5734,-3.4,-5.7,,Fanatics,,True,False,False,False
+4869780-reb-alt3,401937106,GS @ NO,Alt rebounds,reb,Over,2.5,4869780.0,NO,Derik Queen 3+ rebounds,-2000,0.8985,0.8735,0.8985,-5.4,-5.7,,Fanatics,,True,False,False,False
+4869780-reb-alt4,401937106,GS @ NO,Alt rebounds,reb,Over,3.5,4869780.0,NO,Derik Queen 4+ rebounds,-700,0.8255,0.8355,0.8255,-5.0,-5.7,,Fanatics,,True,False,False,False
+4869780-reb-alt5,401937106,GS @ NO,Alt rebounds,reb,Over,4.5,4869780.0,NO,Derik Queen 5+ rebounds,-320,0.7188,0.7837,0.7188,-4.3,-5.7,,Fanatics,,True,False,False,True
+4869780-reb-alt6,401937106,GS @ NO,Alt rebounds,reb,Over,5.5,4869780.0,NO,Derik Queen 6+ rebounds,-165,0.5874,0.7052,0.5874,-3.5,-5.7,,Fanatics,,True,False,False,False
+4869780-ast-alt2,401937106,GS @ NO,Alt assists,ast,Over,1.5,4869780.0,NO,Derik Queen 2+ assists,-210,0.6391,0.5125,0.6391,-3.8,-5.7,,Fanatics,,True,False,False,True
+4871145-pts-alt5,401937105,BKN @ CHI,Alt points,pts,Over,4.5,4871145.0,CHI,Josh Giddey 5+ points,-3000,0.913,0.7892,0.913,-5.5,-5.7,,Fanatics,0.7429,True,True,False,False
+4871145-pts-alt6,401937105,BKN @ CHI,Alt points,pts,Over,5.5,4871145.0,CHI,Josh Giddey 6+ points,-1800,0.8937,0.756,0.8937,-5.4,-5.7,,Fanatics,0.6916,True,True,False,False
+4871145-pts-alt7,401937105,BKN @ CHI,Alt points,pts,Over,6.5,4871145.0,CHI,Josh Giddey 7+ points,-1100,0.8648,0.7178,0.8648,-5.2,-5.7,,Fanatics,0.6318,True,True,False,False
+4871145-pts-alt8,401937105,BKN @ CHI,Alt points,pts,Over,7.5,4871145.0,CHI,Josh Giddey 8+ points,-650,0.8176,0.6715,0.8176,-4.9,-5.7,,Fanatics,0.5705,True,True,False,False
+4871145-pts-alt9,401937105,BKN @ CHI,Alt points,pts,Over,8.5,4871145.0,CHI,Josh Giddey 9+ points,-450,0.7719,0.6269,0.7719,-4.6,-5.7,,Fanatics,0.5038,True,True,False,False
+4871145-pts-alt10,401937105,BKN @ CHI,Alt points,pts,Over,9.5,4871145.0,CHI,Josh Giddey 10+ points,-300,0.7075,0.58,0.7075,-4.2,-5.7,,Fanatics,0.4419,True,True,False,False
+4871145-pts-alt11,401937105,BKN @ CHI,Alt points,pts,Over,10.5,4871145.0,CHI,Josh Giddey 11+ points,-210,0.6391,0.5271,0.6391,-3.8,-5.7,,Fanatics,0.3838,True,True,False,False
+4871145-pts-alt12,401937105,BKN @ CHI,Alt points,pts,Over,11.5,4871145.0,CHI,Josh Giddey 12+ points,-155,0.5734,0.4786,0.5734,-3.4,-5.7,,Fanatics,0.3334,True,True,False,False
+4871145-pts-alt13,401937105,BKN @ CHI,Alt points,pts,Over,12.5,4871145.0,CHI,Josh Giddey 13+ points,-115,0.5046,0.4332,0.5046,-3.0,-5.7,,Fanatics,0.2858,True,True,False,False
+4871145-reb-alt3,401937105,BKN @ CHI,Alt rebounds,reb,Over,2.5,4871145.0,CHI,Josh Giddey 3+ rebounds,-3000,0.913,0.8177,0.913,-5.5,-5.7,,Fanatics,0.7411,True,True,False,False
+4871145-reb-alt4,401937105,BKN @ CHI,Alt rebounds,reb,Over,3.5,4871145.0,CHI,Josh Giddey 4+ rebounds,-1100,0.8648,0.7299,0.8648,-5.2,-5.7,,Fanatics,0.623,True,True,False,False
+4871145-reb-alt5,401937105,BKN @ CHI,Alt rebounds,reb,Over,4.5,4871145.0,CHI,Josh Giddey 5+ rebounds,-425,0.7637,0.6269,0.7637,-4.6,-5.7,,Fanatics,0.493,True,True,False,False
+4871145-reb-alt6,401937105,BKN @ CHI,Alt rebounds,reb,Over,5.5,4871145.0,CHI,Josh Giddey 6+ rebounds,-210,0.6391,0.517,0.6391,-3.8,-5.7,,Fanatics,0.3902,True,True,False,False
+4871145-reb-alt7,401937105,BKN @ CHI,Alt rebounds,reb,Over,6.5,4871145.0,CHI,Josh Giddey 7+ rebounds,-115,0.5046,0.4001,0.5046,-3.0,-5.7,,Fanatics,0.2928,True,True,False,False
+4871145-ast-alt5,401937105,BKN @ CHI,Alt assists,ast,Over,4.5,4871145.0,CHI,Josh Giddey 5+ assists,-2200,0.9024,0.8479,0.9024,-5.4,-5.7,,Fanatics,0.7732,True,True,False,False
+4871145-ast-alt6,401937105,BKN @ CHI,Alt assists,ast,Over,5.5,4871145.0,CHI,Josh Giddey 6+ assists,-950,0.8535,0.7983,0.8535,-5.1,-5.7,,Fanatics,0.682,True,True,False,False
+4871145-ast-alt7,401937105,BKN @ CHI,Alt assists,ast,Over,6.5,4871145.0,CHI,Josh Giddey 7+ assists,-525,0.7925,0.7353,0.7925,-4.8,-5.7,,Fanatics,0.571,True,True,False,False
+4871145-ast-alt8,401937105,BKN @ CHI,Alt assists,ast,Over,7.5,4871145.0,CHI,Josh Giddey 8+ assists,-275,0.6918,0.6582,0.6918,-4.2,-5.7,,Fanatics,0.458,True,True,False,False
+4871145-ast-alt9,401937105,BKN @ CHI,Alt assists,ast,Over,8.5,4871145.0,CHI,Josh Giddey 9+ assists,-155,0.5734,0.5634,0.5734,-3.4,-5.7,,Fanatics,0.347,True,True,False,False
+4997536-pts-alt5,401937106,GS @ NO,Alt points,pts,Over,4.5,4997536.0,GS,Gui Santos 5+ points,-700,0.8255,0.7358,0.8255,-5.0,-5.7,,Fanatics,,True,False,False,False
+4997536-pts-alt6,401937106,GS @ NO,Alt points,pts,Over,5.5,4997536.0,GS,Gui Santos 6+ points,-400,0.7547,0.6756,0.7547,-4.5,-5.7,,Fanatics,,True,False,False,True
+4997536-pts-alt7,401937106,GS @ NO,Alt points,pts,Over,6.5,4997536.0,GS,Gui Santos 7+ points,-255,0.6777,0.6159,0.6777,-4.1,-5.7,,Fanatics,,True,False,False,True
+4997536-pts-alt8,401937106,GS @ NO,Alt points,pts,Over,7.5,4997536.0,GS,Gui Santos 8+ points,-165,0.5874,0.5495,0.5874,-3.5,-5.7,,Fanatics,,True,False,False,False
+4997536-reb-alt2,401937106,GS @ NO,Alt rebounds,reb,Over,1.5,4997536.0,GS,Gui Santos 2+ rebounds,-850,0.8441,0.8056,0.8441,-5.1,-5.7,,Fanatics,,True,False,False,False
+4997536-reb-alt3,401937106,GS @ NO,Alt rebounds,reb,Over,2.5,4997536.0,GS,Gui Santos 3+ rebounds,-265,0.6849,0.6874,0.6849,-4.1,-5.7,,Fanatics,,True,False,False,True
+4997536-ast-alt2,401937106,GS @ NO,Alt assists,ast,Over,1.5,4997536.0,GS,Gui Santos 2+ assists,-125,0.5241,0.5238,0.5241,-3.1,-5.7,,Fanatics,,True,False,False,False
+5061589-pts-alt5,401937106,GS @ NO,Alt points,pts,Over,4.5,5061589.0,NO,Yves Missi 5+ points,-155,0.5734,0.5083,0.5734,-3.4,-5.7,,Fanatics,,True,False,False,False
+5061589-reb-alt3,401937106,GS @ NO,Alt rebounds,reb,Over,2.5,5061589.0,NO,Yves Missi 3+ rebounds,-2500,0.9071,0.8754,0.9071,-5.4,-5.7,,Fanatics,,True,False,False,False
+5061589-reb-alt4,401937106,GS @ NO,Alt rebounds,reb,Over,3.5,5061589.0,NO,Yves Missi 4+ rebounds,-900,0.8491,0.8448,0.8491,-5.1,-5.7,,Fanatics,,True,False,False,False
+5061589-reb-alt5,401937106,GS @ NO,Alt rebounds,reb,Over,4.5,5061589.0,NO,Yves Missi 5+ rebounds,-375,0.7448,0.795,0.7448,-4.5,-5.7,,Fanatics,,True,False,False,True
+5061589-reb-alt6,401937106,GS @ NO,Alt rebounds,reb,Over,5.5,5061589.0,NO,Yves Missi 6+ rebounds,-195,0.6236,0.717,0.6236,-3.7,-5.7,,Fanatics,,True,False,False,True
+5093267-pts-alt5,401937104,CHA @ TOR,Alt points,pts,Over,4.5,5093267.0,TOR,Collin Murray-Boyles 5+ points,-575,0.8036,0.7659,0.8036,-4.8,-5.7,,Fanatics,0.7737,True,False,False,False
+5093267-pts-alt6,401937104,CHA @ TOR,Alt points,pts,Over,5.5,5093267.0,TOR,Collin Murray-Boyles 6+ points,-350,0.7338,0.7206,0.7338,-4.4,-5.7,,Fanatics,0.7289,True,False,False,True
+5093267-pts-alt7,401937104,CHA @ TOR,Alt points,pts,Over,6.5,5093267.0,TOR,Collin Murray-Boyles 7+ points,-230,0.6575,0.6676,0.6575,-3.9,-5.7,,Fanatics,0.6786,True,False,False,True
+5093267-pts-alt8,401937104,CHA @ TOR,Alt points,pts,Over,7.5,5093267.0,TOR,Collin Murray-Boyles 8+ points,-155,0.5734,0.6141,0.5734,-3.4,-5.7,,Fanatics,0.6291,True,False,False,False
+5093267-reb-alt2,401937104,CHA @ TOR,Alt rebounds,reb,Over,1.5,5093267.0,TOR,Collin Murray-Boyles 2+ rebounds,-2200,0.9024,0.8248,0.9024,-5.4,-5.7,,Fanatics,0.8783,True,False,False,False
+5093267-reb-alt3,401937104,CHA @ TOR,Alt rebounds,reb,Over,2.5,5093267.0,TOR,Collin Murray-Boyles 3+ rebounds,-700,0.8255,0.7603,0.8255,-5.0,-5.7,,Fanatics,0.7919,True,False,False,False
+5093267-reb-alt4,401937104,CHA @ TOR,Alt rebounds,reb,Over,3.5,5093267.0,TOR,Collin Murray-Boyles 4+ rebounds,-300,0.7075,0.6436,0.7075,-4.2,-5.7,,Fanatics,0.6803,True,False,False,True
+5093267-reb-alt5,401937104,CHA @ TOR,Alt rebounds,reb,Over,4.5,5093267.0,TOR,Collin Murray-Boyles 5+ rebounds,-140,0.5503,0.535,0.5503,-3.3,-5.7,,Fanatics,0.5489,True,False,False,False
+5101761-pts-alt6,401937105,BKN @ CHI,Alt points,pts,Over,5.5,5101761.0,BKN,Mikel Brown Jr. 6+ points,-4000,0.9204,0.8362,0.9204,-5.5,-5.7,,Fanatics,,True,False,False,False
+5101761-pts-alt7,401937105,BKN @ CHI,Alt points,pts,Over,6.5,5101761.0,BKN,Mikel Brown Jr. 7+ points,-2000,0.8985,0.8064,0.8985,-5.4,-5.7,,Fanatics,,True,False,False,False
+5101761-pts-alt8,401937105,BKN @ CHI,Alt points,pts,Over,7.5,5101761.0,BKN,Mikel Brown Jr. 8+ points,-1300,0.876,0.7725,0.876,-5.3,-5.7,,Fanatics,,True,False,False,False
+5101761-pts-alt9,401937105,BKN @ CHI,Alt points,pts,Over,8.5,5101761.0,BKN,Mikel Brown Jr. 9+ points,-850,0.8441,0.7299,0.8441,-5.1,-5.7,,Fanatics,,True,False,False,False
+5101761-pts-alt10,401937105,BKN @ CHI,Alt points,pts,Over,9.5,5101761.0,BKN,Mikel Brown Jr. 10+ points,-600,0.8086,0.6851,0.8086,-4.9,-5.7,,Fanatics,,True,False,False,False
+5101761-pts-alt11,401937105,BKN @ CHI,Alt points,pts,Over,10.5,5101761.0,BKN,Mikel Brown Jr. 11+ points,-425,0.7637,0.6398,0.7637,-4.6,-5.7,,Fanatics,,True,False,False,False
+5101761-pts-alt12,401937105,BKN @ CHI,Alt points,pts,Over,11.5,5101761.0,BKN,Mikel Brown Jr. 12+ points,-300,0.7075,0.5866,0.7075,-4.2,-5.7,,Fanatics,,True,False,False,True
+5101761-pts-alt13,401937105,BKN @ CHI,Alt points,pts,Over,12.5,5101761.0,BKN,Mikel Brown Jr. 13+ points,-220,0.6486,0.5345,0.6486,-3.9,-5.7,,Fanatics,,True,False,False,True
+5101761-pts-alt14,401937105,BKN @ CHI,Alt points,pts,Over,13.5,5101761.0,BKN,Mikel Brown Jr. 14+ points,-170,0.594,0.4828,0.594,-3.6,-5.7,,Fanatics,,True,False,False,False
+5101761-pts-alt15,401937105,BKN @ CHI,Alt points,pts,Over,14.5,5101761.0,BKN,Mikel Brown Jr. 15+ points,-135,0.542,0.4342,0.542,-3.3,-5.7,,Fanatics,,True,False,False,False
+5101761-reb-alt2,401937105,BKN @ CHI,Alt rebounds,reb,Over,1.5,5101761.0,BKN,Mikel Brown Jr. 2+ rebounds,-300,0.7075,0.6297,0.7075,-4.2,-5.7,,Fanatics,,True,False,False,True
+5101761-ast-alt2,401937105,BKN @ CHI,Alt assists,ast,Over,1.5,5101761.0,BKN,Mikel Brown Jr. 2+ assists,-2200,0.9024,0.8207,0.9024,-5.4,-5.7,,Fanatics,,True,False,False,False
+5101761-ast-alt3,401937105,BKN @ CHI,Alt assists,ast,Over,2.5,5101761.0,BKN,Mikel Brown Jr. 3+ assists,-600,0.8086,0.6948,0.8086,-4.9,-5.7,,Fanatics,,True,False,False,False
+5101761-ast-alt4,401937105,BKN @ CHI,Alt assists,ast,Over,3.5,5101761.0,BKN,Mikel Brown Jr. 4+ assists,-235,0.6618,0.5297,0.6618,-4.0,-5.7,,Fanatics,,True,False,False,True
+5101761-ast-alt5,401937105,BKN @ CHI,Alt assists,ast,Over,4.5,5101761.0,BKN,Mikel Brown Jr. 5+ assists,-115,0.5046,0.3947,0.5046,-3.0,-5.7,,Fanatics,,True,False,False,False
+5107173-pts-alt5,401937105,BKN @ CHI,Alt points,pts,Over,4.5,5107173.0,BKN,Danny Wolf 5+ points,-600,0.8086,0.7502,0.8086,-4.9,-5.7,,Fanatics,,True,False,False,False
+5107173-pts-alt6,401937105,BKN @ CHI,Alt points,pts,Over,5.5,5107173.0,BKN,Danny Wolf 6+ points,-375,0.7448,0.701,0.7448,-4.5,-5.7,,Fanatics,,True,False,False,True
+5107173-pts-alt7,401937105,BKN @ CHI,Alt points,pts,Over,6.5,5107173.0,BKN,Danny Wolf 7+ points,-245,0.6699,0.6438,0.6699,-4.0,-5.7,,Fanatics,,True,False,False,True
+5107173-pts-alt8,401937105,BKN @ CHI,Alt points,pts,Over,7.5,5107173.0,BKN,Danny Wolf 8+ points,-170,0.594,0.5827,0.594,-3.6,-5.7,,Fanatics,,True,False,False,False
+5107173-pts-alt9,401937105,BKN @ CHI,Alt points,pts,Over,8.5,5107173.0,BKN,Danny Wolf 9+ points,-120,0.5146,0.52,0.5146,-3.1,-5.7,,Fanatics,,True,False,False,False
+5107173-reb-alt2,401937105,BKN @ CHI,Alt rebounds,reb,Over,1.5,5107173.0,BKN,Danny Wolf 2+ rebounds,-2800,0.9109,0.8809,0.9109,-5.5,-5.7,,Fanatics,,True,False,False,False
+5107173-reb-alt3,401937105,BKN @ CHI,Alt rebounds,reb,Over,2.5,5107173.0,BKN,Danny Wolf 3+ rebounds,-800,0.8386,0.8087,0.8386,-5.0,-5.7,,Fanatics,,True,False,False,False
+5107173-reb-alt4,401937105,BKN @ CHI,Alt rebounds,reb,Over,3.5,5107173.0,BKN,Danny Wolf 4+ rebounds,-330,0.724,0.7067,0.724,-4.3,-5.7,,Fanatics,,True,False,False,True
+5107173-reb-alt5,401937105,BKN @ CHI,Alt rebounds,reb,Over,4.5,5107173.0,BKN,Danny Wolf 5+ rebounds,-165,0.5874,0.585,0.5874,-3.5,-5.7,,Fanatics,,True,False,False,False
+5144091-pts-alt8,401937106,GS @ NO,Alt points,pts,Over,7.5,5144091.0,NO,Jeremiah Fears 8+ points,-2800,0.9109,0.8645,0.9109,-5.5,-5.7,,Fanatics,,True,False,False,False
+5144091-pts-alt9,401937106,GS @ NO,Alt points,pts,Over,8.5,5144091.0,NO,Jeremiah Fears 9+ points,-1800,0.8937,0.8446,0.8937,-5.4,-5.7,,Fanatics,,True,False,False,False
+5144091-pts-alt10,401937106,GS @ NO,Alt points,pts,Over,9.5,5144091.0,NO,Jeremiah Fears 10+ points,-1100,0.8648,0.8216,0.8648,-5.2,-5.7,,Fanatics,,True,False,False,False
+5144091-pts-alt11,401937106,GS @ NO,Alt points,pts,Over,10.5,5144091.0,NO,Jeremiah Fears 11+ points,-750,0.8324,0.7959,0.8324,-5.0,-5.7,,Fanatics,,True,False,False,False
+5144091-pts-alt12,401937106,GS @ NO,Alt points,pts,Over,11.5,5144091.0,NO,Jeremiah Fears 12+ points,-500,0.7862,0.7633,0.7862,-4.7,-5.7,,Fanatics,,True,False,False,False
+5144091-pts-alt13,401937106,GS @ NO,Alt points,pts,Over,12.5,5144091.0,NO,Jeremiah Fears 13+ points,-350,0.7338,0.7293,0.7338,-4.4,-5.7,,Fanatics,,True,False,False,True
+5144091-pts-alt14,401937106,GS @ NO,Alt points,pts,Over,13.5,5144091.0,NO,Jeremiah Fears 14+ points,-255,0.6777,0.689,0.6777,-4.1,-5.7,,Fanatics,,True,False,False,True
+5144091-pts-alt15,401937106,GS @ NO,Alt points,pts,Over,14.5,5144091.0,NO,Jeremiah Fears 15+ points,-185,0.6124,0.6502,0.6124,-3.7,-5.7,,Fanatics,,True,False,False,True
+5144091-pts-alt16,401937106,GS @ NO,Alt points,pts,Over,15.5,5144091.0,NO,Jeremiah Fears 16+ points,-140,0.5503,0.6057,0.5503,-3.3,-5.7,,Fanatics,,True,False,False,False
+5144091-reb-alt2,401937106,GS @ NO,Alt rebounds,reb,Over,1.5,5144091.0,NO,Jeremiah Fears 2+ rebounds,-1800,0.8937,0.8056,0.8937,-5.4,-5.7,,Fanatics,,True,False,False,False
+5144091-reb-alt3,401937106,GS @ NO,Alt rebounds,reb,Over,2.5,5144091.0,NO,Jeremiah Fears 3+ rebounds,-525,0.7925,0.7159,0.7925,-4.8,-5.7,,Fanatics,,True,False,False,False
+5144091-reb-alt4,401937106,GS @ NO,Alt rebounds,reb,Over,3.5,5144091.0,NO,Jeremiah Fears 4+ rebounds,-205,0.6341,0.5877,0.6341,-3.8,-5.7,,Fanatics,,True,False,False,True
+5144091-ast-alt3,401937106,GS @ NO,Alt assists,ast,Over,2.5,5144091.0,NO,Jeremiah Fears 3+ assists,-2500,0.9071,0.848,0.9071,-5.4,-5.7,,Fanatics,,True,False,False,False
+5144091-ast-alt4,401937106,GS @ NO,Alt assists,ast,Over,3.5,5144091.0,NO,Jeremiah Fears 4+ assists,-800,0.8386,0.7834,0.8386,-5.0,-5.7,,Fanatics,,True,False,False,False
+5144091-ast-alt5,401937106,GS @ NO,Alt assists,ast,Over,4.5,5144091.0,NO,Jeremiah Fears 5+ assists,-330,0.724,0.687,0.724,-4.3,-5.7,,Fanatics,,True,False,False,True
+5144091-ast-alt6,401937106,GS @ NO,Alt assists,ast,Over,5.5,5144091.0,NO,Jeremiah Fears 6+ assists,-165,0.5874,0.5739,0.5874,-3.5,-5.7,,Fanatics,,True,False,False,False
+5175643-pts-alt5,401937105,BKN @ CHI,Alt points,pts,Over,4.5,5175643.0,BKN,Egor Demin 5+ points,-900,0.8491,0.7592,0.8491,-5.1,-5.7,,Fanatics,,True,False,False,False
+5175643-pts-alt6,401937105,BKN @ CHI,Alt points,pts,Over,5.5,5175643.0,BKN,Egor Demin 6+ points,-550,0.7983,0.7129,0.7983,-4.8,-5.7,,Fanatics,,True,False,False,False
+5175643-pts-alt7,401937105,BKN @ CHI,Alt points,pts,Over,6.5,5175643.0,BKN,Egor Demin 7+ points,-350,0.7338,0.6599,0.7338,-4.4,-5.7,,Fanatics,,True,False,False,True
+5175643-pts-alt8,401937105,BKN @ CHI,Alt points,pts,Over,7.5,5175643.0,BKN,Egor Demin 8+ points,-245,0.6699,0.603,0.6699,-4.0,-5.7,,Fanatics,,True,False,False,True
+5175643-pts-alt9,401937105,BKN @ CHI,Alt points,pts,Over,8.5,5175643.0,BKN,Egor Demin 9+ points,-170,0.594,0.5402,0.594,-3.6,-5.7,,Fanatics,,True,False,False,False
+5175643-pts-alt10,401937105,BKN @ CHI,Alt points,pts,Over,9.5,5175643.0,BKN,Egor Demin 10+ points,-125,0.5241,0.4817,0.5241,-3.1,-5.7,,Fanatics,,True,False,False,False
+5175643-reb-alt2,401937105,BKN @ CHI,Alt rebounds,reb,Over,1.5,5175643.0,BKN,Egor Demin 2+ rebounds,-230,0.6575,0.631,0.6575,-3.9,-5.7,,Fanatics,,True,False,False,True
+5175643-ast-alt2,401937105,BKN @ CHI,Alt assists,ast,Over,1.5,5175643.0,BKN,Egor Demin 2+ assists,-350,0.7338,0.6913,0.7338,-4.4,-5.7,,Fanatics,,True,False,False,True
+5175643-ast-alt3,401937105,BKN @ CHI,Alt assists,ast,Over,2.5,5175643.0,BKN,Egor Demin 3+ assists,-125,0.5241,0.57,0.5241,-3.1,-5.7,,Fanatics,,True,False,False,False
+5175737-pts-alt11,401937106,GS @ NO,Alt points,pts,Over,10.5,5175737.0,GS,Yaxel Lendeborg 11+ points,-2200,0.9024,0.8114,0.9024,-5.4,-5.7,,Fanatics,,True,False,False,False
+5175737-pts-alt12,401937106,GS @ NO,Alt points,pts,Over,11.5,5175737.0,GS,Yaxel Lendeborg 12+ points,-1400,0.8805,0.7836,0.8805,-5.3,-5.7,,Fanatics,,True,False,False,False
+5175737-pts-alt13,401937106,GS @ NO,Alt points,pts,Over,12.5,5175737.0,GS,Yaxel Lendeborg 13+ points,-950,0.8535,0.7552,0.8535,-5.1,-5.7,,Fanatics,,True,False,False,False
+5175737-pts-alt14,401937106,GS @ NO,Alt points,pts,Over,13.5,5175737.0,GS,Yaxel Lendeborg 14+ points,-650,0.8176,0.72,0.8176,-4.9,-5.7,,Fanatics,,True,False,False,False
+5175737-pts-alt15,401937106,GS @ NO,Alt points,pts,Over,14.5,5175737.0,GS,Yaxel Lendeborg 15+ points,-475,0.7793,0.6842,0.7793,-4.7,-5.7,,Fanatics,,True,False,False,False
+5175737-pts-alt16,401937106,GS @ NO,Alt points,pts,Over,15.5,5175737.0,GS,Yaxel Lendeborg 16+ points,-340,0.729,0.6459,0.729,-4.4,-5.7,,Fanatics,,True,False,False,True
+5175737-pts-alt17,401937106,GS @ NO,Alt points,pts,Over,16.5,5175737.0,GS,Yaxel Lendeborg 17+ points,-245,0.6699,0.6034,0.6699,-4.0,-5.7,,Fanatics,,True,False,False,True
+5175737-pts-alt18,401937106,GS @ NO,Alt points,pts,Over,17.5,5175737.0,GS,Yaxel Lendeborg 18+ points,-185,0.6124,0.5565,0.6124,-3.7,-5.7,,Fanatics,,True,False,False,True
+5175737-pts-alt19,401937106,GS @ NO,Alt points,pts,Over,18.5,5175737.0,GS,Yaxel Lendeborg 19+ points,-140,0.5503,0.5088,0.5503,-3.3,-5.7,,Fanatics,,True,False,False,False
+5175737-reb-alt4,401937106,GS @ NO,Alt rebounds,reb,Over,3.5,5175737.0,GS,Yaxel Lendeborg 4+ rebounds,-2000,0.8985,0.8217,0.8985,-5.4,-5.7,,Fanatics,,True,False,False,False
+5175737-reb-alt5,401937106,GS @ NO,Alt rebounds,reb,Over,4.5,5175737.0,GS,Yaxel Lendeborg 5+ rebounds,-700,0.8255,0.7394,0.8255,-5.0,-5.7,,Fanatics,,True,False,False,False
+5175737-reb-alt6,401937106,GS @ NO,Alt rebounds,reb,Over,5.5,5175737.0,GS,Yaxel Lendeborg 6+ rebounds,-320,0.7188,0.6506,0.7188,-4.3,-5.7,,Fanatics,,True,False,False,True
+5175737-reb-alt7,401937106,GS @ NO,Alt rebounds,reb,Over,6.5,5175737.0,GS,Yaxel Lendeborg 7+ rebounds,-155,0.5734,0.5379,0.5734,-3.4,-5.7,,Fanatics,,True,False,False,False
+5175737-ast-alt2,401937106,GS @ NO,Alt assists,ast,Over,1.5,5175737.0,GS,Yaxel Lendeborg 2+ assists,-1300,0.876,0.7075,0.876,-5.3,-5.7,,Fanatics,,True,False,False,False
+5175737-ast-alt3,401937106,GS @ NO,Alt assists,ast,Over,2.5,5175737.0,GS,Yaxel Lendeborg 3+ assists,-340,0.729,0.5823,0.729,-4.4,-5.7,,Fanatics,,True,False,False,True
+5175737-ast-alt4,401937106,GS @ NO,Alt assists,ast,Over,3.5,5175737.0,GS,Yaxel Lendeborg 4+ assists,-125,0.5241,0.4225,0.5241,-3.1,-5.7,,Fanatics,,True,False,False,False
