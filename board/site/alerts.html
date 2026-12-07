@@ -13,6 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="betting-model">
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
 <script src="settings.js"></script>
+<script src="live-config.js"></script>
 <style>
 :root { --bg:#f5f7f4; --panel:#fff; --ink:#18211b; --muted:#5d6b61; --line:#dde3dd; --turf:#1f6b3a; }
 @media (prefers-color-scheme: dark) { :root { --bg:#0f1511; --panel:#161e18; --ink:#e6ece7; --muted:#95a399; --line:#27322a; --turf:#5fc27f; color-scheme: dark } }
@@ -53,7 +54,7 @@ ol li { margin-bottom: 6px; }
 </div>
 
 <div class="card" id="codebox" hidden>
-<p style="margin-top:0"><strong>3. One-time setup: save this phone's alert code</strong></p>
+<details id="manual"><summary class="muted">Advanced: this phone's alert code (only if the automatic sign-up fails)</summary>
 <textarea id="code" readonly></textarea>
 <div class="row"><button id="copy">Copy code</button></div>
 <ol>
@@ -62,6 +63,7 @@ ol li { margin-bottom: 6px; }
 <li>Done. The next time a scheduled run posts a new board, this phone gets an alert.</li>
 </ol>
 <p class="muted">This code lets the runs send alerts to this phone only. Treat it like a password: keep it in that GitHub secret, not in chats, emails or the repository. If you turn alerts on again, a new code replaces this one.</p>
+</details>
 </div>
 
 <p class="muted" id="ios" hidden>On iPhone, alerts only work from the installed app: open this site in Safari, tap Share, then Add to Home Screen, and open this page from the betting-model icon.</p>
@@ -69,6 +71,10 @@ ol li { margin-bottom: 6px; }
 </div>
 <script>
 const $ = s => document.querySelector(s);
+// Sign-up with the site's Worker (Thomas, 2026-12-07): the code is saved there, so nobody pastes it into GitHub any more.
+// text/plain keeps it a simple request (no CORS preflight).
+const W = (window.GG_ODDS_WORKER || '').replace(/\/$/, '');
+const wpost = async (route, code) => { if (!W) throw new Error('no Worker'); const r = await fetch(W + route, {method: 'POST', body: code, headers: {'Content-Type': 'text/plain'}}); const j = await r.json().catch(() => ({})); if (!r.ok || !j.ok) throw new Error(j.error || r.status); };
 const b64u = b => btoa(typeof b === 'string' ? b : String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const say = (t, bad) => { $('#status').textContent = t; $('#status').className = bad ? 'bad' : ''; };
 const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
@@ -77,7 +83,7 @@ if (ios && !standalone) $('#ios').hidden = false;
 // My settings (settings.html): the sports ticked here start from the user's alert sports, and turning alerts on saves them back
 if (window.GGS) { const al = GGS.get().alerts; document.querySelectorAll('.chk input').forEach(i => { i.checked = al.includes(i.value); }); }
 function show(code) { $('#code').value = code; $('#codebox').hidden = false; $('#test').disabled = false; }
-try { const c = localStorage.getItem('gg-alert-code'); if (c) { show(c); say('Alerts are on for this phone.'); } } catch (e) {}
+try { const c = localStorage.getItem('gg-alert-code'); if (c) { show(c); say('Alerts are on for this phone.'); wpost('/push/subscribe', c).catch(() => {}); } } catch (e) {}   // re-saves phones set up before the Worker list
 
 $('#on').onclick = async () => {
   try {
@@ -90,6 +96,7 @@ $('#on').onclick = async () => {
     if (await Notification.requestPermission() !== 'granted') { $('#on').disabled = false; return say('Notifications are blocked. Allow them for this app in your phone settings, then try again.', true); }
     const reg = await navigator.serviceWorker.ready;
     const old = await reg.pushManager.getSubscription(); if (old) await old.unsubscribe();
+    try { const oc = localStorage.getItem('gg-alert-code'); if (oc) await wpost('/push/unsubscribe', oc); } catch (e) {}
     // A fresh signing key made on this phone: the private half only ever lives in the code below.
     const kp = await crypto.subtle.generateKey({name: 'ECDSA', namedCurve: 'P-256'}, true, ['sign']);
     const pub = await crypto.subtle.exportKey('raw', kp.publicKey);
@@ -97,7 +104,10 @@ $('#on').onclick = async () => {
     const sub = (await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: pub})).toJSON();
     const code = 'gg1.' + b64u(JSON.stringify({d: jwk.d, k: b64u(pub), e: sub.endpoint, a: sub.keys.auth, p: sub.keys.p256dh, s: sports.join(',')}));
     try { localStorage.setItem('gg-alert-code', code); } catch (e) {}
-    show(code); say('Alerts are on. Finish step 3 once.'); $('#on').disabled = false;
+    show(code);
+    try { await wpost('/push/subscribe', code); say('Alerts are on for this phone. Nothing else to do.'); }
+    catch (e) { $('#manual').open = true; say('Alerts are on, but the automatic sign-up failed (' + e.message + '). Send the code below to the site owner once.', true); }
+    $('#on').disabled = false;
   } catch (e) { $('#on').disabled = false; say('Could not turn on alerts: ' + e.message, true); }
 };
 $('#test').onclick = async () => {
