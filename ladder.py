@@ -363,7 +363,8 @@ def page1(S, now, sport):
     cashtag = f'<span class="cashtag">{"took" if lad["cashed"] else "take"} ${CASH_AMT:.0f} out</span>'
     for i in range(RUNGS, 0, -1):
         cls = 'done' if i < cur else 'now' if i == cur else 'next'
-        val = _money(bal) if i == cur else _money(amt[i])
+        val = _money(amt[i])   # every rung shows what it pays back in total if it hits (the stake is the Balance tile;
+                                # Thomas, 2026-12-06: "rung 3 and rung 4 are the same number")
         tick = ' ✓' if i < cur else ''
         steps.append(f'<div class="lstep" style="padding-left:calc((100% - 150px) * {(i - 1) / (RUNGS - 1):.3f})"><div class="tread {cls}"><span>{i}{tick}</span><span>{val}</span></div>{cashtag if i == CASH_RUNG else ""}</div>')
     # next-step card
