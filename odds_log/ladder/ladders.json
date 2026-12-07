@@ -6,8 +6,8 @@
      "id": 1,
      "started": "2026-12-04T16:08Z",
      "status": "live",
-     "balance": 19.62,
-     "cashed": 0.0,
+     "balance": 17.97,
+     "cashed": 10.0,
      "rungs": [
       {
        "n": 1,
@@ -84,7 +84,7 @@
       {
        "n": 3,
        "stake": 19.62,
-       "status": "ready",
+       "status": "won",
        "picked": "2026-12-06T21:49Z",
        "book": "FanDuel",
        "p": 0.6775,
@@ -117,7 +117,48 @@
           "line": 19.5,
           "side": "Over"
          },
-         "result": null
+         "result": "win"
+        }
+       ],
+       "paid": 1.4255,
+       "settled": "2026-12-07T02:39Z",
+       "cash_out": 10.0
+      },
+      {
+       "n": 4,
+       "stake": 17.97,
+       "status": "ready",
+       "picked": "2026-12-07T02:39Z",
+       "book": "Fanatics",
+       "p": 0.6774,
+       "ret": 1.5405,
+       "legs": [
+        {
+         "sport": "NFL",
+         "day": "2026_wk13",
+         "id": "m-00-0034869-Pass-225",
+         "label": "Sam Darnold 225+ pass yds",
+         "kind": "Milestone",
+         "game": "DAL @ SEA",
+         "start": "2026-12-08T01:15:00Z",
+         "price": -185,
+         "p": 0.6774,
+         "book": "Fanatics",
+         "projected": false,
+         "note": null,
+         "sid": null,
+         "fx": "6046027:805644639:1981109082",
+         "fd": null,
+         "offers": {
+          "Fanatics": -185,
+          "FanDuel": -200
+         },
+         "st": {
+          "pk": "NFL|00-0034869",
+          "col": 3,
+          "line": 224.5,
+          "side": "Over"
+         }
         }
        ]
       }
