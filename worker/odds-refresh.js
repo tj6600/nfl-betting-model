@@ -11,6 +11,10 @@
 //                               2026-12-06): grades every league's open rung from ESPN and picks the next. No odds credits.
 //                               Needs secret GH_TOKEN (fine-grained GitHub token, this repo only, Actions: Read and write);
 //                               var GH_REPO (default tj6600/nfl-betting-model). At most one start every 2 minutes.
+//          POST /push/subscribe   body: a phone's alert code (gg1....) from the bell page. Saved in ODDS_KV, so nobody has to
+//          POST /push/unsubscribe       paste codes into GitHub any more (Thomas, 2026-12-07). Max 1,000 phones.
+//          GET  /push/list        { codes } for the runs' alerts (scripts/push_alert.py); needs header X-Push-Key = secret PUSH_KEY
+//          POST /push/gone        body: endpoints (one per line) the push services said are gone; needs X-Push-Key
 // Bindings (worker/wrangler.toml, or the Cloudflare dashboard): KV namespace ODDS_KV; secret ODDS_API_KEY;
 // vars DAILY_CAP (200), CACHE_MINUTES (10), MIN_REMAINING (1500), ALLOWED_ORIGINS (comma-separated site origins).
 const SPORTS = {
@@ -39,7 +43,7 @@ function corsHeaders(req, env) {
   h.ok = allowed.includes(origin) || allowed.includes('*');
   // every answer carries CORS headers, so a page can read why it was refused (refusals never pull odds or reveal anything)
   h['Access-Control-Allow-Origin'] = origin || '*';
-  h['Access-Control-Allow-Methods'] = 'GET, OPTIONS';
+  h['Access-Control-Allow-Methods'] = 'GET, POST, OPTIONS';
   return h;
 }
 const reply = (body, status, headers) => new Response(JSON.stringify(body), { status, headers });
@@ -61,6 +65,8 @@ export default {
 async function handle(req, env, headers, ok) {
   {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers });
+    const path = new URL(req.url).pathname;
+    if (path.startsWith('/push/')) return await pushRoute(req, env, headers, ok, path);
     if (req.method !== 'GET') return reply({ error: 'GET only' }, 405, headers);
     if (!ok) return reply({ error: `This site (${req.headers.get('Origin') || 'no origin'}) is not in the Worker's ALLOWED_ORIGINS setting.` }, 403, headers);
     if (!env.ODDS_KV) return reply({ error: 'The Worker has no ODDS_KV storage binding yet (Settings, Bindings, KV namespace named ODDS_KV).' }, 500, headers);
@@ -129,4 +135,51 @@ async function handle(req, env, headers, ok) {
     await env.ODDS_KV.put(ck, JSON.stringify({ at, data }), { expirationTtl: 2 * 86400 });
     return reply({ ...data, live: { at, cached: false, spent, cap: b.cap, cacheMinutes: cacheMin, credits: used } }, 200, headers);
   }
+}
+
+// ---- phone alerts list (Thomas, 2026-12-07: "have the worker send the notification ... they don't have to send the code to me")
+// A code (made on the phone by alerts.html) holds that phone's push address and the signing key for it. The page saves it
+// here; the runs fetch the list with the PUSH_KEY secret and send the alerts (scripts/push_alert.py).
+async function sha(t) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('').slice(0, 32); }
+function decodeCode(code) {
+  if (!/^gg1\.[A-Za-z0-9_-]{40,4000}$/.test(code || '')) return null;
+  try { const j = JSON.parse(atob(code.slice(4).replace(/-/g, '+').replace(/_/g, '/'))); return j && /^https:\/\//.test(j.e) && j.d && j.k && j.a && j.p ? j : null; } catch (e) { return null; }
+}
+async function pushRoute(req, env, headers, ok, path) {
+  if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers });
+  if (!env.ODDS_KV) return reply({ error: 'The Worker has no ODDS_KV storage binding yet.' }, 500, headers);
+  const keyOk = env.PUSH_KEY && req.headers.get('X-Push-Key') === env.PUSH_KEY;
+  if (path === '/push/list') {
+    if (!keyOk) return reply({ error: 'Needs the X-Push-Key header (secret PUSH_KEY).' }, 403, headers);
+    const codes = [];
+    let cursor;
+    do {
+      const l = await env.ODDS_KV.list({ prefix: 'push:', cursor });
+      for (const k of l.keys) { const c = await env.ODDS_KV.get(k.name); if (c) codes.push(c); }
+      cursor = l.list_complete ? null : l.cursor;
+    } while (cursor);
+    return reply({ codes }, 200, headers);
+  }
+  if (req.method !== 'POST') return reply({ error: 'POST only' }, 405, headers);
+  const body = (await req.text()).trim().slice(0, 20000);
+  if (path === '/push/gone') {
+    if (!keyOk) return reply({ error: 'Needs the X-Push-Key header (secret PUSH_KEY).' }, 403, headers);
+    let n = 0;
+    for (const e of body.split('\n').map((x) => x.trim()).filter(Boolean).slice(0, 200)) { await env.ODDS_KV.delete('push:' + await sha(e)); n += 1; }
+    return reply({ ok: true, removed: n }, 200, headers);
+  }
+  if (!ok) return reply({ error: `This site (${req.headers.get('Origin') || 'no origin'}) is not in the Worker's ALLOWED_ORIGINS setting.` }, 403, headers);
+  const j = decodeCode(body);
+  if (!j) return reply({ error: 'That is not an alert code.' }, 400, headers);
+  const k = 'push:' + await sha(j.e);
+  if (path === '/push/unsubscribe') { await env.ODDS_KV.delete(k); return reply({ ok: true }, 200, headers); }
+  if (path === '/push/subscribe') {
+    if (!(await env.ODDS_KV.get(k))) {
+      const l = await env.ODDS_KV.list({ prefix: 'push:', limit: 1000 });
+      if (l.keys.length >= 1000 && l.list_complete === false) return reply({ error: 'The alerts list is full.' }, 429, headers);
+    }
+    await env.ODDS_KV.put(k, body);
+    return reply({ ok: true }, 200, headers);
+  }
+  return reply({ error: 'Unknown alerts route.' }, 404, headers);
 }

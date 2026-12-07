@@ -26,5 +26,6 @@ jobs:
       - name: Send alert (waits for Render to publish the board)
         env:
           GG_PUSH: ${{ secrets.GG_PUSH }}
+          PUSH_KEY: ${{ secrets.PUSH_KEY }}
           COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
         run: python scripts/push_alert.py --from-commit "$COMMIT_MESSAGE" --delay 150

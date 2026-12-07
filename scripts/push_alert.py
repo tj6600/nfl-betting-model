@@ -98,6 +98,28 @@ COMMITS = [(r'^NBA board:', 'nba', "Today's NBA picks and parlays are up."),
            (r'^Game-day injuries:', 'nfl', 'Injury news re-priced some games before kickoff.')]
 
 
+# phones signed up on the bell page are kept by the site's Worker (Thomas, 2026-12-07); GG_PUSH codes still work too
+WORKER = os.environ.get('GG_PUSH_WORKER', 'https://gooner-odds.thomasjoyce6600.workers.dev')
+
+
+def worker_call(route, data=None):
+    key = os.environ.get('PUSH_KEY', '')
+    if not key: return None
+    req = urllib.request.Request(WORKER + route, data=data.encode() if data is not None else None, method='POST' if data is not None else 'GET',
+                                 headers={'X-Push-Key': key, 'Origin': SITE, 'User-Agent': 'Mozilla/5.0 (betting-model alerts)', 'Content-Type': 'text/plain'})
+    try:
+        return json.load(urllib.request.urlopen(req, timeout=20))
+    except Exception as e:
+        print(f'push_alert: Worker {route} failed ({e})'); return None
+
+
+def worker_codes():
+    if not os.environ.get('PUSH_KEY'):
+        print('push_alert: PUSH_KEY is not set, using GG_PUSH codes only'); return []
+    j = worker_call('/push/list') or {}
+    return parse_codes(' '.join(j.get('codes') or []))
+
+
 def from_commit(message):
     first = (message or '').strip().splitlines()[0] if (message or '').strip() else ''
     for pat, sport, body in COMMITS:
@@ -119,24 +141,26 @@ def main(argv=None):
             print('push_alert: not a new-picks commit, no alert'); return 0
         a.body = a.body or body
     if not a.sport: ap.error('give a sport or --from-commit')
-    codes = parse_codes(os.environ.get('GG_PUSH', ''))
+    codes = parse_codes(os.environ.get('GG_PUSH', '')) + worker_codes()
+    seen = set(); codes = [c for c in codes if not (c['e'] in seen or seen.add(c['e']))]   # a phone in both lists gets one alert
     if not codes:
-        print('push_alert: GG_PUSH is not set, no alert sent (set it up from the bell page on the site, then add it as a GitHub Actions secret)'); return 0
+        print('push_alert: no phones signed up (bell page on the site), no alert sent'); return 0
     codes = [c for c in codes if a.sport == 'bank' or a.sport in c.get('s', 'nfl,nba,nhl').split(',')]
     if not codes:
         print(f'push_alert: no phone has {a.sport.upper()} alerts on'); return 0
     msg = {'title': a.title or 'betting-model: ' + TITLES[a.sport], 'body': a.body or 'Tap to see the board.',
            'url': PAGES[a.sport], 'tag': a.sport}
     if a.delay > 0: time.sleep(a.delay)
-    ok = 0
+    ok, gone = 0, []
     for i, c in enumerate(codes, 1):
         st, why = send(c, msg)
         host = urllib.parse.urlsplit(c['e']).netloc
         if 200 <= st < 300: ok += 1; print(f'push_alert: phone {i} ({host}) sent')
-        elif st in (404, 410): print(f'push_alert: phone {i} ({host}) is no longer subscribed: turn alerts on again on that phone and replace its code in GG_PUSH')
+        elif st in (404, 410): gone.append(c['e']); print(f'push_alert: phone {i} ({host}) is no longer subscribed; removed from the list')
         elif st == 0: print(f'push_alert: phone {i} ({host}) not reached ({why})')
         else: print(f'push_alert: phone {i} ({host}) failed with HTTP {st}: {why}')
     print(f'push_alert: {ok}/{len(codes)} alerts sent')
+    if gone: worker_call('/push/gone', '\n'.join(gone))
     return 0
 
 
