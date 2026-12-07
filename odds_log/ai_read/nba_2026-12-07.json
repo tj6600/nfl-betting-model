@@ -1,0 +1,117 @@
+{
+ "games": {
+  "MIA @ IND": {
+   "at": "2026-12-07T19:48",
+   "model": "claude-opus-5-5",
+   "note": "Haliburton played only 16 minutes in his first game back from a hamstring injury and sat the next night, so his minutes likely stay limited. Giannis is questionable with a toe issue; if he sits, Portis, Jovic and Wiggins gain minutes.",
+   "adj": [
+    {
+     "player": "Tyrese Haliburton",
+     "k": "tyresehaliburton",
+     "team": "IND",
+     "stat": "minutes",
+     "mult": 0.75,
+     "conf": "medium",
+     "eff": 0.841,
+     "reason": "Played just 16 minutes in his return from a hamstring injury and sat the next night; he is likely still being eased in."
+    },
+    {
+     "player": "Andrew Nembhard",
+     "k": "andrewnembhard",
+     "team": "IND",
+     "stat": "minutes",
+     "mult": 1.05,
+     "conf": "low",
+     "eff": 1.015,
+     "reason": "With Haliburton likely limited and Jackson out for months, Nembhard should handle more of the guard minutes."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-07T19:48",
+     "model": "claude-opus-5-5",
+     "in_tok": 5794,
+     "out_tok": 732,
+     "usd": 0.0378
+    }
+   ]
+  },
+  "CHA @ TOR": {
+   "at": "2026-12-07T19:49",
+   "model": "claude-opus-5-5",
+   "note": "Coby White (back) is questionable for Charlotte; if he sits, Christian Anderson likely starts and gains minutes. Toronto lost Trayce Jackson-Davis for at least two weeks, which opens frontcourt minutes for Collin Murray-Boyles.",
+   "adj": [
+    {
+     "player": "Collin Murray-Boyles",
+     "k": "collinmurrayboyles",
+     "team": "TOR",
+     "stat": "minutes",
+     "mult": 1.08,
+     "conf": "medium",
+     "eff": 1.047,
+     "reason": "Jackson-Davis is out at least two weeks with an ankle sprain; the beat writer expects Murray-Boyles to get a slight bump."
+    },
+    {
+     "player": "Christian Anderson",
+     "k": "christiananderson",
+     "team": "CHA",
+     "stat": "minutes",
+     "mult": 1.1,
+     "conf": "low",
+     "eff": 1.029,
+     "reason": "Coby White is questionable with a back issue; the report says Anderson could start if White sits."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-07T19:49",
+     "model": "claude-opus-5-5",
+     "in_tok": 5491,
+     "out_tok": 645,
+     "usd": 0.0349
+    }
+   ]
+  },
+  "BKN @ CHI": {
+   "at": "2026-12-07T19:49",
+   "model": "claude-opus-5-5",
+   "note": "Both teams' absences (Wagner, Traore, Powell, Wilson) are long-running and already built into recent minutes, so no clear role change stands out. Buddy Hield is expected to keep starting while Powell sits.",
+   "adj": [],
+   "calls": [
+    {
+     "at": "2026-12-07T19:49",
+     "model": "claude-opus-5-5",
+     "in_tok": 4943,
+     "out_tok": 316,
+     "usd": 0.0261
+    }
+   ]
+  },
+  "GS @ NO": {
+   "at": "2026-12-07T19:49",
+   "model": "claude-opus-5-5",
+   "note": "Curry is listed out despite earlier reports he'd return Monday; if he does play (about 30 minutes), Warriors guards like Melton, Williams and Richard lose time. Mathurin is out again, so McGowens should keep starting.",
+   "adj": [
+    {
+     "player": "Bryce McGowens",
+     "k": "brycemcgowens",
+     "team": "NO",
+     "stat": "minutes",
+     "mult": 1.35,
+     "conf": "medium",
+     "eff": 1.197,
+     "reason": "Mathurin is out again; McGowens started the last two games and played 31-34 minutes each time."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-07T19:49",
+     "model": "claude-opus-5-5",
+     "in_tok": 5599,
+     "out_tok": 962,
+     "usd": 0.0416
+    }
+   ]
+  }
+ }
+}
