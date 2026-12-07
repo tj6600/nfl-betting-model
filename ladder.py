@@ -1,7 +1,7 @@
 """Ladder Challenge (Thomas, 2026-12-04): replaces Bank Builder on board/site/bank.html.
 
 Start with $10 and try to win 10 bets in a row, each rung riding the whole balance. A loss busts the ladder and a new
-one starts right away at $10. Once a ladder is won through rung 3 (about $30), the page says to take $10 out for the next
+one starts right away at $10. Once a ladder is won through rung 5 (about $60; rung 3 until 2026-12-06), the page says to take $10 out for the next
 ladder (Thomas's pick), and the rest keeps climbing.
 
 Picking a rung: the likeliest bet of 1 or 2 legs paying about 1.4x to 1.6x from any NFL, NBA or NHL game in the next 7 days
@@ -33,7 +33,7 @@ STAKE, RUNGS = 10.0, 10
 RET_LO, RET_HI = 1.38, 1.62          # a rung pays about 1.4x to 1.6x (1 or 2 legs)
 PRICE_LO, PRICE_HI = -700, -150
 P_MIN = 0.60
-CASH_RUNG, CASH_AMT = 3, 10.0        # take $10 out once rung 3 is won (Thomas, 2026-12-04: "At about $30 (rung 3)")
+CASH_RUNG, CASH_AMT = 5, 10.0        # take $10 out once rung 5 is won (Thomas, 2026-12-06: "change the $10 takeout to rung 5 not 3")
 PROJ_SHRINK = 0.975                  # a projection must beat a real line by 2.5% to be picked over it
 DAY_PENALTY = 0.003                  # 0.3 points a day: a later game has to be that much likelier to wait for it
 LEAD_MIN = int(os.environ.get('LADDER_LEAD_MIN', 20))   # no leg whose game starts within 20 minutes (5 in the Sunday
@@ -58,7 +58,22 @@ def load():
             S['leagues']['NBA']['ladders'] = old   # fixed up just below
     for sp in SPORTS: S['leagues'].setdefault(sp, dict(ladders=[]))
     _fix_mixed(S)
+    _fix_cashout(S)
     return S
+
+
+def _fix_cashout(S):
+    """A live ladder that took its $10 out at an earlier rung than CASH_RUNG (rung 3 before 2026-12-06) puts it back: the
+    balance and the open rung's stake grow by $10, unless that rung's bet is already placed."""
+    for B in S['leagues'].values():
+        lad = B['ladders'][-1] if B['ladders'] else None
+        if not lad or lad['status'] != 'live' or not lad.get('cashed'): continue
+        R = next((r for r in lad['rungs'] if r.get('cash_out')), None)
+        if not R or R['n'] >= CASH_RUNG: continue
+        op = lad['rungs'][-1] if lad['rungs'][-1]['status'] in ('projected', 'ready', 'placed') else None
+        if op and op['status'] == 'placed': continue
+        lad['balance'] = round(lad['balance'] + lad['cashed'], 2); lad['cashed'] = 0.0; R.pop('cash_out')
+        if op: op['stake'] = lad['balance']
 
 
 def _fix_mixed(S):
@@ -343,7 +358,7 @@ def page1(S, now, sport):
         if r: amt[i] = r['stake'] * r.get('paid', r['ret']); b = amt[i] - r.get('cash_out', 0); continue   # shown before the $10 comes out
         b = bal * (R['ret'] if R else TOP_RET) if i == cur else b * TOP_RET
         amt[i] = b
-        if i == CASH_RUNG and not lad['cashed']: b -= CASH_AMT   # the $10 taken out after rung 3 stops climbing
+        if i == CASH_RUNG and not lad['cashed']: b -= CASH_AMT   # the $10 taken out after the cash-out rung stops climbing
     steps = []
     cashtag = f'<span class="cashtag">{"took" if lad["cashed"] else "take"} ${CASH_AMT:.0f} out</span>'
     for i in range(RUNGS, 0, -1):
@@ -396,7 +411,7 @@ def page1(S, now, sport):
               f'<div class="tile"><div class="tl">Cashed out</div><div class="tv pos">{_money(rec["cashed"])}</div></div>'
               f'<div class="tile"><div class="tl">Best climb</div><div class="tv gold">Rung {rec["best"]}</div></div></div>'
               f'<div class="rule">Money in: {_money(STAKE * rec["ladders"])} ({rec["ladders"]} buy-in{"s" if rec["ladders"] != 1 else ""}). Money out: {_money(rec["cashed"])}.</div>'
-              f'<div class="rule"><b>Cash-out rule:</b> once a ladder wins rung {CASH_RUNG} (about $30), take {_money(CASH_AMT)} out for the next ladder. The rest keeps climbing.</div>')
+              f'<div class="rule"><b>Cash-out rule:</b> once a ladder wins rung {CASH_RUNG} (about $60), take {_money(CASH_AMT)} out for the next ladder. The rest keeps climbing.</div>')
     body = (f'<div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-t="climb">Ladder</button>'
             f'<button type="button" role="tab" aria-selected="false" data-t="rec">Record</button></div>'
             f'<div class="t-climb">{tiles}{cash}{climb}{card}</div>'
