@@ -363,30 +363,66 @@
       {
        "n": 1,
        "stake": 10.0,
-       "status": "projected",
-       "picked": "2026-12-07T20:38Z",
-       "book": "Fanatics",
-       "p": 0.6739,
-       "ret": 1.3846,
+       "status": "ready",
+       "picked": "2026-12-07T21:17Z",
+       "book": "DraftKings",
+       "p": 0.6823,
+       "ret": 1.3835,
        "legs": [
         {
          "sport": "NHL",
-         "day": null,
-         "id": "proj-8476483-sog-2",
-         "label": "Rickard Rakell 2+ shots",
+         "day": "2026-12-07",
+         "id": "8482146-sog-alt1",
+         "label": "Luke Evangelista 1+ shots",
          "kind": "Alt shots",
-         "game": "CHI @ PIT",
-         "start": "2026-12-09T00:30:00Z",
-         "price": -260,
-         "p": 0.6739,
-         "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 2.5 shots vs CHI",
-         "sid": null,
+         "game": "NJD @ NYR",
+         "start": "2026-12-08T00:00:00Z",
+         "price": -700,
+         "p": 0.8394,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA395854496#2396234681_13L42133Q1-1223955114Q20",
          "fx": null,
          "fd": null,
-         "offers": null,
-         "st": null
+         "offers": {
+          "DraftKings": -700,
+          "Fanatics": -800
+         },
+         "st": {
+          "pk": "NHL|8482146",
+          "col": 3,
+          "line": 0.5,
+          "side": "Over"
+         }
+        },
+        {
+         "sport": "NHL",
+         "day": "2026-12-07",
+         "id": "8478440-sog-alt1",
+         "label": "Dylan Strome 1+ shots",
+         "kind": "Alt shots",
+         "game": "WSH @ VAN",
+         "start": "2026-12-08T02:00:00Z",
+         "price": -475,
+         "p": 0.8128,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA395856947#2396244581_13L42133Q1-1223955114Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -475,
+          "Fanatics": -525,
+          "FanDuel": -700
+         },
+         "st": {
+          "pk": "NHL|8478440",
+          "col": 3,
+          "line": 0.5,
+          "side": "Over"
+         }
         }
        ]
       }
