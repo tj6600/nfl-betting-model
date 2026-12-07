@@ -6,8 +6,8 @@
      "id": 1,
      "started": "2026-12-04T16:08Z",
      "status": "live",
-     "balance": 17.97,
-     "cashed": 10.0,
+     "balance": 27.97,
+     "cashed": 0.0,
      "rungs": [
       {
        "n": 1,
@@ -121,12 +121,11 @@
         }
        ],
        "paid": 1.4255,
-       "settled": "2026-12-07T02:39Z",
-       "cash_out": 10.0
+       "settled": "2026-12-07T02:39Z"
       },
       {
        "n": 4,
-       "stake": 17.97,
+       "stake": 27.97,
        "status": "ready",
        "picked": "2026-12-07T02:39Z",
        "book": "Fanatics",
@@ -260,7 +259,7 @@
        "n": 1,
        "stake": 10.0,
        "status": "projected",
-       "picked": "2026-12-07T03:30Z",
+       "picked": "2026-12-07T03:35Z",
        "book": "Fanatics",
        "p": 0.674,
        "ret": 1.3846,
@@ -355,7 +354,7 @@
        "n": 1,
        "stake": 10.0,
        "status": "projected",
-       "picked": "2026-12-07T03:30Z",
+       "picked": "2026-12-07T03:35Z",
        "book": "Fanatics",
        "p": 0.6699,
        "ret": 1.3922,
