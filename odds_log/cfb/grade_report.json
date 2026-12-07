@@ -170,7 +170,8 @@
   "days": [
    "2026_wk12",
    "2026_wk13",
-   "2026_wk14"
+   "2026_wk14",
+   "2026_wk15"
   ],
   "groups": [
    {
@@ -5366,11 +5367,134 @@
  },
  "pending": {
   "push": false,
-  "g": [],
-  "c": [],
-  "per": {},
-  "days": {},
-  "legs": [],
+  "g": [
+   [
+    "groups",
+    "Board spread picks"
+   ],
+   [
+    "groups",
+    "Board winner picks"
+   ],
+   [
+    "groups",
+    "Board total picks"
+   ]
+  ],
+  "c": [
+   [
+    "cal_sections",
+    "Spreads",
+    true,
+    "The side the board favored on each DraftKings spread (half model, half DraftKings)."
+   ],
+   [
+    "cal_sections",
+    "Moneyline picks",
+    true,
+    "The team the board gave the better chance to win, every game."
+   ],
+   [
+    "cal_sections",
+    "Totals",
+    true,
+    "Over or Under, whichever DraftKings' no-vig price favored (the board uses DraftKings' chances for totals)."
+   ]
+  ],
+  "per": {
+   "d:2026-12-12": "Sat Dec 12",
+   "w:2026-12-07": "Dec 7 \u2013 13",
+   "m:2026-12": "December 2026"
+  },
+  "days": {
+   "2026-12-12": [
+    "d:2026-12-12",
+    "w:2026-12-07",
+    "m:2026-12"
+   ]
+  },
+  "legs": [
+   [
+    "2026_wk15|401862844-sp-away",
+    "2026-12-12",
+    [
+     "401862844",
+     "sp",
+     null,
+     "away",
+     1.5,
+     null,
+     null
+    ],
+    -118,
+    0.52,
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    "2026_wk15|401862844-ml-home",
+    "2026-12-12",
+    [
+     "401862844",
+     "ml",
+     null,
+     "home",
+     null,
+     null,
+     null
+    ],
+    -112,
+    0.5072,
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    "2026_wk15|401862844-to-Over",
+    "2026-12-12",
+    [
+     "401862844",
+     "tot",
+     null,
+     "Over",
+     38.5,
+     null,
+     null
+    ],
+    100,
+    0.4783,
+    [
+     2
+    ],
+    []
+   ],
+   [
+    "2026_wk15|401862844-to-Under",
+    "2026-12-12",
+    [
+     "401862844",
+     "tot",
+     null,
+     "Under",
+     38.5,
+     null,
+     null
+    ],
+    -120,
+    0.5217,
+    [],
+    [
+     2
+    ]
+   ]
+  ],
   "parlays": []
  }
 }
