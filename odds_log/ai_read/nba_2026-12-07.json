@@ -1,0 +1,198 @@
+{
+ "games": {
+  "MIA @ IND": {
+   "at": "2026-12-07T23:32",
+   "model": "claude-opus-5-5",
+   "note": "Giannis is out for Miami, so Bobby Portis should move into the starting lineup and gain minutes. Haliburton is only in his second game back from a hamstring injury and may still be held to limited minutes.",
+   "adj": [
+    {
+     "player": "Bobby Portis",
+     "k": "bobbyportis",
+     "team": "MIA",
+     "stat": "minutes",
+     "mult": 1.25,
+     "conf": "medium",
+     "eff": 1.143,
+     "reason": "Report names Portis the likely starter with Giannis out; his baseline still reflects a bench role."
+    },
+    {
+     "player": "Nikola Jovic",
+     "k": "nikolajovic",
+     "team": "MIA",
+     "stat": "minutes",
+     "mult": 1.2,
+     "conf": "low",
+     "eff": 1.056,
+     "reason": "Beat report expects Jovic to earn extra bench minutes with Giannis sidelined."
+    },
+    {
+     "player": "Tyrese Haliburton",
+     "k": "tyresehaliburton",
+     "team": "IND",
+     "stat": "minutes",
+     "mult": 0.8,
+     "conf": "medium",
+     "eff": 0.875,
+     "reason": "Played only 15 first-half minutes in his return from a hamstring strain; likely still on a limit."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-07T23:32",
+     "model": "claude-opus-5-5",
+     "in_tok": 5407,
+     "out_tok": 762,
+     "usd": 0.0369
+    }
+   ]
+  },
+  "CHA @ TOR": {
+   "at": "2026-12-07T23:32",
+   "model": "claude-opus-5-5",
+   "note": "Coby White (back) is questionable, which matters most: if he sits, Christian Anderson likely starts and Charlotte's guards gain minutes. Toronto loses Trayce Jackson-Davis for two weeks, which gives a small minutes boost to Collin Murray-Boyles.",
+   "adj": [
+    {
+     "player": "Collin Murray-Boyles",
+     "k": "collinmurrayboyles",
+     "team": "TOR",
+     "stat": "minutes",
+     "mult": 1.06,
+     "conf": "medium",
+     "eff": 1.036,
+     "reason": "Trayce Jackson-Davis is out at least two weeks with an ankle sprain; the beat writer expects a slight bump for Murray-Boyles."
+    },
+    {
+     "player": "Christian Anderson",
+     "k": "christiananderson",
+     "team": "CHA",
+     "stat": "minutes",
+     "mult": 1.07,
+     "conf": "low",
+     "eff": 1.021,
+     "reason": "Coby White is questionable with a back injury; the report says Anderson could make his first career start if White sits."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-07T23:32",
+     "model": "claude-opus-5-5",
+     "in_tok": 5454,
+     "out_tok": 749,
+     "usd": 0.0368
+    }
+   ]
+  },
+  "BKN @ CHI": {
+   "at": "2026-12-07T23:32",
+   "model": "claude-opus-5-5",
+   "note": "Josh Giddey was a very late addition to the injury report with a hamstring issue and looks likely to sit. If he is out, Tre Jones should pick up most of his ball-handling minutes. Brooklyn's absences are already reflected in recent games.",
+   "adj": [
+    {
+     "player": "Josh Giddey",
+     "k": "joshgiddey",
+     "team": "CHI",
+     "stat": "minutes",
+     "mult": 0.65,
+     "conf": "medium",
+     "eff": 0.772,
+     "reason": "Questionable with a hamstring injury and added to the report very late, which the report calls an ominous sign for playing."
+    },
+    {
+     "player": "Tre Jones",
+     "k": "trejones",
+     "team": "CHI",
+     "stat": "minutes",
+     "mult": 1.2,
+     "conf": "medium",
+     "eff": 1.116,
+     "reason": "Played 36 minutes when Giddey last sat (11-28) and is named the top beneficiary if Giddey is out."
+    },
+    {
+     "player": "Buddy Hield",
+     "k": "buddyhield",
+     "team": "CHI",
+     "stat": "minutes",
+     "mult": 1.05,
+     "conf": "low",
+     "eff": 1.015,
+     "reason": "Already starting for the injured Powell and named as a likely beneficiary if Giddey is also out."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-07T23:32",
+     "model": "claude-opus-5-5",
+     "in_tok": 5081,
+     "out_tok": 705,
+     "usd": 0.0344
+    }
+   ]
+  },
+  "GS @ NO": {
+   "at": "2026-12-07T23:33",
+   "model": "claude-opus-5-5",
+   "note": "Curry is expected back on about a 30-minute limit, which would cut into the Warriors' backup guard minutes if he plays. For New Orleans, Mathurin is out again, so Bryce McGowens should stay in the starting lineup.",
+   "adj": [
+    {
+     "player": "Will Richard",
+     "k": "willrichard",
+     "team": "GS",
+     "stat": "minutes",
+     "mult": 0.8,
+     "conf": "medium",
+     "eff": 0.875,
+     "reason": "Reports say Curry is expected back Monday; the beat writer names Richard as a guard who would lose minutes."
+    },
+    {
+     "player": "Brandon Williams",
+     "k": "brandonwilliams",
+     "team": "GS",
+     "stat": "minutes",
+     "mult": 0.85,
+     "conf": "medium",
+     "eff": 0.907,
+     "reason": "Curry's expected return squeezes backup guard minutes, though Payton being out softens the hit."
+    },
+    {
+     "player": "De'Anthony Melton",
+     "k": "deanthonymelton",
+     "team": "GS",
+     "stat": "minutes",
+     "mult": 0.92,
+     "conf": "low",
+     "eff": 0.975,
+     "reason": "Curry likely returns to the starting backcourt at about 30 minutes, trimming Melton's role."
+    },
+    {
+     "player": "Brandin Podziemski",
+     "k": "brandinpodziemski",
+     "team": "GS",
+     "stat": "minutes",
+     "mult": 0.96,
+     "conf": "low",
+     "eff": 0.988,
+     "reason": "Some of his heavy recent guard minutes should go back to Curry if he plays."
+    },
+    {
+     "player": "Bryce McGowens",
+     "k": "brycemcgowens",
+     "team": "NO",
+     "stat": "minutes",
+     "mult": 1.25,
+     "conf": "medium",
+     "eff": 1.143,
+     "reason": "Started and played 31 to 34 minutes with Mathurin out; Mathurin is ruled out again tonight."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-07T23:33",
+     "model": "claude-opus-5-5",
+     "in_tok": 5599,
+     "out_tok": 1168,
+     "usd": 0.0458
+    }
+   ]
+  }
+ }
+}
