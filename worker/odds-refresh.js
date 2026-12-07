@@ -7,6 +7,10 @@
 // Routes:  GET /nfl/<event id>, GET /nhl/<event id>   one game's odds (The Odds API's event-odds JSON) plus { live: { at, cached, spent, cap } }
 //          GET /status[?nfl=<event id> | ?nhl=<event id>]   { spent, cap, remaining, floor, cacheMinutes[, game: { at, free }] } (no pull, 0 credits)
 //          GET /saved/<nfl|nhl>/<event id>   { at, data } the last copy of that game, never pulls (0 credits), for the scheduled runs
+//          GET /ladder-update   starts the "Ladder Sunday 4 PM" GitHub workflow by hand (the Ladder page's button, Thomas
+//                               2026-12-06): grades every league's open rung from ESPN and picks the next. No odds credits.
+//                               Needs secret GH_TOKEN (fine-grained GitHub token, this repo only, Actions: Read and write);
+//                               var GH_REPO (default tj6600/nfl-betting-model). At most one start every 2 minutes.
 // Bindings (worker/wrangler.toml, or the Cloudflare dashboard): KV namespace ODDS_KV; secret ODDS_API_KEY;
 // vars DAILY_CAP (200), CACHE_MINUTES (10), MIN_REMAINING (1500), ALLOWED_ORIGINS (comma-separated site origins).
 const SPORTS = {
@@ -62,6 +66,19 @@ async function handle(req, env, headers, ok) {
     if (!env.ODDS_KV) return reply({ error: 'The Worker has no ODDS_KV storage binding yet (Settings, Bindings, KV namespace named ODDS_KV).' }, 500, headers);
     const url = new URL(req.url), parts = url.pathname.split('/').filter(Boolean);
     const cacheMin = num(env.CACHE_MINUTES, 10);
+    if (parts[0] === 'ladder-update') {
+      if (!env.GH_TOKEN) return reply({ error: 'The Worker has no GH_TOKEN secret yet (a GitHub token that can start Actions on the repo).' }, 500, headers);
+      const last = num(await env.ODDS_KV.get('ladder:last'), 0);
+      if (Date.now() - last < 120000) return reply({ ok: true, note: 'An update started under 2 minutes ago.' }, 200, headers);
+      const repo = env.GH_REPO || 'tj6600/nfl-betting-model';
+      const r = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/ladder-nfl.yml/dispatches`, {
+        method: 'POST', body: JSON.stringify({ ref: 'epa-model' }),
+        headers: { Authorization: 'Bearer ' + env.GH_TOKEN, Accept: 'application/vnd.github+json', 'User-Agent': 'betting-model-ladder', 'Content-Type': 'application/json' },
+      });
+      if (r.status !== 204) return reply({ error: `GitHub said ${r.status}: ${(await r.text()).slice(0, 200)}` }, 502, headers);
+      await env.ODDS_KV.put('ladder:last', String(Date.now()), { expirationTtl: 3600 });
+      return reply({ ok: true }, 200, headers);
+    }
     if (parts[0] === 'status') {   // what a tap would cost right now: shown under the board's button
       const out = { ...(await budget(env)), cacheMinutes: cacheMin };
       for (const sp of Object.keys(SPORTS)) {
