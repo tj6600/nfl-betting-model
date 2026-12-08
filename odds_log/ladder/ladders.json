@@ -178,7 +178,7 @@
        "n": 1,
        "stake": 10.0,
        "status": "projected",
-       "picked": "2026-12-08T13:20Z",
+       "picked": "2026-12-08T19:51Z",
        "book": "Fanatics",
        "p": 0.693,
        "ret": 1.386,
@@ -368,30 +368,39 @@
       {
        "n": 2,
        "stake": 14.08,
-       "status": "projected",
-       "picked": "2026-12-08T13:20Z",
-       "book": "Fanatics",
-       "p": 0.6737,
-       "ret": 1.3846,
+       "status": "ready",
+       "picked": "2026-12-08T19:51Z",
+       "book": "DraftKings",
+       "p": 0.7075,
+       "ret": 1.3891,
        "legs": [
         {
          "sport": "NBA",
-         "day": null,
-         "id": "proj-5105565-pts-10",
-         "label": "Donovan Clingan 10+ points",
+         "day": "2026-12-08",
+         "id": "5149077-pts-alt6",
+         "label": "Kingston Flemings 6+ points",
          "kind": "Alt points",
-         "game": "POR @ DAL",
-         "start": "2026-12-11T01:00:00Z",
-         "price": -260,
-         "p": 0.6737,
-         "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 11.9 points vs DAL",
-         "sid": null,
+         "game": "BOS @ ATL",
+         "start": "2026-12-09T00:00:00Z",
+         "price": -257,
+         "p": 0.7075,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA395984107#2397057018_13L42648Q1-1665381124Q20",
          "fx": null,
          "fd": null,
-         "offers": null,
-         "st": null
+         "offers": {
+          "DraftKings": -257,
+          "FanDuel": -270,
+          "Fanatics": -300
+         },
+         "st": {
+          "pk": "NBA|5149077",
+          "col": 3,
+          "line": 5.5,
+          "side": "Over"
+         }
         }
        ]
       }
@@ -534,7 +543,7 @@
        "n": 2,
        "stake": 13.83,
        "status": "projected",
-       "picked": "2026-12-08T13:20Z",
+       "picked": "2026-12-08T19:51Z",
        "book": "Fanatics",
        "p": 0.6738,
        "ret": 1.3846,
