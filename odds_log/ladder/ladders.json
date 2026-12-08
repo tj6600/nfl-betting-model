@@ -178,7 +178,7 @@
        "n": 1,
        "stake": 10.0,
        "status": "projected",
-       "picked": "2026-12-08T19:51Z",
+       "picked": "2026-12-08T21:17Z",
        "book": "Fanatics",
        "p": 0.693,
        "ret": 1.386,
@@ -400,7 +400,8 @@
           "col": 3,
           "line": 5.5,
           "side": "Over"
-         }
+         },
+         "result": null
         }
        ]
       }
@@ -542,30 +543,39 @@
       {
        "n": 2,
        "stake": 13.83,
-       "status": "projected",
-       "picked": "2026-12-08T19:51Z",
-       "book": "Fanatics",
-       "p": 0.6738,
+       "status": "ready",
+       "picked": "2026-12-08T21:17Z",
+       "book": "DraftKings",
+       "p": 0.7095,
        "ret": 1.3846,
        "legs": [
         {
          "sport": "NHL",
-         "day": null,
-         "id": "proj-8476483-sog-2",
-         "label": "Rickard Rakell 2+ shots",
+         "day": "2026-12-08",
+         "id": "8480039-sog-alt2",
+         "label": "Martin Necas 2+ shots",
          "kind": "Alt shots",
-         "game": "CHI @ PIT",
-         "start": "2026-12-09T00:30:00Z",
+         "game": "COL @ STL",
+         "start": "2026-12-09T01:00:00Z",
          "price": -260,
-         "p": 0.6738,
-         "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 2.5 shots vs CHI",
-         "sid": null,
+         "p": 0.7095,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA396115219#2397649448_13L42133Q1-2049213758Q20",
          "fx": null,
          "fd": null,
-         "offers": null,
-         "st": null
+         "offers": {
+          "DraftKings": -260,
+          "Fanatics": -275,
+          "FanDuel": -310
+         },
+         "st": {
+          "pk": "NHL|8480039",
+          "col": 3,
+          "line": 1.5,
+          "side": "Over"
+         }
         }
        ]
       }
