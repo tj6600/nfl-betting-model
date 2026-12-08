@@ -5,8 +5,8 @@
     {
      "id": 1,
      "started": "2026-12-04T16:08Z",
-     "status": "live",
-     "balance": 27.97,
+     "status": "busted",
+     "balance": 0.0,
      "cashed": 0.0,
      "rungs": [
       {
@@ -126,7 +126,7 @@
       {
        "n": 4,
        "stake": 27.97,
-       "status": "ready",
+       "status": "lost",
        "picked": "2026-12-07T02:39Z",
        "book": "Fanatics",
        "p": 0.6774,
@@ -158,7 +158,75 @@
           "line": 224.5,
           "side": "Over"
          },
-         "result": null
+         "result": "loss"
+        }
+       ],
+       "settled": "2026-12-08T04:13Z"
+      }
+     ],
+     "ended": "2026-12-08T04:13Z",
+     "lost": 27.97
+    },
+    {
+     "id": 2,
+     "started": "2026-12-08T04:13Z",
+     "status": "live",
+     "balance": 10.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "projected",
+       "picked": "2026-12-08T04:13Z",
+       "book": "Fanatics",
+       "p": 0.693,
+       "ret": 1.386,
+       "legs": [
+        {
+         "sport": "NFL",
+         "day": "2026_wk14",
+         "id": "t-00-0039139",
+         "label": "Jahmyr Gibbs anytime TD",
+         "kind": "TD",
+         "game": "TEN @ DET",
+         "start": "2026-12-13T18:00:00Z",
+         "price": -500,
+         "p": 0.8494,
+         "book": "Fanatics",
+         "projected": false,
+         "note": null,
+         "sid": null,
+         "fx": "6103940:812802560:1998273674",
+         "fd": null,
+         "offers": {
+          "Fanatics": -500
+         },
+         "st": {
+          "pk": "NFL|00-0039139",
+          "col": 7,
+          "line": 0.5,
+          "side": "Over"
+         }
+        },
+        {
+         "sport": "NFL",
+         "day": null,
+         "id": "proj-00-0036275-rush-25",
+         "label": "D'Andre Swift 25+ rush yds",
+         "kind": "Milestone",
+         "game": "CHI @ MIA",
+         "start": "2026-12-13T18:00:00Z",
+         "price": -645,
+         "p": 0.8159,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 51 rush yds vs MIA",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
         }
        ]
       }
@@ -252,13 +320,13 @@
      "id": 2,
      "started": "2026-12-07T02:53Z",
      "status": "live",
-     "balance": 10.0,
+     "balance": 14.08,
      "cashed": 0.0,
      "rungs": [
       {
        "n": 1,
        "stake": 10.0,
-       "status": "ready",
+       "status": "won",
        "picked": "2026-12-07T19:53Z",
        "book": "DraftKings",
        "p": 0.729,
@@ -291,7 +359,39 @@
           "line": 2.5,
           "side": "Over"
          },
-         "result": null
+         "result": "win"
+        }
+       ],
+       "paid": 1.4082,
+       "settled": "2026-12-08T04:13Z"
+      },
+      {
+       "n": 2,
+       "stake": 14.08,
+       "status": "projected",
+       "picked": "2026-12-08T04:13Z",
+       "book": "Fanatics",
+       "p": 0.674,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": null,
+         "id": "proj-4683747-ast-2",
+         "label": "Jaylon Tyson 2+ assists",
+         "kind": "Alt assists",
+         "game": "CLE @ MIA",
+         "start": "2026-12-11T00:30:00Z",
+         "price": -260,
+         "p": 0.674,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 2.2 assists vs MIA",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
         }
        ]
       }
@@ -357,13 +457,13 @@
      "id": 2,
      "started": "2026-12-07T02:53Z",
      "status": "live",
-     "balance": 10.0,
+     "balance": 13.83,
      "cashed": 0.0,
      "rungs": [
       {
        "n": 1,
        "stake": 10.0,
-       "status": "ready",
+       "status": "won",
        "picked": "2026-12-07T21:17Z",
        "book": "DraftKings",
        "p": 0.6823,
@@ -395,7 +495,7 @@
           "line": 0.5,
           "side": "Over"
          },
-         "result": null
+         "result": "win"
         },
         {
          "sport": "NHL",
@@ -424,7 +524,39 @@
           "line": 0.5,
           "side": "Over"
          },
-         "result": null
+         "result": "win"
+        }
+       ],
+       "paid": 1.3835,
+       "settled": "2026-12-08T04:13Z"
+      },
+      {
+       "n": 2,
+       "stake": 13.83,
+       "status": "projected",
+       "picked": "2026-12-08T04:13Z",
+       "book": "Fanatics",
+       "p": 0.6739,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": null,
+         "id": "proj-8476483-sog-2",
+         "label": "Rickard Rakell 2+ shots",
+         "kind": "Alt shots",
+         "game": "CHI @ PIT",
+         "start": "2026-12-09T00:30:00Z",
+         "price": -260,
+         "p": 0.6739,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 2.5 shots vs CHI",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
         }
        ]
       }
