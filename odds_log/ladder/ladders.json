@@ -178,7 +178,7 @@
        "n": 1,
        "stake": 10.0,
        "status": "projected",
-       "picked": "2026-12-09T02:38Z",
+       "picked": "2026-12-09T04:04Z",
        "book": "Fanatics",
        "p": 0.693,
        "ret": 1.386,
@@ -421,7 +421,7 @@
        "n": 1,
        "stake": 10.0,
        "status": "projected",
-       "picked": "2026-12-09T02:38Z",
+       "picked": "2026-12-09T04:04Z",
        "book": "Fanatics",
        "p": 0.6737,
        "ret": 1.3846,
@@ -509,7 +509,7 @@
      "id": 2,
      "started": "2026-12-07T02:53Z",
      "status": "live",
-     "balance": 13.83,
+     "balance": 19.15,
      "cashed": 0.0,
      "rungs": [
       {
@@ -585,7 +585,7 @@
       {
        "n": 2,
        "stake": 13.83,
-       "status": "placed",
+       "status": "won",
        "picked": "2026-12-08T21:17Z",
        "book": "DraftKings",
        "p": 0.7095,
@@ -618,7 +618,39 @@
           "line": 1.5,
           "side": "Over"
          },
-         "result": null
+         "result": "win"
+        }
+       ],
+       "paid": 1.3846,
+       "settled": "2026-12-09T04:04Z"
+      },
+      {
+       "n": 3,
+       "stake": 19.15,
+       "status": "projected",
+       "picked": "2026-12-09T04:04Z",
+       "book": "Fanatics",
+       "p": 0.6734,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": null,
+         "id": "proj-8480027-sog-3",
+         "label": "Jason Robertson 3+ shots",
+         "kind": "Alt shots",
+         "game": "TOR @ DAL",
+         "start": "2026-12-10T00:30:00Z",
+         "price": -260,
+         "p": 0.6734,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 3.8 shots vs TOR",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
         }
        ]
       }
