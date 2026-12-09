@@ -63,6 +63,24 @@ def log_legs(season, week, legs):
     return f
 
 
+def log_offm(season, week, legs):
+    """Off-market legs (scripts/td_board.py offm_tag): each one's first price seen before kickoff, at the soft book Thomas
+    would use (Fanatics first). Kept across runs, so a leg stays in the record once it was off-market (no hindsight)."""
+    d = os.path.join(LOG, 'nfl_offm'); os.makedirs(d, exist_ok=True)
+    f = os.path.join(d, f'{season}_wk{week:02d}.json')
+    have = json.load(open(f)) if os.path.exists(f) else {}
+    n0 = len(have)
+    for l in legs:
+        t = l.get('offm')
+        if not t or l['id'] in have: continue
+        b = next((x for x in BK.ORDER + ['FanDuel'] if x in t['books'] and x in l['offers']), None)
+        if not b: continue
+        have[l['id']] = dict(id=l['id'], kind=l['kind'], label=PZ._name(l), game=l['game'], p=l['p'], book=b, price=int(l['offers'][b]),
+                             mid=t['mid'], by=t['by'])
+    if len(have) != n0 or not os.path.exists(f): json.dump(have, open(f, 'w'))
+    return f
+
+
 def graded_logs():
     """{day: parlay log} the Model record grades: for each slate ('2026_wk11', or '2026_wk11thu' for that week's Thursday
     game alone), the LAST log saved before the slate's first kickoff, i.e. the board someone betting that day saw.
@@ -221,6 +239,10 @@ def record():
         for m in json.load(open(f)).values():
             for slips in m['slips'].values():
                 for s in slips: want.setdefault(_week(day), {}).update({L['id']: L['game'] for L in s})
+    offm = {}
+    for f in sorted(glob.glob(os.path.join(LOG, 'nfl_offm', '*.json'))):
+        day = os.path.basename(f)[:-5]; offm[day] = list(json.load(open(f)).values())
+        want.setdefault(_week(day), {}).update({l['id']: l['game'] for l in offm[day]})
     import bank as BANK   # Bank Builder slips' NFL legs (bank.py) are graded here too
     bw = BANK.nfl_wanted()
     for k, ids in bw.items(): want.setdefault(k, {}).update(ids)
@@ -249,6 +271,14 @@ def record():
             if r in ('win', 'loss'):
                 rows.append(dict(cat=l['cat'], mkt=MKT.get(l['kind'], l['kind']), won=r == 'win', p=l['p'],
                                  units=PZ.dec(l['price']) - 1 if r == 'win' else -1.0, date=day_of(day, l['game'])))
+    # off-market legs (Thomas, 2026-12-09): the soft side of a number that was off the other books' middle number
+    orows = []
+    for day, ls in offm.items():
+        for l in ls:
+            r = res.get((day, l['id']))
+            if r in ('win', 'loss'):
+                orows.append(dict(won=r == 'win', p=l['p'], book=l['book'], units=PZ.dec(l['price']) - 1 if r == 'win' else -1.0,
+                                  be=1 / PZ.dec(l['price']), date=day_of(day, l['game'])))
     # the legs the parlay suggestions chose, each as a 1-unit straight bet at its DK price (alt lines included)
     plegs = {}
     for mode in PZ.MODE_NAME:
@@ -303,6 +333,8 @@ def record():
         grp('All picks', rows)
         for mk in dict.fromkeys(MKT.values()): grp(mk, [r for r in rows if r['mkt'] == mk])
         for c in sorted({r['cat'] for r in rows}): grp(f'{c} picks', [r for r in rows if r['cat'] == c])
+        grp('Off-market legs (a book off the other books\' number, soft side)', orows)
+        for b in ('Fanatics', 'DraftKings', 'FanDuel'): grp(f'Off-market legs at {b}', [r for r in orows if r['book'] == b])
         pick_groups, groups = groups, []
         for mode, name in PZ.MODES:
             star, every = plegs[mode]
