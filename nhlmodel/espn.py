@@ -65,7 +65,8 @@ def scoreboard(day):
         row.update({f'open_{k}': v for k, v in op.items() if k != 'book'})
         rows.append(row)
     cols = ['ml_home', 'ml_away', 'pl_home_pt', 'pl_home', 'pl_away', 'total', 'over', 'under']
-    return pd.DataFrame(rows).reindex(columns=list(pd.DataFrame(rows).columns) + [c for c in cols if c not in (rows[0] if rows else {})])
+    df = pd.DataFrame(rows)   # a finished game listed first has no odds keys; check the frame's columns, not rows[0]
+    return df.reindex(columns=list(df.columns) + [c for c in cols if c not in df.columns])
 
 
 def _summary_lines(eid):
