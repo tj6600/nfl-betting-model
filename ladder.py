@@ -4,7 +4,8 @@ Start with $10 and try to win 10 bets in a row, each rung riding the whole balan
 one starts right away at $10. Once a ladder is won through rung 5 (about $60; rung 3 until 2026-12-06), the page says to take $10 out for the next
 ladder (Thomas's pick), and the rest keeps climbing.
 
-Picking a rung: the likeliest bet of 1 or 2 legs paying about 1.4x to 1.6x from any NFL, NBA or NHL game in the next 7 days
+Picking a rung: the likeliest bet of 1 or 2 legs paying about 1.4x to 1.6x (NFL: 1 to 3 legs paying 1.45x to 1.85x, RET_BAND)
+from the league's games in the next 7 days
 (same day is fine). The ladder replay of 2026-12-04 found every heavy favorite we log hits about 5 points less often than the
 book's price says, so nothing beats the price; going for the highest real chance is the best a rung can do.
 - Real legs come from the built boards (bank.legs(raw=True, days=7)): Fanatics first, DraftKings otherwise, one book per
@@ -41,6 +42,24 @@ LEAD_MIN = int(os.environ.get('LADDER_LEAD_MIN', 20))   # no leg whose game star
 SPORTS = ('NFL', 'NBA', 'NHL')       # Thomas: NFL, NBA and NHL only
 GAME_KINDS = ('Game', 'Moneyline', 'Spread', 'Total', 'Puck line')
 TOP_RET = 1.45                       # what a future rung is assumed to pay, for the page's "if every rung hits"
+
+# NFL rungs (Thomas, 2026-12-09: "keep the payout within 1.45-1.85x ... if it's safer to choose two smaller legs than one
+# bigger leg then do the more probable bet"): every NFL rung pays 1.45x to 1.85x, and 1, 2 or 3 legs (different games, one
+# book) compete on chance. The NFL legs graded weeks 10-13 (1,935 unflagged props at 55%+) hit about what the board said
+# overall, but the 80%+ legs that 2- and 3-leg rungs are made of hit about 2.5 points under it (80% vs 82.5%), and the
+# books' heavy prices ask for 6-7 points more than those legs hit; so each extra leg is scored at LEG_COST of its chance and
+# a parlay only wins when it is clearly likelier than the best single bet. Same-game pairs hit no better than their legs'
+# product (no correlation to gain) and books price same-game parlays their own way, so legs still come from different games.
+RET_BAND = {'NFL': (1.45, 1.85)}     # about -222 to -118 as one bet
+PRICE_BAND = {'NFL': (-800, -118)}   # a single leg up to -118; three legs of about -700 still reach 1.45x
+MAX_LEGS = {'NFL': 3}
+LEG_COST = {'NFL': 0.97}
+TOP_RET_OF = {'NFL': 1.55}
+
+
+def band(sport): return RET_BAND.get(sport, (RET_LO, RET_HI))
+def price_ok(L): lo, hi = PRICE_BAND.get(L['sport'], (PRICE_LO, PRICE_HI)); return lo <= L['price'] <= hi
+def top_ret(sport): return TOP_RET_OF.get(sport, TOP_RET)
 
 
 def dec(a): return 1 + a / 100 if a > 0 else 1 + 100 / -a
@@ -116,7 +135,7 @@ def real_legs(now):
         if L['sport'] not in SPORTS or L['book'] not in BOOKS: continue
         offers.setdefault((L['sport'], L['day'], L['id']), {})[L['book']] = int(L['price'])
         if L['kind'] in GAME_KINDS or L.get('flag') or L.get('flags'): continue
-        if not (PRICE_LO <= L['price'] <= PRICE_HI) or L['p'] < P_MIN: continue
+        if not price_ok(L) or L['p'] < P_MIN: continue
         w = bank._who(L)
         out.append(dict(sport=L['sport'], day=L['day'], id=L['id'], label=L['label'], kind=L['kind'], game=L['game'], start=L['start'],
                         price=int(L['price']), p=float(L['p']), book=L['book'], who=w[1] if w else L['label'], projected=False,
@@ -129,15 +148,18 @@ def proj_legs(now, have):
     import ladder_proj as LP
     out = []
     for L in LP.legs(now, 7, have):
-        if PRICE_LO <= L['price'] <= PRICE_HI and L['p'] >= P_MIN: out.append(L)
+        if price_ok(L) and L['p'] >= P_MIN: out.append(L)
     return out
 
 
 def pick(cands, now):
-    """The best rung: highest chance (projections shrunk, later days penalised) paying RET_LO to RET_HI; the same bet
-    at several books goes to the one that pays most."""
+    """The best rung: highest chance (projections shrunk, later days penalised, each leg past the first scored at LEG_COST)
+    paying the league's band (RET_LO to RET_HI; NFL 1.45x to 1.85x); the same bet at several books goes to the one that pays most."""
     soon = now + dt.timedelta(minutes=LEAD_MIN)
     C = [L for L in cands if _t(L['start']) and _t(L['start']) > soon]
+    sport = C[0]['sport'] if C else None
+    lo, hi = band(sport)
+    cost, most = LEG_COST.get(sport, 1.0), MAX_LEGS.get(sport, 2)
     days = lambda L: max(0.0, (_t(L['start']) - now).total_seconds() / 86400)
     score1 = lambda L: L['p'] * (PROJ_SHRINK if L['projected'] else 1)
     best = None
@@ -145,15 +167,24 @@ def pick(cands, now):
     def consider(ls):
         nonlocal best
         r = math.prod(dec(L['price']) for L in ls)
-        if not RET_LO <= r <= RET_HI: return
-        s = (round(math.prod(score1(L) for L in ls) - DAY_PENALTY * max(days(L) for L in ls), 9), r)
+        if not lo <= r <= hi: return
+        s = (round(math.prod(score1(L) for L in ls) * cost ** (len(ls) - 1) - DAY_PENALTY * max(days(L) for L in ls), 9), r)
         if best is None or s > best[0]: best = (s, ls)
+
+    def one_book(ls):   # one parlay, one book (projected legs take the real legs' book)
+        return len({L['book'] for L in ls if not L['projected']}) <= 1
+
+    def apart(ls):      # no two legs from one game or one player
+        return len({L['game'] for L in ls}) == len(ls) and len({L['who'] for L in ls}) == len(ls)
     for L in C: consider([L])
-    top = sorted([L for L in C if dec(L['price']) <= RET_HI / 1.12], key=lambda L: -score1(L))[:150]
+    top = sorted([L for L in C if dec(L['price']) <= hi / 1.12], key=lambda L: -score1(L))[:150]
     for a, b in itertools.combinations(top, 2):
-        if a['game'] == b['game'] or a['who'] == b['who']: continue
-        if not (a['projected'] or b['projected']) and a['book'] != b['book']: continue   # one parlay, one book
-        consider([a, b])
+        if apart([a, b]) and one_book([a, b]): consider([a, b])
+    if most >= 3:   # three legs, each book on its own (its 30 likeliest legs short enough to fit)
+        for bk in {L['book'] for L in C}:
+            t3 = [L for L in top if L['book'] == bk or L['projected']][:30]
+            for c in itertools.combinations(t3, 3):
+                if apart(c) and one_book(c): consider(list(c))
     return best[1] if best else None
 
 
@@ -330,8 +361,8 @@ def page(Sall, now):
                  for i, sp in enumerate(SPORTS))
     secs = ''.join(f'<section class="league" data-lg="{sp}"{"" if i == 0 else " hidden"}>{page1(Sall["leagues"][sp], now, sp)}</section>' for i, sp in enumerate(SPORTS))
     return (f'<main class="lad"><div class="lgs" role="group" aria-label="League">{sw}</div>{secs}'
-            f'<p class="foot muted">Each league climbs its own ladder from its own $10. A rung is the likeliest bet of 1 or 2 legs paying about 1.4x to 1.6x '
-            f'from that league\'s games in the next 7 days, at whichever of Fanatics, DraftKings or FanDuel pays most. "Projected" picks use our own numbers before the books post lines. '
+            f'<p class="foot muted">Each league climbs its own ladder from its own $10. A rung is the likeliest bet from that league\'s games in the next 7 days, paying about 1.45x to 1.85x for NFL '
+            f'(1, 2 or 3 legs, whichever is likelier) or 1.4x to 1.6x for NBA and NHL (1 or 2 legs), at whichever of Fanatics, DraftKings or FanDuel pays most. "Projected" picks use our own numbers before the books post lines. '
             f'Updated {_et(now.strftime("%Y-%m-%dT%H:%M:%SZ"), "%a %b %-d, %-I:%M %p")} ET. <a href="bank_old.html">Old Bank Builder record</a></p></main>'
             + '<script type="application/json" id="lad-players">' + json.dumps(_USED).replace('</', '<\\/') + '</script>')
 
@@ -350,13 +381,13 @@ def page1(S, now, sport):
     R = lad['rungs'][-1] if lad['rungs'] and lad['rungs'][-1]['status'] in ('projected', 'ready', 'placed') else None
     cur = _cur_n(lad)
     bal = lad['balance']
-    nxt = round(bal * (R['ret'] if R else TOP_RET), 2)
+    nxt = round(bal * (R['ret'] if R else top_ret(sport)), 2)
     # what each rung's balance would be: won rungs as they paid, the open one at its pick, later ones at about 1.45x
     amt, b = {}, STAKE
     for i in range(1, RUNGS + 1):
         r = next((x for x in lad['rungs'] if x['n'] == i and x['status'] == 'won'), None)
         if r: amt[i] = r['stake'] * r.get('paid', r['ret']); b = amt[i] - r.get('cash_out', 0); continue   # shown before the $10 comes out
-        b = bal * (R['ret'] if R else TOP_RET) if i == cur else b * TOP_RET
+        b = bal * (R['ret'] if R else top_ret(sport)) if i == cur else b * top_ret(sport)
         amt[i] = b
         if i == CASH_RUNG and not lad['cashed']: b -= CASH_AMT   # the $10 taken out after the cash-out rung stops climbing
     steps = []
@@ -382,7 +413,7 @@ def page1(S, now, sport):
         card = (f'<section class="card"><div class="chead"><h2>Rung {R["n"]}</h2><span class="muted">{R["p"] * 100:.0f}% to hit · {R["ret"]:.2f}x</span></div>'
                 f'<div class="stages">{bar}</div>' + ''.join(_leg_html(L) for L in R['legs']) + warn + btn + '</section>')
     else:
-        card = f'<section class="card"><h2>Next step</h2><p class="muted">No {sport} bet in the next 7 days pays about 1.4x to 1.6x at a good chance yet. The ladder checks again after every board update.</p></section>'
+        card = f'<section class="card"><h2>Next step</h2><p class="muted">No {sport} bet in the next 7 days pays {band(sport)[0]:.2f}x to {band(sport)[1]:.2f}x at a good chance yet. The ladder checks again after every board update.</p></section>'
     cash = ''
     if lad.get('cashed') and cur == CASH_RUNG + 1 and (not R or R['status'] != 'placed'):
         cash = f'<div class="cash"><b>Rung {CASH_RUNG} won: take {_money(CASH_AMT)} out now.</b> That pays for your next ladder. The other {_money(bal)} keeps climbing.</div>'
