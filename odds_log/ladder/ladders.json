@@ -403,7 +403,7 @@
        "n": 1,
        "stake": 10.0,
        "status": "projected",
-       "picked": "2026-12-09T19:49Z",
+       "picked": "2026-12-09T21:16Z",
        "book": "Fanatics",
        "p": 0.6739,
        "ret": 1.3846,
@@ -609,30 +609,39 @@
       {
        "n": 3,
        "stake": 19.15,
-       "status": "projected",
-       "picked": "2026-12-09T19:49Z",
-       "book": "Fanatics",
-       "p": 0.6731,
-       "ret": 1.3846,
+       "status": "ready",
+       "picked": "2026-12-09T21:16Z",
+       "book": "DraftKings",
+       "p": 0.6923,
+       "ret": 1.3922,
        "legs": [
         {
          "sport": "NHL",
-         "day": null,
-         "id": "proj-8480027-sog-3",
-         "label": "Jason Robertson 3+ shots",
+         "day": "2026-12-09",
+         "id": "8478420-sog-alt2",
+         "label": "Mikko Rantanen 2+ shots",
          "kind": "Alt shots",
          "game": "TOR @ DAL",
          "start": "2026-12-10T00:30:00Z",
-         "price": -260,
-         "p": 0.6731,
-         "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 3.8 shots vs TOR",
-         "sid": null,
+         "price": -255,
+         "p": 0.6923,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA396322933#2398548596_13L42133Q1-2049213758Q20",
          "fx": null,
          "fd": null,
-         "offers": null,
-         "st": null
+         "offers": {
+          "DraftKings": -255,
+          "Fanatics": -275,
+          "FanDuel": -280
+         },
+         "st": {
+          "pk": "NHL|8478420",
+          "col": 3,
+          "line": 1.5,
+          "side": "Over"
+         }
         }
        ]
       }
