@@ -101,7 +101,8 @@ function applyLive(game, ev) {
     else if (sp.alt && px != null) pb = Math.min(0.995, imp1(px) / LIVE_ALT_MARGIN);
     else if (pb != null && l.price != null && px !== l.price) { let m = imp1(l.price) / pb; if (!(m >= 1 && m < 1.3)) m = 1.045; pb = Math.min(0.995, Math.max(0.005, imp1(px) / m)); }
     const w = D.weights && D.weights[l.kind] != null ? D.weights[l.kind] : 0.5;
-    if (pb != null) { l.pb = Math.round(pb * 1e4) / 1e4; l.p = Math.round((w * l.pm + (1 - w) * pb) * 1e4) / 1e4; } else l.p = l.pm;
+    if (pb != null) { l.pb = Math.round(pb * 1e4) / 1e4; l.p = Math.round(dogP(l, w * l.pm + (1 - w) * pb) * 1e4) / 1e4; } else l.p = Math.round(dogP(l, l.pm) * 1e4) / 1e4;
+    dogFlag(l);
     const d = 1 / imp1(px); l.book = b; l.price = px; l.edge = Math.round((l.p - 1 / d) * 1000) / 10; l.ev = Math.round((l.p * d - 1) * 1000) / 10;
     l.fx = b === 'Fanatics' ? l.ids[b] || null : null; l.sid = b === 'DraftKings' ? l.ids[b] || null : null; l.fd = b === 'FanDuel' ? l.ids[b] || null : null;
     if (JSON.stringify(l.offers) !== before) S.repriced++;
@@ -112,6 +113,25 @@ function applyLive(game, ev) {
 // before any props are posted, so a shots or saves line (or alt rung) the refresh finds that the board doesn't have yet becomes
 // a leg here, priced and blended exactly as scripts/nhl_board.py would: the board's book first (else Fanatics, DraftKings,
 // FanDuel), main lines need both sides at one number, alt rungs are kept at 50-97% to hit. No extra credits.
+// Big-underdog shooters (scripts/nhl_board.py dog_adjust, 2026-12-09): a skater whose team is under 42% to win has his shots
+// chance moved 0.15 on the log-odds scale against the Over, and his shots Overs carry a flag (out of every suggestion).
+const DOG_Q = 0.42, DOG_SHIFT = 0.15, DOG_FLAG = 'Big underdog';
+function dogQ(l) {
+  if (l.market !== 'sog' || !l.team) return null;
+  const m = D.legs.find((x) => x.id === `${l.gid}-ml-${l.team}`);
+  return m && m.p != null ? m.p : null;
+}
+function dogP(l, p) {
+  const q = dogQ(l); if (q == null || q >= DOG_Q || !(p > 0 && p < 1)) return p;
+  const z = Math.log(p / (1 - p)) + ((l.side || 'Over') === 'Over' ? -DOG_SHIFT : DOG_SHIFT);
+  return 1 / (1 + Math.exp(-z));
+}
+function dogFlag(l) {
+  if (!l.flags || l.market !== 'sog') return;
+  l.flags = l.flags.filter((f) => !f.startsWith(DOG_FLAG));
+  const q = dogQ(l);
+  if (q != null && q < DOG_Q && (l.side || 'Over') === 'Over') l.flags.push(`${DOG_FLAG} (${l.team} ${Math.round(q * 100)}% to win): shots Overs hit less`);
+}
 const LIVE_ALT_KIND = { sog: 'Alt shots', saves: 'Alt saves' }, LIVE_KIND = { sog: 'Shots on goal', saves: 'Saves' };
 function isValueLeg(L) {   // scripts/nhl_board.py is_value
   if (L.flags.length || L.alt || L.price < -200 || L.kind === 'Saves') return false;
@@ -122,11 +142,11 @@ function liveAdd(game, books, S, HAVE, specKey) {
   const w = (k) => (D.weights && D.weights[k] != null ? D.weights[k] : 0.5);
   const idOf = (B, o) => (B === 'DraftKings' ? o.sid : B === 'Fanatics' ? fxOf(o.link) : fdOf(o.link)) || null;
   const mkLeg = (x) => {
-    const d = 1 / imp1(x.price), p = x.pb == null ? x.pm : w(x.kind) * x.pm + (1 - w(x.kind)) * x.pb;
+    const d = 1 / imp1(x.price), p = dogP({ market: x.market, side: x.side, gid: G.id, team: x.pl.team }, x.pb == null ? x.pm : w(x.kind) * x.pm + (1 - w(x.kind)) * x.pb);
     const L = Object.assign({ game, gid: G.id, flags: (x.pl.flags || []).slice(), pid: x.pl.id, team: x.pl.team, side: 'Over', pick: false, cat: '', live: { added: true } }, x, {
       p: Math.round(p * 1e4) / 1e4, pm: Math.round(x.pm * 1e4) / 1e4, pb: x.pb == null ? null : Math.round(x.pb * 1e4) / 1e4,
       edge: Math.round((p - 1 / d) * 1000) / 10, ev: Math.round((p * d - 1) * 1000) / 10 });
-    delete L.pl;
+    delete L.pl; dogFlag(L);
     L.fx = L.book === 'Fanatics' ? L.ids[L.book] || null : null; L.sid = L.book === 'DraftKings' ? L.ids[L.book] || null : null; L.fd = L.book === 'FanDuel' ? L.ids[L.book] || null : null;
     if (isValueLeg(L)) L.cat = 'Value';
     return L;

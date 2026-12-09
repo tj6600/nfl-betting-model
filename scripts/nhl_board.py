@@ -94,11 +94,30 @@ def imp(a): return 1 / dec(a)
 
 
 legs = []
+# Big-underdog shooters (Thomas, 2026-12-09): when a skater's team is under 42% to win, his shots Overs hit less than the board
+# said in every slice tested (DK lines 2025-26 early/late, this season's board early/late): alt shots Overs 68.8% vs 72.5% said,
+# main Unders above break-even. Our shots model has no game-script term, so the board's chance moves 0.15 on the log-odds scale
+# (about 3-4 pts) against the Over, and the Overs carry a flag that keeps them out of every suggestion, slip and ladder.
+DOG_Q, DOG_SHIFT, DOG_FLAG = 0.42, 0.15, 'Big underdog'
+ML_P = {}   # (game id, team) -> the board's moneyline chance, filled after the games are built
+
+
+def dog_adjust(p, kind, flags, extra):
+    """Shots legs for a skater whose team is a big underdog: chance moved against the Over, Overs flagged."""
+    if kind not in ('Shots on goal', 'Alt shots') or not extra: return p, flags
+    q = ML_P.get((extra.get('gid'), extra.get('team')))
+    if q is None or q >= DOG_Q: return p, flags
+    over = extra.get('side', 'Over') == 'Over'
+    z = np.log(p / (1 - p)) + (-DOG_SHIFT if over else DOG_SHIFT)
+    p = float(1 / (1 + np.exp(-z)))
+    if over: flags = list(flags) + [f"{DOG_FLAG} ({extra['team']} {q:.0%} to win): shots Overs hit less"]
+    return p, flags
 
 
 def mk_leg(lid, game, kind, label, sub, price, p_model, p_book, flags=(), extra=None):
     w = W[kind]
     p = p_model if p_book is None else w * p_model + (1 - w) * p_book
+    p, flags = dog_adjust(p, kind, flags, extra)
     leg = dict(id=lid, game=game, kind=kind, label=label, sub=sub, price=int(price), p=round(float(p), 4),
                pm=round(float(p_model), 4), pb=None if p_book is None else round(float(p_book), 4),
                edge=round((p - imp(price)) * 100, 1), ev=round((p * dec(price) - 1) * 100, 1), flags=list(flags))
@@ -150,6 +169,7 @@ for r in slate.itertuples():
             row['legs'].append(mk_leg(f'{g}-to-{side}', gm_, 'Total', f'{side} {r.total:g} goals', gm_, price, pm, pb, extra=ex('total', side, float(r.total)))['id'])
     G.append(row)
 gl = {g['id']: g for g in G}
+ML_P.update({(L['gid'], L['side']): L['p'] for L in legs if L['kind'] == 'Moneyline'})
 
 # ---------- props ----------
 pfile = O.latest('props', day)
