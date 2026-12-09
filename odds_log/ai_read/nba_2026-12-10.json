@@ -1,0 +1,542 @@
+{
+ "games": {
+  "NY @ CHA": {
+   "at": "2026-12-09T23:32",
+   "model": "claude-opus-5-5",
+   "note": "OG Anunoby is doubtful with a hamstring issue but the model still expects 35 minutes from him; Mohamed Diawara and Landry Shamet should pick up his minutes, as they did on 12-06.",
+   "adj": [
+    {
+     "player": "OG Anunoby",
+     "k": "oganunoby",
+     "team": "NY",
+     "stat": "minutes",
+     "mult": 0.6,
+     "conf": "medium",
+     "eff": 0.736,
+     "reason": "Listed doubtful with hamstring soreness and unlikely to play, yet the model expects his full 35 minutes."
+    },
+    {
+     "player": "Mohamed Diawara",
+     "k": "mohameddiawara",
+     "team": "NY",
+     "stat": "minutes",
+     "mult": 1.45,
+     "conf": "medium",
+     "eff": 1.25,
+     "reason": "Expected to make a second straight start if Anunoby sits; he played 21 minutes in that role last game."
+    },
+    {
+     "player": "Landry Shamet",
+     "k": "landryshamet",
+     "team": "NY",
+     "stat": "minutes",
+     "mult": 1.1,
+     "conf": "medium",
+     "eff": 1.059,
+     "reason": "Reports say he gets the bigger minutes boost with Anunoby doubtful and Clarkson out; he played 34 minutes last game."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-09T23:32",
+     "model": "claude-opus-5-5",
+     "in_tok": 5248,
+     "out_tok": 695,
+     "usd": 0.0349
+    }
+   ]
+  },
+  "CHI @ ORL": {
+   "at": "2026-12-09T23:32",
+   "model": "claude-opus-5-5",
+   "note": "Josh Giddey is expected back from a one-game hamstring absence, which pulls ball-handling minutes back from Tre Jones and the young bench guards. Orlando is still without Paolo Banchero, and Franz Wagner and Desmond Bane carry the scoring.",
+   "adj": [
+    {
+     "player": "Kevin Porter Jr.",
+     "k": "kevinporter",
+     "team": "ORL",
+     "stat": "minutes",
+     "mult": 0.7,
+     "conf": "medium",
+     "eff": 0.807,
+     "reason": "His baseline leans on a game from last March; in two games since returning he has played only 13-14 minutes off the bench."
+    },
+    {
+     "player": "Tre Jones",
+     "k": "trejones",
+     "team": "CHI",
+     "stat": "minutes",
+     "mult": 0.95,
+     "conf": "low",
+     "eff": 0.985,
+     "reason": "Beat report says Giddey's return means fewer minutes and less playmaking for Jones."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-09T23:32",
+     "model": "claude-opus-5-5",
+     "in_tok": 5479,
+     "out_tok": 838,
+     "usd": 0.0387
+    }
+   ]
+  },
+  "IND @ WSH": {
+   "at": "2026-12-09T23:32",
+   "model": "claude-opus-5-5",
+   "note": "Tyrese Haliburton is back from his hamstring injury but has played only 16 and 21 minutes and sat one game of a back-to-back, so his minutes may stay limited. Washington's injury report holds no new surprises.",
+   "adj": [
+    {
+     "player": "Tyrese Haliburton",
+     "k": "tyresehaliburton",
+     "team": "IND",
+     "stat": "minutes",
+     "mult": 0.9,
+     "conf": "low",
+     "eff": 0.969,
+     "reason": "Just back from a hamstring injury; played 16 and 21 minutes and sat one game of a back-to-back, suggesting a managed workload."
+    },
+    {
+     "player": "Braden Smith",
+     "k": "bradensmith",
+     "team": "IND",
+     "stat": "minutes",
+     "mult": 0.8,
+     "conf": "low",
+     "eff": 0.935,
+     "reason": "With Haliburton back, Smith fell to 4 minutes last game; his baseline leans on games when Haliburton was out."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-09T23:32",
+     "model": "claude-opus-5-5",
+     "in_tok": 5724,
+     "out_tok": 659,
+     "usd": 0.0361
+    }
+   ]
+  },
+  "DET @ PHI": {
+   "at": "2026-12-09T23:32",
+   "model": "claude-opus-5-5",
+   "note": "Detroit is very short-handed, missing Cunningham, Duren, Reed and Green, so John Collins should handle most of the center minutes. Philadelphia is again without Jaylen Brown and Dean Wade, which the model already accounts for.",
+   "adj": [
+    {
+     "player": "John Collins",
+     "k": "johncollins",
+     "team": "DET",
+     "stat": "minutes",
+     "mult": 1.08,
+     "conf": "medium",
+     "eff": 1.047,
+     "reason": "Backup center Paul Reed is newly out on top of Duren, so Collins should play most of the center minutes, splitting only with Tolu Smith."
+    },
+    {
+     "player": "Rayan Rupert",
+     "k": "rayanrupert",
+     "team": "PHI",
+     "stat": "minutes",
+     "mult": 0.8,
+     "conf": "low",
+     "eff": 0.935,
+     "reason": "He played only 4 and 6 minutes in two of his last three games, so a baseline of 21 minutes looks too high."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-09T23:32",
+     "model": "claude-opus-5-5",
+     "in_tok": 6288,
+     "out_tok": 774,
+     "usd": 0.0406
+    }
+   ]
+  },
+  "NO @ BKN": {
+   "at": "2026-12-09T23:33",
+   "model": "claude-opus-5-5",
+   "note": "Few role changes here. Karlo Matkovic is expected back for New Orleans, which should cut into Yves Missi's already shrinking minutes. Bennedict Mathurin is questionable; if he sits, Jordan Poole may get a bit more time.",
+   "adj": [
+    {
+     "player": "Yves Missi",
+     "k": "yvesmissi",
+     "team": "NO",
+     "stat": "minutes",
+     "mult": 0.78,
+     "conf": "medium",
+     "eff": 0.862,
+     "reason": "Matkovic is probable to return off the bench. The report says the struggling Missi could lose time; he played 12-17 minutes lately."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-09T23:33",
+     "model": "claude-opus-5-5",
+     "in_tok": 5230,
+     "out_tok": 566,
+     "usd": 0.0322
+    }
+   ]
+  },
+  "CLE @ MIA": {
+   "at": "2026-12-09T23:33",
+   "model": "claude-opus-5-5",
+   "note": "Evan Mobley is officially listed Out, but the beat report says he is probable and on track to return after missing 11 games. If he plays, Jaylon Tyson likely goes to the bench and Cleveland's backup frontcourt loses minutes. Giannis Antetokounmpo and Klay Thompson are both questionable for Miami, so check their status before tip-off.",
+   "adj": [
+    {
+     "player": "Jaylon Tyson",
+     "k": "jaylontyson",
+     "team": "CLE",
+     "stat": "minutes",
+     "mult": 0.8,
+     "conf": "medium",
+     "eff": 0.875,
+     "reason": "Report says Mobley's return would likely send Tyson to the bench."
+    },
+    {
+     "player": "Thomas Bryant",
+     "k": "thomasbryant",
+     "team": "CLE",
+     "stat": "minutes",
+     "mult": 0.8,
+     "conf": "medium",
+     "eff": 0.875,
+     "reason": "Mobley returning at big man should take some backup center minutes away from Bryant."
+    },
+    {
+     "player": "Mario Hezonja",
+     "k": "mariohezonja",
+     "team": "CLE",
+     "stat": "minutes",
+     "mult": 0.85,
+     "conf": "low",
+     "eff": 0.952,
+     "reason": "Mobley's return adds a frontcourt player, which likely trims Hezonja's bench minutes."
+    },
+    {
+     "player": "Jarrett Allen",
+     "k": "jarrettallen",
+     "team": "CLE",
+     "stat": "minutes",
+     "mult": 0.95,
+     "conf": "low",
+     "eff": 0.985,
+     "reason": "Sharing the frontcourt with Mobley again may slightly reduce Allen's minutes."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-09T23:33",
+     "model": "claude-opus-5-5",
+     "in_tok": 5508,
+     "out_tok": 810,
+     "usd": 0.0382
+    }
+   ]
+  },
+  "TOR @ MIL": {
+   "at": "2026-12-09T23:33",
+   "model": "claude-opus-5-5",
+   "note": "Milwaukee's Kel'el Ware has a bigger role with Myles Turner out six weeks. For Toronto, watch RJ Barrett: he is listed out but practiced fully, and his return would cut Allen Graves' and Ja'Kobe Walter's minutes.",
+   "adj": [
+    {
+     "player": "Kel'el Ware",
+     "k": "kelelware",
+     "team": "MIL",
+     "stat": "minutes",
+     "mult": 1.1,
+     "conf": "medium",
+     "eff": 1.059,
+     "reason": "Turner is out six weeks and Ware is the starting center, playing 29-32 minutes since; the baseline still lags behind."
+    },
+    {
+     "player": "Collin Murray-Boyles",
+     "k": "collinmurrayboyles",
+     "team": "TOR",
+     "stat": "minutes",
+     "mult": 1.04,
+     "conf": "low",
+     "eff": 1.012,
+     "reason": "Jackson-Davis is out at least two weeks with an ankle sprain; the report expects a slight minutes bump for Murray-Boyles."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-09T23:33",
+     "model": "claude-opus-5-5",
+     "in_tok": 5561,
+     "out_tok": 787,
+     "usd": 0.038
+    }
+   ]
+  },
+  "POR @ DAL": {
+   "at": "2026-12-09T23:33",
+   "model": "claude-opus-5-5",
+   "note": "Portland is again without Holiday and Lillard, so Scoot Henderson and Ja Morant should carry the backcourt load. Dallas forward P.J. Washington is questionable with an illness; check his status near tipoff because Gafford and Risacher would gain minutes if he sits.",
+   "adj": [
+    {
+     "player": "Scoot Henderson",
+     "k": "scoothenderson",
+     "team": "POR",
+     "stat": "minutes",
+     "mult": 1.08,
+     "conf": "low",
+     "eff": 1.023,
+     "reason": "Beat writer expects Henderson to absorb Holiday's minutes. He played 33-34 minutes in recent games without Holiday."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-09T23:33",
+     "model": "claude-opus-5-5",
+     "in_tok": 5731,
+     "out_tok": 553,
+     "usd": 0.034
+    }
+   ]
+  },
+  "OKC @ PHX": {
+   "at": "2026-12-09T23:33",
+   "model": "claude-opus-5-5",
+   "note": "Dejounte Murray makes his Suns debut, which should cut minutes for Phoenix's backup and fill-in guards, especially Collin Gillespie, Jordan Goodwin and Pat Spencer. Oklahoma City's rotation is unchanged with the same injured players still out.",
+   "adj": [
+    {
+     "player": "Collin Gillespie",
+     "k": "collingillespie",
+     "team": "PHX",
+     "stat": "minutes",
+     "mult": 0.82,
+     "conf": "medium",
+     "eff": 0.888,
+     "reason": "Gillespie started while the Suns lacked a guard after trading Jalen Green; Murray's debut likely takes his starting spot and minutes."
+    },
+    {
+     "player": "Jordan Goodwin",
+     "k": "jordangoodwin",
+     "team": "PHX",
+     "stat": "minutes",
+     "mult": 0.85,
+     "conf": "medium",
+     "eff": 0.907,
+     "reason": "Newly acquired guard Dejounte Murray debuts tonight, squeezing Goodwin's backup guard minutes."
+    },
+    {
+     "player": "Luke Kennard",
+     "k": "lukekennard",
+     "team": "PHX",
+     "stat": "minutes",
+     "mult": 0.88,
+     "conf": "low",
+     "eff": 0.962,
+     "reason": "Murray joining the guard rotation should trim some of Kennard's bench minutes."
+    },
+    {
+     "player": "Pat Spencer",
+     "k": "patspencer",
+     "team": "PHX",
+     "stat": "minutes",
+     "mult": 0.6,
+     "conf": "medium",
+     "eff": 0.736,
+     "reason": "Spencer already played only 2 to 6 minutes recently; adding Murray pushes him further down the bench."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-09T23:33",
+     "model": "claude-opus-5-5",
+     "in_tok": 5572,
+     "out_tok": 785,
+     "usd": 0.038
+    }
+   ]
+  },
+  "DEN @ GS": {
+   "at": "2026-12-09T23:33",
+   "model": "claude-opus-5-5",
+   "note": "Stephen Curry is back from a nine-game absence and played 31 minutes in his return, so his minutes should rise while bench guards lose some. Jamal Murray (ankle) did not practice and is uncertain, which could open more time for Ryan Nembhard.",
+   "adj": [
+    {
+     "player": "Stephen Curry",
+     "k": "stephencurry",
+     "team": "GS",
+     "stat": "minutes",
+     "mult": 1.15,
+     "conf": "medium",
+     "eff": 1.087,
+     "reason": "Healthy again after the oblique injury and played 31 minutes in his return; the baseline still counts injury-shortened games."
+    },
+    {
+     "player": "Will Richard",
+     "k": "willrichard",
+     "team": "GS",
+     "stat": "minutes",
+     "mult": 0.75,
+     "conf": "medium",
+     "eff": 0.841,
+     "reason": "With Curry back, guard minutes are tighter; he played only 9 minutes in Curry's return game."
+    },
+    {
+     "player": "Gary Payton II",
+     "k": "garypayton",
+     "team": "GS",
+     "stat": "minutes",
+     "mult": 0.8,
+     "conf": "low",
+     "eff": 0.935,
+     "reason": "Questionable with knee swelling that kept him out Monday, so there is a real chance he sits or plays less."
+    },
+    {
+     "player": "Jamal Murray",
+     "k": "jamalmurray",
+     "team": "DEN",
+     "stat": "minutes",
+     "mult": 0.85,
+     "conf": "low",
+     "eff": 0.952,
+     "reason": "Missed Tuesday's practice with an ankle injury and is uncertain to play Thursday."
+    },
+    {
+     "player": "Ryan Nembhard",
+     "k": "ryannembhard",
+     "team": "DEN",
+     "stat": "minutes",
+     "mult": 1.12,
+     "conf": "low",
+     "eff": 1.035,
+     "reason": "Named the likely starter if Murray sits with his ankle injury."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-09T23:33",
+     "model": "claude-opus-5-5",
+     "in_tok": 5684,
+     "out_tok": 910,
+     "usd": 0.0409
+    }
+   ]
+  },
+  "UTAH @ LAL": {
+   "at": "2026-12-09T23:33",
+   "model": "claude-opus-5-5",
+   "note": "Watch Lakers injury news before tip: Doncic (calf bruise) and Reaves (heel) both missed Tuesday practice. If Reaves sits, Quentin Grimes gains the most. Utah stays short-handed, with Sensabaugh starting.",
+   "adj": [
+    {
+     "player": "Brice Sensabaugh",
+     "k": "bricesensabaugh",
+     "team": "UTAH",
+     "stat": "minutes",
+     "mult": 1.1,
+     "conf": "low",
+     "eff": 1.029,
+     "reason": "Now starting, and played 34 minutes in two of his last three games with Josh Green out about 10 more days."
+    },
+    {
+     "player": "Mo Bamba",
+     "k": "mobamba",
+     "team": "UTAH",
+     "stat": "minutes",
+     "mult": 0.7,
+     "conf": "low",
+     "eff": 0.899,
+     "reason": "Played only 4 and 3 minutes in his last two games; Hayes and Nurkic are taking the center minutes."
+    },
+    {
+     "player": "Austin Reaves",
+     "k": "austinreaves",
+     "team": "LAL",
+     "stat": "minutes",
+     "mult": 0.95,
+     "conf": "low",
+     "eff": 0.985,
+     "reason": "Missed Tuesday practice with heel soreness, a repeat of a November issue, so there is some risk he sits or plays less."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-09T23:33",
+     "model": "claude-opus-5-5",
+     "in_tok": 5563,
+     "out_tok": 891,
+     "usd": 0.0401
+    }
+   ]
+  },
+  "MIN @ SAC": {
+   "at": "2026-12-09T23:34",
+   "model": "claude-opus-5-5",
+   "note": "Sacramento has a new interim coach, Mike Woodson, after one game, and its frontcourt rotation is shifting: Achiuwa started while Raynaud came off the bench. Minnesota's Jaden McDaniels should return from illness, which would trim the extra minutes recently given to Lyles.",
+   "adj": [
+    {
+     "player": "Maxime Raynaud",
+     "k": "maximeraynaud",
+     "team": "SAC",
+     "stat": "minutes",
+     "mult": 0.7,
+     "conf": "medium",
+     "eff": 0.807,
+     "reason": "Came off the bench for 11 and 15 minutes in recent games; his baseline leans on an old 37-minute game from April."
+    },
+    {
+     "player": "Precious Achiuwa",
+     "k": "preciousachiuwa",
+     "team": "SAC",
+     "stat": "minutes",
+     "mult": 1.2,
+     "conf": "medium",
+     "eff": 1.116,
+     "reason": "Started and played 30 minutes in Woodson's debut, and reports expect more minutes for him while LaVine is out."
+    },
+    {
+     "player": "Dylan Cardwell",
+     "k": "dylancardwell",
+     "team": "SAC",
+     "stat": "minutes",
+     "mult": 0.8,
+     "conf": "low",
+     "eff": 0.935,
+     "reason": "Has played only 6 and 3 minutes in the last two games, falling behind Achiuwa in the frontcourt rotation."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-09T23:34",
+     "model": "claude-opus-5-5",
+     "in_tok": 5667,
+     "out_tok": 979,
+     "usd": 0.0422
+    }
+   ]
+  },
+  "HOU @ LAC": {
+   "at": "2026-12-09T23:34",
+   "model": "claude-opus-5-5",
+   "note": "Clippers backup center Yanic Konan Niederhauser is still listed out, so Isaiah Jackson should keep the backup center minutes behind Brook Lopez. Houston has no injuries listed.",
+   "adj": [
+    {
+     "player": "Isaiah Jackson",
+     "k": "isaiahjackson",
+     "team": "LAC",
+     "stat": "minutes",
+     "mult": 1.15,
+     "conf": "medium",
+     "eff": 1.087,
+     "reason": "Niederhauser is out, and the beat writer says Jackson has the backup center job to himself. He played 22 minutes last game."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-09T23:34",
+     "model": "claude-opus-5-5",
+     "in_tok": 4611,
+     "out_tok": 357,
+     "usd": 0.0256
+    }
+   ]
+  }
+ }
+}
