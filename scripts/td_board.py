@@ -328,6 +328,50 @@ for l in LEGS.values():
     l.update(model=round(l['model'], 4), book_p=round(bk, 4), p=round(pp, 4), price=l['offers'][book], book=book,
              ev=round(pp * d - 1, 4), edge=round(pp - 1 / d, 4))
     legs.append(l)
+# Off-market lines (Thomas, 2026-12-09): a main yards/receptions number that sits off the OTHER books' middle number in the
+# latest pull (8-9 books, no extra credits). The soft side (Over a low number, Under a high one) is tagged "offm" on the page
+# and tracked in the Model record. Tested on 57 games (Nov 12 - Dec 8): soft sides at Fanatics/DraftKings/FanDuel hit 57.6%
+# vs 55.4% break-even (+4% ROI, n=436) against -5.9% for all legs, but the 90% range still crosses 0, so suggestions don't
+# use it yet. Scripts: /mnt/project-files/parlay-edges/offmarket_grade.py.
+OFFM_GAP = {'Pass': 3.0, 'Rush': 1.5, 'Rec': 1.5, 'Recs': 1.0}
+_OFFM_MK = {'player_pass_yds': 'Pass', 'player_rush_yds': 'Rush', 'player_reception_yds': 'Rec', 'player_receptions': 'Recs'}
+def offm_lines():
+    """{(game, player key, kind): {book title or key: Over number}} from the newest main yards + receptions pulls."""
+    out = {}
+    for pre in ('yards', 'recs'):
+        fs = sorted(glob.glob(os.path.join(ROOT, 'odds_log', 'props', f'{pre}_*.json')))
+        if not fs: continue
+        for e in json.load(open(fs[-1])):
+            h, a = TEAMS.get(e['home_team']), TEAMS.get(e['away_team'])
+            for bk in e.get('bookmakers', []):
+                for m in bk['markets']:
+                    if m['key'] not in _OFFM_MK: continue
+                    for o in m['outcomes']:
+                        if o.get('name') != 'Over' or o.get('point') is None or not o.get('description'): continue
+                        k = (f'{a} @ {h}', T._key(pd.Series([o['description']])).iloc[0], _OFFM_MK[m['key']])
+                        out.setdefault(k, {})[BOOKS.get(bk['key'], bk['key'])] = float(o['point'])
+    return out
+def offm_tag(l, lines):
+    """{'mid': other books' middle number, 'by': how far off, 'n': books, 'books': [his books on the soft side]} or None."""
+    if l['kind'] not in OFFM_GAP or l.get('alt') or not str(l['id']).startswith('y-') or l.get('sl') not in ('Over', 'Under'): return None
+    pt = float(l['id'].rsplit('-', 1)[1])
+    bl = lines.get((l['game'], T._key(pd.Series([l.get('who') or ''])).iloc[0], l['kind']))
+    if not bl or len(bl) < 4: return None
+    soft, mids = [], []
+    for b in l['offers']:
+        if bl.get(b) != pt: continue   # the book's main number must be this leg's number
+        mid = float(np.median([v for k, v in bl.items() if k != b]))
+        off = pt - mid
+        if (l['sl'] == 'Over' and off <= -OFFM_GAP[l['kind']]) or (l['sl'] == 'Under' and off >= OFFM_GAP[l['kind']]):
+            soft.append(b); mids.append(mid)
+    if not soft: return None
+    mid = float(np.median(mids))
+    return dict(mid=mid, by=round(abs(pt - mid), 1), n=len(bl), books=soft)
+_OFFL = offm_lines()
+for l in legs:
+    t = offm_tag(l, _OFFL)
+    if t: l['offm'] = t
+print(sum(1 for l in legs if l.get('offm')), 'off-market legs (soft side of a number off the other books)')
 D['legs'] = legs
 # AI read (airead.py, shadow mode): game notes, and the shadow record (plain chance vs AI chance on the props it changed)
 try:
@@ -497,6 +541,7 @@ from nflmodel import record as REC
 _gone = REC.started(season, week)   # only games not yet kicked off count as picks (no hindsight in the record)
 _pre = [l for l in legs if l['game'] not in _gone]
 REC.log_legs(season, week, _pre)
+REC.log_offm(season, week, _pre)   # off-market legs, first price seen before kickoff
 _pos = {k: v.get('pos') for k, v in logs.items()}   # positions for the game simulation's leg links (as the page's posOf)
 PZ.log(os.path.join(ROOT, 'odds_log'), f'{season}_wk{week:02d}', taken.strftime('%Y-%m-%dT%H%MZ'), _pre, nfl=True, pos=_pos)
 for _tag, _gs in REC.early_slates(season, week).items():   # Tue-Sat games' own parlays (wed, thu, fri, sat), counted on their day

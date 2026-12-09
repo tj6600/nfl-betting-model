@@ -1053,6 +1053,20 @@ const simOf = (ls, shade = 0) => (window.GameSim && GameSim.ready('nfl') ? GameS
 // The mode's own leg stays first unless another one is at least half a point better after the links. Legs from different
 // games are unaffected, so multi-game slips are built as before. Same rule as parlays.py linked_pick().
 const LINK_W = 6, LINK_EPS = 0.005;
+// Off-market line (Thomas, 2026-12-09; scripts/td_board.py offm_tag): this number sits off the other books' middle number and
+// this is the soft side. Shown, logged and graded in the Model record; suggestions don't use it yet (not proven past break-even).
+const offmOn = (l) => !!(l && l.offm && l.offm.books && l.offm.books.includes(BOOK));
+const offmTxt = (l) => { if (!offmOn(l)) return ''; const u = l.kind === 'Recs' ? 'catch' : 'yd'; return `Off-market: other books are at ${l.offm.mid} (${l.offm.by} ${u}${l.offm.by === 1 ? '' : 's'} in your favor)`; };
+// SGP price check (Thomas, 2026-12-09): what a same-game parlay should pay. "Fair" uses the books' own no-vig chance for each leg,
+// linked by the game simulation, so it doesn't lean on our model: a book's SGP that pays more than that is underpricing how
+// the legs hit together. Checks are kept on this phone (sgp-checks).
+const SGP_KEY = 'sgp-checks';
+const sgpChecks = () => { try { return JSON.parse(localStorage.getItem(SGP_KEY) || '[]'); } catch (e) { return []; } };
+function sgpFair(ls) {
+  const bk = ls.map((l) => ({ ...l, p: Math.min(0.99, Math.max(0.01, l.book_p != null ? l.book_p : l.p)) }));
+  const s = simOf(bk), pInd = bk.reduce((a, l) => a * l.p, 1);
+  return s ? { p: s.p, pInd, link: s.p / Math.max(1e-9, pInd) } : null;
+}
 const simLink = (a, b) => (window.GameSim && GameSim.ready('nfl') && GameSim.nfl.link ? GameSim.nfl.link(a, b, LEGS, posOf) : 1);
 function linkedPick(c, slip, metric, link) {
   if (!slip.length || c.length < 2) return c[0];
@@ -1079,7 +1093,7 @@ function warnings(ids) {
     const x = sgOf[g], r = x ? x.p / Math.max(1e-9, x.pInd) : 1;
     const how = !x ? 'Same-game legs move together, but the game simulation didn\'t load, so this chance treats them as independent.'
       : `The game simulation puts them at ${pct1(x.p)} to all hit, ${r >= 1.05 ? 'more than' : r <= 0.95 ? 'less than' : 'about the same as'} the ${pct1(x.pInd)} you get by multiplying them${r >= 1.05 ? ', because they tend to hit together' : r <= 0.95 ? ', because they work against each other' : ''}.`;
-    w.push(['warn', `${xs.length} legs from ${g}. ${how} ${BOOK} prices same-game parlays with its own correlation math, so its payout is usually different from the legs' prices multiplied: enter the price its slip shows in "Your book's parlay price" for a true EV.`]);
+    w.push(['warn', `${xs.length} legs from ${g}. ${how} ${BOOK} prices same-game parlays with its own correlation math, so its payout is usually different from the legs' prices multiplied: enter the price its slip shows in "Your book's parlay price" and the SGP price check says whether it beats a fair price.`]);
   }
   const byKey = {}; ls.forEach((l) => { (byKey[l.key] = byKey[l.key] || []).push(l); });
   for (const xs of Object.values(byKey)) if (xs.length > 1) w.push(['bad', `${xs.map(legName).join(' and ')} are the same bet market twice. Most books won't allow it, and the chances aren't independent.`]);
@@ -1318,6 +1332,34 @@ function trackSlip(title) {
   GG.track('nfl', slip.map((i) => LEG[i]), { title: 'NFL · ' + title, day: `${D.season}_wk${String(D.week).padStart(2, '0')}`, price: amer(m.d), p: m.p, book: m.book || BOOK,
     name: legName, start: (l) => STARTS[l.game], x: (l) => (GG.x.nfl ? GG.x.nfl(l, D.season, D.week) : null) });
 }
+function sgpBox(m) {
+  const fb = sgpFair(m.ls), box = el('div', 'sgpbox');
+  box.append(el('b', null, 'SGP price check'));
+  if (!fb) { box.append(el('span', 'dim', 'The game simulation didn\'t load, so there is no fair price for these same-game legs.')); return box; }
+  const fairB = amer(1 / fb.p), fairO = amer(1 / m.p), mult = amer(m.dBook);
+  const how = fb.link >= 1.05 ? `These legs tend to hit together (${fb.link.toFixed(2)}x as often as multiplying them)` : fb.link <= 0.95 ? `These legs work against each other (${fb.link.toFixed(2)}x)` : 'These legs are about independent';
+  box.append(el('span', null, `${how}. Fair price ${fmtOdds(fairB)} on the books' own chances, ${fmtOdds(fairO)} on ours. Legs multiplied pay ${fmtOdds(mult)}.`));
+  const typed = PS.price && Number(PS.price) && Math.abs(Number(PS.price)) >= 100 ? Number(PS.price) : null;
+  if (!typed) {
+    box.append(el('span', 'dim', `Type the price ${BOOK}'s SGP slip shows in the box above. It only beats the books if it pays more than ${fmtOdds(fairB)}.${fb.link < 1.05 ? ' Unlinked legs usually pay more as a regular parlay across different games.' : ''}`));
+  } else {
+    const d = dec(typed), vb = d * fb.p - 1, vo = d * m.p - 1, cut = 1 - (d - 1) / (m.dBook - 1);
+    const good = vb > 0;
+    box.append(el('span', good ? 'pos' : 'neg', good ? `${fmtOdds(typed)} pays more than fair (${vb >= 0 ? '+' : ''}${(vb * 100).toFixed(0)}% on the books' chances, ${vo >= 0 ? '+' : ''}${(vo * 100).toFixed(0)}% on ours). ${BOOK} is underpricing how these legs hit together.`
+      : `${fmtOdds(typed)} pays less than fair (${(vb * 100).toFixed(0)}% on the books' chances, ${vo >= 0 ? '+' : ''}${(vo * 100).toFixed(0)}% on ours). Skip it, or bet these legs in a regular parlay with other games.`));
+    box.append(el('span', 'dim', cut >= 0.005 ? `${BOOK} cut the multiplied payout by ${(cut * 100).toFixed(0)}%.` : cut <= -0.005 ? `${BOOK} pays ${(-cut * 100).toFixed(0)}% more than the legs multiplied (a boost).` : `${BOOK} pays the legs multiplied.`));
+    const sv = el('button', 'lnk', 'Save this check'); sv.type = 'button';
+    sv.onclick = () => { const xs = sgpChecks(); xs.push({ at: new Date().toISOString(), book: BOOK, legs: m.ls.map(legName), ids: m.ls.map((l) => l.id), price: typed, fair: fairB, ours: fairO, mult, link: +fb.link.toFixed(3) });
+      try { localStorage.setItem(SGP_KEY, JSON.stringify(xs.slice(-200))); } catch (e) {} renderParlay(); };
+    box.append(sv);
+  }
+  const xs = sgpChecks();
+  if (xs.length) {
+    const ok = xs.filter((x) => dec(x.price) > dec(x.fair)).length;
+    box.append(el('span', 'dim', `Saved checks on this phone: ${xs.length}, ${ok} paid more than fair. Latest: ${xs.slice(-3).reverse().map((x) => `${x.legs.length} legs ${fmtOdds(x.price)} vs fair ${fmtOdds(x.fair)}`).join('; ')}.`));
+  }
+  return box;
+}
 function renderParlay() {
   document.getElementById('lede').textContent = 'Build a parlay from any priced leg this week: game lines, touchdowns, yards and receptions over/unders, and milestones. The slip shows the chance it hits, the payout, the EV, and a verdict on whether it is worth taking.';
   document.getElementById('legend').innerHTML = '<span><i class="leanmark" style="margin:0 4px 0 0">★</i>Our lean on an over/under or spread</span><span>Alt lines: <i class="leanmark" style="margin:0 2px 0 0">★</i>best EV, <i class="likemark" style="margin:0 2px 0 0">✓</i>most likely to hit at a fair price</span><span>Tap a side or line to see its chance, edge and EV, then Add it. You can always go against our lean.</span>';
@@ -1445,6 +1487,7 @@ function renderParlay() {
       if (tags.length) box.append(el('span', 'e pos', tags.join(' · ')));
       else if (g.sides.length > 1 && !likely) box.append(el('span', 'e dim', 'None of his lines is fairly priced, so there is no ✓ pick'));
     } else if (g.sides.length > 1 && cur !== lean && lean.edge > 0) box.append(el('span', 'e dim', `Going against our lean (${lean.sl})`));
+    if (offmOn(cur)) box.append(el('span', 'e pos', offmTxt(cur)));
     if (cur.flag === 'season disagrees') box.append(el('span', 'e warnc', `Caution: hit only ${cur.season} this season`));
     if (cur.flag === 'trend disagrees') {   // Thomas, 2026-11-25: follow the trend with an alt line instead
       const fol = cur.sl === 'Under' ? LEGS.filter((a) => a.alt && a.key === l0.key && !a.flag && a.p >= 0.6 && atBook(a)).sort((a, b) => a.p - b.p)[0] : null;
@@ -1545,6 +1588,7 @@ function renderParlay() {
       if (nm.tagName === 'BUTTON') { nm.type = 'button'; nm.title = 'Season game log'; nm.onclick = () => showLog(l.pid, logCtx(l)); }
       left.append(nm, tx('small', null, '', l.game, ` · ${PBOOKS.filter((b) => l.offers[b] != null).map((b) => `${ABBR[b]} ${fmtOdds(l.offers[b])}`).join(' · ')}${LIVE[l.game] && LIVE[l.game].at ? ` · live ${GGLive.ago(LIVE[l.game].at)}` : ''}${l.live ? ` · line moved from ${isSpread(l) && l.live.line0 > 0 ? '+' : ''}${l.live.line0}` : ''}`));
       if (FL.has(l.id)) { const fm = el('small', null, l.alt ? '⚠ Alt line, added to fill the slip' : '⚠ Next-best leg, below the usual bar'); fm.style.color = 'var(--gold)'; left.append(fm); }
+      if (offmOn(l)) { const om = el('small', 'pos', offmTxt(l)); om.style.color = 'var(--pos)'; left.append(om); }
       { const t = LineEdit.tag(l); if (t) left.append(t); }
       if (SWAP_OF[l.id]) left.append(el('small', 'dim', `Safer alt for ${SWAP_OF[l.id].label} (${pct(SWAP_OF[l.id].p)}, under 60%)`));
       const right = el('span', 'num ' + (l.ev >= 0 ? 'pos' : 'neg'), `${pct(l.p)} · ${pts(l.edge)} · EV ${l.ev > 0 ? '+' : ''}${(l.ev * 100).toFixed(0)}%`);
@@ -1588,6 +1632,7 @@ function renderParlay() {
     const ip = el('input'); ip.type = 'text'; ip.inputMode = 'numeric'; ip.placeholder = fmtOdds(amer(m.dBook)); ip.value = PS.price; ip.setAttribute('aria-label', "Your book's parlay price");
     ip.onchange = (e) => { PS.price = e.target.value.replace(/[^0-9+-]/g, ''); renderParlay(); };
     pin.append(ip); sl.append(pin);
+    if (m.sim && m.sim.groups.length) sl.append(sgpBox(m));
     const simd = m.sim && m.sim.groups.length;   // same-game legs: say it's the simulated chance and what multiplying says
     const st = stats([[pct1(m.p), `chance it hits (about 1 in ${Math.max(1, Math.round(1 / m.p))})${simd ? `, simulated; ${pct1(m.pInd)} if the legs were independent` : ''}`], [fmtOdds(amer(m.d)), PS.price ? 'your price' : m.book ? `payout at ${m.book}` : 'payout (mixed books)'],
       [pct1(m.be), 'break-even chance'], [`${m.ev > 0 ? '+' : ''}${(m.ev * 100).toFixed(0)}%`, 'expected value'], [`$${(GG.unit() * (m.d - 1)).toFixed(0)}`, `profit on a $${GG.unit()} win`], [`${m.ev > 0 ? '+' : '-'}$${Math.abs(GG.unit() * m.ev).toFixed(2)}`, `average result per $${GG.unit()}`]]);

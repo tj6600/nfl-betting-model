@@ -200,6 +200,10 @@ table.res tr.hl td { background: var(--turf-soft); font-weight: 600; }
 .move.up { border-left-color: var(--pos); } .move.down { border-left-color: var(--neg); } .move.flat { border-left-color: var(--gold); }
 .loghit { margin: 0 14px 10px; padding: 8px 12px; background: var(--turf-soft); border-radius: 8px; font-weight: 600; }
 .logfoot { padding: 10px 14px 14px; }
+.sgpbox { margin: 0 14px 10px; padding: 8px 12px; border: 1px dashed var(--line); border-radius: 8px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.sgpbox b { font-size: 14px; }
+.slipl small.pos, .sidebox .e.pos.offm { color: var(--pos); }
+.sgpbox .pos { color: var(--pos, #2e7d32); } .sgpbox .neg { color: var(--neg, #c62828); } .sgpbox .lnk { align-self: flex-start; }
 .pin { display: flex; gap: 8px; align-items: center; padding: 0 14px 10px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
 .pin input { width: 90px; font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); }
 .stats.pad { padding: 4px 14px 12px; }
