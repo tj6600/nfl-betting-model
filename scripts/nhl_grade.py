@@ -17,6 +17,18 @@ ROOT = os.path.join(os.path.dirname(__file__), '..')
 def dec(a): return 1 + a / 100 if a > 0 else 1 + 100 / -a
 
 
+TRACK = 'Tracked only: away underdog +1.5 (moneyline +100 to +140)'
+
+
+def awdog(L, alt):
+    """Main +1.5 puck line legs on an away underdog priced +100 to +140 on the moneyline in the same log.
+    Tracked, never suggested (Thomas, 2026-12-09): 71.6% vs 68.8% break-even over ~520 DK closing-line games, likely luck."""
+    ml = {(r.gid, r.side): r.price for r in L[L.market == 'moneyline'].itertuples()}
+    away = L.game.astype(str).str.split(' @ ').str[0]
+    mlp = pd.Series([ml.get((g, sd)) for g, sd in zip(L.gid, L.side)], index=L.index, dtype=float)
+    return (L.market == 'puckline') & ~alt & (L.line == 1.5) & (L.side == away) & mlp.between(100, 140)
+
+
 def main():
     games, sk, go, tg = D.load()
     logs = {}
@@ -31,6 +43,7 @@ def main():
         alt = L['alt'].fillna(False).astype(bool) if 'alt' in L else pd.Series(False, index=L.index)
         L['key'] = L['key'] + alt.map({True: '|alt', False: ''})
         L['lean'] = (L.edge == L.groupby('key').edge.transform('max')) & ~alt   # alt rungs are parlay legs, not leans
+        L['awdog'] = awdog(L, alt)
         g = games[games.game_date == day]
         for l in L.itertuples():
             home, away = l.game.split(' @ ')[1], l.game.split(' @ ')[0]
@@ -38,7 +51,7 @@ def main():
             if not len(m):   # no final score yet: the page's Refresh results button can grade it from ESPN
                 wait.append(dict(day=day, id=l.id, kind=l.kind, lean=bool(l.lean), cat=l.cat if isinstance(l.cat, str) else '', pick=bool(getattr(l, 'pick', False)),
                                  price=l.price, p=l.p, edge=l.edge, gid=l.gid, game=l.game, market=l.market, side=l.side, line=l.line,
-                                 pid=l.pid if l.pid == l.pid else 0, label=l.label, alt=bool(alt.loc[l.Index])))
+                                 pid=l.pid if l.pid == l.pid else 0, label=l.label, alt=bool(alt.loc[l.Index]), awdog=bool(l.awdog)))
                 continue
             m = m.iloc[0]
             res = None
@@ -66,7 +79,8 @@ def main():
             results[(day, l.id)] = 'win' if res else 'loss'
             rows.append(dict(day=day, kind=l.kind, lean=bool(l.lean), cat=l.cat if isinstance(l.cat, str) else '', pick=bool(getattr(l, 'pick', False)),
                              flagged=bool(l.flagged), price=l.price, p=l.p, edge=l.edge, won=bool(res), units=(dec(l.price) - 1) if res else -1.0,
-                             gid=l.gid, market=l.market, line=l.line, pid=l.pid if l.pid == l.pid else 0, alt=bool(alt.loc[l.Index])))
+                             gid=l.gid, market=l.market, line=l.line, pid=l.pid if l.pid == l.pid else 0, alt=bool(alt.loc[l.Index]),
+                             awdog=bool(l.awdog)))
     import parlays as PZ
     import calib as CAL
     ALL = pd.DataFrame(rows)
@@ -88,6 +102,7 @@ def main():
             grp('Prop leans with an edge (shots + saves)', props)
             for k in ['Shots on goal', 'Saves', 'Puck line', 'Total']:
                 grp(f'{k} leans with an edge', R[R.plus & (R.kind == k)])
+            grp(TRACK, R[R.awdog])
             last = R.day.max()
             lp = props[props.day == last]; lw = R[R.pick & (R.day == last)]
             out['latest_day'] = dict(day=last, props_won=int(lp.won.sum()), props_lost=int((~lp.won).sum()),
@@ -142,6 +157,7 @@ def main():
         if r['cat'] == 'Value': g.append(('groups', 'Value legs'))
         if plus and r['kind'] in ('Shots on goal', 'Saves'): g.append(('groups', 'Prop leans with an edge (shots + saves)'))
         if plus and r['kind'] in ('Shots on goal', 'Saves', 'Puck line', 'Total'): g.append(('groups', f"{r['kind']} leans with an edge"))
+        if r['awdog']: g.append(('groups', TRACK))
         cal = ('cal_sections', 'Alt lines', False, 'Every alt-line rung offered as a parlay leg (overs only, so chances run the full range).') if r['alt'] else \
             ('cal_sections',) + SEC[r['market']][:1] + (True,) + SEC[r['market']][1:] if id(r) in wfav and r['market'] in SEC else None
         PD.add_leg(f"{r['day']}|{r['id']}", r['day'], gx(r), r['price'], r['p'], g, cal)
