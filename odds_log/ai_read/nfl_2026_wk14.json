@@ -1,9 +1,9 @@
 {
  "games": {
   "MIN @ NE": {
-   "at": "2026-12-07T20:09",
+   "at": "2026-12-09T18:33",
    "model": "claude-opus-5-5",
-   "note": "Kirk Cousins is funneling a huge share of throws to Justin Jefferson, while Addison's return squeezes Minnesota's depth receivers. For New England, Stevenson is the clear lead back with TreVeyon Henderson on injured reserve.",
+   "note": "Kirk Cousins is funneling targets to Justin Jefferson, and Addison's return squeezes Minnesota's depth receivers. Rhamondre Stevenson is New England's clear lead back with Tommy DeVito starting for the injured Drake Maye.",
    "adj": [
     {
      "player": "Justin Jefferson",
@@ -13,7 +13,17 @@
      "mult": 1.15,
      "conf": "medium",
      "eff": 1.087,
-     "reason": "Since Cousins returned at quarterback, Jefferson's targets went 9, 13 and 19; the baseline still includes games with weaker quarterbacks."
+     "reason": "Since Cousins returned at quarterback, Jefferson has seen 13 and 19 targets in the last two games; the baseline lags this new usage."
+    },
+    {
+     "player": "Gavin Bartholomew",
+     "k": "gavinbartholomew",
+     "team": "MIN",
+     "stat": "targets",
+     "mult": 0.65,
+     "conf": "medium",
+     "eff": 0.772,
+     "reason": "Beat writer expects a blocking-only role behind Hockenson and Yurosek; his Week 10 targets came with Hockenson out."
     },
     {
      "player": "Tai Felton",
@@ -21,29 +31,19 @@
      "team": "MIN",
      "stat": "targets",
      "mult": 0.85,
-     "conf": "medium",
-     "eff": 0.907,
-     "reason": "His 12-target game came while Addison was out. With Addison back, reports call Felton the No. 3 receiver with limited volume."
-    },
-    {
-     "player": "Gavin Bartholomew",
-     "k": "gavinbartholomew",
-     "team": "MIN",
-     "stat": "targets",
-     "mult": 0.7,
-     "conf": "medium",
-     "eff": 0.807,
-     "reason": "Most of his catches came when Hockenson missed games. Hockenson is healthy, leaving Bartholomew as the little-used third tight end."
-    },
-    {
-     "player": "Cody White",
-     "k": "codywhite",
-     "team": "MIN",
-     "stat": "targets",
-     "mult": 0.75,
      "conf": "low",
-     "eff": 0.917,
-     "reason": "He was claimed off waivers as depth while Addison was out. With Addison back, White likely stays mostly on special teams."
+     "eff": 0.952,
+     "reason": "His 12-target game came with Addison out. Addison is back with a full practice, so Felton returns to the WR3 role."
+    },
+    {
+     "player": "Myles Price",
+     "k": "mylesprice",
+     "team": "MIN",
+     "stat": "targets",
+     "mult": 0.8,
+     "conf": "low",
+     "eff": 0.935,
+     "reason": "Groin injury kept him out of Monday's practice, and his recent targets came while Addison was out."
     },
     {
      "player": "Rhamondre Stevenson",
@@ -53,17 +53,47 @@
      "mult": 1.12,
      "conf": "medium",
      "eff": 1.07,
-     "reason": "Henderson can't return before Dec. 21. Stevenson had 18 and 17 carries in the last two games as the clear lead back."
+     "reason": "Clear lead back with 84% of snaps last game and 17-18 carries in two straight games; Kiner is only a backup."
+    },
+    {
+     "player": "Rhamondre Stevenson",
+     "k": "rhamondrestevenson",
+     "team": "NE",
+     "stat": "targets",
+     "mult": 1.15,
+     "conf": "low",
+     "eff": 1.043,
+     "reason": "Had five targets in each of the last two games with a heavy snap share as the lead back."
     },
     {
      "player": "Efton Chism III",
      "k": "eftonchism",
      "team": "NE",
      "stat": "targets",
-     "mult": 0.7,
+     "mult": 0.6,
      "conf": "medium",
-     "eff": 0.807,
-     "reason": "He was the fourth receiver with no targets in recent games. Doubs' return from injured reserve pushes him further down the depth chart."
+     "eff": 0.736,
+     "reason": "Zero targets across his last two appearances in a limited role, with Doubs and Hollins now ahead of him."
+    },
+    {
+     "player": "Romeo Doubs",
+     "k": "romeodoubs",
+     "team": "NE",
+     "stat": "targets",
+     "mult": 0.85,
+     "conf": "low",
+     "eff": 0.952,
+     "reason": "Just back from a five-game injury absence and played only 27% of snaps in his return."
+    },
+    {
+     "player": "DeMario Douglas",
+     "k": "demariodouglas",
+     "team": "NE",
+     "stat": "targets",
+     "mult": 0.9,
+     "conf": "low",
+     "eff": 0.969,
+     "reason": "Ankle injury limited him in practice on a short week, so his snaps could be reduced if he plays."
     }
    ],
    "calls": [
@@ -73,6 +103,13 @@
      "in_tok": 10152,
      "out_tok": 1275,
      "usd": 0.0661
+    },
+    {
+     "at": "2026-12-09T18:33",
+     "model": "claude-opus-5-5",
+     "in_tok": 9717,
+     "out_tok": 1800,
+     "usd": 0.0749
     }
    ]
   },
