@@ -1,0 +1,131 @@
+{
+ "games": {
+  "DET @ NJD": {
+   "at": "2026-12-09T21:14",
+   "model": "claude-opus-5-5",
+   "note": "New Jersey loses two more centers tonight: Rodrigues (illness) and Glass (week-to-week). That pushes more ice time to depth forwards like Boqvist, Noesen and Tufte. Brett Pesce's absence keeps Dillon in a bigger defensive role.",
+   "adj": [
+    {
+     "player": "Jesper Boqvist",
+     "k": "jesperboqvist",
+     "team": "NJD",
+     "stat": "toi",
+     "mult": 1.12,
+     "conf": "medium",
+     "eff": 1.07,
+     "reason": "Centers Rodrigues and Glass are both out, so Boqvist should play more minutes up the lineup."
+    },
+    {
+     "player": "Stefan Noesen",
+     "k": "stefannoesen",
+     "team": "NJD",
+     "stat": "toi",
+     "mult": 1.08,
+     "conf": "low",
+     "eff": 1.023,
+     "reason": "With Rodrigues and Glass out, forward minutes open up; his ice time was already rising."
+    },
+    {
+     "player": "Riley Tufte",
+     "k": "rileytufte",
+     "team": "NJD",
+     "stat": "toi",
+     "mult": 1.1,
+     "conf": "low",
+     "eff": 1.029,
+     "reason": "Two forwards out tonight should keep Tufte in the lineup with a bit more ice time."
+    },
+    {
+     "player": "Brenden Dillon",
+     "k": "brendendillon",
+     "team": "NJD",
+     "stat": "toi",
+     "mult": 1.15,
+     "conf": "medium",
+     "eff": 1.087,
+     "reason": "Pesce is out at least a month; Dillon played 18 minutes in the first game without him."
+    },
+    {
+     "player": "Jonas Siegenthaler",
+     "k": "jonassiegenthaler",
+     "team": "NJD",
+     "stat": "toi",
+     "mult": 1.06,
+     "conf": "low",
+     "eff": 1.018,
+     "reason": "Pesce's absence leaves more defensive minutes; Siegenthaler played 24 minutes last game."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-09T21:14",
+     "model": "claude-opus-5-5",
+     "in_tok": 8534,
+     "out_tok": 1044,
+     "usd": 0.055
+    }
+   ]
+  },
+  "TOR @ DAL": {
+   "at": "2026-12-09T21:14",
+   "model": "claude-opus-5-5",
+   "note": "The main Toronto question is whether defenseman Oliver Ekman-Larsson (day-to-day, upper body) plays; if he sits, his minutes shift to the other Leafs defensemen. Dallas is fairly settled, and Faksa's absence is already reflected in recent games.",
+   "adj": [
+    {
+     "player": "Oliver Ekman-Larsson",
+     "k": "oliverekmanlarsson",
+     "team": "TOR",
+     "stat": "toi",
+     "mult": 0.8,
+     "conf": "medium",
+     "eff": 0.875,
+     "reason": "Day-to-day with an upper-body injury; reports say Blankenburg could step in if he can't play."
+    },
+    {
+     "player": "Morgan Rielly",
+     "k": "morganrielly",
+     "team": "TOR",
+     "stat": "toi",
+     "mult": 1.04,
+     "conf": "low",
+     "eff": 1.012,
+     "reason": "Would likely pick up extra minutes if Ekman-Larsson misses the game."
+    },
+    {
+     "player": "Darren Raddysh",
+     "k": "darrenraddysh",
+     "team": "TOR",
+     "stat": "toi",
+     "mult": 1.03,
+     "conf": "low",
+     "eff": 1.009,
+     "reason": "The top defenseman would absorb some of Ekman-Larsson's ice time if he sits."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-09T21:14",
+     "model": "claude-opus-5-5",
+     "in_tok": 8495,
+     "out_tok": 671,
+     "usd": 0.0474
+    }
+   ]
+  },
+  "SJS @ LAK": {
+   "at": "2026-12-09T21:14",
+   "model": "claude-opus-5-5",
+   "note": "San Jose is on the second night of a back-to-back after an overtime game, but Nedeljkovic is rested and confirmed. Marchment is a game-time call and is not priced here, so no clear role change justifies adjusting any priced player.",
+   "adj": [],
+   "calls": [
+    {
+     "at": "2026-12-09T21:14",
+     "model": "claude-opus-5-5",
+     "in_tok": 7481,
+     "out_tok": 375,
+     "usd": 0.0374
+    }
+   ]
+  }
+ }
+}
