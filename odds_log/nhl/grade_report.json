@@ -22,48 +22,49 @@
   "2026-12-04",
   "2026-12-05",
   "2026-12-06",
-  "2026-12-07"
+  "2026-12-07",
+  "2026-12-08"
  ],
  "groups": [
   {
    "group": "Board winner picks",
-   "bets": 147,
-   "won": 84,
-   "lost": 63,
-   "hit": 0.5714285714285714,
-   "exp_hit": 0.5783333333333334,
-   "units": -8.98,
-   "roi": -0.061093794256466084
+   "bets": 157,
+   "won": 91,
+   "lost": 66,
+   "hit": 0.5796178343949044,
+   "exp_hit": 0.5786566878980891,
+   "units": -7.65,
+   "roi": -0.04872972193073988
   },
   {
    "group": "Value legs",
-   "bets": 68,
-   "won": 36,
-   "lost": 32,
-   "hit": 0.5294117647058824,
-   "exp_hit": 0.5854941176470589,
+   "bets": 70,
+   "won": 37,
+   "lost": 33,
+   "hit": 0.5285714285714286,
+   "exp_hit": 0.5839242857142858,
    "units": -2.69,
-   "roi": -0.03962600681231998
+   "roi": -0.038493835189110835
   },
   {
    "group": "Prop leans with an edge (shots + saves)",
-   "bets": 444,
-   "won": 225,
-   "lost": 219,
-   "hit": 0.5067567567567568,
-   "exp_hit": 0.5420254504504505,
-   "units": -11.74,
-   "roi": -0.026443672495775308
+   "bets": 464,
+   "won": 238,
+   "lost": 226,
+   "hit": 0.5129310344827587,
+   "exp_hit": 0.5409148706896552,
+   "units": -5.3,
+   "roi": -0.011425611982708266
   },
   {
    "group": "Shots on goal leans with an edge",
-   "bets": 371,
-   "won": 187,
-   "lost": 184,
-   "hit": 0.5040431266846361,
-   "exp_hit": 0.5381671159029651,
-   "units": -8.8,
-   "roi": -0.023721656029645474
+   "bets": 391,
+   "won": 200,
+   "lost": 191,
+   "hit": 0.5115089514066496,
+   "exp_hit": 0.537046547314578,
+   "units": -2.36,
+   "roi": -0.0060389456748104016
   },
   {
    "group": "Saves leans with an edge",
@@ -97,137 +98,137 @@
   }
  ],
  "latest_day": {
-  "day": "2026-12-07",
-  "props_won": 1,
-  "props_lost": 6,
-  "picks_won": 2,
-  "picks_lost": 1
+  "day": "2026-12-08",
+  "props_won": 13,
+  "props_lost": 7,
+  "picks_won": 7,
+  "picks_lost": 3
  },
  "calibration": [
   {
    "bucket": "0-45%",
-   "n": 1698,
-   "said": 0.4037567726737338,
-   "hit": 0.39811542991755006
+   "n": 1791,
+   "said": 0.4036273590173088,
+   "hit": 0.400893355667225
   },
   {
    "bucket": "45-50%",
-   "n": 1326,
-   "said": 0.4750003770739065,
-   "hit": 0.4720965309200603
+   "n": 1404,
+   "said": 0.47496068376068373,
+   "hit": 0.47364672364672367
   },
   {
    "bucket": "50-55%",
-   "n": 1819,
-   "said": 0.524924463991204,
-   "hit": 0.5261132490379329
+   "n": 1930,
+   "said": 0.5249218134715026,
+   "hit": 0.5259067357512953
   },
   {
    "bucket": "55-60%",
-   "n": 1489,
-   "said": 0.5740416386836803,
-   "hit": 0.5829415715245131
+   "n": 1580,
+   "said": 0.5740593670886076,
+   "hit": 0.5784810126582278
   },
   {
    "bucket": "60-65%",
-   "n": 1042,
-   "said": 0.6216881957773512,
-   "hit": 0.6122840690978887
+   "n": 1091,
+   "said": 0.6217704857928505,
+   "hit": 0.6122823098075161
   },
   {
    "bucket": "65-70%",
-   "n": 458,
-   "said": 0.6734441048034935,
-   "hit": 0.6877729257641921
+   "n": 488,
+   "said": 0.6734381147540984,
+   "hit": 0.6885245901639344
   },
   {
    "bucket": "70-80%",
-   "n": 1102,
-   "said": 0.7550325771324864,
-   "hit": 0.7667876588021778
+   "n": 1194,
+   "said": 0.7549623115577889,
+   "hit": 0.7646566164154104
   },
   {
    "bucket": "80-90%",
-   "n": 1320,
-   "said": 0.8464969696969696,
-   "hit": 0.8621212121212121
+   "n": 1420,
+   "said": 0.8466428873239437,
+   "hit": 0.8605633802816901
   },
   {
    "bucket": "90-100%",
-   "n": 249,
-   "said": 0.9216240963855421,
-   "hit": 0.9397590361445783
+   "n": 263,
+   "said": 0.9211125475285171,
+   "hit": 0.9391634980988594
   }
  ],
  "cal_sections": [
   {
    "name": "Moneyline picks",
    "note": "The team the board gave the better chance to win, every game (overtime and shootouts count).",
-   "n": 147,
-   "won": 84,
-   "lost": 63,
-   "said": 0.5783,
-   "hit": 0.5714,
-   "units": -8.98,
-   "roi": -0.0611,
+   "n": 157,
+   "won": 91,
+   "lost": 66,
+   "said": 0.5787,
+   "hit": 0.5796,
+   "units": -7.65,
+   "roi": -0.0487,
    "buckets": [
     {
      "label": "50\u201360%",
-     "n": 107,
-     "won": 58,
-     "lost": 49,
-     "said": 0.5493,
-     "hit": 0.5421,
-     "units": -6.55
+     "n": 114,
+     "won": 62,
+     "lost": 52,
+     "said": 0.549,
+     "hit": 0.5439,
+     "units": -6.41
     },
     {
      "label": "60\u201370%",
-     "n": 32,
-     "won": 22,
+     "n": 34,
+     "won": 24,
      "lost": 10,
-     "said": 0.6384,
-     "hit": 0.6875,
-     "units": 0.33
+     "said": 0.6386,
+     "hit": 0.7059,
+     "units": 1.29
     },
     {
      "label": "70\u201380%",
-     "n": 8,
-     "won": 4,
+     "n": 9,
+     "won": 5,
      "lost": 4,
-     "said": 0.7258,
-     "hit": 0.5,
-     "units": -2.77
+     "said": 0.7284,
+     "hit": 0.5556,
+     "units": -2.53
     }
    ]
   },
   {
    "name": "Puck lines",
    "note": "The side the board favored on each DraftKings puck line.",
-   "n": 147,
-   "won": 92,
-   "lost": 55,
-   "said": 0.6333,
-   "hit": 0.6259,
-   "units": -7.71,
-   "roi": -0.0524,
+   "n": 156,
+   "won": 97,
+   "lost": 59,
+   "said": 0.6338,
+   "hit": 0.6218,
+   "units": -9.47,
+   "roi": -0.0607,
    "buckets": [
     {
      "label": "50\u201360%",
-     "n": 35,
+     "n": 37,
      "won": 18,
-     "lost": 17,
-     "said": 0.5546,
-     "hit": 0.5143,
-     "units": -3.71
+     "lost": 19,
+     "said": 0.5553,
+     "hit": 0.4865,
+     "units": -5.71
     },
     {
      "label": "60\u201370%",
-     "n": 104,
-     "won": 69,
-     "lost": 35,
-     "said": 0.6541,
-     "hit": 0.6635,
-     "units": -2.85
+     "n": 111,
+     "won": 74,
+     "lost": 37,
+     "said": 0.6546,
+     "hit": 0.6667,
+     "units": -2.61
     },
     {
      "label": "70\u201380%",
@@ -243,53 +244,53 @@
   {
    "name": "Totals",
    "note": "Over or Under, whichever the board favored.",
-   "n": 147,
-   "won": 80,
-   "lost": 67,
-   "said": 0.5293,
-   "hit": 0.5442,
-   "units": -1.55,
-   "roi": -0.0106,
+   "n": 157,
+   "won": 85,
+   "lost": 72,
+   "said": 0.5291,
+   "hit": 0.5414,
+   "units": -2.32,
+   "roi": -0.0148,
    "buckets": [
     {
      "label": "50\u201360%",
-     "n": 147,
-     "won": 80,
-     "lost": 67,
-     "said": 0.5293,
-     "hit": 0.5442,
-     "units": -1.55
+     "n": 157,
+     "won": 85,
+     "lost": 72,
+     "said": 0.5291,
+     "hit": 0.5414,
+     "units": -2.32
     }
    ]
   },
   {
    "name": "Shots on goal",
    "note": "Over or Under on the main DraftKings line, whichever the board favored.",
-   "n": 2392,
-   "won": 1365,
-   "lost": 1027,
-   "said": 0.5643,
-   "hit": 0.5707,
-   "units": -102.08,
-   "roi": -0.0427,
+   "n": 2534,
+   "won": 1438,
+   "lost": 1096,
+   "said": 0.5642,
+   "hit": 0.5675,
+   "units": -120.51,
+   "roi": -0.0476,
    "buckets": [
     {
      "label": "50\u201360%",
-     "n": 1866,
-     "won": 1042,
-     "lost": 824,
-     "said": 0.5482,
-     "hit": 0.5584,
-     "units": -81.6
+     "n": 1981,
+     "won": 1098,
+     "lost": 883,
+     "said": 0.5481,
+     "hit": 0.5543,
+     "units": -99.37
     },
     {
      "label": "60\u201370%",
-     "n": 525,
-     "won": 322,
-     "lost": 203,
-     "said": 0.6215,
-     "hit": 0.6133,
-     "units": -20.99
+     "n": 552,
+     "won": 339,
+     "lost": 213,
+     "said": 0.6217,
+     "hit": 0.6141,
+     "units": -21.66
     },
     {
      "label": "70\u201380%",
@@ -336,58 +337,58 @@
   {
    "name": "Alt lines",
    "note": "Every alt-line rung offered as a parlay leg (overs only, so chances run the full range).",
-   "n": 4455,
-   "won": 3273,
-   "lost": 1182,
-   "said": 0.7264,
-   "hit": 0.7347,
-   "units": -242.03,
-   "roi": -0.0543,
+   "n": 4771,
+   "won": 3503,
+   "lost": 1268,
+   "said": 0.7268,
+   "hit": 0.7342,
+   "units": -262.81,
+   "roi": -0.0551,
    "buckets": [
     {
      "label": "50\u201360%",
-     "n": 970,
-     "won": 531,
-     "lost": 439,
-     "said": 0.5493,
-     "hit": 0.5474,
-     "units": -80.62
+     "n": 1038,
+     "won": 570,
+     "lost": 468,
+     "said": 0.5494,
+     "hit": 0.5491,
+     "units": -82.75
     },
     {
      "label": "60\u201370%",
-     "n": 831,
-     "won": 535,
-     "lost": 296,
-     "said": 0.6457,
-     "hit": 0.6438,
-     "units": -61.69
+     "n": 874,
+     "won": 562,
+     "lost": 312,
+     "said": 0.646,
+     "hit": 0.643,
+     "units": -66.18
     },
     {
      "label": "70\u201380%",
-     "n": 1085,
-     "won": 835,
-     "lost": 250,
-     "said": 0.7556,
-     "hit": 0.7696,
-     "units": -51.19
+     "n": 1176,
+     "won": 902,
+     "lost": 274,
+     "said": 0.7555,
+     "hit": 0.767,
+     "units": -58.9
     },
     {
      "label": "80\u201390%",
-     "n": 1320,
-     "won": 1138,
-     "lost": 182,
-     "said": 0.8465,
-     "hit": 0.8621,
-     "units": -42.58
+     "n": 1420,
+     "won": 1222,
+     "lost": 198,
+     "said": 0.8466,
+     "hit": 0.8606,
+     "units": -48.66
     },
     {
      "label": "90\u2013100%",
-     "n": 249,
-     "won": 234,
-     "lost": 15,
-     "said": 0.9216,
-     "hit": 0.9398,
-     "units": -5.95
+     "n": 263,
+     "won": 247,
+     "lost": 16,
+     "said": 0.9211,
+     "hit": 0.9392,
+     "units": -6.32
     }
    ]
   }
@@ -422,33 +423,33 @@
   "groups": [
    {
     "group": "Best value: \u2605 suggestion",
-    "bets": 21,
+    "bets": 22,
     "won": 8,
-    "lost": 13,
-    "hit": 0.38095238095238093,
-    "exp_hit": 0.36340527677333334,
-    "units": 5.19,
-    "roi": 0.24698166123733098
+    "lost": 14,
+    "hit": 0.36363636363636365,
+    "exp_hit": 0.3596777641927273,
+    "units": 4.19,
+    "roi": 0.19030067663563413
    },
    {
     "group": "Best value: straight (all suggestions)",
-    "bets": 81,
-    "won": 39,
-    "lost": 42,
-    "hit": 0.48148148148148145,
-    "exp_hit": 0.5872148148148149,
+    "bets": 83,
+    "won": 40,
+    "lost": 43,
+    "hit": 0.4819277108433735,
+    "exp_hit": 0.5858493975903615,
     "units": -10.78,
-    "roi": -0.1330530931601215
+    "roi": -0.12984699452975712
    },
    {
     "group": "Best value: 2-leg (all suggestions)",
-    "bets": 53,
+    "bets": 54,
     "won": 16,
-    "lost": 37,
-    "hit": 0.3018867924528302,
-    "exp_hit": 0.3508501945283019,
-    "units": -3.01,
-    "roi": -0.056754764593505
+    "lost": 38,
+    "hit": 0.2962962962962963,
+    "exp_hit": 0.3495640798148148,
+    "units": -4.01,
+    "roi": -0.07422226895288454
    },
    {
     "group": "Best value: 3-leg (all suggestions)",
@@ -492,43 +493,43 @@
    },
    {
     "group": "Most likely to hit: \u2605 suggestion",
-    "bets": 23,
+    "bets": 24,
     "won": 13,
-    "lost": 10,
-    "hit": 0.5652173913043478,
-    "exp_hit": 0.5997740400396598,
-    "units": -1.62,
-    "roi": -0.07044411220612597
+    "lost": 11,
+    "hit": 0.5416666666666666,
+    "exp_hit": 0.6024334550380074,
+    "units": -2.62,
+    "roi": -0.1091756075308707
    },
    {
     "group": "Most likely to hit: straight (all suggestions)",
-    "bets": 131,
-    "won": 80,
-    "lost": 51,
-    "hit": 0.6106870229007634,
-    "exp_hit": 0.6375977099236642,
-    "units": -5.81,
-    "roi": -0.044313112553093996
+    "bets": 137,
+    "won": 85,
+    "lost": 52,
+    "hit": 0.6204379562043796,
+    "exp_hit": 0.6380379562043795,
+    "units": -4.05,
+    "roi": -0.02956288893190511
    },
    {
     "group": "Most likely to hit: 2-leg (all suggestions)",
-    "bets": 121,
-    "won": 55,
-    "lost": 66,
-    "hit": 0.45454545454545453,
-    "exp_hit": 0.38258906438016527,
-    "units": 21.84,
-    "roi": 0.18047725099864256
+    "bets": 127,
+    "won": 57,
+    "lost": 70,
+    "hit": 0.44881889763779526,
+    "exp_hit": 0.38283525031496063,
+    "units": 20.98,
+    "roi": 0.16515749821099632
    },
    {
     "group": "Most likely to hit: 3-leg (all suggestions)",
-    "bets": 111,
+    "bets": 117,
     "won": 31,
-    "lost": 80,
-    "hit": 0.27927927927927926,
-    "exp_hit": 0.24765695794003603,
-    "units": 12.15,
-    "roi": 0.10949553398822413
+    "lost": 86,
+    "hit": 0.26495726495726496,
+    "exp_hit": 0.24739591736191452,
+    "units": 6.15,
+    "roi": 0.05259832711703315
    },
    {
     "group": "Most likely to hit: 4-leg (all suggestions)",
@@ -572,69 +573,73 @@
    },
    {
     "group": "High hit: \u2605 suggestion",
-    "bets": 7,
-    "won": 5,
+    "bets": 8,
+    "won": 6,
     "lost": 2,
-    "hit": 0.7142857142857143,
-    "exp_hit": 0.7675142857142857,
-    "units": -0.68,
-    "roi": -0.09676411104982538
+    "hit": 0.75,
+    "exp_hit": 0.7669375,
+    "units": -0.39,
+    "roi": -0.048954311454311505
    },
    {
     "group": "High hit: straight (all suggestions)",
-    "bets": 24,
-    "won": 16,
+    "bets": 29,
+    "won": 21,
     "lost": 8,
-    "hit": 0.6666666666666666,
-    "exp_hit": 0.7637708333333334,
-    "units": -3.78,
-    "roi": -0.15733604483604488
+    "hit": 0.7241379310344828,
+    "exp_hit": 0.7629310344827587,
+    "units": -2.42,
+    "roi": -0.08347082140185592
    },
    {
     "group": "High hit: 2-leg (all suggestions)",
+    "bets": 13,
+    "won": 7,
+    "lost": 6,
+    "hit": 0.5384615384615384,
+    "exp_hit": 0.583123076923077,
+    "units": -1.77,
+    "roi": -0.13580907718916774
+   },
+   {
+    "group": "High hit: 3-leg (all suggestions)",
+    "bets": 8,
+    "won": 3,
+    "lost": 5,
+    "hit": 0.375,
+    "exp_hit": 0.4448,
+    "units": -1.83,
+    "roi": -0.22929680205415504
+   },
+   {
+    "group": "2-leg mix: \u2605 suggestion",
     "bets": 11,
     "won": 5,
     "lost": 6,
     "hit": 0.45454545454545453,
-    "exp_hit": 0.5841818181818182,
-    "units": -2.96,
-    "roi": -0.2687267449032155
-   },
-   {
-    "group": "High hit: 3-leg (all suggestions)",
-    "bets": 7,
-    "won": 2,
-    "lost": 5,
-    "hit": 0.2857142857142857,
-    "exp_hit": 0.4453571428571429,
-    "units": -2.87,
-    "roi": -0.4100126717353608
-   },
-   {
-    "group": "2-leg mix: \u2605 suggestion",
-    "bets": 10,
-    "won": 5,
-    "lost": 5,
-    "hit": 0.5,
-    "exp_hit": 0.38767,
-    "units": 2.82,
-    "roi": 0.28217933597190553
+    "exp_hit": 0.39004545454545453,
+    "units": 1.82,
+    "roi": 0.16561757815627776
    },
    {
     "group": "2-leg mix: 2-leg (all suggestions)",
-    "bets": 56,
-    "won": 24,
-    "lost": 32,
-    "hit": 0.42857142857142855,
-    "exp_hit": 0.36715000000000003,
-    "units": 8.14,
-    "roi": 0.14527847722636186
+    "bets": 62,
+    "won": 26,
+    "lost": 36,
+    "hit": 0.41935483870967744,
+    "exp_hit": 0.36728225806451614,
+    "units": 7.27,
+    "roi": 0.11730402623608147
    }
   ]
  },
  "by_period": {
   "menu": {
    "day": [
+    {
+     "key": "d:2026-12-08",
+     "label": "Tue Dec 8"
+    },
     {
      "key": "d:2026-12-07",
      "label": "Mon Dec 7"
@@ -762,6 +767,381 @@
    ]
   },
   "reports": {
+   "d:2026-12-08": {
+    "days": [
+     "2026-12-08"
+    ],
+    "groups": [
+     {
+      "group": "Board winner picks",
+      "bets": 10,
+      "won": 7,
+      "lost": 3,
+      "hit": 0.7,
+      "exp_hit": 0.58341,
+      "units": 1.33,
+      "roi": 0.13302214125743542
+     },
+     {
+      "group": "Value legs",
+      "bets": 2,
+      "won": 1,
+      "lost": 1,
+      "hit": 0.5,
+      "exp_hit": 0.5305500000000001,
+      "units": 0.0,
+      "roi": 0.0
+     },
+     {
+      "group": "Prop leans with an edge (shots + saves)",
+      "bets": 20,
+      "won": 13,
+      "lost": 7,
+      "hit": 0.65,
+      "exp_hit": 0.51626,
+      "units": 6.44,
+      "roi": 0.32197533140738005
+     },
+     {
+      "group": "Shots on goal leans with an edge",
+      "bets": 20,
+      "won": 13,
+      "lost": 7,
+      "hit": 0.65,
+      "exp_hit": 0.51626,
+      "units": 6.44,
+      "roi": 0.32197533140738005
+     }
+    ],
+    "latest_day": {
+     "day": "2026-12-08",
+     "props_won": 13,
+     "props_lost": 7,
+     "picks_won": 7,
+     "picks_lost": 3
+    },
+    "cal_sections": [
+     {
+      "name": "Moneyline picks",
+      "note": "The team the board gave the better chance to win, every game (overtime and shootouts count).",
+      "n": 10,
+      "won": 7,
+      "lost": 3,
+      "said": 0.5834,
+      "hit": 0.7,
+      "units": 1.33,
+      "roi": 0.133,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 7,
+        "won": 4,
+        "lost": 3,
+        "said": 0.5433,
+        "hit": 0.5714,
+        "units": 0.14
+       },
+       {
+        "label": "60\u201370%",
+        "n": 2,
+        "won": 2,
+        "lost": 0,
+        "said": 0.641,
+        "hit": 1.0,
+        "units": 0.96
+       },
+       {
+        "label": "70\u201380%",
+        "n": 1,
+        "won": 1,
+        "lost": 0,
+        "said": 0.7493,
+        "hit": 1.0,
+        "units": 0.24
+       }
+      ]
+     },
+     {
+      "name": "Puck lines",
+      "note": "The side the board favored on each DraftKings puck line.",
+      "n": 9,
+      "won": 5,
+      "lost": 4,
+      "said": 0.642,
+      "hit": 0.5556,
+      "units": -1.76,
+      "roi": -0.1956,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 2,
+        "won": 0,
+        "lost": 2,
+        "said": 0.5674,
+        "hit": 0.0,
+        "units": -2.0
+       },
+       {
+        "label": "60\u201370%",
+        "n": 7,
+        "won": 5,
+        "lost": 2,
+        "said": 0.6633,
+        "hit": 0.7143,
+        "units": 0.24
+       }
+      ]
+     },
+     {
+      "name": "Totals",
+      "note": "Over or Under, whichever the board favored.",
+      "n": 10,
+      "won": 5,
+      "lost": 5,
+      "said": 0.5262,
+      "hit": 0.5,
+      "units": -0.77,
+      "roi": -0.0768,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 10,
+        "won": 5,
+        "lost": 5,
+        "said": 0.5262,
+        "hit": 0.5,
+        "units": -0.77
+       }
+      ]
+     },
+     {
+      "name": "Shots on goal",
+      "note": "Over or Under on the main DraftKings line, whichever the board favored.",
+      "n": 142,
+      "won": 73,
+      "lost": 69,
+      "said": 0.5621,
+      "hit": 0.5141,
+      "units": -18.44,
+      "roi": -0.1298,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 115,
+        "won": 56,
+        "lost": 59,
+        "said": 0.5474,
+        "hit": 0.487,
+        "units": -17.77
+       },
+       {
+        "label": "60\u201370%",
+        "n": 27,
+        "won": 17,
+        "lost": 10,
+        "said": 0.6244,
+        "hit": 0.6296,
+        "units": -0.67
+       }
+      ]
+     },
+     {
+      "name": "Alt lines",
+      "note": "Every alt-line rung offered as a parlay leg (overs only, so chances run the full range).",
+      "n": 316,
+      "won": 230,
+      "lost": 86,
+      "said": 0.7329,
+      "hit": 0.7278,
+      "units": -20.78,
+      "roi": -0.0658,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 68,
+        "won": 39,
+        "lost": 29,
+        "said": 0.5496,
+        "hit": 0.5735,
+        "units": -2.13
+       },
+       {
+        "label": "60\u201370%",
+        "n": 43,
+        "won": 27,
+        "lost": 16,
+        "said": 0.6504,
+        "hit": 0.6279,
+        "units": -4.49
+       },
+       {
+        "label": "70\u201380%",
+        "n": 91,
+        "won": 67,
+        "lost": 24,
+        "said": 0.7542,
+        "hit": 0.7363,
+        "units": -7.71
+       },
+       {
+        "label": "80\u201390%",
+        "n": 100,
+        "won": 84,
+        "lost": 16,
+        "said": 0.8486,
+        "hit": 0.84,
+        "units": -6.08
+       },
+       {
+        "label": "90\u2013100%",
+        "n": 14,
+        "won": 13,
+        "lost": 1,
+        "said": 0.912,
+        "hit": 0.9286,
+        "units": -0.37
+       }
+      ]
+     }
+    ],
+    "parlays": {
+     "days": [
+      "2026-12-08"
+     ],
+     "groups": [
+      {
+       "group": "Best value: \u2605 suggestion",
+       "bets": 1,
+       "won": 0,
+       "lost": 1,
+       "hit": 0.0,
+       "exp_hit": 0.2814,
+       "units": -1.0,
+       "roi": -1.0
+      },
+      {
+       "group": "Best value: straight (all suggestions)",
+       "bets": 2,
+       "won": 1,
+       "lost": 1,
+       "hit": 0.5,
+       "exp_hit": 0.5305500000000001,
+       "units": 0.0,
+       "roi": 0.0
+      },
+      {
+       "group": "Best value: 2-leg (all suggestions)",
+       "bets": 1,
+       "won": 0,
+       "lost": 1,
+       "hit": 0.0,
+       "exp_hit": 0.2814,
+       "units": -1.0,
+       "roi": -1.0
+      },
+      {
+       "group": "Most likely to hit: \u2605 suggestion",
+       "bets": 1,
+       "won": 0,
+       "lost": 1,
+       "hit": 0.0,
+       "exp_hit": 0.6636,
+       "units": -1.0,
+       "roi": -1.0
+      },
+      {
+       "group": "Most likely to hit: straight (all suggestions)",
+       "bets": 6,
+       "won": 5,
+       "lost": 1,
+       "hit": 0.8333333333333334,
+       "exp_hit": 0.64765,
+       "units": 1.75,
+       "roi": 0.29248366013071897
+      },
+      {
+       "group": "Most likely to hit: 2-leg (all suggestions)",
+       "bets": 6,
+       "won": 2,
+       "lost": 4,
+       "hit": 0.3333333333333333,
+       "exp_hit": 0.3878,
+       "units": -0.86,
+       "roi": -0.14379084967320255
+      },
+      {
+       "group": "Most likely to hit: 3-leg (all suggestions)",
+       "bets": 6,
+       "won": 0,
+       "lost": 6,
+       "hit": 0.0,
+       "exp_hit": 0.24256666666666668,
+       "units": -6.0,
+       "roi": -1.0
+      },
+      {
+       "group": "High hit: \u2605 suggestion",
+       "bets": 1,
+       "won": 1,
+       "lost": 0,
+       "hit": 1.0,
+       "exp_hit": 0.7629,
+       "units": 0.29,
+       "roi": 0.2857142857142856
+      },
+      {
+       "group": "High hit: straight (all suggestions)",
+       "bets": 5,
+       "won": 5,
+       "lost": 0,
+       "hit": 1.0,
+       "exp_hit": 0.7589,
+       "units": 1.36,
+       "roi": 0.27108225108225104
+      },
+      {
+       "group": "High hit: 2-leg (all suggestions)",
+       "bets": 2,
+       "won": 2,
+       "lost": 0,
+       "hit": 1.0,
+       "exp_hit": 0.5773,
+       "units": 1.19,
+       "roi": 0.5952380952380951
+      },
+      {
+       "group": "High hit: 3-leg (all suggestions)",
+       "bets": 1,
+       "won": 1,
+       "lost": 0,
+       "hit": 1.0,
+       "exp_hit": 0.4409,
+       "units": 1.04,
+       "roi": 1.0357142857142856
+      },
+      {
+       "group": "2-leg mix: \u2605 suggestion",
+       "bets": 1,
+       "won": 0,
+       "lost": 1,
+       "hit": 0.0,
+       "exp_hit": 0.4138,
+       "units": -1.0,
+       "roi": -1.0
+      },
+      {
+       "group": "2-leg mix: 2-leg (all suggestions)",
+       "bets": 6,
+       "won": 2,
+       "lost": 4,
+       "hit": 0.3333333333333333,
+       "exp_hit": 0.36851666666666666,
+       "units": -0.86,
+       "roi": -0.14379084967320255
+      }
+     ]
+    }
+   },
    "d:2026-12-07": {
     "days": [
      "2026-12-07"
@@ -8949,48 +9329,49 @@
    },
    "w:2026-12-07": {
     "days": [
-     "2026-12-07"
+     "2026-12-07",
+     "2026-12-08"
     ],
     "groups": [
      {
       "group": "Board winner picks",
-      "bets": 3,
-      "won": 2,
-      "lost": 1,
-      "hit": 0.6666666666666666,
-      "exp_hit": 0.6096,
-      "units": 0.02,
-      "roi": 0.005847953216374213
+      "bets": 13,
+      "won": 9,
+      "lost": 4,
+      "hit": 0.6923076923076923,
+      "exp_hit": 0.5894538461538462,
+      "units": 1.35,
+      "roi": 0.10367425170949819
      },
      {
       "group": "Value legs",
-      "bets": 2,
-      "won": 0,
-      "lost": 2,
-      "hit": 0.0,
-      "exp_hit": 0.562,
+      "bets": 4,
+      "won": 1,
+      "lost": 3,
+      "hit": 0.25,
+      "exp_hit": 0.5462750000000001,
       "units": -2.0,
-      "roi": -1.0
+      "roi": -0.5
      },
      {
       "group": "Prop leans with an edge (shots + saves)",
-      "bets": 7,
-      "won": 1,
-      "lost": 6,
-      "hit": 0.14285714285714285,
-      "exp_hit": 0.536,
-      "units": -5.09,
-      "roi": -0.7272727272727273
+      "bets": 27,
+      "won": 14,
+      "lost": 13,
+      "hit": 0.5185185185185185,
+      "exp_hit": 0.5213777777777777,
+      "units": 1.35,
+      "roi": 0.04994805693475967
      },
      {
       "group": "Shots on goal leans with an edge",
-      "bets": 7,
-      "won": 1,
-      "lost": 6,
-      "hit": 0.14285714285714285,
-      "exp_hit": 0.536,
-      "units": -5.09,
-      "roi": -0.7272727272727273
+      "bets": 27,
+      "won": 14,
+      "lost": 13,
+      "hit": 0.5185185185185185,
+      "exp_hit": 0.5213777777777777,
+      "units": 1.35,
+      "roi": 0.04994805693475967
      },
      {
       "group": "Puck line leans with an edge",
@@ -9004,301 +9385,331 @@
      }
     ],
     "latest_day": {
-     "day": "2026-12-07",
-     "props_won": 1,
-     "props_lost": 6,
-     "picks_won": 2,
-     "picks_lost": 1
+     "day": "2026-12-08",
+     "props_won": 13,
+     "props_lost": 7,
+     "picks_won": 7,
+     "picks_lost": 3
     },
     "cal_sections": [
      {
       "name": "Moneyline picks",
       "note": "The team the board gave the better chance to win, every game (overtime and shootouts count).",
-      "n": 3,
-      "won": 2,
-      "lost": 1,
-      "said": 0.6096,
-      "hit": 0.6667,
-      "units": 0.02,
-      "roi": 0.0058,
+      "n": 13,
+      "won": 9,
+      "lost": 4,
+      "said": 0.5895,
+      "hit": 0.6923,
+      "units": 1.35,
+      "roi": 0.1037,
       "buckets": [
        {
         "label": "50\u201360%",
-        "n": 2,
-        "won": 1,
-        "lost": 1,
-        "said": 0.5716,
-        "hit": 0.5,
-        "units": -0.33
+        "n": 9,
+        "won": 5,
+        "lost": 4,
+        "said": 0.5496,
+        "hit": 0.5556,
+        "units": -0.2
        },
        {
         "label": "60\u201370%",
+        "n": 3,
+        "won": 3,
+        "lost": 0,
+        "said": 0.6559,
+        "hit": 1.0,
+        "units": 1.31
+       },
+       {
+        "label": "70\u201380%",
         "n": 1,
         "won": 1,
         "lost": 0,
-        "said": 0.6856,
+        "said": 0.7493,
         "hit": 1.0,
-        "units": 0.35
+        "units": 0.24
        }
       ]
      },
      {
       "name": "Puck lines",
       "note": "The side the board favored on each DraftKings puck line.",
-      "n": 3,
-      "won": 2,
-      "lost": 1,
-      "said": 0.6003,
-      "hit": 0.6667,
-      "units": 0.28,
-      "roi": 0.0926,
+      "n": 12,
+      "won": 7,
+      "lost": 5,
+      "said": 0.6315,
+      "hit": 0.5833,
+      "units": -1.48,
+      "roi": -0.1235,
       "buckets": [
        {
         "label": "50\u201360%",
-        "n": 1,
+        "n": 3,
         "won": 1,
-        "lost": 0,
-        "said": 0.5142,
-        "hit": 1.0,
-        "units": 0.83
+        "lost": 2,
+        "said": 0.5496,
+        "hit": 0.3333,
+        "units": -1.17
        },
        {
         "label": "60\u201370%",
-        "n": 2,
-        "won": 1,
-        "lost": 1,
-        "said": 0.6433,
-        "hit": 0.5,
-        "units": -0.56
+        "n": 9,
+        "won": 6,
+        "lost": 3,
+        "said": 0.6589,
+        "hit": 0.6667,
+        "units": -0.32
        }
       ]
      },
      {
       "name": "Totals",
       "note": "Over or Under, whichever the board favored.",
-      "n": 3,
-      "won": 0,
-      "lost": 3,
-      "said": 0.5236,
-      "hit": 0.0,
-      "units": -3.0,
-      "roi": -1.0,
+      "n": 13,
+      "won": 5,
+      "lost": 8,
+      "said": 0.5256,
+      "hit": 0.3846,
+      "units": -3.77,
+      "roi": -0.2898,
       "buckets": [
        {
         "label": "50\u201360%",
-        "n": 3,
-        "won": 0,
-        "lost": 3,
-        "said": 0.5236,
-        "hit": 0.0,
-        "units": -3.0
+        "n": 13,
+        "won": 5,
+        "lost": 8,
+        "said": 0.5256,
+        "hit": 0.3846,
+        "units": -3.77
        }
       ]
      },
      {
       "name": "Shots on goal",
       "note": "Over or Under on the main DraftKings line, whichever the board favored.",
-      "n": 44,
-      "won": 26,
-      "lost": 18,
-      "said": 0.5682,
-      "hit": 0.5909,
-      "units": -0.58,
-      "roi": -0.0133,
+      "n": 186,
+      "won": 99,
+      "lost": 87,
+      "said": 0.5635,
+      "hit": 0.5323,
+      "units": -19.02,
+      "roi": -0.1023,
       "buckets": [
        {
         "label": "50\u201360%",
-        "n": 30,
-        "won": 18,
-        "lost": 12,
-        "said": 0.5451,
-        "hit": 0.6,
-        "units": 0.88
+        "n": 145,
+        "won": 74,
+        "lost": 71,
+        "said": 0.5469,
+        "hit": 0.5103,
+        "units": -16.89
        },
        {
         "label": "60\u201370%",
-        "n": 14,
-        "won": 8,
-        "lost": 6,
-        "said": 0.6178,
-        "hit": 0.5714,
-        "units": -1.46
+        "n": 41,
+        "won": 25,
+        "lost": 16,
+        "said": 0.6222,
+        "hit": 0.6098,
+        "units": -2.13
        }
       ]
      },
      {
       "name": "Alt lines",
       "note": "Every alt-line rung offered as a parlay leg (overs only, so chances run the full range).",
-      "n": 87,
-      "won": 68,
-      "lost": 19,
-      "said": 0.7272,
-      "hit": 0.7816,
-      "units": 1.95,
-      "roi": 0.0224,
+      "n": 403,
+      "won": 298,
+      "lost": 105,
+      "said": 0.7317,
+      "hit": 0.7395,
+      "units": -18.83,
+      "roi": -0.0467,
       "buckets": [
        {
         "label": "50\u201360%",
-        "n": 18,
-        "won": 12,
-        "lost": 6,
-        "said": 0.5434,
-        "hit": 0.6667,
-        "units": 2.48
+        "n": 86,
+        "won": 51,
+        "lost": 35,
+        "said": 0.5483,
+        "hit": 0.593,
+        "units": 0.36
        },
        {
         "label": "60\u201370%",
-        "n": 16,
-        "won": 13,
-        "lost": 3,
-        "said": 0.6369,
-        "hit": 0.8125,
-        "units": 3.11
+        "n": 59,
+        "won": 40,
+        "lost": 19,
+        "said": 0.6467,
+        "hit": 0.678,
+        "units": -1.39
        },
        {
         "label": "70\u201380%",
-        "n": 20,
-        "won": 16,
-        "lost": 4,
-        "said": 0.755,
-        "hit": 0.8,
-        "units": -0.42
+        "n": 111,
+        "won": 83,
+        "lost": 28,
+        "said": 0.7543,
+        "hit": 0.7477,
+        "units": -8.13
        },
        {
         "label": "80\u201390%",
-        "n": 30,
-        "won": 24,
-        "lost": 6,
+        "n": 130,
+        "won": 108,
+        "lost": 22,
         "said": 0.8486,
-        "hit": 0.8,
-        "units": -3.35
+        "hit": 0.8308,
+        "units": -9.43
        },
        {
         "label": "90\u2013100%",
-        "n": 3,
-        "won": 3,
-        "lost": 0,
-        "said": 0.9123,
-        "hit": 1.0,
-        "units": 0.13
+        "n": 17,
+        "won": 16,
+        "lost": 1,
+        "said": 0.9121,
+        "hit": 0.9412,
+        "units": -0.25
        }
       ]
      }
     ],
     "parlays": {
      "days": [
-      "2026-12-07"
+      "2026-12-07",
+      "2026-12-08"
      ],
      "groups": [
       {
        "group": "Best value: \u2605 suggestion",
-       "bets": 1,
-       "won": 0,
-       "lost": 1,
-       "hit": 0.0,
-       "exp_hit": 0.3183,
-       "units": -1.0,
-       "roi": -1.0
-      },
-      {
-       "group": "Best value: straight (all suggestions)",
        "bets": 2,
        "won": 0,
        "lost": 2,
        "hit": 0.0,
-       "exp_hit": 0.562,
+       "exp_hit": 0.29985,
        "units": -2.0,
        "roi": -1.0
       },
       {
+       "group": "Best value: straight (all suggestions)",
+       "bets": 4,
+       "won": 1,
+       "lost": 3,
+       "hit": 0.25,
+       "exp_hit": 0.5462750000000001,
+       "units": -2.0,
+       "roi": -0.5
+      },
+      {
        "group": "Best value: 2-leg (all suggestions)",
-       "bets": 1,
+       "bets": 2,
        "won": 0,
-       "lost": 1,
+       "lost": 2,
        "hit": 0.0,
-       "exp_hit": 0.3183,
-       "units": -1.0,
+       "exp_hit": 0.29985,
+       "units": -2.0,
        "roi": -1.0
       },
       {
        "group": "Most likely to hit: \u2605 suggestion",
-       "bets": 1,
+       "bets": 2,
        "won": 0,
-       "lost": 1,
+       "lost": 2,
        "hit": 0.0,
-       "exp_hit": 0.6416,
-       "units": -1.0,
+       "exp_hit": 0.6526,
+       "units": -2.0,
        "roi": -1.0
       },
       {
        "group": "Most likely to hit: straight (all suggestions)",
-       "bets": 6,
-       "won": 1,
-       "lost": 5,
-       "hit": 0.16666666666666666,
-       "exp_hit": 0.6252166666666666,
-       "units": -4.41,
-       "roi": -0.7352941176470589
+       "bets": 12,
+       "won": 6,
+       "lost": 6,
+       "hit": 0.5,
+       "exp_hit": 0.6364333333333333,
+       "units": -2.66,
+       "roi": -0.2214052287581699
       },
       {
        "group": "Most likely to hit: 2-leg (all suggestions)",
-       "bets": 6,
-       "won": 1,
-       "lost": 5,
-       "hit": 0.16666666666666666,
-       "exp_hit": 0.37195,
-       "units": -3.39,
-       "roi": -0.5650252525252525
+       "bets": 12,
+       "won": 3,
+       "lost": 9,
+       "hit": 0.25,
+       "exp_hit": 0.379875,
+       "units": -4.25,
+       "roi": -0.3544080510992275
       },
       {
        "group": "Most likely to hit: 3-leg (all suggestions)",
-       "bets": 3,
+       "bets": 9,
        "won": 0,
-       "lost": 3,
+       "lost": 9,
        "hit": 0.0,
-       "exp_hit": 0.22936666666666664,
-       "units": -3.0,
+       "exp_hit": 0.23816666666666667,
+       "units": -9.0,
        "roi": -1.0
       },
       {
        "group": "High hit: \u2605 suggestion",
-       "bets": 1,
-       "won": 0,
+       "bets": 2,
+       "won": 1,
        "lost": 1,
-       "hit": 0.0,
-       "exp_hit": 0.7512,
-       "units": -1.0,
-       "roi": -1.0
+       "hit": 0.5,
+       "exp_hit": 0.75705,
+       "units": -0.71,
+       "roi": -0.3571428571428572
       },
       {
        "group": "High hit: straight (all suggestions)",
-       "bets": 1,
-       "won": 0,
+       "bets": 6,
+       "won": 5,
        "lost": 1,
-       "hit": 0.0,
-       "exp_hit": 0.7512,
-       "units": -1.0,
-       "roi": -1.0
+       "hit": 0.8333333333333334,
+       "exp_hit": 0.7576166666666667,
+       "units": 0.36,
+       "roi": 0.059235209235209196
+      },
+      {
+       "group": "High hit: 2-leg (all suggestions)",
+       "bets": 2,
+       "won": 2,
+       "lost": 0,
+       "hit": 1.0,
+       "exp_hit": 0.5773,
+       "units": 1.19,
+       "roi": 0.5952380952380951
+      },
+      {
+       "group": "High hit: 3-leg (all suggestions)",
+       "bets": 1,
+       "won": 1,
+       "lost": 0,
+       "hit": 1.0,
+       "exp_hit": 0.4409,
+       "units": 1.04,
+       "roi": 1.0357142857142856
       },
       {
        "group": "2-leg mix: \u2605 suggestion",
-       "bets": 1,
+       "bets": 2,
        "won": 0,
-       "lost": 1,
+       "lost": 2,
        "hit": 0.0,
-       "exp_hit": 0.3771,
-       "units": -1.0,
+       "exp_hit": 0.39544999999999997,
+       "units": -2.0,
        "roi": -1.0
       },
       {
        "group": "2-leg mix: 2-leg (all suggestions)",
-       "bets": 6,
-       "won": 0,
-       "lost": 6,
-       "hit": 0.0,
-       "exp_hit": 0.36389999999999995,
-       "units": -6.0,
-       "roi": -1.0
+       "bets": 12,
+       "won": 2,
+       "lost": 10,
+       "hit": 0.16666666666666666,
+       "exp_hit": 0.3662083333333333,
+       "units": -6.86,
+       "roi": -0.5718954248366013
       }
      ]
     }
@@ -11067,48 +11478,49 @@
      "2026-12-04",
      "2026-12-05",
      "2026-12-06",
-     "2026-12-07"
+     "2026-12-07",
+     "2026-12-08"
     ],
     "groups": [
      {
       "group": "Board winner picks",
-      "bets": 43,
-      "won": 31,
-      "lost": 12,
-      "hit": 0.7209302325581395,
-      "exp_hit": 0.5911767441860465,
-      "units": 6.19,
-      "roi": 0.14395530079626104
+      "bets": 53,
+      "won": 38,
+      "lost": 15,
+      "hit": 0.7169811320754716,
+      "exp_hit": 0.5897113207547169,
+      "units": 7.52,
+      "roi": 0.1418924405059166
      },
      {
       "group": "Value legs",
-      "bets": 27,
-      "won": 15,
-      "lost": 12,
-      "hit": 0.5555555555555556,
-      "exp_hit": 0.5899740740740741,
+      "bets": 29,
+      "won": 16,
+      "lost": 13,
+      "hit": 0.5517241379310345,
+      "exp_hit": 0.5858758620689656,
       "units": -0.4,
-      "roi": -0.014731345718629864
+      "roi": -0.013715390841482976
      },
      {
       "group": "Prop leans with an edge (shots + saves)",
-      "bets": 131,
-      "won": 70,
-      "lost": 61,
-      "hit": 0.5343511450381679,
-      "exp_hit": 0.5427335877862595,
-      "units": 3.92,
-      "roi": 0.029915057315587894
+      "bets": 151,
+      "won": 83,
+      "lost": 68,
+      "hit": 0.5496688741721855,
+      "exp_hit": 0.5392271523178809,
+      "units": 10.36,
+      "roi": 0.0685985373277458
      },
      {
       "group": "Shots on goal leans with an edge",
-      "bets": 120,
-      "won": 63,
-      "lost": 57,
-      "hit": 0.525,
-      "exp_hit": 0.5408066666666667,
-      "units": 2.23,
-      "roi": 0.018564006411034915
+      "bets": 140,
+      "won": 76,
+      "lost": 64,
+      "hit": 0.5428571428571428,
+      "exp_hit": 0.5373000000000001,
+      "units": 8.67,
+      "roi": 0.061908481410512806
      },
      {
       "group": "Saves leans with an edge",
@@ -11132,81 +11544,81 @@
      }
     ],
     "latest_day": {
-     "day": "2026-12-07",
-     "props_won": 1,
-     "props_lost": 6,
-     "picks_won": 2,
-     "picks_lost": 1
+     "day": "2026-12-08",
+     "props_won": 13,
+     "props_lost": 7,
+     "picks_won": 7,
+     "picks_lost": 3
     },
     "cal_sections": [
      {
       "name": "Moneyline picks",
       "note": "The team the board gave the better chance to win, every game (overtime and shootouts count).",
-      "n": 43,
-      "won": 31,
-      "lost": 12,
-      "said": 0.5912,
-      "hit": 0.7209,
-      "units": 6.19,
-      "roi": 0.144,
+      "n": 53,
+      "won": 38,
+      "lost": 15,
+      "said": 0.5897,
+      "hit": 0.717,
+      "units": 7.52,
+      "roi": 0.1419,
       "buckets": [
        {
         "label": "50\u201360%",
-        "n": 28,
-        "won": 18,
-        "lost": 10,
-        "said": 0.5536,
-        "hit": 0.6429,
-        "units": 2.66
+        "n": 35,
+        "won": 22,
+        "lost": 13,
+        "said": 0.5515,
+        "hit": 0.6286,
+        "units": 2.8
        },
        {
         "label": "60\u201370%",
-        "n": 11,
-        "won": 10,
+        "n": 13,
+        "won": 12,
         "lost": 1,
-        "said": 0.6381,
-        "hit": 0.9091,
-        "units": 3.63
+        "said": 0.6385,
+        "hit": 0.9231,
+        "units": 4.59
        },
        {
         "label": "70\u201380%",
-        "n": 4,
-        "won": 3,
+        "n": 5,
+        "won": 4,
         "lost": 1,
-        "said": 0.7253,
-        "hit": 0.75,
-        "units": -0.1
+        "said": 0.7301,
+        "hit": 0.8,
+        "units": 0.13
        }
       ]
      },
      {
       "name": "Puck lines",
       "note": "The side the board favored on each DraftKings puck line.",
-      "n": 43,
-      "won": 26,
-      "lost": 17,
-      "said": 0.6193,
-      "hit": 0.6047,
-      "units": -2.76,
-      "roi": -0.0642,
+      "n": 52,
+      "won": 31,
+      "lost": 21,
+      "said": 0.6232,
+      "hit": 0.5962,
+      "units": -4.52,
+      "roi": -0.0869,
       "buckets": [
        {
         "label": "50\u201360%",
-        "n": 14,
+        "n": 16,
         "won": 7,
-        "lost": 7,
-        "said": 0.5532,
-        "hit": 0.5,
-        "units": -1.69
+        "lost": 9,
+        "said": 0.5549,
+        "hit": 0.4375,
+        "units": -3.69
        },
        {
         "label": "60\u201370%",
-        "n": 28,
-        "won": 18,
-        "lost": 10,
-        "said": 0.6494,
-        "hit": 0.6429,
-        "units": -1.44
+        "n": 35,
+        "won": 23,
+        "lost": 12,
+        "said": 0.6522,
+        "hit": 0.6571,
+        "units": -1.2
        },
        {
         "label": "70\u201380%",
@@ -11222,53 +11634,53 @@
      {
       "name": "Totals",
       "note": "Over or Under, whichever the board favored.",
-      "n": 43,
-      "won": 24,
-      "lost": 19,
-      "said": 0.5309,
-      "hit": 0.5581,
-      "units": 0.49,
-      "roi": 0.0113,
+      "n": 53,
+      "won": 29,
+      "lost": 24,
+      "said": 0.53,
+      "hit": 0.5472,
+      "units": -0.28,
+      "roi": -0.0053,
       "buckets": [
        {
         "label": "50\u201360%",
-        "n": 43,
-        "won": 24,
-        "lost": 19,
-        "said": 0.5309,
-        "hit": 0.5581,
-        "units": 0.49
+        "n": 53,
+        "won": 29,
+        "lost": 24,
+        "said": 0.53,
+        "hit": 0.5472,
+        "units": -0.28
        }
       ]
      },
      {
       "name": "Shots on goal",
       "note": "Over or Under on the main DraftKings line, whichever the board favored.",
-      "n": 687,
-      "won": 382,
-      "lost": 305,
-      "said": 0.5666,
-      "hit": 0.556,
-      "units": -48.03,
-      "roi": -0.0699,
+      "n": 829,
+      "won": 455,
+      "lost": 374,
+      "said": 0.5659,
+      "hit": 0.5489,
+      "units": -66.46,
+      "roi": -0.0802,
       "buckets": [
        {
         "label": "50\u201360%",
-        "n": 521,
-        "won": 281,
-        "lost": 240,
-        "said": 0.5488,
-        "hit": 0.5393,
-        "units": -39.78
+        "n": 636,
+        "won": 337,
+        "lost": 299,
+        "said": 0.5486,
+        "hit": 0.5299,
+        "units": -57.55
        },
        {
         "label": "60\u201370%",
-        "n": 166,
-        "won": 101,
-        "lost": 65,
-        "said": 0.6225,
-        "hit": 0.6084,
-        "units": -8.24
+        "n": 193,
+        "won": 118,
+        "lost": 75,
+        "said": 0.6228,
+        "hit": 0.6114,
+        "units": -8.91
        }
       ]
      },
@@ -11306,58 +11718,58 @@
      {
       "name": "Alt lines",
       "note": "Every alt-line rung offered as a parlay leg (overs only, so chances run the full range).",
-      "n": 1320,
-      "won": 955,
-      "lost": 365,
-      "said": 0.7281,
-      "hit": 0.7235,
-      "units": -98.39,
-      "roi": -0.0745,
+      "n": 1636,
+      "won": 1185,
+      "lost": 451,
+      "said": 0.729,
+      "hit": 0.7243,
+      "units": -119.17,
+      "roi": -0.0728,
       "buckets": [
        {
         "label": "50\u201360%",
-        "n": 279,
-        "won": 143,
-        "lost": 136,
-        "said": 0.5498,
-        "hit": 0.5125,
-        "units": -40.0
+        "n": 347,
+        "won": 182,
+        "lost": 165,
+        "said": 0.5497,
+        "hit": 0.5245,
+        "units": -42.13
        },
        {
         "label": "60\u201370%",
-        "n": 225,
-        "won": 145,
-        "lost": 80,
-        "said": 0.6419,
-        "hit": 0.6444,
-        "units": -14.69
+        "n": 268,
+        "won": 172,
+        "lost": 96,
+        "said": 0.6432,
+        "hit": 0.6418,
+        "units": -19.18
        },
        {
         "label": "70\u201380%",
-        "n": 340,
-        "won": 258,
-        "lost": 82,
-        "said": 0.7533,
-        "hit": 0.7588,
-        "units": -20.69
+        "n": 431,
+        "won": 325,
+        "lost": 106,
+        "said": 0.7535,
+        "hit": 0.7541,
+        "units": -28.4
        },
        {
         "label": "80\u201390%",
-        "n": 411,
-        "won": 348,
-        "lost": 63,
-        "said": 0.8459,
-        "hit": 0.8467,
-        "units": -21.62
+        "n": 511,
+        "won": 432,
+        "lost": 79,
+        "said": 0.8464,
+        "hit": 0.8454,
+        "units": -27.7
        },
        {
         "label": "90\u2013100%",
-        "n": 65,
-        "won": 61,
-        "lost": 4,
-        "said": 0.9152,
-        "hit": 0.9385,
-        "units": -1.39
+        "n": 79,
+        "won": 74,
+        "lost": 5,
+        "said": 0.9146,
+        "hit": 0.9367,
+        "units": -1.76
        }
       ]
      }
@@ -11370,38 +11782,39 @@
       "2026-12-04",
       "2026-12-05",
       "2026-12-06",
-      "2026-12-07"
+      "2026-12-07",
+      "2026-12-08"
      ],
      "groups": [
       {
        "group": "Best value: \u2605 suggestion",
-       "bets": 7,
+       "bets": 8,
        "won": 3,
-       "lost": 4,
-       "hit": 0.42857142857142855,
-       "exp_hit": 0.3516142857142857,
-       "units": 2.43,
-       "roi": 0.34663884988722565
+       "lost": 5,
+       "hit": 0.375,
+       "exp_hit": 0.3428375,
+       "units": 1.43,
+       "roi": 0.17830899365132247
       },
       {
        "group": "Best value: straight (all suggestions)",
-       "bets": 26,
-       "won": 13,
-       "lost": 13,
+       "bets": 28,
+       "won": 14,
+       "lost": 14,
        "hit": 0.5,
-       "exp_hit": 0.5952615384615385,
+       "exp_hit": 0.5906392857142857,
        "units": -3.17,
-       "roi": -0.12180681167822213
+       "roi": -0.1131063251297777
       },
       {
        "group": "Best value: 2-leg (all suggestions)",
-       "bets": 13,
+       "bets": 14,
        "won": 4,
-       "lost": 9,
-       "hit": 0.3076923076923077,
-       "exp_hit": 0.352,
-       "units": -0.58,
-       "roi": -0.044933702335770556
+       "lost": 10,
+       "hit": 0.2857142857142857,
+       "exp_hit": 0.34695714285714285,
+       "units": -1.58,
+       "roi": -0.11315272359750124
       },
       {
        "group": "Best value: 3-leg (all suggestions)",
@@ -11415,103 +11828,103 @@
       },
       {
        "group": "Most likely to hit: \u2605 suggestion",
-       "bets": 7,
+       "bets": 8,
        "won": 5,
-       "lost": 2,
-       "hit": 0.7142857142857143,
-       "exp_hit": 0.613642857142857,
-       "units": 2.13,
-       "roi": 0.3037642182379024
+       "lost": 3,
+       "hit": 0.625,
+       "exp_hit": 0.6198875,
+       "units": 1.13,
+       "roi": 0.14079369095816457
       },
       {
        "group": "Most likely to hit: straight (all suggestions)",
-       "bets": 42,
-       "won": 27,
-       "lost": 15,
-       "hit": 0.6428571428571429,
-       "exp_hit": 0.6359,
-       "units": 0.39,
-       "roi": 0.009247863206733495
+       "bets": 48,
+       "won": 32,
+       "lost": 16,
+       "hit": 0.6666666666666666,
+       "exp_hit": 0.6373687499999999,
+       "units": 2.14,
+       "roi": 0.04465233782223168
       },
       {
        "group": "Most likely to hit: 2-leg (all suggestions)",
-       "bets": 42,
-       "won": 20,
-       "lost": 22,
-       "hit": 0.47619047619047616,
-       "exp_hit": 0.3763595238095238,
-       "units": 10.28,
-       "roi": 0.24473312940347847
+       "bets": 48,
+       "won": 22,
+       "lost": 26,
+       "hit": 0.4583333333333333,
+       "exp_hit": 0.37778958333333335,
+       "units": 9.42,
+       "roi": 0.19616763201889334
       },
       {
        "group": "Most likely to hit: 3-leg (all suggestions)",
-       "bets": 36,
+       "bets": 42,
        "won": 8,
-       "lost": 28,
-       "hit": 0.2222222222222222,
-       "exp_hit": 0.23635277777777774,
-       "units": -3.67,
-       "roi": -0.10187020961014556
+       "lost": 34,
+       "hit": 0.19047619047619047,
+       "exp_hit": 0.2372404761904762,
+       "units": -9.67,
+       "roi": -0.23017446538012476
       },
       {
        "group": "High hit: \u2605 suggestion",
-       "bets": 5,
-       "won": 3,
+       "bets": 6,
+       "won": 4,
        "lost": 2,
-       "hit": 0.6,
-       "exp_hit": 0.76884,
-       "units": -1.2,
-       "roi": -0.23952380952380956
+       "hit": 0.6666666666666666,
+       "exp_hit": 0.76785,
+       "units": -0.91,
+       "roi": -0.15198412698412703
       },
       {
        "group": "High hit: straight (all suggestions)",
-       "bets": 21,
-       "won": 13,
+       "bets": 26,
+       "won": 18,
        "lost": 8,
-       "hit": 0.6190476190476191,
-       "exp_hit": 0.7638999999999999,
-       "units": -4.57,
-       "roi": -0.21781491067205355
+       "hit": 0.6923076923076923,
+       "exp_hit": 0.7629384615384616,
+       "units": -3.22,
+       "roi": -0.12379622571930268
       },
       {
        "group": "High hit: 2-leg (all suggestions)",
-       "bets": 10,
-       "won": 4,
+       "bets": 12,
+       "won": 6,
        "lost": 6,
-       "hit": 0.4,
-       "exp_hit": 0.5838300000000001,
-       "units": -3.55,
-       "roi": -0.3553216416157593
+       "hit": 0.5,
+       "exp_hit": 0.5827416666666667,
+       "units": -2.36,
+       "roi": -0.1968950188067836
       },
       {
        "group": "High hit: 3-leg (all suggestions)",
-       "bets": 7,
-       "won": 2,
+       "bets": 8,
+       "won": 3,
        "lost": 5,
-       "hit": 0.2857142857142857,
-       "exp_hit": 0.4453571428571429,
-       "units": -2.87,
-       "roi": -0.4100126717353608
+       "hit": 0.375,
+       "exp_hit": 0.4448,
+       "units": -1.83,
+       "roi": -0.22929680205415504
       },
       {
        "group": "2-leg mix: \u2605 suggestion",
-       "bets": 7,
+       "bets": 8,
        "won": 4,
-       "lost": 3,
-       "hit": 0.5714285714285714,
-       "exp_hit": 0.3943285714285714,
-       "units": 3.44,
-       "roi": 0.492071997489954
+       "lost": 4,
+       "hit": 0.5,
+       "exp_hit": 0.3967625,
+       "units": 2.44,
+       "roi": 0.30556299780370977
       },
       {
        "group": "2-leg mix: 2-leg (all suggestions)",
-       "bets": 42,
-       "won": 20,
-       "lost": 22,
-       "hit": 0.47619047619047616,
-       "exp_hit": 0.3716333333333333,
-       "units": 11.89,
-       "roi": 0.2829844575420528
+       "bets": 48,
+       "won": 22,
+       "lost": 26,
+       "hit": 0.4583333333333333,
+       "exp_hit": 0.37124375000000004,
+       "units": 11.02,
+       "roi": 0.22963754414014592
       }
      ]
     }
@@ -14130,6 +14543,146 @@
     "w:2026-12-07",
     "m:2026-12"
    ]
+  },
+  {
+   "d": "2026-12-08",
+   "g": "ANA @ OTT",
+   "ph": 3,
+   "pa": 2,
+   "p": 0.632,
+   "ah": 6,
+   "aa": 1,
+   "k": [
+    "d:2026-12-08",
+    "w:2026-12-07",
+    "m:2026-12"
+   ]
+  },
+  {
+   "d": "2026-12-08",
+   "g": "BOS @ FLA",
+   "ph": 3,
+   "pa": 2,
+   "p": 0.556,
+   "ah": 7,
+   "aa": 3,
+   "k": [
+    "d:2026-12-08",
+    "w:2026-12-07",
+    "m:2026-12"
+   ]
+  },
+  {
+   "d": "2026-12-08",
+   "g": "CHI @ PIT",
+   "ph": 3,
+   "pa": 2,
+   "p": 0.664,
+   "ah": 5,
+   "aa": 3,
+   "k": [
+    "d:2026-12-08",
+    "w:2026-12-07",
+    "m:2026-12"
+   ]
+  },
+  {
+   "d": "2026-12-08",
+   "g": "COL @ STL",
+   "ph": 2,
+   "pa": 3,
+   "p": 0.511,
+   "ah": 5,
+   "aa": 2,
+   "k": [
+    "d:2026-12-08",
+    "w:2026-12-07",
+    "m:2026-12"
+   ]
+  },
+  {
+   "d": "2026-12-08",
+   "g": "EDM @ MIN",
+   "ph": 3,
+   "pa": 2,
+   "p": 0.594,
+   "ah": 1,
+   "aa": 5,
+   "k": [
+    "d:2026-12-08",
+    "w:2026-12-07",
+    "m:2026-12"
+   ]
+  },
+  {
+   "d": "2026-12-08",
+   "g": "NSH @ CGY",
+   "ph": 2,
+   "pa": 3,
+   "p": 0.575,
+   "ah": 6,
+   "aa": 5,
+   "k": [
+    "d:2026-12-08",
+    "w:2026-12-07",
+    "m:2026-12"
+   ]
+  },
+  {
+   "d": "2026-12-08",
+   "g": "NYR @ CAR",
+   "ph": 3,
+   "pa": 2,
+   "p": 0.775,
+   "ah": 6,
+   "aa": 0,
+   "k": [
+    "d:2026-12-08",
+    "w:2026-12-07",
+    "m:2026-12"
+   ]
+  },
+  {
+   "d": "2026-12-08",
+   "g": "PHI @ WPG",
+   "ph": 3,
+   "pa": 2,
+   "p": 0.533,
+   "ah": 4,
+   "aa": 3,
+   "k": [
+    "d:2026-12-08",
+    "w:2026-12-07",
+    "m:2026-12"
+   ]
+  },
+  {
+   "d": "2026-12-08",
+   "g": "SEA @ SJS",
+   "ph": 3,
+   "pa": 2,
+   "p": 0.556,
+   "ah": 5,
+   "aa": 4,
+   "k": [
+    "d:2026-12-08",
+    "w:2026-12-07",
+    "m:2026-12"
+   ]
+  },
+  {
+   "d": "2026-12-08",
+   "g": "VGK @ MTL",
+   "ph": 3,
+   "pa": 2,
+   "p": 0.5,
+   "ah": 3,
+   "aa": 5,
+   "k": [
+    "d:2026-12-08",
+    "w:2026-12-07",
+    "m:2026-12"
+   ]
   }
  ],
  "parlay_hist": {
@@ -16327,127 +16880,127 @@
    "2026-12-08|8481554-sog-Under": [
     "Kaapo Kakko Under 1.5 shots",
     "SEA @ SJS",
-    null
+    "win"
    ],
    "2026-12-08|8482089-sog-Under": [
     "Jake Neighbours Under 1.5 shots",
     "COL @ STL",
-    null
+    "loss"
    ],
    "2026-12-08|8485391-sog-Under": [
     "Anton Frondell Under 2.5 shots",
     "CHI @ PIT",
-    null
+    "loss"
    ],
    "2026-12-08|8475726-sog-Under": [
     "Tyler Toffoli Under 2.5 shots",
     "SEA @ SJS",
-    null
+    "win"
    ],
    "2026-12-08|8482713-sog-Under": [
     "Mackie Samoskevich Under 2.5 shots",
     "SEA @ SJS",
-    null
+    "win"
    ],
    "2026-12-08|8482745-sog-Under": [
     "Mason McTavish Under 2.5 shots",
     "COL @ STL",
-    null
+    "win"
    ],
    "2026-12-08|8478483-sog-alt2": [
     "Mitch Marner 2+ shots",
     "VGK @ MTL",
-    null
+    "win"
    ],
    "2026-12-08|8480208-sog-Under": [
     "Drake Batherson Under 2.5 shots",
     "ANA @ OTT",
-    null
+    "win"
    ],
    "2026-12-08|-401892882-ml-OTT": [
     "OTT to win",
     "ANA @ OTT",
-    null
+    "win"
    ],
    "2026-12-08|-401892889-ml-MIN": [
     "MIN to win",
     "EDM @ MIN",
-    null
+    "loss"
    ],
    "2026-12-08|-401892888-ml-NSH": [
     "NSH to win",
     "NSH @ CGY",
-    null
+    "loss"
    ],
    "2026-12-08|-401892890-ml-SJS": [
     "SJS to win",
     "SEA @ SJS",
-    null
+    "win"
    ],
    "2026-12-08|8482116-sog-Under": [
     "Tim St\u00fctzle Under 2.5 shots",
     "ANA @ OTT",
-    null
+    "loss"
    ],
    "2026-12-08|8475754-sog-Under": [
     "Brock Nelson Under 2.5 shots",
     "COL @ STL",
-    null
+    "loss"
    ],
    "2026-12-08|8481596-sog-Under": [
     "Shane Pinto Under 2.5 shots",
     "ANA @ OTT",
-    null
+    "loss"
    ],
    "2026-12-08|8473419-sog-alt2": [
     "Brad Marchand 2+ shots",
     "BOS @ FLA",
-    null
+    "win"
    ],
    "2026-12-08|8482665-sog-alt2": [
     "Matty Beniers 2+ shots",
     "SEA @ SJS",
-    null
+    "win"
    ],
    "2026-12-08|8481605-sog-Under": [
     "Jackson LaCombe Under 1.5 shots",
     "ANA @ OTT",
-    null
+    "win"
    ],
    "2026-12-08|8480185-sog-Under": [
     "Eetu Luostarinen Under 1.5 shots",
     "BOS @ FLA",
-    null
+    "loss"
    ],
    "2026-12-08|8482149-sog-Under": [
     "Cole Perfetti Under 2.5 shots",
     "PHI @ WPG",
-    null
+    "win"
    ],
    "2026-12-08|8473533-sog-alt1": [
     "Jordan Staal 1+ shots",
     "NYR @ CAR",
-    null
+    "win"
    ],
    "2026-12-08|8481553-sog-alt1": [
     "Bobby Brink 1+ shots",
     "EDM @ MIN",
-    null
+    "win"
    ],
    "2026-12-08|8483495-sog-alt1": [
     "Simon Nemec 1+ shots",
     "NSH @ CGY",
-    null
+    "win"
    ],
    "2026-12-08|8477932-sog-alt1": [
     "Aaron Ekblad 1+ shots",
     "BOS @ FLA",
-    null
+    "win"
    ],
    "2026-12-08|8480817-sog-alt1": [
     "K'Andre Miller 1+ shots",
     "NYR @ CAR",
-    null
+    "win"
    ]
   },
   "slips": [
@@ -31955,10381 +32508,11 @@
  },
  "pending": {
   "push": false,
-  "g": [
-   [
-    "groups",
-    "Board winner picks"
-   ],
-   [
-    "groups",
-    "Prop leans with an edge (shots + saves)"
-   ],
-   [
-    "groups",
-    "Shots on goal leans with an edge"
-   ],
-   [
-    "groups",
-    "Value legs"
-   ],
-   [
-    "parlays.groups",
-    "Best value: straight (all suggestions)"
-   ],
-   [
-    "parlays.groups",
-    "Best value: 2-leg (all suggestions)"
-   ],
-   [
-    "parlays.groups",
-    "Best value: \u2605 suggestion"
-   ],
-   [
-    "parlays.groups",
-    "Most likely to hit: straight (all suggestions)"
-   ],
-   [
-    "parlays.groups",
-    "Most likely to hit: \u2605 suggestion"
-   ],
-   [
-    "parlays.groups",
-    "Most likely to hit: 2-leg (all suggestions)"
-   ],
-   [
-    "parlays.groups",
-    "Most likely to hit: 3-leg (all suggestions)"
-   ],
-   [
-    "parlays.groups",
-    "High hit: straight (all suggestions)"
-   ],
-   [
-    "parlays.groups",
-    "High hit: \u2605 suggestion"
-   ],
-   [
-    "parlays.groups",
-    "High hit: 2-leg (all suggestions)"
-   ],
-   [
-    "parlays.groups",
-    "High hit: 3-leg (all suggestions)"
-   ],
-   [
-    "parlays.groups",
-    "2-leg mix: 2-leg (all suggestions)"
-   ],
-   [
-    "parlays.groups",
-    "2-leg mix: \u2605 suggestion"
-   ]
-  ],
-  "c": [
-   [
-    "cal_sections",
-    "Moneyline picks",
-    true,
-    "The team the board gave the better chance to win, every game (overtime and shootouts count)."
-   ],
-   [
-    "cal_sections",
-    "Puck lines",
-    true,
-    "The side the board favored on each DraftKings puck line."
-   ],
-   [
-    "cal_sections",
-    "Totals",
-    true,
-    "Over or Under, whichever the board favored."
-   ],
-   [
-    "cal_sections",
-    "Shots on goal",
-    true,
-    "Over or Under on the main DraftKings line, whichever the board favored."
-   ],
-   [
-    "cal_sections",
-    "Alt lines",
-    false,
-    "Every alt-line rung offered as a parlay leg (overs only, so chances run the full range)."
-   ]
-  ],
-  "per": {
-   "d:2026-12-08": "Tue Dec 8",
-   "w:2026-12-07": "Dec 7 \u2013 13",
-   "m:2026-12": "December 2026"
-  },
-  "days": {
-   "2026-12-08": [
-    "d:2026-12-08",
-    "w:2026-12-07",
-    "m:2026-12"
-   ]
-  },
-  "legs": [
-   [
-    "2026-12-08|-401892881-ml-VGK",
-    "2026-12-08",
-    [
-     "401892881",
-     "ml",
-     null,
-     "away",
-     null,
-     null,
-     null
-    ],
-    -110,
-    0.5039,
-    [
-     0
-    ],
-    [
-     0
-    ]
-   ],
-   [
-    "2026-12-08|-401892881-pl-MTL",
-    "2026-12-08",
-    [
-     "401892881",
-     "sp",
-     null,
-     "home",
-     1.5,
-     null,
-     null
-    ],
-    -270,
-    0.6935,
-    [],
-    [
-     1
-    ]
-   ],
-   [
-    "2026-12-08|-401892881-to-Under",
-    "2026-12-08",
-    [
-     "401892881",
-     "tot",
-     null,
-     "Under",
-     6.5,
-     null,
-     null
-    ],
-    -135,
-    0.5308,
-    [],
-    [
-     2
-    ]
-   ],
-   [
-    "2026-12-08|-401892882-ml-OTT",
-    "2026-12-08",
-    [
-     "401892882",
-     "ml",
-     null,
-     "home",
-     null,
-     null,
-     null
-    ],
-    -195,
-    0.6235,
-    [
-     0
-    ],
-    [
-     0
-    ]
-   ],
-   [
-    "2026-12-08|-401892882-pl-ANA",
-    "2026-12-08",
-    [
-     "401892882",
-     "sp",
-     null,
-     "away",
-     1.5,
-     null,
-     null
-    ],
-    -160,
-    0.5842,
-    [],
-    [
-     1
-    ]
-   ],
-   [
-    "2026-12-08|-401892882-to-Over",
-    "2026-12-08",
-    [
-     "401892882",
-     "tot",
-     null,
-     "Over",
-     6.5,
-     null,
-     null
-    ],
-    -105,
-    0.5016,
-    [],
-    [
-     2
-    ]
-   ],
-   [
-    "2026-12-08|-401892883-ml-FLA",
-    "2026-12-08",
-    [
-     "401892883",
-     "ml",
-     null,
-     "home",
-     null,
-     null,
-     null
-    ],
-    -140,
-    0.5354,
-    [
-     0
-    ],
-    [
-     0
-    ]
-   ],
-   [
-    "2026-12-08|-401892883-pl-BOS",
-    "2026-12-08",
-    [
-     "401892883",
-     "sp",
-     null,
-     "away",
-     1.5,
-     null,
-     null
-    ],
-    -220,
-    0.6641,
-    [],
-    [
-     1
-    ]
-   ],
-   [
-    "2026-12-08|-401892883-to-Under",
-    "2026-12-08",
-    [
-     "401892883",
-     "tot",
-     null,
-     "Under",
-     6.5,
-     null,
-     null
-    ],
-    -135,
-    0.5281,
-    [],
-    [
-     2
-    ]
-   ],
-   [
-    "2026-12-08|-401892885-ml-CAR",
-    "2026-12-08",
-    [
-     "401892885",
-     "ml",
-     null,
-     "home",
-     null,
-     null,
-     null
-    ],
-    -425,
-    0.7493,
-    [
-     0
-    ],
-    [
-     0
-    ]
-   ],
-   [
-    "2026-12-08|-401892885-to-Under",
-    "2026-12-08",
-    [
-     "401892885",
-     "tot",
-     null,
-     "Under",
-     6.5,
-     null,
-     null
-    ],
-    -115,
-    0.5048,
-    [],
-    [
-     2
-    ]
-   ],
-   [
-    "2026-12-08|-401892887-ml-WPG",
-    "2026-12-08",
-    [
-     "401892887",
-     "ml",
-     null,
-     "home",
-     null,
-     null,
-     null
-    ],
-    -125,
-    0.5264,
-    [
-     0
-    ],
-    [
-     0
-    ]
-   ],
-   [
-    "2026-12-08|-401892887-pl-PHI",
-    "2026-12-08",
-    [
-     "401892887",
-     "sp",
-     null,
-     "away",
-     1.5,
-     null,
-     null
-    ],
-    -240,
-    0.6772,
-    [],
-    [
-     1
-    ]
-   ],
-   [
-    "2026-12-08|-401892887-to-Over",
-    "2026-12-08",
-    [
-     "401892887",
-     "tot",
-     null,
-     "Over",
-     5.5,
-     null,
-     null
-    ],
-    -125,
-    0.5455,
-    [],
-    [
-     2
-    ]
-   ],
-   [
-    "2026-12-08|-401892884-ml-PIT",
-    "2026-12-08",
-    [
-     "401892884",
-     "ml",
-     null,
-     "home",
-     null,
-     null,
-     null
-    ],
-    -225,
-    0.6585,
-    [
-     0
-    ],
-    [
-     0
-    ]
-   ],
-   [
-    "2026-12-08|-401892884-pl-CHI",
-    "2026-12-08",
-    [
-     "401892884",
-     "sp",
-     null,
-     "away",
-     1.5,
-     null,
-     null
-    ],
-    -140,
-    0.5505,
-    [],
-    [
-     1
-    ]
-   ],
-   [
-    "2026-12-08|-401892884-to-Under",
-    "2026-12-08",
-    [
-     "401892884",
-     "tot",
-     null,
-     "Under",
-     6.5,
-     null,
-     null
-    ],
-    -120,
-    0.5111,
-    [],
-    [
-     2
-    ]
-   ],
-   [
-    "2026-12-08|-401892886-ml-COL",
-    "2026-12-08",
-    [
-     "401892886",
-     "ml",
-     null,
-     "away",
-     null,
-     null,
-     null
-    ],
-    -115,
-    0.5281,
-    [
-     0
-    ],
-    [
-     0
-    ]
-   ],
-   [
-    "2026-12-08|-401892886-pl-STL",
-    "2026-12-08",
-    [
-     "401892886",
-     "sp",
-     null,
-     "home",
-     1.5,
-     null,
-     null
-    ],
-    -270,
-    0.6855,
-    [],
-    [
-     1
-    ]
-   ],
-   [
-    "2026-12-08|-401892886-to-Under",
-    "2026-12-08",
-    [
-     "401892886",
-     "tot",
-     null,
-     "Under",
-     6.5,
-     null,
-     null
-    ],
-    -120,
-    0.5302,
-    [],
-    [
-     2
-    ]
-   ],
-   [
-    "2026-12-08|-401892888-ml-NSH",
-    "2026-12-08",
-    [
-     "401892888",
-     "ml",
-     null,
-     "away",
-     null,
-     null,
-     null
-    ],
-    -150,
-    0.5579,
-    [
-     0
-    ],
-    [
-     0
-    ]
-   ],
-   [
-    "2026-12-08|-401892888-pl-CGY",
-    "2026-12-08",
-    [
-     "401892888",
-     "sp",
-     null,
-     "home",
-     1.5,
-     null,
-     null
-    ],
-    -205,
-    0.6456,
-    [],
-    [
-     1
-    ]
-   ],
-   [
-    "2026-12-08|-401892888-to-Under",
-    "2026-12-08",
-    [
-     "401892888",
-     "tot",
-     null,
-     "Under",
-     6.5,
-     null,
-     null
-    ],
-    -140,
-    0.5455,
-    [],
-    [
-     2
-    ]
-   ],
-   [
-    "2026-12-08|-401892889-ml-MIN",
-    "2026-12-08",
-    [
-     "401892889",
-     "ml",
-     null,
-     "home",
-     null,
-     null,
-     null
-    ],
-    -165,
-    0.5963,
-    [
-     0
-    ],
-    [
-     0
-    ]
-   ],
-   [
-    "2026-12-08|-401892889-pl-EDM",
-    "2026-12-08",
-    [
-     "401892889",
-     "sp",
-     null,
-     "away",
-     1.5,
-     null,
-     null
-    ],
-    -200,
-    0.628,
-    [],
-    [
-     1
-    ]
-   ],
-   [
-    "2026-12-08|-401892889-to-Over",
-    "2026-12-08",
-    [
-     "401892889",
-     "tot",
-     null,
-     "Over",
-     5.5,
-     null,
-     null
-    ],
-    -135,
-    0.5491,
-    [],
-    [
-     2
-    ]
-   ],
-   [
-    "2026-12-08|-401892890-ml-SJS",
-    "2026-12-08",
-    [
-     "401892890",
-     "ml",
-     null,
-     "home",
-     null,
-     null,
-     null
-    ],
-    -140,
-    0.5548,
-    [
-     0
-    ],
-    [
-     0
-    ]
-   ],
-   [
-    "2026-12-08|-401892890-pl-SEA",
-    "2026-12-08",
-    [
-     "401892890",
-     "sp",
-     null,
-     "away",
-     1.5,
-     null,
-     null
-    ],
-    -215,
-    0.6492,
-    [],
-    [
-     1
-    ]
-   ],
-   [
-    "2026-12-08|-401892890-to-Over",
-    "2026-12-08",
-    [
-     "401892890",
-     "tot",
-     null,
-     "Over",
-     6.5,
-     null,
-     null
-    ],
-    -115,
-    0.5154,
-    [],
-    [
-     2
-    ]
-   ],
-   [
-    "2026-12-08|8484227-sog-Under",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Will Smith",
-     "F"
-    ],
-    -180,
-    0.5854,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8484227-sog-alt1",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Will Smith",
-     "F"
-    ],
-    -1200,
-    0.8839,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8484227-sog-alt2",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Will Smith",
-     "F"
-    ],
-    -235,
-    0.6698,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8477505-sog-Under",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Alexander Wennberg",
-     "F"
-    ],
-    -135,
-    0.5331,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8477505-sog-alt1",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Alexander Wennberg",
-     "F"
-    ],
-    -450,
-    0.7802,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8486103-sog-Over",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Ivar Stenberg",
-     "F"
-    ],
-    -140,
-    0.5377,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8486103-sog-alt1",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Ivar Stenberg",
-     "F"
-    ],
-    -650,
-    0.8201,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8486103-sog-alt2",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Ivar Stenberg",
-     "F"
-    ],
-    -140,
-    0.5406,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8480748-sog-Over",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Kiefer Sherwood",
-     "F"
-    ],
-    -140,
-    0.5711,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8480748-sog-alt1",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Kiefer Sherwood",
-     "F"
-    ],
-    -600,
-    0.8337,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8480748-sog-alt2",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Kiefer Sherwood",
-     "F"
-    ],
-    -140,
-    0.574,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8484911-sog-Under",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Collin Graf",
-     "F"
-    ],
-    -130,
-    0.5599,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8484911-sog-alt1",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Collin Graf",
-     "F"
-    ],
-    -450,
-    0.7587,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8484801-sog-Under",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Under",
-     3.5,
-     "Macklin Celebrini",
-     "F"
-    ],
-    -105,
-    0.5019,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8484801-sog-alt2",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Macklin Celebrini",
-     "F"
-    ],
-    -1000,
-    0.8539,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8484801-sog-alt3",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Macklin Celebrini",
-     "F"
-    ],
-    -320,
-    0.6959,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8484801-sog-alt4",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Over",
-     3.5,
-     "Macklin Celebrini",
-     "F"
-    ],
-    -125,
-    0.5,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8475726-sog-Under",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Tyler Toffoli",
-     "F"
-    ],
-    -200,
-    0.6616,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8475726-sog-alt1",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Tyler Toffoli",
-     "F"
-    ],
-    -1000,
-    0.8476,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8475726-sog-alt2",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Tyler Toffoli",
-     "F"
-    ],
-    -200,
-    0.5932,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8485402-sog-Under",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Michael Misa",
-     "F"
-    ],
-    100,
-    0.5099,
-    [
-     1,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8485402-sog-alt1",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Michael Misa",
-     "F"
-    ],
-    -650,
-    0.795,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8477498-sog-Under",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Darnell Nurse",
-     "D"
-    ],
-    -110,
-    0.521,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8477498-sog-alt1",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Darnell Nurse",
-     "D"
-    ],
-    -600,
-    0.7899,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8484152-sog-Over",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Luca Cagnoni",
-     "D"
-    ],
-    -145,
-    0.5141,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8484152-sog-Under",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Luca Cagnoni",
-     "D"
-    ],
-    110,
-    0.4859,
-    [
-     1,
-     2
-    ],
-    []
-   ],
-   [
-    "2026-12-08|8484152-sog-alt1",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Luca Cagnoni",
-     "D"
-    ],
-    -700,
-    0.8069,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8484152-sog-alt2",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Luca Cagnoni",
-     "D"
-    ],
-    -140,
-    0.5122,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8476885-sog-Under",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Jacob Trouba",
-     "D"
-    ],
-    -140,
-    0.5393,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8476885-sog-alt1",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Jacob Trouba",
-     "D"
-    ],
-    -425,
-    0.7734,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8474586-sog-Over",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Jordan Eberle",
-     "F"
-    ],
-    -200,
-    0.589,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8474586-sog-Under",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Jordan Eberle",
-     "F"
-    ],
-    150,
-    0.411,
-    [
-     1,
-     2
-    ],
-    []
-   ],
-   [
-    "2026-12-08|8474586-sog-alt1",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Jordan Eberle",
-     "F"
-    ],
-    -1000,
-    0.8464,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8474586-sog-alt2",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Jordan Eberle",
-     "F"
-    ],
-    -200,
-    0.5909,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482665-sog-Over",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Matty Beniers",
-     "F"
-    ],
-    -185,
-    0.6192,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8482665-sog-alt1",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Matty Beniers",
-     "F"
-    ],
-    -900,
-    0.8618,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482665-sog-alt2",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Matty Beniers",
-     "F"
-    ],
-    -185,
-    0.6209,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482713-sog-Under",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Mackie Samoskevich",
-     "F"
-    ],
-    -180,
-    0.6505,
-    [
-     1,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8482713-sog-alt1",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Mackie Samoskevich",
-     "F"
-    ],
-    -1200,
-    0.8539,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482713-sog-alt2",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Mackie Samoskevich",
-     "F"
-    ],
-    -230,
-    0.6069,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8481554-sog-Under",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Kaapo Kakko",
-     "F"
-    ],
-    100,
-    0.5404,
-    [
-     3,
-     1,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8481554-sog-alt1",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Kaapo Kakko",
-     "F"
-    ],
-    -600,
-    0.7689,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8478407-sog-Over",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Vince Dunn",
-     "D"
-    ],
-    -165,
-    0.5591,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8478407-sog-alt1",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Vince Dunn",
-     "D"
-    ],
-    -800,
-    0.8317,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8478407-sog-alt2",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Vince Dunn",
-     "D"
-    ],
-    -165,
-    0.561,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8477986-sog-Under",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Brandon Montour",
-     "D"
-    ],
-    -150,
-    0.5971,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8477986-sog-alt1",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Brandon Montour",
-     "D"
-    ],
-    -1300,
-    0.8738,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8477986-sog-alt2",
-    "2026-12-08",
-    [
-     "401892890",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Brandon Montour",
-     "D"
-    ],
-    -260,
-    0.6523,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8481553-sog-alt1",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Bobby Brink",
-     "F"
-    ],
-    -400,
-    0.7607,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8481557-sog-Under",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Under",
-     3.5,
-     "Matt Boldy",
-     "F"
-    ],
-    -140,
-    0.5681,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8481557-sog-alt2",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Matt Boldy",
-     "F"
-    ],
-    -800,
-    0.8256,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8481557-sog-alt3",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Matt Boldy",
-     "F"
-    ],
-    -235,
-    0.6374,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8478493-sog-Over",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Joel Eriksson Ek",
-     "F"
-    ],
-    -140,
-    0.5169,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8478493-sog-alt1",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Joel Eriksson Ek",
-     "F"
-    ],
-    -2500,
-    0.9121,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8478493-sog-alt2",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Joel Eriksson Ek",
-     "F"
-    ],
-    -425,
-    0.7443,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8478493-sog-alt3",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Joel Eriksson Ek",
-     "F"
-    ],
-    -140,
-    0.5198,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8476399-sog-Over",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Blake Coleman",
-     "F"
-    ],
-    -200,
-    0.6154,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8476399-sog-alt1",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Blake Coleman",
-     "F"
-    ],
-    -1000,
-    0.8603,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8476399-sog-alt2",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Blake Coleman",
-     "F"
-    ],
-    -200,
-    0.6174,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8477451-sog-alt1",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Ryan Hartman",
-     "F"
-    ],
-    -525,
-    0.8009,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8477451-sog-alt2",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Ryan Hartman",
-     "F"
-    ],
-    -120,
-    0.5115,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8477446-sog-alt1",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Michael McCarron",
-     "F"
-    ],
-    -425,
-    0.7596,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8485702-sog-alt1",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Maxim Shabanov",
-     "F"
-    ],
-    -450,
-    0.7771,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8478864-sog-Over",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Kirill Kaprizov",
-     "F"
-    ],
-    -180,
-    0.5784,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8478864-sog-alt2",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Kirill Kaprizov",
-     "F"
-    ],
-    -550,
-    0.7859,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8478864-sog-alt3",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Kirill Kaprizov",
-     "F"
-    ],
-    -180,
-    0.5808,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482122-sog-Over",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Brock Faber",
-     "D"
-    ],
-    -115,
-    0.5096,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8482122-sog-alt1",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Brock Faber",
-     "D"
-    ],
-    -550,
-    0.807,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482122-sog-alt2",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Brock Faber",
-     "D"
-    ],
-    -115,
-    0.5119,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8480800-sog-Under",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Quinn Hughes",
-     "D"
-    ],
-    -165,
-    0.5833,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8480800-sog-alt1",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Quinn Hughes",
-     "D"
-    ],
-    -1200,
-    0.8813,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8480800-sog-alt2",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Quinn Hughes",
-     "D"
-    ],
-    -235,
-    0.6639,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8477934-sog-Over",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Leon Draisaitl",
-     "F"
-    ],
-    -165,
-    0.5872,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8477934-sog-alt1",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Leon Draisaitl",
-     "F"
-    ],
-    -2800,
-    0.9279,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8477934-sog-alt2",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Leon Draisaitl",
-     "F"
-    ],
-    -525,
-    0.7953,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8477934-sog-alt3",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Leon Draisaitl",
-     "F"
-    ],
-    -165,
-    0.5891,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482703-sog-alt1",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Colton Dach",
-     "F"
-    ],
-    -375,
-    0.7148,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8477953-sog-Under",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Kasperi Kapanen",
-     "F"
-    ],
-    -150,
-    0.5767,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8477953-sog-alt1",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Kasperi Kapanen",
-     "F"
-    ],
-    -425,
-    0.7543,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8481617-sog-Over",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Vasily Podkolzin",
-     "F"
-    ],
-    -140,
-    0.5283,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8481617-sog-alt1",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Vasily Podkolzin",
-     "F"
-    ],
-    -650,
-    0.8146,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8481617-sog-alt2",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Vasily Podkolzin",
-     "F"
-    ],
-    -140,
-    0.5311,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8476454-sog-Over",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Ryan Nugent-Hopkins",
-     "F"
-    ],
-    -140,
-    0.5578,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8476454-sog-alt1",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Ryan Nugent-Hopkins",
-     "F"
-    ],
-    -650,
-    0.8312,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8476454-sog-alt2",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Ryan Nugent-Hopkins",
-     "F"
-    ],
-    -140,
-    0.5606,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8478402-sog-Over",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Connor McDavid",
-     "F"
-    ],
-    -160,
-    0.5447,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8478402-sog-Under",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Connor McDavid",
-     "F"
-    ],
-    120,
-    0.4553,
-    [
-     1,
-     2
-    ],
-    []
-   ],
-   [
-    "2026-12-08|8478402-sog-alt1",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Connor McDavid",
-     "F"
-    ],
-    -2800,
-    0.9178,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8478402-sog-alt2",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Connor McDavid",
-     "F"
-    ],
-    -475,
-    0.7616,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8478402-sog-alt3",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Connor McDavid",
-     "F"
-    ],
-    -160,
-    0.5474,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8480803-sog-Under",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Evan Bouchard",
-     "D"
-    ],
-    -145,
-    0.5872,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8480803-sog-alt1",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Evan Bouchard",
-     "D"
-    ],
-    -1400,
-    0.8785,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8480803-sog-alt2",
-    "2026-12-08",
-    [
-     "401892889",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Evan Bouchard",
-     "D"
-    ],
-    -275,
-    0.6625,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8474150-sog-Under",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Mikael Backlund",
-     "F"
-    ],
-    -145,
-    0.5797,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8474150-sog-alt1",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Mikael Backlund",
-     "F"
-    ],
-    -1300,
-    0.8794,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8474150-sog-alt2",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Mikael Backlund",
-     "F"
-    ],
-    -260,
-    0.664,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8480028-sog-Under",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Morgan Frost",
-     "F"
-    ],
-    -145,
-    0.5359,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8480028-sog-alt1",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Morgan Frost",
-     "F"
-    ],
-    -425,
-    0.7786,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8481068-sog-Over",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Yegor Sharangovich",
-     "F"
-    ],
-    -145,
-    0.5633,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8481068-sog-alt1",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Yegor Sharangovich",
-     "F"
-    ],
-    -700,
-    0.8356,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8481068-sog-alt2",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Yegor Sharangovich",
-     "F"
-    ],
-    -145,
-    0.5654,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8476458-sog-Under",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Ryan Strome",
-     "F"
-    ],
-    -140,
-    0.5617,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8476458-sog-alt1",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Ryan Strome",
-     "F"
-    ],
-    -425,
-    0.7583,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482679-sog-Under",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Matt Coronato",
-     "F"
-    ],
-    -130,
-    0.5393,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8482679-sog-alt1",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Matt Coronato",
-     "F"
-    ],
-    -1800,
-    0.8992,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482679-sog-alt2",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Matt Coronato",
-     "F"
-    ],
-    -300,
-    0.7014,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8483609-sog-Under",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Adam Klapka",
-     "F"
-    ],
-    -110,
-    0.517,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8483609-sog-alt1",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Adam Klapka",
-     "F"
-    ],
-    -550,
-    0.7874,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8480797-sog-Under",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Joel Farabee",
-     "F"
-    ],
-    -145,
-    0.5898,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8480797-sog-alt1",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Joel Farabee",
-     "F"
-    ],
-    -1500,
-    0.8793,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8480797-sog-alt2",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Joel Farabee",
-     "F"
-    ],
-    -275,
-    0.6601,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8484860-sog-Over",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Matvei Gridin",
-     "F"
-    ],
-    -170,
-    0.5903,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8484860-sog-alt1",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Matvei Gridin",
-     "F"
-    ],
-    -800,
-    0.8465,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8484860-sog-alt2",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Matvei Gridin",
-     "F"
-    ],
-    -170,
-    0.5915,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8484768-sog-Over",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Zayne Parekh",
-     "D"
-    ],
-    -120,
-    0.5006,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8484768-sog-alt1",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Zayne Parekh",
-     "D"
-    ],
-    -575,
-    0.8013,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8484768-sog-alt2",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Zayne Parekh",
-     "D"
-    ],
-    -120,
-    0.5028,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8483495-sog-Under",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Simon Nemec",
-     "D"
-    ],
-    -165,
-    0.5653,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8483495-sog-alt1",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Simon Nemec",
-     "D"
-    ],
-    -375,
-    0.7597,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8476887-sog-Over",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Filip Forsberg",
-     "F"
-    ],
-    -165,
-    0.5879,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8476887-sog-alt1",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Filip Forsberg",
-     "F"
-    ],
-    -2800,
-    0.9281,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8476887-sog-alt2",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Filip Forsberg",
-     "F"
-    ],
-    -525,
-    0.7958,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8476887-sog-alt3",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Filip Forsberg",
-     "F"
-    ],
-    -165,
-    0.5899,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8483524-sog-alt1",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Shane Wright",
-     "F"
-    ],
-    -400,
-    0.7458,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8481535-sog-alt1",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Nils Hoglander",
-     "F"
-    ],
-    -400,
-    0.7225,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482145-sog-Over",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Mavrik Bourque",
-     "F"
-    ],
-    -160,
-    0.5603,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8482145-sog-alt1",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Mavrik Bourque",
-     "F"
-    ],
-    -750,
-    0.8316,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482145-sog-alt2",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Mavrik Bourque",
-     "F"
-    ],
-    -160,
-    0.563,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8479525-sog-Under",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Ross Colton",
-     "F"
-    ],
-    -130,
-    0.5038,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8479525-sog-alt1",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Ross Colton",
-     "F"
-    ],
-    -450,
-    0.795,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8476539-sog-Under",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Jonathan Marchessault",
-     "F"
-    ],
-    -180,
-    0.6074,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8476539-sog-alt1",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Jonathan Marchessault",
-     "F"
-    ],
-    -1200,
-    0.8752,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8476539-sog-alt2",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Jonathan Marchessault",
-     "F"
-    ],
-    -220,
-    0.6441,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8475158-sog-Over",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Ryan O'Reilly",
-     "F"
-    ],
-    -130,
-    0.5286,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8475158-sog-alt1",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Ryan O'Reilly",
-     "F"
-    ],
-    -650,
-    0.8189,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8475158-sog-alt2",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Ryan O'Reilly",
-     "F"
-    ],
-    -130,
-    0.5299,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8474564-sog-Under",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Steven Stamkos",
-     "F"
-    ],
-    -125,
-    0.5361,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8474564-sog-alt1",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Steven Stamkos",
-     "F"
-    ],
-    -1800,
-    0.8985,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8474564-sog-alt2",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Steven Stamkos",
-     "F"
-    ],
-    -310,
-    0.7027,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8474600-sog-Under",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Roman Josi",
-     "D"
-    ],
-    -125,
-    0.537,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8474600-sog-alt1",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Roman Josi",
-     "D"
-    ],
-    -1800,
-    0.8982,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8474600-sog-alt2",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Roman Josi",
-     "D"
-    ],
-    -330,
-    0.7074,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8476869-sog-alt1",
-    "2026-12-08",
-    [
-     "401892888",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Brady Skjei",
-     "D"
-    ],
-    -300,
-    0.7019,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8480014-sog-Over",
-    "2026-12-08",
-    [
-     "401892887",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Gabriel Vilardi",
-     "F"
-    ],
-    -150,
-    0.549,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8480014-sog-alt1",
-    "2026-12-08",
-    [
-     "401892887",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Gabriel Vilardi",
-     "F"
-    ],
-    -750,
-    0.8286,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8480014-sog-alt2",
-    "2026-12-08",
-    [
-     "401892887",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Gabriel Vilardi",
-     "F"
-    ],
-    -150,
-    0.5503,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482110-sog-alt1",
-    "2026-12-08",
-    [
-     "401892887",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Dawson Mercer",
-     "F"
-    ],
-    -500,
-    0.7878,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8480289-sog-alt1",
-    "2026-12-08",
-    [
-     "401892887",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Morgan Barron",
-     "F"
-    ],
-    -750,
-    0.7953,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8476460-sog-Over",
-    "2026-12-08",
-    [
-     "401892887",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Mark Scheifele",
-     "F"
-    ],
-    -200,
-    0.6213,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8476460-sog-alt1",
-    "2026-12-08",
-    [
-     "401892887",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Mark Scheifele",
-     "F"
-    ],
-    -950,
-    0.8612,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8476460-sog-alt2",
-    "2026-12-08",
-    [
-     "401892887",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Mark Scheifele",
-     "F"
-    ],
-    -200,
-    0.6233,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8478398-sog-Under",
-    "2026-12-08",
-    [
-     "401892887",
-     "stat",
-     "sog",
-     "Under",
-     3.5,
-     "Kyle Connor",
-     "F"
-    ],
-    -130,
-    0.5631,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8478398-sog-alt2",
-    "2026-12-08",
-    [
-     "401892887",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Kyle Connor",
-     "F"
-    ],
-    -800,
-    0.8244,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8478398-sog-alt3",
-    "2026-12-08",
-    [
-     "401892887",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Kyle Connor",
-     "F"
-    ],
-    -245,
-    0.6395,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482149-sog-Under",
-    "2026-12-08",
-    [
-     "401892887",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Cole Perfetti",
-     "F"
-    ],
-    -185,
-    0.6203,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8482149-sog-alt1",
-    "2026-12-08",
-    [
-     "401892887",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Cole Perfetti",
-     "F"
-    ],
-    -1200,
-    0.8711,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482149-sog-alt2",
-    "2026-12-08",
-    [
-     "401892887",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Cole Perfetti",
-     "F"
-    ],
-    -230,
-    0.6401,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8480145-sog-alt1",
-    "2026-12-08",
-    [
-     "401892887",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Neal Pionk",
-     "D"
-    ],
-    -500,
-    0.7843,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8477504-sog-Over",
-    "2026-12-08",
-    [
-     "401892887",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Josh Morrissey",
-     "D"
-    ],
-    -140,
-    0.5419,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8477504-sog-alt1",
-    "2026-12-08",
-    [
-     "401892887",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Josh Morrissey",
-     "D"
-    ],
-    -650,
-    0.8225,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8477504-sog-alt2",
-    "2026-12-08",
-    [
-     "401892887",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Josh Morrissey",
-     "D"
-    ],
-    -140,
-    0.5448,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8478439-sog-Over",
-    "2026-12-08",
-    [
-     "401892887",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Travis Konecny",
-     "F"
-    ],
-    -145,
-    0.5951,
-    [
-     1,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8478439-sog-alt1",
-    "2026-12-08",
-    [
-     "401892887",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Travis Konecny",
-     "F"
-    ],
-    -650,
-    0.8477,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8478439-sog-alt2",
-    "2026-12-08",
-    [
-     "401892887",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Travis Konecny",
-     "F"
-    ],
-    -145,
-    0.5972,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8477989-sog-alt1",
-    "2026-12-08",
-    [
-     "401892887",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Christian Dvorak",
-     "F"
-    ],
-    -500,
-    0.7986,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8477989-sog-alt2",
-    "2026-12-08",
-    [
-     "401892887",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Christian Dvorak",
-     "F"
-    ],
-    -110,
-    0.5025,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8480220-sog-alt1",
-    "2026-12-08",
-    [
-     "401892887",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Noah Cates",
-     "F"
-    ],
-    -350,
-    0.7248,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8484387-sog-Over",
-    "2026-12-08",
-    [
-     "401892887",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Matvei Michkov",
-     "F"
-    ],
-    -140,
-    0.5294,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8484387-sog-alt1",
-    "2026-12-08",
-    [
-     "401892887",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Matvei Michkov",
-     "F"
-    ],
-    -650,
-    0.8153,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8484387-sog-alt2",
-    "2026-12-08",
-    [
-     "401892887",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Matvei Michkov",
-     "F"
-    ],
-    -140,
-    0.5322,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8481533-sog-Over",
-    "2026-12-08",
-    [
-     "401892887",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Trevor Zegras",
-     "F"
-    ],
-    -115,
-    0.5243,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8481533-sog-alt1",
-    "2026-12-08",
-    [
-     "401892887",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Trevor Zegras",
-     "F"
-    ],
-    -525,
-    0.8125,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8481533-sog-alt2",
-    "2026-12-08",
-    [
-     "401892887",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Trevor Zegras",
-     "F"
-    ],
-    -115,
-    0.5266,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482159-sog-Over",
-    "2026-12-08",
-    [
-     "401892887",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Tyson Foerster",
-     "F"
-    ],
-    -130,
-    0.5529,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8482159-sog-alt1",
-    "2026-12-08",
-    [
-     "401892887",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Tyson Foerster",
-     "F"
-    ],
-    -600,
-    0.8279,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482159-sog-alt2",
-    "2026-12-08",
-    [
-     "401892887",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Tyson Foerster",
-     "F"
-    ],
-    -130,
-    0.5542,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8480015-sog-Under",
-    "2026-12-08",
-    [
-     "401892887",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Owen Tippett",
-     "F"
-    ],
-    -200,
-    0.625,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8480015-sog-alt1",
-    "2026-12-08",
-    [
-     "401892887",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Owen Tippett",
-     "F"
-    ],
-    -1000,
-    0.866,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8480015-sog-alt2",
-    "2026-12-08",
-    [
-     "401892887",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Owen Tippett",
-     "F"
-    ],
-    -205,
-    0.6315,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8484142-sog-alt1",
-    "2026-12-08",
-    [
-     "401892887",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Denver Barkey",
-     "F"
-    ],
-    -340,
-    0.7096,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8485406-sog-Over",
-    "2026-12-08",
-    [
-     "401892887",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Porter Martone",
-     "F"
-    ],
-    -130,
-    0.5326,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8485406-sog-alt1",
-    "2026-12-08",
-    [
-     "401892887",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Porter Martone",
-     "F"
-    ],
-    -600,
-    0.8167,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8485406-sog-alt2",
-    "2026-12-08",
-    [
-     "401892887",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Porter Martone",
-     "F"
-    ],
-    -130,
-    0.5339,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8477948-sog-alt1",
-    "2026-12-08",
-    [
-     "401892887",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Travis Sanheim",
-     "D"
-    ],
-    -425,
-    0.7417,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482142-sog-alt1",
-    "2026-12-08",
-    [
-     "401892887",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Jamie Drysdale",
-     "D"
-    ],
-    -400,
-    0.7453,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8480023-sog-Under",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Robert Thomas",
-     "F"
-    ],
-    -120,
-    0.5098,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8480023-sog-alt1",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Robert Thomas",
-     "F"
-    ],
-    -525,
-    0.7955,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8483516-sog-Under",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Jimmy Snuggerud",
-     "F"
-    ],
-    -110,
-    0.5306,
-    [
-     1,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8483516-sog-alt1",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Jimmy Snuggerud",
-     "F"
-    ],
-    -2000,
-    0.8973,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8483516-sog-alt2",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Jimmy Snuggerud",
-     "F"
-    ],
-    -350,
-    0.7049,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8484230-sog-alt1",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Otto Stenberg",
-     "F"
-    ],
-    -400,
-    0.6766,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8483463-sog-Under",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Aleksanteri Kaskimaki",
-     "F"
-    ],
-    -165,
-    0.605,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8483463-sog-alt1",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Aleksanteri Kaskimaki",
-     "F"
-    ],
-    -375,
-    0.7312,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482089-sog-Under",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Jake Neighbours",
-     "F"
-    ],
-    100,
-    0.5207,
-    [
-     3,
-     1,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8482089-sog-alt1",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Jake Neighbours",
-     "F"
-    ],
-    -650,
-    0.7876,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482077-sog-Under",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Dylan Holloway",
-     "F"
-    ],
-    -160,
-    0.5779,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8482077-sog-alt1",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Dylan Holloway",
-     "F"
-    ],
-    -1300,
-    0.8843,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482077-sog-alt2",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Dylan Holloway",
-     "F"
-    ],
-    -260,
-    0.6747,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482745-sog-Under",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Mason McTavish",
-     "F"
-    ],
-    -180,
-    0.6386,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8482745-sog-alt1",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Mason McTavish",
-     "F"
-    ],
-    -1200,
-    0.8604,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482745-sog-alt2",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Mason McTavish",
-     "F"
-    ],
-    -235,
-    0.6211,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8481598-sog-Over",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Philip Broberg",
-     "D"
-    ],
-    -125,
-    0.5011,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8481598-sog-alt1",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Philip Broberg",
-     "D"
-    ],
-    -600,
-    0.801,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8481598-sog-alt2",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Philip Broberg",
-     "D"
-    ],
-    -125,
-    0.503,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482733-sog-Under",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Logan Mailloux",
-     "D"
-    ],
-    -145,
-    0.5767,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8482733-sog-alt1",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Logan Mailloux",
-     "D"
-    ],
-    -400,
-    0.7465,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8478462-sog-Under",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Nicolas Roy",
-     "F"
-    ],
-    -150,
-    0.5897,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8478462-sog-alt1",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Nicolas Roy",
-     "F"
-    ],
-    -400,
-    0.7402,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8475754-sog-Under",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Brock Nelson",
-     "F"
-    ],
-    -190,
-    0.6285,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8475754-sog-alt1",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Brock Nelson",
-     "F"
-    ],
-    -1000,
-    0.8624,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8475754-sog-alt2",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Brock Nelson",
-     "F"
-    ],
-    -200,
-    0.6215,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8486171-sog-Over",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "T.J. Hughes",
-     "F"
-    ],
-    -170,
-    0.5964,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8486171-sog-alt1",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "T.J. Hughes",
-     "F"
-    ],
-    -800,
-    0.8496,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8486171-sog-alt2",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "T.J. Hughes",
-     "F"
-    ],
-    -170,
-    0.5976,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8480448-sog-Under",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Parker Kelly",
-     "F"
-    ],
-    -190,
-    0.6094,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8480448-sog-alt1",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Parker Kelly",
-     "F"
-    ],
-    -330,
-    0.7298,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8477476-sog-Over",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Artturi Lehkonen",
-     "F"
-    ],
-    -200,
-    0.6269,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8477476-sog-alt1",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Artturi Lehkonen",
-     "F"
-    ],
-    -1000,
-    0.866,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8477476-sog-alt2",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Artturi Lehkonen",
-     "F"
-    ],
-    -200,
-    0.6289,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8475768-sog-Under",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Jaden Schwartz",
-     "F"
-    ],
-    -140,
-    0.5432,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8475768-sog-alt1",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Jaden Schwartz",
-     "F"
-    ],
-    -425,
-    0.7709,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8480039-sog-Under",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Martin Necas",
-     "F"
-    ],
-    -145,
-    0.531,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8480039-sog-alt1",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Martin Necas",
-     "F"
-    ],
-    -1400,
-    0.8992,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8480039-sog-alt2",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Martin Necas",
-     "F"
-    ],
-    -275,
-    0.7095,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8475172-sog-Under",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Nazem Kadri",
-     "F"
-    ],
-    -120,
-    0.5153,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8475172-sog-alt1",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Nazem Kadri",
-     "F"
-    ],
-    -1800,
-    0.9038,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8475172-sog-alt2",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Nazem Kadri",
-     "F"
-    ],
-    -330,
-    0.7206,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8476455-sog-Over",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Gabriel Landeskog",
-     "F"
-    ],
-    -150,
-    0.5521,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8476455-sog-alt1",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Gabriel Landeskog",
-     "F"
-    ],
-    -750,
-    0.8304,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8476455-sog-alt2",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Gabriel Landeskog",
-     "F"
-    ],
-    -150,
-    0.5535,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8478038-sog-Under",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Devon Toews",
-     "D"
-    ],
-    -110,
-    0.5074,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8478038-sog-alt1",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Devon Toews",
-     "D"
-    ],
-    -575,
-    0.7963,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8480069-sog-Over",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Cale Makar",
-     "D"
-    ],
-    -150,
-    0.5263,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8480069-sog-Under",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Cale Makar",
-     "D"
-    ],
-    115,
-    0.4737,
-    [
-     1,
-     2
-    ],
-    []
-   ],
-   [
-    "2026-12-08|8480069-sog-alt1",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Cale Makar",
-     "D"
-    ],
-    -2500,
-    0.9121,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8480069-sog-alt2",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Cale Makar",
-     "D"
-    ],
-    -450,
-    0.7484,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8480069-sog-alt3",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Cale Makar",
-     "D"
-    ],
-    -150,
-    0.5277,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8484258-sog-Over",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Sam Malinski",
-     "D"
-    ],
-    -165,
-    0.5559,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8484258-sog-alt1",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Sam Malinski",
-     "D"
-    ],
-    -800,
-    0.8298,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8484258-sog-alt2",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Sam Malinski",
-     "D"
-    ],
-    -165,
-    0.5578,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8470613-sog-Under",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Brent Burns",
-     "D"
-    ],
-    -145,
-    0.5634,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8470613-sog-alt1",
-    "2026-12-08",
-    [
-     "401892886",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Brent Burns",
-     "D"
-    ],
-    -425,
-    0.7604,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8473533-sog-alt1",
-    "2026-12-08",
-    [
-     "401892885",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Jordan Staal",
-     "F"
-    ],
-    -350,
-    0.7629,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8478427-sog-Over",
-    "2026-12-08",
-    [
-     "401892885",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Sebastian Aho",
-     "F"
-    ],
-    -120,
-    0.5266,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8478427-sog-alt1",
-    "2026-12-08",
-    [
-     "401892885",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Sebastian Aho",
-     "F"
-    ],
-    -1800,
-    0.9133,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8478427-sog-alt2",
-    "2026-12-08",
-    [
-     "401892885",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Sebastian Aho",
-     "F"
-    ],
-    -350,
-    0.7494,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8478427-sog-alt3",
-    "2026-12-08",
-    [
-     "401892885",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Sebastian Aho",
-     "F"
-    ],
-    -120,
-    0.5288,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482702-sog-Under",
-    "2026-12-08",
-    [
-     "401892885",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Logan Stankoven",
-     "F"
-    ],
-    -140,
-    0.5491,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8482702-sog-alt1",
-    "2026-12-08",
-    [
-     "401892885",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Logan Stankoven",
-     "F"
-    ],
-    -1500,
-    0.8936,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482702-sog-alt2",
-    "2026-12-08",
-    [
-     "401892885",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Logan Stankoven",
-     "F"
-    ],
-    -285,
-    0.6946,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482093-sog-Under",
-    "2026-12-08",
-    [
-     "401892885",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Seth Jarvis",
-     "F"
-    ],
-    -115,
-    0.5135,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8482093-sog-alt1",
-    "2026-12-08",
-    [
-     "401892885",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Seth Jarvis",
-     "F"
-    ],
-    -2000,
-    0.9052,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482093-sog-alt2",
-    "2026-12-08",
-    [
-     "401892885",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Seth Jarvis",
-     "F"
-    ],
-    -350,
-    0.723,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8477478-sog-alt1",
-    "2026-12-08",
-    [
-     "401892885",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "William Carrier",
-     "F"
-    ],
-    -425,
-    0.7564,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482809-sog-Under",
-    "2026-12-08",
-    [
-     "401892885",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Jackson Blake",
-     "F"
-    ],
-    -145,
-    0.5457,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8482809-sog-alt1",
-    "2026-12-08",
-    [
-     "401892885",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Jackson Blake",
-     "F"
-    ],
-    -1500,
-    0.8964,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482809-sog-alt2",
-    "2026-12-08",
-    [
-     "401892885",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Jackson Blake",
-     "F"
-    ],
-    -285,
-    0.7012,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8475791-sog-Over",
-    "2026-12-08",
-    [
-     "401892885",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Taylor Hall",
-     "F"
-    ],
-    -170,
-    0.5809,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8475791-sog-alt1",
-    "2026-12-08",
-    [
-     "401892885",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Taylor Hall",
-     "F"
-    ],
-    -800,
-    0.8416,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8475791-sog-alt2",
-    "2026-12-08",
-    [
-     "401892885",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Taylor Hall",
-     "F"
-    ],
-    -170,
-    0.5822,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8476873-sog-alt1",
-    "2026-12-08",
-    [
-     "401892885",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Mark Jankowski",
-     "F"
-    ],
-    -550,
-    0.7821,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8476906-sog-Over",
-    "2026-12-08",
-    [
-     "401892885",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Shayne Gostisbehere",
-     "D"
-    ],
-    -130,
-    0.537,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8476906-sog-alt1",
-    "2026-12-08",
-    [
-     "401892885",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Shayne Gostisbehere",
-     "D"
-    ],
-    -600,
-    0.8192,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8476906-sog-alt2",
-    "2026-12-08",
-    [
-     "401892885",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Shayne Gostisbehere",
-     "D"
-    ],
-    -130,
-    0.5383,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8480817-sog-alt1",
-    "2026-12-08",
-    [
-     "401892885",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "K'Andre Miller",
-     "D"
-    ],
-    -330,
-    0.7552,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8480336-sog-alt1",
-    "2026-12-08",
-    [
-     "401892885",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Sean Walker",
-     "D"
-    ],
-    -650,
-    0.8315,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8480336-sog-alt2",
-    "2026-12-08",
-    [
-     "401892885",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Sean Walker",
-     "D"
-    ],
-    -140,
-    0.5612,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8476958-sog-alt1",
-    "2026-12-08",
-    [
-     "401892885",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Jaccob Slavin",
-     "D"
-    ],
-    -450,
-    0.7578,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8476468-sog-Over",
-    "2026-12-08",
-    [
-     "401892885",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "J.T. Miller",
-     "F"
-    ],
-    -140,
-    0.5546,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8476468-sog-alt1",
-    "2026-12-08",
-    [
-     "401892885",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "J.T. Miller",
-     "F"
-    ],
-    -650,
-    0.8295,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8476468-sog-alt2",
-    "2026-12-08",
-    [
-     "401892885",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "J.T. Miller",
-     "F"
-    ],
-    -140,
-    0.5574,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482109-sog-Over",
-    "2026-12-08",
-    [
-     "401892885",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Alexis Lafreni\u00e8re",
-     "F"
-    ],
-    -145,
-    0.5487,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8482109-sog-alt1",
-    "2026-12-08",
-    [
-     "401892885",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Alexis Lafreni\u00e8re",
-     "F"
-    ],
-    -700,
-    0.8276,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482109-sog-alt2",
-    "2026-12-08",
-    [
-     "401892885",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Alexis Lafreni\u00e8re",
-     "F"
-    ],
-    -145,
-    0.5508,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8481789-sog-alt1",
-    "2026-12-08",
-    [
-     "401892885",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Tye Kartye",
-     "F"
-    ],
-    -550,
-    0.7839,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482157-sog-Over",
-    "2026-12-08",
-    [
-     "401892885",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Will Cuylle",
-     "F"
-    ],
-    -170,
-    0.5628,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8482157-sog-Under",
-    "2026-12-08",
-    [
-     "401892885",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Will Cuylle",
-     "F"
-    ],
-    130,
-    0.4372,
-    [
-     1,
-     2
-    ],
-    []
-   ],
-   [
-    "2026-12-08|8482157-sog-alt1",
-    "2026-12-08",
-    [
-     "401892885",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Will Cuylle",
-     "F"
-    ],
-    -800,
-    0.8315,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482157-sog-alt2",
-    "2026-12-08",
-    [
-     "401892885",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Will Cuylle",
-     "F"
-    ],
-    -170,
-    0.564,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8475765-sog-Under",
-    "2026-12-08",
-    [
-     "401892885",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Vladimir Tarasenko",
-     "F"
-    ],
-    -110,
-    0.5171,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8475765-sog-alt1",
-    "2026-12-08",
-    [
-     "401892885",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Vladimir Tarasenko",
-     "F"
-    ],
-    -550,
-    0.7873,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8479323-sog-Under",
-    "2026-12-08",
-    [
-     "401892885",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Adam Fox",
-     "D"
-    ],
-    -170,
-    0.5839,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8479323-sog-alt1",
-    "2026-12-08",
-    [
-     "401892885",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Adam Fox",
-     "D"
-    ],
-    -340,
-    0.7418,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8475810-sog-Under",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Bryan Rust",
-     "F"
-    ],
-    -130,
-    0.5474,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8475810-sog-alt1",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Bryan Rust",
-     "F"
-    ],
-    -1800,
-    0.8963,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8475810-sog-alt2",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Bryan Rust",
-     "F"
-    ],
-    -310,
-    0.6976,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8478438-sog-alt1",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Tommy Novak",
-     "F"
-    ],
-    -700,
-    0.8312,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8478438-sog-alt2",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Tommy Novak",
-     "F"
-    ],
-    -150,
-    0.5612,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482758-sog-alt1",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Ville Koivunen",
-     "F"
-    ],
-    -375,
-    0.7158,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8476483-sog-Over",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Rickard Rakell",
-     "F"
-    ],
-    -130,
-    0.5332,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8476483-sog-alt1",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Rickard Rakell",
-     "F"
-    ],
-    -2500,
-    0.919,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8476483-sog-alt2",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Rickard Rakell",
-     "F"
-    ],
-    -425,
-    0.7617,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8476483-sog-alt3",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Rickard Rakell",
-     "F"
-    ],
-    -130,
-    0.5345,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8471215-sog-Under",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Evgeni Malkin",
-     "F"
-    ],
-    -165,
-    0.5836,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8471215-sog-alt1",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Evgeni Malkin",
-     "F"
-    ],
-    -1200,
-    0.8812,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8471215-sog-alt2",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Evgeni Malkin",
-     "F"
-    ],
-    -245,
-    0.6677,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8485414-sog-Under",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Ben Kindel",
-     "F"
-    ],
-    -140,
-    0.5656,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8485414-sog-alt1",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Ben Kindel",
-     "F"
-    ],
-    -1400,
-    0.8854,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8485414-sog-alt2",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Ben Kindel",
-     "F"
-    ],
-    -285,
-    0.6806,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8471675-sog-Under",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Sidney Crosby",
-     "F"
-    ],
-    -150,
-    0.5668,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8471675-sog-alt1",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Sidney Crosby",
-     "F"
-    ],
-    -1300,
-    0.8863,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8471675-sog-alt2",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Sidney Crosby",
-     "F"
-    ],
-    -260,
-    0.6791,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8471724-sog-Over",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Kris Letang",
-     "D"
-    ],
-    -115,
-    0.5032,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8471724-sog-alt1",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Kris Letang",
-     "D"
-    ],
-    -525,
-    0.8004,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8471724-sog-alt2",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Kris Letang",
-     "D"
-    ],
-    -115,
-    0.5055,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8474578-sog-Under",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Erik Karlsson",
-     "D"
-    ],
-    -130,
-    0.5352,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8474578-sog-alt1",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Erik Karlsson",
-     "D"
-    ],
-    -1500,
-    0.896,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8474578-sog-alt2",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Erik Karlsson",
-     "D"
-    ],
-    -300,
-    0.7048,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8477987-sog-alt1",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Ryan Donato",
-     "F"
-    ],
-    -500,
-    0.7697,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8484197-sog-alt1",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Oliver Moore",
-     "F"
-    ],
-    -340,
-    0.6926,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8485391-sog-Under",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Anton Frondell",
-     "F"
-    ],
-    -200,
-    0.6636,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8485391-sog-alt1",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Anton Frondell",
-     "F"
-    ],
-    -1000,
-    0.8464,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8485391-sog-alt2",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Anton Frondell",
-     "F"
-    ],
-    -205,
-    0.5936,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8478233-sog-alt1",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Andrew Mangiapane",
-     "F"
-    ],
-    -320,
-    0.6695,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8477479-sog-Over",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Tyler Bertuzzi",
-     "F"
-    ],
-    -130,
-    0.5152,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8477479-sog-alt1",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Tyler Bertuzzi",
-     "F"
-    ],
-    -600,
-    0.8064,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8477479-sog-alt2",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Tyler Bertuzzi",
-     "F"
-    ],
-    -130,
-    0.5165,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8484390-sog-Over",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Roman Kantserov",
-     "F"
-    ],
-    -145,
-    0.5257,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8484390-sog-alt1",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Roman Kantserov",
-     "F"
-    ],
-    -700,
-    0.8141,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8484390-sog-alt2",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Roman Kantserov",
-     "F"
-    ],
-    -145,
-    0.5278,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8483493-sog-Over",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Frank Nazar",
-     "F"
-    ],
-    -200,
-    0.6049,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8483493-sog-alt1",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Frank Nazar",
-     "F"
-    ],
-    -950,
-    0.8529,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8483493-sog-alt2",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Frank Nazar",
-     "F"
-    ],
-    -200,
-    0.6069,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8483506-sog-Over",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Sam Rinzel",
-     "D"
-    ],
-    -150,
-    0.5075,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8483506-sog-Under",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Sam Rinzel",
-     "D"
-    ],
-    115,
-    0.4925,
-    [
-     1,
-     2
-    ],
-    []
-   ],
-   [
-    "2026-12-08|8483506-sog-alt1",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Sam Rinzel",
-     "D"
-    ],
-    -700,
-    0.7996,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8483506-sog-alt2",
-    "2026-12-08",
-    [
-     "401892884",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Sam Rinzel",
-     "D"
-    ],
-    -150,
-    0.5088,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8480801-sog-Under",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Under",
-     3.5,
-     "Brady Tkachuk",
-     "F"
-    ],
-    -150,
-    0.6129,
-    [
-     1,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8480801-sog-alt2",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Brady Tkachuk",
-     "F"
-    ],
-    -700,
-    0.7955,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8480801-sog-alt3",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Brady Tkachuk",
-     "F"
-    ],
-    -215,
-    0.5939,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8477935-sog-Under",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Sam Bennett",
-     "F"
-    ],
-    -160,
-    0.5758,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8477935-sog-alt1",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Sam Bennett",
-     "F"
-    ],
-    -1300,
-    0.8851,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8477935-sog-alt2",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Sam Bennett",
-     "F"
-    ],
-    -245,
-    0.6708,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8477933-sog-Under",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Sam Reinhart",
-     "F"
-    ],
-    -140,
-    0.5239,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8477933-sog-alt1",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Sam Reinhart",
-     "F"
-    ],
-    -1400,
-    0.9,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8477933-sog-alt2",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Sam Reinhart",
-     "F"
-    ],
-    -285,
-    0.7145,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482113-sog-Over",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Anton Lundell",
-     "F"
-    ],
-    -125,
-    0.5422,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8482113-sog-alt1",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Anton Lundell",
-     "F"
-    ],
-    -600,
-    0.8249,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482113-sog-alt2",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Anton Lundell",
-     "F"
-    ],
-    -125,
-    0.5441,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8477493-sog-Over",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Aleksander Barkov",
-     "F"
-    ],
-    -165,
-    0.5898,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8477493-sog-alt1",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Aleksander Barkov",
-     "F"
-    ],
-    -800,
-    0.8483,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8477493-sog-alt2",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Aleksander Barkov",
-     "F"
-    ],
-    -165,
-    0.5918,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8479314-sog-Under",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Matthew Tkachuk",
-     "F"
-    ],
-    -120,
-    0.5125,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8479314-sog-alt1",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Matthew Tkachuk",
-     "F"
-    ],
-    -1800,
-    0.9048,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8479314-sog-alt2",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Matthew Tkachuk",
-     "F"
-    ],
-    -340,
-    0.7253,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8477409-sog-Over",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Carter Verhaeghe",
-     "F"
-    ],
-    140,
-    0.423,
-    [
-     1,
-     2
-    ],
-    []
-   ],
-   [
-    "2026-12-08|8477409-sog-Under",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Carter Verhaeghe",
-     "F"
-    ],
-    -185,
-    0.577,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8477409-sog-alt1",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Carter Verhaeghe",
-     "F"
-    ],
-    -1200,
-    0.8883,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8477409-sog-alt2",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Carter Verhaeghe",
-     "F"
-    ],
-    -220,
-    0.6732,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8480185-sog-Under",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Eetu Luostarinen",
-     "F"
-    ],
-    -185,
-    0.6236,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8480185-sog-alt1",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Eetu Luostarinen",
-     "F"
-    ],
-    -320,
-    0.7137,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8473419-sog-Over",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Brad Marchand",
-     "F"
-    ],
-    -165,
-    0.625,
-    [
-     1,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8473419-sog-alt1",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Brad Marchand",
-     "F"
-    ],
-    -800,
-    0.8653,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8473419-sog-alt2",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Brad Marchand",
-     "F"
-    ],
-    -165,
-    0.6269,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8477495-sog-Over",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Seth Jones",
-     "D"
-    ],
-    -165,
-    0.5672,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8477495-sog-alt1",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Seth Jones",
-     "D"
-    ],
-    -800,
-    0.8363,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8477495-sog-alt2",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Seth Jones",
-     "D"
-    ],
-    -160,
-    0.5657,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8477932-sog-alt1",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Aaron Ekblad",
-     "D"
-    ],
-    -400,
-    0.756,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8478055-sog-alt1",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Gustav Forsling",
-     "D"
-    ],
-    -475,
-    0.7765,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482175-sog-Over",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "JJ Peterka",
-     "F"
-    ],
-    -160,
-    0.5794,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8482175-sog-alt1",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "JJ Peterka",
-     "F"
-    ],
-    -750,
-    0.842,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482175-sog-alt2",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "JJ Peterka",
-     "F"
-    ],
-    -160,
-    0.5821,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8479999-sog-alt1",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Casey Mittelstadt",
-     "F"
-    ],
-    -375,
-    0.7105,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8478401-sog-Over",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Pavel Zacha",
-     "F"
-    ],
-    -140,
-    0.5247,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8478401-sog-alt1",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Pavel Zacha",
-     "F"
-    ],
-    -600,
-    0.808,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8478401-sog-alt2",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Pavel Zacha",
-     "F"
-    ],
-    -140,
-    0.5276,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8479987-sog-Over",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Morgan Geekie",
-     "F"
-    ],
-    -170,
-    0.5866,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8479987-sog-alt1",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Morgan Geekie",
-     "F"
-    ],
-    -800,
-    0.8446,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8479987-sog-alt2",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Morgan Geekie",
-     "F"
-    ],
-    -170,
-    0.5879,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8485395-sog-alt1",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "James Hagens",
-     "F"
-    ],
-    -800,
-    0.8114,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8485395-sog-alt2",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "James Hagens",
-     "F"
-    ],
-    -150,
-    0.5168,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8483505-sog-alt1",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Matthew Poitras",
-     "F"
-    ],
-    -350,
-    0.697,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8477956-sog-Under",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Under",
-     3.5,
-     "David Pastrnak",
-     "F"
-    ],
-    -160,
-    0.6099,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8477956-sog-alt2",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "David Pastrnak",
-     "F"
-    ],
-    -650,
-    0.7979,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8477956-sog-alt3",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "David Pastrnak",
-     "F"
-    ],
-    -205,
-    0.598,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8483489-sog-Over",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Fraser Minten",
-     "F"
-    ],
-    -130,
-    0.5006,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8483489-sog-alt1",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Fraser Minten",
-     "F"
-    ],
-    -650,
-    0.8018,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8483489-sog-alt2",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Fraser Minten",
-     "F"
-    ],
-    -140,
-    0.5104,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8479325-sog-Under",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Charlie McAvoy",
-     "D"
-    ],
-    -125,
-    0.5352,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8479325-sog-alt1",
-    "2026-12-08",
-    [
-     "401892883",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Charlie McAvoy",
-     "D"
-    ],
-    -500,
-    0.7794,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8481596-sog-Under",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Shane Pinto",
-     "F"
-    ],
-    -190,
-    0.6301,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8481596-sog-alt1",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Shane Pinto",
-     "F"
-    ],
-    -1000,
-    0.8616,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8481596-sog-alt2",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Shane Pinto",
-     "F"
-    ],
-    -205,
-    0.6225,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482116-sog-Under",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Tim St\u00fctzle",
-     "F"
-    ],
-    -180,
-    0.6318,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8482116-sog-alt1",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Tim St\u00fctzle",
-     "F"
-    ],
-    -1200,
-    0.8639,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482116-sog-alt2",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Tim St\u00fctzle",
-     "F"
-    ],
-    -220,
-    0.6212,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8480208-sog-Under",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Drake Batherson",
-     "F"
-    ],
-    -170,
-    0.6339,
-    [
-     1,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8480208-sog-alt1",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Drake Batherson",
-     "F"
-    ],
-    -1200,
-    0.8602,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8480208-sog-alt2",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Drake Batherson",
-     "F"
-    ],
-    -235,
-    0.6207,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8480188-sog-Under",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Fabian Zetterlund",
-     "F"
-    ],
-    -115,
-    0.5113,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8480188-sog-alt1",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Fabian Zetterlund",
-     "F"
-    ],
-    -575,
-    0.797,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8481528-sog-Under",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Dylan Cozens",
-     "F"
-    ],
-    -145,
-    0.5885,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8481528-sog-alt1",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Dylan Cozens",
-     "F"
-    ],
-    -1400,
-    0.8779,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8481528-sog-alt2",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Dylan Cozens",
-     "F"
-    ],
-    -275,
-    0.6612,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8473512-sog-alt1",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Claude Giroux",
-     "F"
-    ],
-    -525,
-    0.7828,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8483676-sog-alt1",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Stephen Halliday",
-     "F"
-    ],
-    -475,
-    0.7424,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482092-sog-Over",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Ridly Greig",
-     "F"
-    ],
-    -150,
-    0.5331,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8482092-sog-Under",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Ridly Greig",
-     "F"
-    ],
-    115,
-    0.4669,
-    [
-     1,
-     2
-    ],
-    []
-   ],
-   [
-    "2026-12-08|8482092-sog-alt1",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Ridly Greig",
-     "F"
-    ],
-    -750,
-    0.8193,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482092-sog-alt2",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Ridly Greig",
-     "F"
-    ],
-    -150,
-    0.5345,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8478469-sog-Under",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Thomas Chabot",
-     "D"
-    ],
-    -115,
-    0.5089,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8478469-sog-alt1",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Thomas Chabot",
-     "D"
-    ],
-    -500,
-    0.7898,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482105-sog-Over",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Jake Sanderson",
-     "D"
-    ],
-    -165,
-    0.5598,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8482105-sog-alt1",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Jake Sanderson",
-     "D"
-    ],
-    -800,
-    0.8321,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8482105-sog-alt2",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Jake Sanderson",
-     "D"
-    ],
-    -165,
-    0.5617,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8473986-sog-alt1",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Alex Killorn",
-     "F"
-    ],
-    -500,
-    0.7817,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8478873-sog-Over",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Troy Terry",
-     "F"
-    ],
-    -120,
-    0.5505,
-    [
-     1,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8478873-sog-alt1",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Troy Terry",
-     "F"
-    ],
-    -550,
-    0.8268,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8478873-sog-alt2",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Troy Terry",
-     "F"
-    ],
-    -120,
-    0.5527,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8484762-sog-Under",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Beckett Sennecke",
-     "F"
-    ],
-    -130,
-    0.5378,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8484762-sog-alt1",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Beckett Sennecke",
-     "F"
-    ],
-    -1500,
-    0.8951,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8484762-sog-alt2",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Beckett Sennecke",
-     "F"
-    ],
-    -300,
-    0.7027,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8483445-sog-Under",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Under",
-     3.5,
-     "Cutter Gauthier",
-     "F"
-    ],
-    -120,
-    0.5396,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8483445-sog-alt2",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Cutter Gauthier",
-     "F"
-    ],
-    -900,
-    0.8375,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8483445-sog-alt3",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Cutter Gauthier",
-     "F"
-    ],
-    -275,
-    0.6626,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8475798-sog-Over",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Mikael Granlund",
-     "F"
-    ],
-    -160,
-    0.5887,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8475798-sog-alt1",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Mikael Granlund",
-     "F"
-    ],
-    -700,
-    0.8433,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8475798-sog-alt2",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Mikael Granlund",
-     "F"
-    ],
-    -160,
-    0.5914,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8484153-sog-Over",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Leo Carlsson",
-     "F"
-    ],
-    -165,
-    0.6033,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8484153-sog-alt1",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Leo Carlsson",
-     "F"
-    ],
-    -800,
-    0.8551,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8484153-sog-alt2",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Leo Carlsson",
-     "F"
-    ],
-    -165,
-    0.6052,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8481605-sog-Under",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Jackson LaCombe",
-     "D"
-    ],
-    -190,
-    0.6279,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8481605-sog-alt1",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Jackson LaCombe",
-     "D"
-    ],
-    -320,
-    0.7131,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8484859-sog-alt1",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Stian Solberg",
-     "D"
-    ],
-    -700,
-    0.8098,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8484859-sog-alt2",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Stian Solberg",
-     "D"
-    ],
-    -140,
-    0.5168,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8483482-sog-alt1",
-    "2026-12-08",
-    [
-     "401892882",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Tristan Luneau",
-     "D"
-    ],
-    -340,
-    0.7344,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8481540-sog-Over",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Cole Caufield",
-     "F"
-    ],
-    -150,
-    0.5188,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8481540-sog-Under",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Cole Caufield",
-     "F"
-    ],
-    115,
-    0.4812,
-    [
-     1,
-     2
-    ],
-    []
-   ],
-   [
-    "2026-12-08|8481540-sog-alt1",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Cole Caufield",
-     "F"
-    ],
-    -2500,
-    0.9097,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8481540-sog-alt2",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Cole Caufield",
-     "F"
-    ],
-    -475,
-    0.7463,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8481540-sog-alt3",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Cole Caufield",
-     "F"
-    ],
-    -150,
-    0.5202,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8480018-sog-Over",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Nick Suzuki",
-     "F"
-    ],
-    135,
-    0.429,
-    [
-     1,
-     2
-    ],
-    []
-   ],
-   [
-    "2026-12-08|8480018-sog-Under",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Nick Suzuki",
-     "F"
-    ],
-    -180,
-    0.571,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8480018-sog-alt1",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Nick Suzuki",
-     "F"
-    ],
-    -1200,
-    0.8891,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8480018-sog-alt2",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Nick Suzuki",
-     "F"
-    ],
-    -230,
-    0.6796,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8481618-sog-alt1",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Alex Newhook",
-     "F"
-    ],
-    -450,
-    0.7603,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8476981-sog-alt1",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Josh Anderson",
-     "F"
-    ],
-    -375,
-    0.7335,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8483515-sog-Over",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Juraj Slafkovsk\u00fd",
-     "F"
-    ],
-    -165,
-    0.6069,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8483515-sog-alt1",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Juraj Slafkovsk\u00fd",
-     "F"
-    ],
-    -800,
-    0.8568,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8483515-sog-alt2",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Juraj Slafkovsk\u00fd",
-     "F"
-    ],
-    -165,
-    0.6089,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8476479-sog-alt1",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Phillip Danault",
-     "F"
-    ],
-    -350,
-    0.7094,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8480074-sog-alt1",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Alexandre Texier",
-     "F"
-    ],
-    -425,
-    0.774,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8477946-sog-Under",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Dylan Larkin",
-     "F"
-    ],
-    -140,
-    0.5235,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8477946-sog-alt1",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Dylan Larkin",
-     "F"
-    ],
-    -1500,
-    0.9021,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8477946-sog-alt2",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Dylan Larkin",
-     "F"
-    ],
-    -275,
-    0.7116,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8483457-sog-Over",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Lane Hutson",
-     "D"
-    ],
-    -130,
-    0.5352,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8483457-sog-alt1",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Lane Hutson",
-     "D"
-    ],
-    -650,
-    0.8227,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8483457-sog-alt2",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Lane Hutson",
-     "D"
-    ],
-    -130,
-    0.5365,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8480865-sog-Over",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Noah Dobson",
-     "D"
-    ],
-    -130,
-    0.5236,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8480865-sog-alt1",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Noah Dobson",
-     "D"
-    ],
-    -650,
-    0.816,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8480865-sog-alt2",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Noah Dobson",
-     "D"
-    ],
-    -130,
-    0.5249,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8478403-sog-Over",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Jack Eichel",
-     "F"
-    ],
-    -130,
-    0.5185,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8478403-sog-alt1",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Jack Eichel",
-     "F"
-    ],
-    -2200,
-    0.9123,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8478403-sog-alt2",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Jack Eichel",
-     "F"
-    ],
-    -400,
-    0.7463,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8478403-sog-alt3",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Jack Eichel",
-     "F"
-    ],
-    -130,
-    0.5198,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8484803-sog-Over",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Trevor Connelly",
-     "F"
-    ],
-    -170,
-    0.5667,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8484803-sog-alt1",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Trevor Connelly",
-     "F"
-    ],
-    -900,
-    0.839,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8484803-sog-alt2",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Trevor Connelly",
-     "F"
-    ],
-    -170,
-    0.568,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8476881-sog-Under",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Tomas Hertl",
-     "F"
-    ],
-    -200,
-    0.6219,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8476881-sog-alt1",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Tomas Hertl",
-     "F"
-    ],
-    -1200,
-    0.8739,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8476881-sog-alt2",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Tomas Hertl",
-     "F"
-    ],
-    -215,
-    0.6392,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8477964-sog-alt1",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Ivan Barbashev",
-     "F"
-    ],
-    -375,
-    0.738,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8476448-sog-Over",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "William Karlsson",
-     "F"
-    ],
-    -170,
-    0.5876,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8476448-sog-alt1",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "William Karlsson",
-     "F"
-    ],
-    -900,
-    0.8503,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8476448-sog-alt2",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "William Karlsson",
-     "F"
-    ],
-    -170,
-    0.5888,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8478483-sog-Over",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Mitch Marner",
-     "F"
-    ],
-    -180,
-    0.6353,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8478483-sog-alt1",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Mitch Marner",
-     "F"
-    ],
-    -900,
-    0.8711,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8478483-sog-alt2",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Mitch Marner",
-     "F"
-    ],
-    -180,
-    0.6377,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8478109-sog-Over",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Victor Olofsson",
-     "F"
-    ],
-    -160,
-    0.5559,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8478109-sog-alt1",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Victor Olofsson",
-     "F"
-    ],
-    -750,
-    0.8291,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8478109-sog-alt2",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Victor Olofsson",
-     "F"
-    ],
-    -160,
-    0.5585,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8478397-sog-alt1",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Rasmus Andersson",
-     "D"
-    ],
-    -425,
-    0.7603,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-08|8477447-sog-Under",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Shea Theodore",
-     "D"
-    ],
-    -130,
-    0.5301,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|8477447-sog-alt1",
-    "2026-12-08",
-    [
-     "401892881",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Shea Theodore",
-     "D"
-    ],
-    -450,
-    0.7789,
-    [],
-    [
-     4
-    ]
-   ]
-  ],
-  "parlays": [
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|8481554-sog-Under",
-      null,
-      100
-     ]
-    ],
-    [
-     4
-    ],
-    0.5404
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|8482089-sog-Under",
-      null,
-      100
-     ]
-    ],
-    [
-     4
-    ],
-    0.5207
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|8481554-sog-Under",
-      null,
-      100
-     ],
-     [
-      "2026-12-08|8482089-sog-Under",
-      null,
-      100
-     ]
-    ],
-    [
-     5,
-     6
-    ],
-    0.2814
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|8485391-sog-Under",
-      null,
-      -200
-     ]
-    ],
-    [
-     7,
-     8
-    ],
-    0.6636
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|8475726-sog-Under",
-      null,
-      -200
-     ]
-    ],
-    [
-     7
-    ],
-    0.6616
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|8482713-sog-Under",
-      null,
-      -180
-     ]
-    ],
-    [
-     7
-    ],
-    0.6505
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|8482745-sog-Under",
-      null,
-      -180
-     ]
-    ],
-    [
-     7
-    ],
-    0.6386
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|8478483-sog-alt2",
-      null,
-      -180
-     ]
-    ],
-    [
-     7
-    ],
-    0.6377
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|8480208-sog-Under",
-      null,
-      -170
-     ]
-    ],
-    [
-     7
-    ],
-    0.6339
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|8485391-sog-Under",
-      null,
-      -200
-     ],
-     [
-      "2026-12-08|-401892882-ml-OTT",
-      null,
-      -195
-     ]
-    ],
-    [
-     9
-    ],
-    0.4138
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|8475726-sog-Under",
-      null,
-      -200
-     ],
-     [
-      "2026-12-08|-401892889-ml-MIN",
-      null,
-      -165
-     ]
-    ],
-    [
-     9
-    ],
-    0.3945
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|8482713-sog-Under",
-      null,
-      -180
-     ],
-     [
-      "2026-12-08|-401892888-ml-NSH",
-      null,
-      -150
-     ]
-    ],
-    [
-     9
-    ],
-    0.3629
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|8482745-sog-Under",
-      null,
-      -180
-     ],
-     [
-      "2026-12-08|-401892890-ml-SJS",
-      null,
-      -140
-     ]
-    ],
-    [
-     9
-    ],
-    0.3543
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|8478483-sog-alt2",
-      null,
-      -180
-     ],
-     [
-      "2026-12-08|8480208-sog-Under",
-      null,
-      -170
-     ]
-    ],
-    [
-     9
-    ],
-    0.4042
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|8482116-sog-Under",
-      null,
-      -180
-     ],
-     [
-      "2026-12-08|8475754-sog-Under",
-      null,
-      -190
-     ]
-    ],
-    [
-     9
-    ],
-    0.3971
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|8485391-sog-Under",
-      null,
-      -200
-     ],
-     [
-      "2026-12-08|8475726-sog-Under",
-      null,
-      -200
-     ],
-     [
-      "2026-12-08|-401892882-ml-OTT",
-      null,
-      -195
-     ]
-    ],
-    [
-     10
-    ],
-    0.2737
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|8482713-sog-Under",
-      null,
-      -180
-     ],
-     [
-      "2026-12-08|8482745-sog-Under",
-      null,
-      -180
-     ],
-     [
-      "2026-12-08|-401892889-ml-MIN",
-      null,
-      -165
-     ]
-    ],
-    [
-     10
-    ],
-    0.2477
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|8478483-sog-alt2",
-      null,
-      -180
-     ],
-     [
-      "2026-12-08|8480208-sog-Under",
-      null,
-      -170
-     ],
-     [
-      "2026-12-08|-401892888-ml-NSH",
-      null,
-      -150
-     ]
-    ],
-    [
-     10
-    ],
-    0.2255
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|8482116-sog-Under",
-      null,
-      -180
-     ],
-     [
-      "2026-12-08|8475754-sog-Under",
-      null,
-      -190
-     ],
-     [
-      "2026-12-08|-401892890-ml-SJS",
-      null,
-      -140
-     ]
-    ],
-    [
-     10
-    ],
-    0.2203
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|8481596-sog-Under",
-      null,
-      -190
-     ],
-     [
-      "2026-12-08|8473419-sog-alt2",
-      null,
-      -165
-     ],
-     [
-      "2026-12-08|8482665-sog-alt2",
-      null,
-      -185
-     ]
-    ],
-    [
-     10
-    ],
-    0.2453
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|8481605-sog-Under",
-      null,
-      -190
-     ],
-     [
-      "2026-12-08|8480185-sog-Under",
-      null,
-      -185
-     ],
-     [
-      "2026-12-08|8482149-sog-Under",
-      null,
-      -185
-     ]
-    ],
-    [
-     10
-    ],
-    0.2429
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|8473533-sog-alt1",
-      null,
-      -350
-     ]
-    ],
-    [
-     11,
-     12
-    ],
-    0.7629
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|8481553-sog-alt1",
-      null,
-      -400
-     ]
-    ],
-    [
-     11
-    ],
-    0.7607
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|8483495-sog-alt1",
-      null,
-      -375
-     ]
-    ],
-    [
-     11
-    ],
-    0.7597
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|8477932-sog-alt1",
-      null,
-      -400
-     ]
-    ],
-    [
-     11
-    ],
-    0.756
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|8480817-sog-alt1",
-      null,
-      -330
-     ]
-    ],
-    [
-     11
-    ],
-    0.7552
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|8473533-sog-alt1",
-      null,
-      -350
-     ],
-     [
-      "2026-12-08|8481553-sog-alt1",
-      null,
-      -400
-     ]
-    ],
-    [
-     13
-    ],
-    0.5803
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|8483495-sog-alt1",
-      null,
-      -375
-     ],
-     [
-      "2026-12-08|8477932-sog-alt1",
-      null,
-      -400
-     ]
-    ],
-    [
-     13
-    ],
-    0.5743
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|8473533-sog-alt1",
-      null,
-      -350
-     ],
-     [
-      "2026-12-08|8481553-sog-alt1",
-      null,
-      -400
-     ],
-     [
-      "2026-12-08|8483495-sog-alt1",
-      null,
-      -375
-     ]
-    ],
-    [
-     14
-    ],
-    0.4409
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|8485391-sog-Under",
-      null,
-      -200
-     ],
-     [
-      "2026-12-08|-401892882-ml-OTT",
-      null,
-      -195
-     ]
-    ],
-    [
-     15,
-     16
-    ],
-    0.4138
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|8481554-sog-Under",
-      null,
-      100
-     ],
-     [
-      "2026-12-08|8482089-sog-Under",
-      null,
-      100
-     ]
-    ],
-    [
-     15
-    ],
-    0.2814
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|8475726-sog-Under",
-      null,
-      -200
-     ],
-     [
-      "2026-12-08|-401892889-ml-MIN",
-      null,
-      -165
-     ]
-    ],
-    [
-     15
-    ],
-    0.3945
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|8482713-sog-Under",
-      null,
-      -180
-     ],
-     [
-      "2026-12-08|-401892888-ml-NSH",
-      null,
-      -150
-     ]
-    ],
-    [
-     15
-    ],
-    0.3629
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|8482745-sog-Under",
-      null,
-      -180
-     ],
-     [
-      "2026-12-08|-401892890-ml-SJS",
-      null,
-      -140
-     ]
-    ],
-    [
-     15
-    ],
-    0.3543
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|8478483-sog-alt2",
-      null,
-      -180
-     ],
-     [
-      "2026-12-08|8480208-sog-Under",
-      null,
-      -170
-     ]
-    ],
-    [
-     15
-    ],
-    0.4042
-   ]
-  ]
+  "g": [],
+  "c": [],
+  "per": {},
+  "days": {},
+  "legs": [],
+  "parlays": []
  }
 }

@@ -37,13 +37,13 @@
   },
   {
    "group": "Suggested-parlay legs",
-   "bets": 60,
-   "won": 38,
-   "lost": 22,
-   "hit": 0.633,
-   "units": -4.53,
-   "roi": -0.075,
-   "exp_hit": 0.691,
+   "bets": 63,
+   "won": 40,
+   "lost": 23,
+   "hit": 0.635,
+   "units": -5.03,
+   "roi": -0.08,
+   "exp_hit": 0.694,
    "clv_n": 4,
    "beat": 0.5,
    "lost_clv": 0.25
@@ -63,24 +63,24 @@
   },
   {
    "group": "Negative-edge legs (control)",
-   "bets": 18213,
-   "won": 12424,
-   "lost": 5789,
-   "hit": 0.682,
-   "units": -767.94,
+   "bets": 18575,
+   "won": 12686,
+   "lost": 5889,
+   "hit": 0.683,
+   "units": -786.96,
    "roi": -0.042,
-   "exp_hit": 0.665,
+   "exp_hit": 0.666,
    "clv_n": 356,
    "beat": 0.368,
    "lost_clv": 0.413
   },
   {
    "group": "Model 3+ pts above book (shadow)",
-   "bets": 1014,
-   "won": 612,
-   "lost": 402,
-   "hit": 0.604,
-   "units": -11.14,
+   "bets": 1046,
+   "won": 633,
+   "lost": 413,
+   "hit": 0.605,
+   "units": -11.35,
    "roi": -0.011,
    "exp_hit": 0.58,
    "clv_n": 0,
@@ -89,11 +89,11 @@
   },
   {
    "group": "Every unflagged leg since Nov 24 (compare)",
-   "bets": 10692,
-   "won": 7830,
-   "lost": 2862,
+   "bets": 11038,
+   "won": 8076,
+   "lost": 2962,
    "hit": 0.732,
-   "units": -434.06,
+   "units": -458.07,
    "roi": -0.041,
    "exp_hit": 0.72,
    "clv_n": 0,
@@ -197,70 +197,70 @@
  "calibration": [
   {
    "bucket": "0-45%",
-   "n": 1141,
-   "said": 0.4064666958808063,
-   "hit": 0.4601226993865031
+   "n": 1143,
+   "said": 0.40628162729658795,
+   "hit": 0.45931758530183725
   },
   {
    "bucket": "45-50%",
-   "n": 1555,
-   "said": 0.47753003215434087,
-   "hit": 0.49903536977491963
+   "n": 1556,
+   "said": 0.4775375321336761,
+   "hit": 0.4993573264781491
   },
   {
    "bucket": "50-55%",
-   "n": 3214,
-   "said": 0.5210494710640946,
-   "hit": 0.515556938394524
+   "n": 3257,
+   "said": 0.5210424623887012,
+   "hit": 0.5151980350015352
   },
   {
    "bucket": "55-60%",
-   "n": 2431,
-   "said": 0.5728031674208145,
-   "hit": 0.5590292060880296
+   "n": 2472,
+   "said": 0.5728003236245954,
+   "hit": 0.5598705501618123
   },
   {
    "bucket": "60-65%",
-   "n": 1759,
-   "said": 0.6249691301876066,
-   "hit": 0.6276293348493462
+   "n": 1795,
+   "said": 0.6250353760445683,
+   "hit": 0.6272980501392758
   },
   {
    "bucket": "65-70%",
-   "n": 1466,
-   "said": 0.6763806275579809,
-   "hit": 0.6957708049113234
+   "n": 1505,
+   "said": 0.6763743521594684,
+   "hit": 0.6956810631229235
   },
   {
    "bucket": "70-80%",
-   "n": 3204,
-   "said": 0.7517334893882646,
-   "hit": 0.7696629213483146
+   "n": 3279,
+   "said": 0.7517605367490089,
+   "hit": 0.7703568161024703
   },
   {
    "bucket": "80-90%",
-   "n": 3821,
-   "said": 0.8528670243391783,
-   "hit": 0.8707144726511384
+   "n": 3922,
+   "said": 0.8528047934727181,
+   "hit": 0.8694543600203978
   },
   {
    "bucket": "90-100%",
-   "n": 771,
-   "said": 0.9084989623865111,
-   "hit": 0.9286640726329443
+   "n": 795,
+   "said": 0.9085071698113207,
+   "hit": 0.929559748427673
   }
  ],
  "cal_sections": [
   {
    "name": "Moneyline picks",
    "note": "The team the board gave the better chance to win, every game.",
-   "n": 121,
-   "won": 77,
+   "n": 123,
+   "won": 79,
    "lost": 44,
-   "said": 0.6665,
-   "hit": 0.6364,
-   "units": -10.61,
-   "roi": -0.0877,
+   "said": 0.6671,
+   "hit": 0.6423,
+   "units": -9.85,
+   "roi": -0.0801,
    "buckets": [
     {
      "label": "50\u201360%",
@@ -273,21 +273,21 @@
     },
     {
      "label": "60\u201370%",
-     "n": 35,
-     "won": 23,
+     "n": 36,
+     "won": 24,
      "lost": 12,
-     "said": 0.6433,
-     "hit": 0.6571,
-     "units": -0.59
+     "said": 0.643,
+     "hit": 0.6667,
+     "units": -0.08
     },
     {
      "label": "70\u201380%",
-     "n": 37,
-     "won": 26,
+     "n": 38,
+     "won": 27,
      "lost": 11,
-     "said": 0.753,
-     "hit": 0.7027,
-     "units": -4.19
+     "said": 0.7533,
+     "hit": 0.7105,
+     "units": -3.94
     },
     {
      "label": "80\u201390%",
@@ -303,44 +303,44 @@
   {
    "name": "Spreads",
    "note": "The side the board favored on each DraftKings spread.",
-   "n": 121,
+   "n": 123,
    "won": 58,
-   "lost": 63,
-   "said": 0.5116,
-   "hit": 0.4793,
-   "units": -11.35,
-   "roi": -0.0938,
+   "lost": 65,
+   "said": 0.5115,
+   "hit": 0.4715,
+   "units": -13.35,
+   "roi": -0.1086,
    "buckets": [
     {
      "label": "50\u201360%",
-     "n": 121,
+     "n": 123,
      "won": 58,
-     "lost": 63,
-     "said": 0.5116,
-     "hit": 0.4793,
-     "units": -11.35
+     "lost": 65,
+     "said": 0.5115,
+     "hit": 0.4715,
+     "units": -13.35
     }
    ]
   },
   {
    "name": "Totals",
    "note": "Over or Under, whichever the board favored.",
-   "n": 121,
+   "n": 123,
    "won": 54,
-   "lost": 67,
-   "said": 0.5083,
-   "hit": 0.4463,
-   "units": -18.21,
-   "roi": -0.1505,
+   "lost": 69,
+   "said": 0.5081,
+   "hit": 0.439,
+   "units": -20.21,
+   "roi": -0.1643,
    "buckets": [
     {
      "label": "50\u201360%",
-     "n": 121,
+     "n": 123,
      "won": 54,
-     "lost": 67,
-     "said": 0.5083,
-     "hit": 0.4463,
-     "units": -18.21
+     "lost": 69,
+     "said": 0.5081,
+     "hit": 0.439,
+     "units": -20.21
     }
    ]
   },
@@ -529,58 +529,58 @@
   {
    "name": "Alt lines",
    "note": "Every alt-line rung offered as a parlay leg (overs only, so chances run the full range).",
-   "n": 13704,
-   "won": 10123,
-   "lost": 3581,
-   "said": 0.7222,
-   "hit": 0.7387,
-   "units": -572.13,
-   "roi": -0.0417,
+   "n": 14054,
+   "won": 10379,
+   "lost": 3675,
+   "said": 0.7223,
+   "hit": 0.7385,
+   "units": -589.6,
+   "roi": -0.042,
    "buckets": [
     {
      "label": "50\u201360%",
-     "n": 3029,
-     "won": 1685,
-     "lost": 1344,
-     "said": 0.5495,
+     "n": 3106,
+     "won": 1728,
+     "lost": 1378,
+     "said": 0.5496,
      "hit": 0.5563,
-     "units": -159.75
+     "units": -163.33
     },
     {
      "label": "60\u201370%",
-     "n": 2940,
-     "won": 1972,
-     "lost": 968,
+     "n": 3014,
+     "won": 2020,
+     "lost": 994,
      "said": 0.6505,
-     "hit": 0.6707,
-     "units": -101.06
+     "hit": 0.6702,
+     "units": -105.95
     },
     {
      "label": "70\u201380%",
-     "n": 3157,
-     "won": 2433,
-     "lost": 724,
+     "n": 3231,
+     "won": 2492,
+     "lost": 739,
      "said": 0.7518,
-     "hit": 0.7707,
-     "units": -130.27
+     "hit": 0.7713,
+     "units": -130.23
     },
     {
      "label": "80\u201390%",
-     "n": 3807,
-     "won": 3317,
-     "lost": 490,
-     "said": 0.8529,
-     "hit": 0.8713,
-     "units": -153.32
+     "n": 3908,
+     "won": 3400,
+     "lost": 508,
+     "said": 0.8528,
+     "hit": 0.87,
+     "units": -162.23
     },
     {
      "label": "90\u2013100%",
-     "n": 771,
-     "won": 716,
-     "lost": 55,
+     "n": 795,
+     "won": 739,
+     "lost": 56,
      "said": 0.9085,
-     "hit": 0.9287,
-     "units": -27.73
+     "hit": 0.9296,
+     "units": -27.86
     }
    ]
   }
@@ -691,43 +691,43 @@
    },
    {
     "group": "Most likely to hit: \u2605 suggestion",
-    "bets": 19,
+    "bets": 20,
     "won": 5,
-    "lost": 14,
-    "hit": 0.2631578947368421,
-    "exp_hit": 0.4182047249082547,
-    "units": -9.21,
-    "roi": -0.48464912280701755
+    "lost": 15,
+    "hit": 0.25,
+    "exp_hit": 0.41880448866284203,
+    "units": -10.21,
+    "roi": -0.5104166666666667
    },
    {
     "group": "Most likely to hit: straight (all suggestions)",
-    "bets": 114,
-    "won": 70,
-    "lost": 44,
-    "hit": 0.6140350877192983,
-    "exp_hit": 0.713519298245614,
-    "units": -20.06,
-    "roi": -0.17599368504431204
+    "bets": 120,
+    "won": 74,
+    "lost": 46,
+    "hit": 0.6166666666666667,
+    "exp_hit": 0.7155783333333333,
+    "units": -21.06,
+    "roi": -0.17552733412542976
    },
    {
     "group": "Most likely to hit: 2-leg (all suggestions)",
-    "bets": 114,
-    "won": 51,
-    "lost": 63,
-    "hit": 0.4473684210526316,
-    "exp_hit": 0.5025588353508772,
-    "units": -21.95,
-    "roi": -0.1925384948508284
+    "bets": 120,
+    "won": 53,
+    "lost": 67,
+    "hit": 0.44166666666666665,
+    "exp_hit": 0.5053342269166666,
+    "units": -24.8,
+    "roi": -0.20669629233050918
    },
    {
     "group": "Most likely to hit: 3-leg (all suggestions)",
-    "bets": 114,
-    "won": 36,
-    "lost": 78,
-    "hit": 0.3157894736842105,
-    "exp_hit": 0.3632741413929123,
-    "units": -30.38,
-    "roi": -0.2664503472095788
+    "bets": 120,
+    "won": 37,
+    "lost": 83,
+    "hit": 0.30833333333333335,
+    "exp_hit": 0.3659404343232667,
+    "units": -34.42,
+    "roi": -0.2868517881824332
    },
    {
     "group": "Most likely to hit: 4-leg (all suggestions)",
@@ -774,6 +774,10 @@
  "by_period": {
   "menu": {
    "day": [
+    {
+     "key": "d:2026-12-08",
+     "label": "Tue Dec 8"
+    },
     {
      "key": "d:2026-12-07",
      "label": "Mon Dec 7"
@@ -885,6 +889,274 @@
    ]
   },
   "reports": {
+   "d:2026-12-08": {
+    "days": [
+     "2026-12-08"
+    ],
+    "groups": [
+     {
+      "group": "Value legs",
+      "bets": 0,
+      "won": 0,
+      "lost": 0,
+      "hit": 0.0,
+      "units": 0.0,
+      "roi": 0.0,
+      "exp_hit": null,
+      "clv_n": 0,
+      "beat": null,
+      "lost_clv": null
+     },
+     {
+      "group": "Suggested-parlay legs",
+      "bets": 3,
+      "won": 2,
+      "lost": 1,
+      "hit": 0.667,
+      "units": -0.5,
+      "roi": -0.167,
+      "exp_hit": 0.755,
+      "clv_n": 0,
+      "beat": null,
+      "lost_clv": null
+     },
+     {
+      "group": "All +edge legs",
+      "bets": 0,
+      "won": 0,
+      "lost": 0,
+      "hit": 0.0,
+      "units": 0.0,
+      "roi": 0.0,
+      "exp_hit": null,
+      "clv_n": 0,
+      "beat": null,
+      "lost_clv": null
+     },
+     {
+      "group": "Negative-edge legs (control)",
+      "bets": 362,
+      "won": 262,
+      "lost": 100,
+      "hit": 0.724,
+      "units": -19.03,
+      "roi": -0.053,
+      "exp_hit": 0.719,
+      "clv_n": 0,
+      "beat": null,
+      "lost_clv": null
+     },
+     {
+      "group": "Model 3+ pts above book (shadow)",
+      "bets": 32,
+      "won": 21,
+      "lost": 11,
+      "hit": 0.656,
+      "units": -0.21,
+      "roi": -0.006,
+      "exp_hit": 0.584,
+      "clv_n": 0,
+      "beat": null,
+      "lost_clv": null
+     },
+     {
+      "group": "Every unflagged leg since Nov 24 (compare)",
+      "bets": 346,
+      "won": 246,
+      "lost": 100,
+      "hit": 0.711,
+      "units": -24.01,
+      "roi": -0.069,
+      "exp_hit": 0.718,
+      "clv_n": 0,
+      "beat": null,
+      "lost_clv": null
+     }
+    ],
+    "by_kind": [],
+    "cal_sections": [
+     {
+      "name": "Moneyline picks",
+      "note": "The team the board gave the better chance to win, every game.",
+      "n": 2,
+      "won": 2,
+      "lost": 0,
+      "said": 0.6993,
+      "hit": 1.0,
+      "units": 0.76,
+      "roi": 0.3815,
+      "buckets": [
+       {
+        "label": "60\u201370%",
+        "n": 1,
+        "won": 1,
+        "lost": 0,
+        "said": 0.6322,
+        "hit": 1.0,
+        "units": 0.51
+       },
+       {
+        "label": "70\u201380%",
+        "n": 1,
+        "won": 1,
+        "lost": 0,
+        "said": 0.7664,
+        "hit": 1.0,
+        "units": 0.25
+       }
+      ]
+     },
+     {
+      "name": "Spreads",
+      "note": "The side the board favored on each DraftKings spread.",
+      "n": 2,
+      "won": 0,
+      "lost": 2,
+      "said": 0.5054,
+      "hit": 0.0,
+      "units": -2.0,
+      "roi": -1.0,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 2,
+        "won": 0,
+        "lost": 2,
+        "said": 0.5054,
+        "hit": 0.0,
+        "units": -2.0
+       }
+      ]
+     },
+     {
+      "name": "Totals",
+      "note": "Over or Under, whichever the board favored.",
+      "n": 2,
+      "won": 0,
+      "lost": 2,
+      "said": 0.5,
+      "hit": 0.0,
+      "units": -2.0,
+      "roi": -1.0,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 2,
+        "won": 0,
+        "lost": 2,
+        "said": 0.5,
+        "hit": 0.0,
+        "units": -2.0
+       }
+      ]
+     },
+     {
+      "name": "Alt lines",
+      "note": "Every alt-line rung offered as a parlay leg (overs only, so chances run the full range).",
+      "n": 350,
+      "won": 256,
+      "lost": 94,
+      "said": 0.726,
+      "hit": 0.7314,
+      "units": -17.47,
+      "roi": -0.0499,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 77,
+        "won": 43,
+        "lost": 34,
+        "said": 0.55,
+        "hit": 0.5584,
+        "units": -3.58
+       },
+       {
+        "label": "60\u201370%",
+        "n": 74,
+        "won": 48,
+        "lost": 26,
+        "said": 0.6534,
+        "hit": 0.6486,
+        "units": -4.89
+       },
+       {
+        "label": "70\u201380%",
+        "n": 74,
+        "won": 59,
+        "lost": 15,
+        "said": 0.7527,
+        "hit": 0.7973,
+        "units": 0.04
+       },
+       {
+        "label": "80\u201390%",
+        "n": 101,
+        "won": 83,
+        "lost": 18,
+        "said": 0.8505,
+        "hit": 0.8218,
+        "units": -8.91
+       },
+       {
+        "label": "90\u2013100%",
+        "n": 24,
+        "won": 23,
+        "lost": 1,
+        "said": 0.9088,
+        "hit": 0.9583,
+        "units": -0.13
+       }
+      ]
+     }
+    ],
+    "parlays": {
+     "days": [
+      "2026-12-08"
+     ],
+     "groups": [
+      {
+       "group": "Most likely to hit: \u2605 suggestion",
+       "bets": 1,
+       "won": 0,
+       "lost": 1,
+       "hit": 0.0,
+       "exp_hit": 0.4302,
+       "units": -1.0,
+       "roi": -1.0
+      },
+      {
+       "group": "Most likely to hit: straight (all suggestions)",
+       "bets": 6,
+       "won": 4,
+       "lost": 2,
+       "hit": 0.6666666666666666,
+       "exp_hit": 0.7547,
+       "units": -1.0,
+       "roi": -0.16666666666666666
+      },
+      {
+       "group": "Most likely to hit: 2-leg (all suggestions)",
+       "bets": 6,
+       "won": 2,
+       "lost": 4,
+       "hit": 0.3333333333333333,
+       "exp_hit": 0.5580666666666666,
+       "units": -2.85,
+       "roi": -0.4756944444444445
+      },
+      {
+       "group": "Most likely to hit: 3-leg (all suggestions)",
+       "bets": 6,
+       "won": 1,
+       "lost": 5,
+       "hit": 0.16666666666666666,
+       "exp_hit": 0.4166,
+       "units": -4.05,
+       "roi": -0.6744791666666666
+      }
+     ]
+    }
+   },
    "d:2026-12-07": {
     "days": [
      "2026-12-07"
@@ -8162,7 +8434,8 @@
    },
    "w:2026-12-07": {
     "days": [
-     "2026-12-07"
+     "2026-12-07",
+     "2026-12-08"
     ],
     "groups": [
      {
@@ -8180,11 +8453,11 @@
      },
      {
       "group": "Suggested-parlay legs",
-      "bets": 3,
-      "won": 2,
-      "lost": 1,
+      "bets": 6,
+      "won": 4,
+      "lost": 2,
       "hit": 0.667,
-      "units": -0.5,
+      "units": -1.0,
       "roi": -0.167,
       "exp_hit": 0.755,
       "clv_n": 0,
@@ -8206,39 +8479,39 @@
      },
      {
       "group": "Negative-edge legs (control)",
-      "bets": 626,
-      "won": 427,
-      "lost": 199,
-      "hit": 0.682,
-      "units": -69.85,
-      "roi": -0.112,
-      "exp_hit": 0.721,
+      "bets": 988,
+      "won": 689,
+      "lost": 299,
+      "hit": 0.697,
+      "units": -88.88,
+      "roi": -0.09,
+      "exp_hit": 0.72,
       "clv_n": 0,
       "beat": null,
       "lost_clv": null
      },
      {
       "group": "Model 3+ pts above book (shadow)",
-      "bets": 70,
-      "won": 35,
-      "lost": 35,
-      "hit": 0.5,
-      "units": -17.29,
-      "roi": -0.247,
-      "exp_hit": 0.616,
+      "bets": 102,
+      "won": 56,
+      "lost": 46,
+      "hit": 0.549,
+      "units": -17.5,
+      "roi": -0.172,
+      "exp_hit": 0.606,
       "clv_n": 0,
       "beat": null,
       "lost_clv": null
      },
      {
       "group": "Every unflagged leg since Nov 24 (compare)",
-      "bets": 554,
-      "won": 381,
-      "lost": 173,
-      "hit": 0.688,
-      "units": -56.98,
-      "roi": -0.103,
-      "exp_hit": 0.72,
+      "bets": 900,
+      "won": 627,
+      "lost": 273,
+      "hit": 0.697,
+      "units": -80.99,
+      "roi": -0.09,
+      "exp_hit": 0.719,
       "clv_n": 0,
       "beat": null,
       "lost_clv": null
@@ -8249,13 +8522,13 @@
      {
       "name": "Moneyline picks",
       "note": "The team the board gave the better chance to win, every game.",
-      "n": 4,
-      "won": 3,
+      "n": 6,
+      "won": 5,
       "lost": 1,
-      "said": 0.5986,
-      "hit": 0.75,
-      "units": 0.77,
-      "roi": 0.1917,
+      "said": 0.6322,
+      "hit": 0.8333,
+      "units": 1.53,
+      "roi": 0.255,
       "buckets": [
        {
         "label": "50\u201360%",
@@ -8268,162 +8541,172 @@
        },
        {
         "label": "60\u201370%",
+        "n": 2,
+        "won": 2,
+        "lost": 0,
+        "said": 0.6564,
+        "hit": 1.0,
+        "units": 0.92
+       },
+       {
+        "label": "70\u201380%",
         "n": 1,
         "won": 1,
         "lost": 0,
-        "said": 0.6806,
+        "said": 0.7664,
         "hit": 1.0,
-        "units": 0.41
+        "units": 0.25
        }
       ]
      },
      {
       "name": "Spreads",
       "note": "The side the board favored on each DraftKings spread.",
-      "n": 4,
+      "n": 6,
       "won": 1,
-      "lost": 3,
+      "lost": 5,
       "said": 0.5054,
-      "hit": 0.25,
-      "units": -2.13,
-      "roi": -0.5325,
+      "hit": 0.1667,
+      "units": -4.13,
+      "roi": -0.6883,
       "buckets": [
        {
         "label": "50\u201360%",
-        "n": 4,
+        "n": 6,
         "won": 1,
-        "lost": 3,
+        "lost": 5,
         "said": 0.5054,
-        "hit": 0.25,
-        "units": -2.13
+        "hit": 0.1667,
+        "units": -4.13
        }
       ]
      },
      {
       "name": "Totals",
       "note": "Over or Under, whichever the board favored.",
-      "n": 4,
+      "n": 6,
       "won": 3,
-      "lost": 1,
+      "lost": 3,
       "said": 0.5,
-      "hit": 0.75,
-      "units": 1.73,
-      "roi": 0.4318,
+      "hit": 0.5,
+      "units": -0.27,
+      "roi": -0.0455,
       "buckets": [
        {
         "label": "50\u201360%",
-        "n": 4,
+        "n": 6,
         "won": 3,
-        "lost": 1,
+        "lost": 3,
         "said": 0.5,
-        "hit": 0.75,
-        "units": 1.73
+        "hit": 0.5,
+        "units": -0.27
        }
       ]
      },
      {
       "name": "Alt lines",
       "note": "Every alt-line rung offered as a parlay leg (overs only, so chances run the full range).",
-      "n": 602,
-      "won": 415,
-      "lost": 187,
-      "said": 0.7297,
-      "hit": 0.6894,
-      "units": -68.14,
-      "roi": -0.1132,
+      "n": 952,
+      "won": 671,
+      "lost": 281,
+      "said": 0.7284,
+      "hit": 0.7048,
+      "units": -85.61,
+      "roi": -0.0899,
       "buckets": [
        {
         "label": "50\u201360%",
-        "n": 137,
-        "won": 65,
-        "lost": 72,
-        "said": 0.5556,
-        "hit": 0.4745,
-        "units": -26.36
+        "n": 214,
+        "won": 108,
+        "lost": 106,
+        "said": 0.5536,
+        "hit": 0.5047,
+        "units": -29.94
        },
        {
         "label": "60\u201370%",
-        "n": 107,
-        "won": 68,
-        "lost": 39,
+        "n": 181,
+        "won": 116,
+        "lost": 65,
         "said": 0.6533,
-        "hit": 0.6355,
-        "units": -8.65
+        "hit": 0.6409,
+        "units": -13.54
        },
        {
         "label": "70\u201380%",
-        "n": 139,
-        "won": 101,
-        "lost": 38,
-        "said": 0.7495,
-        "hit": 0.7266,
-        "units": -12.03
+        "n": 213,
+        "won": 160,
+        "lost": 53,
+        "said": 0.7506,
+        "hit": 0.7512,
+        "units": -11.98
        },
        {
         "label": "80\u201390%",
-        "n": 177,
-        "won": 144,
-        "lost": 33,
-        "said": 0.8527,
-        "hit": 0.8136,
-        "units": -17.47
+        "n": 278,
+        "won": 227,
+        "lost": 51,
+        "said": 0.8519,
+        "hit": 0.8165,
+        "units": -26.38
        },
        {
         "label": "90\u2013100%",
-        "n": 42,
-        "won": 37,
-        "lost": 5,
-        "said": 0.9093,
-        "hit": 0.881,
-        "units": -3.63
+        "n": 66,
+        "won": 60,
+        "lost": 6,
+        "said": 0.9091,
+        "hit": 0.9091,
+        "units": -3.77
        }
       ]
      }
     ],
     "parlays": {
      "days": [
-      "2026-12-07"
+      "2026-12-07",
+      "2026-12-08"
      ],
      "groups": [
       {
        "group": "Most likely to hit: \u2605 suggestion",
-       "bets": 1,
+       "bets": 2,
        "won": 0,
-       "lost": 1,
+       "lost": 2,
        "hit": 0.0,
-       "exp_hit": 0.4299,
-       "units": -1.0,
+       "exp_hit": 0.43005000000000004,
+       "units": -2.0,
        "roi": -1.0
       },
       {
        "group": "Most likely to hit: straight (all suggestions)",
-       "bets": 6,
-       "won": 4,
-       "lost": 2,
+       "bets": 12,
+       "won": 8,
+       "lost": 4,
        "hit": 0.6666666666666666,
        "exp_hit": 0.7547,
-       "units": -1.0,
+       "units": -2.0,
        "roi": -0.16666666666666666
       },
       {
        "group": "Most likely to hit: 2-leg (all suggestions)",
-       "bets": 6,
-       "won": 4,
-       "lost": 2,
-       "hit": 0.6666666666666666,
-       "exp_hit": 0.5658666666666666,
-       "units": 0.31,
-       "roi": 0.0521296296296296
+       "bets": 12,
+       "won": 6,
+       "lost": 6,
+       "hit": 0.5,
+       "exp_hit": 0.5619666666666666,
+       "units": -2.54,
+       "roi": -0.21178240740740742
       },
       {
        "group": "Most likely to hit: 3-leg (all suggestions)",
-       "bets": 6,
-       "won": 3,
-       "lost": 3,
-       "hit": 0.5,
-       "exp_hit": 0.41845,
-       "units": -0.01,
-       "roi": -0.001503858024691403
+       "bets": 12,
+       "won": 4,
+       "lost": 8,
+       "hit": 0.3333333333333333,
+       "exp_hit": 0.417525,
+       "units": -4.06,
+       "roi": -0.3379915123456791
       }
      ]
     }
@@ -10316,7 +10599,8 @@
      "2026-12-04",
      "2026-12-05",
      "2026-12-06",
-     "2026-12-07"
+     "2026-12-07",
+     "2026-12-08"
     ],
     "groups": [
      {
@@ -10334,12 +10618,12 @@
      },
      {
       "group": "Suggested-parlay legs",
-      "bets": 21,
-      "won": 13,
-      "lost": 8,
-      "hit": 0.619,
-      "units": -4.73,
-      "roi": -0.225,
+      "bets": 24,
+      "won": 15,
+      "lost": 9,
+      "hit": 0.625,
+      "units": -5.23,
+      "roi": -0.218,
       "exp_hit": 0.754,
       "clv_n": 0,
       "beat": null,
@@ -10360,12 +10644,12 @@
      },
      {
       "group": "Negative-edge legs (control)",
-      "bets": 5561,
-      "won": 4071,
-      "lost": 1490,
+      "bets": 5923,
+      "won": 4333,
+      "lost": 1590,
       "hit": 0.732,
-      "units": -216.87,
-      "roi": -0.039,
+      "units": -235.9,
+      "roi": -0.04,
       "exp_hit": 0.719,
       "clv_n": 0,
       "beat": null,
@@ -10373,12 +10657,12 @@
      },
      {
       "group": "Model 3+ pts above book (shadow)",
-      "bets": 526,
-      "won": 308,
-      "lost": 218,
-      "hit": 0.586,
-      "units": -21.18,
-      "roi": -0.04,
+      "bets": 558,
+      "won": 329,
+      "lost": 229,
+      "hit": 0.59,
+      "units": -21.39,
+      "roi": -0.038,
       "exp_hit": 0.582,
       "clv_n": 0,
       "beat": null,
@@ -10386,12 +10670,12 @@
      },
      {
       "group": "Every unflagged leg since Nov 24 (compare)",
-      "bets": 5035,
-      "won": 3668,
-      "lost": 1367,
-      "hit": 0.729,
-      "units": -218.61,
-      "roi": -0.043,
+      "bets": 5381,
+      "won": 3914,
+      "lost": 1467,
+      "hit": 0.727,
+      "units": -242.62,
+      "roi": -0.045,
       "exp_hit": 0.719,
       "clv_n": 0,
       "beat": null,
@@ -10403,13 +10687,13 @@
      {
       "name": "Moneyline picks",
       "note": "The team the board gave the better chance to win, every game.",
-      "n": 35,
-      "won": 20,
+      "n": 37,
+      "won": 22,
       "lost": 15,
-      "said": 0.665,
-      "hit": 0.5714,
-      "units": -6.78,
-      "roi": -0.1937,
+      "said": 0.6669,
+      "hit": 0.5946,
+      "units": -6.01,
+      "roi": -0.1626,
       "buckets": [
        {
         "label": "50\u201360%",
@@ -10422,21 +10706,21 @@
        },
        {
         "label": "60\u201370%",
-        "n": 11,
-        "won": 8,
+        "n": 12,
+        "won": 9,
         "lost": 3,
-        "said": 0.6384,
-        "hit": 0.7273,
-        "units": 1.08
+        "said": 0.6378,
+        "hit": 0.75,
+        "units": 1.59
        },
        {
         "label": "70\u201380%",
-        "n": 11,
-        "won": 7,
+        "n": 12,
+        "won": 8,
         "lost": 4,
-        "said": 0.7517,
-        "hit": 0.6364,
-        "units": -2.16
+        "said": 0.7529,
+        "hit": 0.6667,
+        "units": -1.91
        },
        {
         "label": "80\u201390%",
@@ -10452,102 +10736,102 @@
      {
       "name": "Spreads",
       "note": "The side the board favored on each DraftKings spread.",
-      "n": 35,
+      "n": 37,
       "won": 16,
-      "lost": 19,
+      "lost": 21,
       "said": 0.5057,
-      "hit": 0.4571,
-      "units": -4.85,
-      "roi": -0.1385,
+      "hit": 0.4324,
+      "units": -6.85,
+      "roi": -0.185,
       "buckets": [
        {
         "label": "50\u201360%",
-        "n": 35,
+        "n": 37,
         "won": 16,
-        "lost": 19,
+        "lost": 21,
         "said": 0.5057,
-        "hit": 0.4571,
-        "units": -4.85
+        "hit": 0.4324,
+        "units": -6.85
        }
       ]
      },
      {
       "name": "Totals",
       "note": "Over or Under, whichever the board favored.",
-      "n": 35,
+      "n": 37,
       "won": 20,
-      "lost": 15,
+      "lost": 17,
       "said": 0.5004,
-      "hit": 0.5714,
-      "units": 3.13,
-      "roi": 0.0895,
+      "hit": 0.5405,
+      "units": 1.13,
+      "roi": 0.0306,
       "buckets": [
        {
         "label": "50\u201360%",
-        "n": 35,
+        "n": 37,
         "won": 20,
-        "lost": 15,
+        "lost": 17,
         "said": 0.5004,
-        "hit": 0.5714,
-        "units": 3.13
+        "hit": 0.5405,
+        "units": 1.13
        }
       ]
      },
      {
       "name": "Alt lines",
       "note": "Every alt-line rung offered as a parlay leg (overs only, so chances run the full range).",
-      "n": 5351,
-      "won": 3966,
-      "lost": 1385,
-      "said": 0.728,
-      "hit": 0.7412,
-      "units": -211.32,
-      "roi": -0.0395,
+      "n": 5701,
+      "won": 4222,
+      "lost": 1479,
+      "said": 0.7279,
+      "hit": 0.7406,
+      "units": -228.79,
+      "roi": -0.0401,
       "buckets": [
        {
         "label": "50\u201360%",
-        "n": 1142,
-        "won": 635,
-        "lost": 507,
-        "said": 0.5507,
-        "hit": 0.556,
-        "units": -53.49
+        "n": 1219,
+        "won": 678,
+        "lost": 541,
+        "said": 0.5506,
+        "hit": 0.5562,
+        "units": -57.07
        },
        {
         "label": "60\u201370%",
-        "n": 1113,
-        "won": 754,
-        "lost": 359,
-        "said": 0.6514,
-        "hit": 0.6774,
-        "units": -21.45
+        "n": 1187,
+        "won": 802,
+        "lost": 385,
+        "said": 0.6515,
+        "hit": 0.6757,
+        "units": -26.34
        },
        {
         "label": "70\u201380%",
-        "n": 1202,
-        "won": 913,
-        "lost": 289,
+        "n": 1276,
+        "won": 972,
+        "lost": 304,
         "said": 0.7521,
-        "hit": 0.7596,
-        "units": -57.34
+        "hit": 0.7618,
+        "units": -57.3
        },
        {
         "label": "80\u201390%",
-        "n": 1532,
-        "won": 1332,
-        "lost": 200,
-        "said": 0.8543,
-        "hit": 0.8695,
-        "units": -61.68
+        "n": 1633,
+        "won": 1415,
+        "lost": 218,
+        "said": 0.854,
+        "hit": 0.8665,
+        "units": -70.59
        },
        {
         "label": "90\u2013100%",
-        "n": 362,
-        "won": 332,
-        "lost": 30,
+        "n": 386,
+        "won": 355,
+        "lost": 31,
         "said": 0.9086,
-        "hit": 0.9171,
-        "units": -17.36
+        "hit": 0.9197,
+        "units": -17.49
        }
       ]
      }
@@ -10560,48 +10844,49 @@
       "2026-12-04",
       "2026-12-05",
       "2026-12-06",
-      "2026-12-07"
+      "2026-12-07",
+      "2026-12-08"
      ],
      "groups": [
       {
        "group": "Most likely to hit: \u2605 suggestion",
-       "bets": 7,
+       "bets": 8,
        "won": 1,
-       "lost": 6,
-       "hit": 0.14285714285714285,
-       "exp_hit": 0.42965714285714285,
-       "units": -5.02,
-       "roi": -0.7172619047619049
+       "lost": 7,
+       "hit": 0.125,
+       "exp_hit": 0.429725,
+       "units": -6.02,
+       "roi": -0.7526041666666667
       },
       {
        "group": "Most likely to hit: straight (all suggestions)",
-       "bets": 42,
-       "won": 26,
-       "lost": 16,
-       "hit": 0.6190476190476191,
-       "exp_hit": 0.7544357142857143,
-       "units": -9.49,
-       "roi": -0.22599380874267533
+       "bets": 48,
+       "won": 30,
+       "lost": 18,
+       "hit": 0.625,
+       "exp_hit": 0.75446875,
+       "units": -10.49,
+       "roi": -0.21857791598317425
       },
       {
        "group": "Most likely to hit: 2-leg (all suggestions)",
-       "bets": 42,
-       "won": 21,
-       "lost": 21,
-       "hit": 0.5,
-       "exp_hit": 0.5636285714285714,
-       "units": -8.69,
-       "roi": -0.20686335112240808
+       "bets": 48,
+       "won": 23,
+       "lost": 25,
+       "hit": 0.4791666666666667,
+       "exp_hit": 0.5629333333333334,
+       "units": -11.54,
+       "roi": -0.24046723778766263
       },
       {
        "group": "Most likely to hit: 3-leg (all suggestions)",
-       "bets": 42,
-       "won": 15,
-       "lost": 27,
-       "hit": 0.35714285714285715,
-       "exp_hit": 0.42129047619047616,
-       "units": -11.79,
-       "roi": -0.2807820993851094
+       "bets": 48,
+       "won": 16,
+       "lost": 32,
+       "hit": 0.3333333333333333,
+       "exp_hit": 0.42070416666666666,
+       "units": -15.84,
+       "roi": -0.32999423279530404
       }
      ]
     }
@@ -13057,6 +13342,34 @@
    "aa": 120,
    "k": [
     "d:2026-12-07",
+    "w:2026-12-07",
+    "m:2026-12"
+   ]
+  },
+  {
+   "d": "2026-12-08",
+   "g": "BOS @ ATL",
+   "ph": 106,
+   "pa": 111,
+   "p": 0.653,
+   "ah": 97,
+   "aa": 111,
+   "k": [
+    "d:2026-12-08",
+    "w:2026-12-07",
+    "m:2026-12"
+   ]
+  },
+  {
+   "d": "2026-12-08",
+   "g": "SA @ MEM",
+   "ph": 104,
+   "pa": 114,
+   "p": 0.767,
+   "ah": 91,
+   "aa": 109,
+   "k": [
+    "d:2026-12-08",
     "w:2026-12-07",
     "m:2026-12"
    ]
@@ -16487,97 +16800,97 @@
    "2026-12-08|4251-pts-alt14": [
     "Paul George 14+ points",
     "BOS @ ATL",
-    null
+    "loss"
    ],
    "2026-12-08|4066354-pts-alt10": [
     "Payton Pritchard 10+ points",
     "BOS @ ATL",
-    null
+    "win"
    ],
    "2026-12-08|4278039-pts-alt15": [
     "Nickeil Alexander-Walker 15+ points",
     "BOS @ ATL",
-    null
+    "win"
    ],
    "2026-12-08|4351852-reb-alt4": [
     "Mitchell Robinson 4+ rebounds",
     "BOS @ ATL",
-    null
+    "win"
    ],
    "2026-12-08|4433083-pts-alt12": [
     "Cam Spencer 12+ points",
     "SA @ MEM",
-    null
+    "win"
    ],
    "2026-12-08|4600663-pts-alt6": [
     "Zach Edey 6+ points",
     "SA @ MEM",
-    null
+    "loss"
    ],
    "2026-12-08|4845367-reb-alt4": [
     "Stephon Castle 4+ rebounds",
     "SA @ MEM",
-    null
+    "win"
    ],
    "2026-12-08|4395723-reb-alt3": [
     "Keldon Johnson 3+ rebounds",
     "SA @ MEM",
-    null
+    "loss"
    ],
    "2026-12-08|4592479-reb-alt3": [
     "Julian Champagnie 3+ rebounds",
     "SA @ MEM",
-    null
+    "win"
    ],
    "2026-12-08|3078576-ast-alt4": [
     "Derrick White 4+ assists",
     "BOS @ ATL",
-    null
+    "win"
    ],
    "2026-12-08|5104157-pts-alt25": [
     "Victor Wembanyama 25+ points",
     "SA @ MEM",
-    null
+    "win"
    ],
    "2026-12-08|4701230-reb-alt8": [
     "Jalen Johnson 8+ rebounds",
     "BOS @ ATL",
-    null
+    "loss"
    ],
    "2026-12-08|4065648-pts-alt21": [
     "Jayson Tatum 21+ points",
     "BOS @ ATL",
-    null
+    "win"
    ],
    "2026-12-08|4395630-pts-alt8": [
     "Devin Vassell 8+ points",
     "SA @ MEM",
-    null
+    "win"
    ],
    "2026-12-08|4701230-pts-alt17": [
     "Jalen Johnson 17+ points",
     "BOS @ ATL",
-    null
+    "loss"
    ],
    "2026-12-08|4869342-pts-alt7": [
     "Dyson Daniels 7+ points",
     "BOS @ ATL",
-    null
+    "win"
    ],
    "2026-12-08|5037871-pts-alt15": [
     "Dylan Harper 15+ points",
     "SA @ MEM",
-    null
+    "loss"
    ],
    "2026-12-08|4397424-pts-alt7": [
     "Neemias Queta 7+ points",
     "BOS @ ATL",
-    null
+    "win"
    ],
    "2026-12-08|4594326-reb-alt3": [
     "Kris Murray 3+ rebounds",
     "SA @ MEM",
-    null
+    "loss"
    ]
   },
   "slips": [
@@ -36695,8395 +37008,11 @@
  },
  "pending": {
   "push": true,
-  "g": [
-   [
-    "groups",
-    "Negative-edge legs (control)"
-   ],
-   [
-    "groups",
-    "Model 3+ pts above book (shadow)"
-   ],
-   [
-    "groups",
-    "Every unflagged leg since Nov 24 (compare)"
-   ],
-   [
-    "groups",
-    "Suggested-parlay legs"
-   ],
-   [
-    "parlays.groups",
-    "Most likely to hit: straight (all suggestions)"
-   ],
-   [
-    "parlays.groups",
-    "Most likely to hit: 2-leg (all suggestions)"
-   ],
-   [
-    "parlays.groups",
-    "Most likely to hit: 3-leg (all suggestions)"
-   ],
-   [
-    "parlays.groups",
-    "Most likely to hit: \u2605 suggestion"
-   ]
-  ],
-  "c": [
-   [
-    "cal_sections",
-    "Spreads",
-    true,
-    "The side the board favored on each DraftKings spread."
-   ],
-   [
-    "cal_sections",
-    "Totals",
-    true,
-    "Over or Under, whichever the board favored."
-   ],
-   [
-    "cal_sections",
-    "Moneyline picks",
-    true,
-    "The team the board gave the better chance to win, every game."
-   ],
-   [
-    "cal_sections",
-    "Alt lines",
-    false,
-    "Every alt-line rung offered as a parlay leg (overs only, so chances run the full range)."
-   ]
-  ],
-  "per": {
-   "d:2026-12-08": "Tue Dec 8",
-   "w:2026-12-07": "Dec 7 \u2013 13",
-   "m:2026-12": "December 2026"
-  },
-  "days": {
-   "2026-12-08": [
-    "d:2026-12-08",
-    "w:2026-12-07",
-    "m:2026-12"
-   ]
-  },
-  "legs": [
-   [
-    "2026-12-08|401937079-sp-ATL",
-    "2026-12-08",
-    [
-     "401937079",
-     "sp",
-     null,
-     "home",
-     5.5,
-     null,
-     null
-    ],
-    -115,
-    0.5108,
-    [
-     0,
-     1,
-     2
-    ],
-    [
-     0
-    ]
-   ],
-   [
-    "2026-12-08|401937079-sp-BOS",
-    "2026-12-08",
-    [
-     "401937079",
-     "sp",
-     null,
-     "away",
-     -5.5,
-     null,
-     null
-    ],
-    -105,
-    0.4892,
-    [
-     0,
-     2
-    ],
-    []
-   ],
-   [
-    "2026-12-08|401937079-to-Over",
-    "2026-12-08",
-    [
-     "401937079",
-     "tot",
-     null,
-     "Over",
-     217.5,
-     null,
-     null
-    ],
-    -110,
-    0.5,
-    [
-     0,
-     2
-    ],
-    [
-     1
-    ]
-   ],
-   [
-    "2026-12-08|401937079-to-Under",
-    "2026-12-08",
-    [
-     "401937079",
-     "tot",
-     null,
-     "Under",
-     217.5,
-     null,
-     null
-    ],
-    -110,
-    0.5,
-    [
-     0,
-     2
-    ],
-    []
-   ],
-   [
-    "2026-12-08|401937079-ml-ATL",
-    "2026-12-08",
-    [
-     "401937079",
-     "ml",
-     null,
-     "home",
-     null,
-     null,
-     null
-    ],
-    160,
-    0.3678,
-    [
-     0,
-     1,
-     2
-    ],
-    []
-   ],
-   [
-    "2026-12-08|401937079-ml-BOS",
-    "2026-12-08",
-    [
-     "401937079",
-     "ml",
-     null,
-     "away",
-     null,
-     null,
-     null
-    ],
-    -195,
-    0.6322,
-    [
-     0,
-     2
-    ],
-    [
-     2
-    ]
-   ],
-   [
-    "2026-12-08|401937080-sp-MEM",
-    "2026-12-08",
-    [
-     "401937080",
-     "sp",
-     null,
-     "home",
-     9.5,
-     null,
-     null
-    ],
-    -110,
-    0.5,
-    [
-     0,
-     1,
-     2
-    ],
-    [
-     0
-    ]
-   ],
-   [
-    "2026-12-08|401937080-sp-SA",
-    "2026-12-08",
-    [
-     "401937080",
-     "sp",
-     null,
-     "away",
-     -9.5,
-     null,
-     null
-    ],
-    -110,
-    0.5,
-    [
-     0,
-     2
-    ],
-    []
-   ],
-   [
-    "2026-12-08|401937080-to-Over",
-    "2026-12-08",
-    [
-     "401937080",
-     "tot",
-     null,
-     "Over",
-     217.5,
-     null,
-     null
-    ],
-    -110,
-    0.5,
-    [
-     0,
-     1,
-     2
-    ],
-    [
-     1
-    ]
-   ],
-   [
-    "2026-12-08|401937080-to-Under",
-    "2026-12-08",
-    [
-     "401937080",
-     "tot",
-     null,
-     "Under",
-     217.5,
-     null,
-     null
-    ],
-    -110,
-    0.5,
-    [
-     0,
-     2
-    ],
-    []
-   ],
-   [
-    "2026-12-08|401937080-ml-MEM",
-    "2026-12-08",
-    [
-     "401937080",
-     "ml",
-     null,
-     "home",
-     null,
-     null,
-     null
-    ],
-    310,
-    0.2336,
-    [
-     0,
-     1,
-     2
-    ],
-    []
-   ],
-   [
-    "2026-12-08|401937080-ml-SA",
-    "2026-12-08",
-    [
-     "401937080",
-     "ml",
-     null,
-     "away",
-     null,
-     null,
-     null
-    ],
-    -400,
-    0.7664,
-    [
-     0,
-     2
-    ],
-    [
-     2
-    ]
-   ],
-   [
-    "2026-12-08|4251-pts-alt9",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     8.5,
-     "4251",
-     null
-    ],
-    -2800,
-    0.9109,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4251-pts-alt10",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     9.5,
-     "4251",
-     null
-    ],
-    -1800,
-    0.8937,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4251-pts-alt11",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     10.5,
-     "4251",
-     null
-    ],
-    -1100,
-    0.8648,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4251-pts-alt12",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     11.5,
-     "4251",
-     null
-    ],
-    -750,
-    0.8324,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4251-pts-alt13",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     12.5,
-     "4251",
-     null
-    ],
-    -525,
-    0.7925,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4251-pts-alt14",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     13.5,
-     "4251",
-     null
-    ],
-    -400,
-    0.7547,
-    [
-     3,
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4251-pts-alt15",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     14.5,
-     "4251",
-     null
-    ],
-    -300,
-    0.7075,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4251-pts-alt16",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     15.5,
-     "4251",
-     null
-    ],
-    -230,
-    0.6575,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4251-pts-alt17",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     16.5,
-     "4251",
-     null
-    ],
-    -180,
-    0.6065,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4251-pts-alt18",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     17.5,
-     "4251",
-     null
-    ],
-    -140,
-    0.5503,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4251-reb-alt3",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     2.5,
-     "4251",
-     null
-    ],
-    -950,
-    0.8535,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4251-reb-alt4",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     3.5,
-     "4251",
-     null
-    ],
-    -375,
-    0.7448,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4251-reb-alt5",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     4.5,
-     "4251",
-     null
-    ],
-    -170,
-    0.594,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4251-ast-alt2",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "ast",
-     "Over",
-     1.5,
-     "4251",
-     null
-    ],
-    -650,
-    0.8176,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4251-ast-alt3",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "ast",
-     "Over",
-     2.5,
-     "4251",
-     null
-    ],
-    -210,
-    0.6391,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|3078576-pts-alt5",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     4.5,
-     "3078576",
-     null
-    ],
-    -3000,
-    0.913,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|3078576-pts-alt6",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     5.5,
-     "3078576",
-     null
-    ],
-    -1500,
-    0.8844,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|3078576-pts-alt7",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     6.5,
-     "3078576",
-     null
-    ],
-    -950,
-    0.8535,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|3078576-pts-alt8",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     7.5,
-     "3078576",
-     null
-    ],
-    -600,
-    0.8086,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|3078576-pts-alt9",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     8.5,
-     "3078576",
-     null
-    ],
-    -425,
-    0.7637,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|3078576-pts-alt10",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     9.5,
-     "3078576",
-     null
-    ],
-    -280,
-    0.6951,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|3078576-pts-alt11",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     10.5,
-     "3078576",
-     null
-    ],
-    -205,
-    0.6341,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|3078576-pts-alt12",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     11.5,
-     "3078576",
-     null
-    ],
-    -150,
-    0.566,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|3078576-pts-alt13",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     12.5,
-     "3078576",
-     null
-    ],
-    -115,
-    0.5046,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|3078576-reb-alt2",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     1.5,
-     "3078576",
-     null
-    ],
-    -800,
-    0.8386,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|3078576-reb-alt3",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     2.5,
-     "3078576",
-     null
-    ],
-    -235,
-    0.6618,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|3078576-ast-alt2",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "ast",
-     "Over",
-     1.5,
-     "3078576",
-     null
-    ],
-    -3000,
-    0.913,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|3078576-ast-alt3",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "ast",
-     "Over",
-     2.5,
-     "3078576",
-     null
-    ],
-    -800,
-    0.8386,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|3078576-ast-alt4",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "ast",
-     "Over",
-     3.5,
-     "3078576",
-     null
-    ],
-    -320,
-    0.7188,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|3078576-ast-alt5",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "ast",
-     "Over",
-     4.5,
-     "3078576",
-     null
-    ],
-    -150,
-    0.566,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4065648-pts-alt14",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     13.5,
-     "4065648",
-     null
-    ],
-    -3000,
-    0.913,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4065648-pts-alt15",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     14.5,
-     "4065648",
-     null
-    ],
-    -2500,
-    0.9071,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4065648-pts-alt16",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     15.5,
-     "4065648",
-     null
-    ],
-    -1500,
-    0.8844,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4065648-pts-alt17",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     16.5,
-     "4065648",
-     null
-    ],
-    -1100,
-    0.8648,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4065648-pts-alt18",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     17.5,
-     "4065648",
-     null
-    ],
-    -800,
-    0.8386,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4065648-pts-alt19",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     18.5,
-     "4065648",
-     null
-    ],
-    -600,
-    0.8086,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4065648-pts-alt20",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     19.5,
-     "4065648",
-     null
-    ],
-    -475,
-    0.7793,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4065648-pts-alt21",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     20.5,
-     "4065648",
-     null
-    ],
-    -375,
-    0.7448,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4065648-pts-alt22",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     21.5,
-     "4065648",
-     null
-    ],
-    -280,
-    0.6951,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4065648-pts-alt23",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     22.5,
-     "4065648",
-     null
-    ],
-    -230,
-    0.6575,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4065648-pts-alt24",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     23.5,
-     "4065648",
-     null
-    ],
-    -185,
-    0.6124,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4065648-pts-alt25",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     24.5,
-     "4065648",
-     null
-    ],
-    -150,
-    0.566,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4065648-pts-alt26",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     25.5,
-     "4065648",
-     null
-    ],
-    -125,
-    0.5241,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4065648-reb-alt4",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     3.5,
-     "4065648",
-     null
-    ],
-    -2500,
-    0.9071,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4065648-reb-alt5",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     4.5,
-     "4065648",
-     null
-    ],
-    -950,
-    0.8535,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4065648-reb-alt6",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     5.5,
-     "4065648",
-     null
-    ],
-    -450,
-    0.7719,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4065648-reb-alt7",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     6.5,
-     "4065648",
-     null
-    ],
-    -235,
-    0.6618,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4065648-reb-alt8",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     7.5,
-     "4065648",
-     null
-    ],
-    -135,
-    0.542,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4065648-ast-alt4",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "ast",
-     "Over",
-     3.5,
-     "4065648",
-     null
-    ],
-    -1500,
-    0.8844,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4065648-ast-alt5",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "ast",
-     "Over",
-     4.5,
-     "4065648",
-     null
-    ],
-    -575,
-    0.8036,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4065648-ast-alt6",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "ast",
-     "Over",
-     5.5,
-     "4065648",
-     null
-    ],
-    -275,
-    0.6918,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4065648-ast-alt7",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "ast",
-     "Over",
-     6.5,
-     "4065648",
-     null
-    ],
-    -140,
-    0.5503,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4065804-pts-alt5",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     4.5,
-     "4065804",
-     null
-    ],
-    -205,
-    0.6341,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4065804-pts-alt6",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     5.5,
-     "4065804",
-     null
-    ],
-    -140,
-    0.5503,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4065804-reb-alt2",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     1.5,
-     "4065804",
-     null
-    ],
-    -255,
-    0.6777,
-    [
-     0,
-     1,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4066259-pts-alt6",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     5.5,
-     "4066259",
-     null
-    ],
-    -3000,
-    0.913,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4066259-pts-alt7",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     6.5,
-     "4066259",
-     null
-    ],
-    -1500,
-    0.8844,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4066259-pts-alt8",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     7.5,
-     "4066259",
-     null
-    ],
-    -900,
-    0.8491,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4066259-pts-alt9",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     8.5,
-     "4066259",
-     null
-    ],
-    -600,
-    0.8086,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4066259-pts-alt10",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     9.5,
-     "4066259",
-     null
-    ],
-    -425,
-    0.7637,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4066259-pts-alt11",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     10.5,
-     "4066259",
-     null
-    ],
-    -300,
-    0.7075,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4066259-pts-alt12",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     11.5,
-     "4066259",
-     null
-    ],
-    -210,
-    0.6391,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4066259-pts-alt13",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     12.5,
-     "4066259",
-     null
-    ],
-    -155,
-    0.5734,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4066259-pts-alt14",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     13.5,
-     "4066259",
-     null
-    ],
-    -115,
-    0.5046,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4066259-reb-alt2",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     1.5,
-     "4066259",
-     null
-    ],
-    -1100,
-    0.8648,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4066259-reb-alt3",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     2.5,
-     "4066259",
-     null
-    ],
-    -330,
-    0.724,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4066259-reb-alt4",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     3.5,
-     "4066259",
-     null
-    ],
-    -135,
-    0.542,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4066259-ast-alt3",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "ast",
-     "Over",
-     2.5,
-     "4066259",
-     null
-    ],
-    -1300,
-    0.876,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4066259-ast-alt4",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "ast",
-     "Over",
-     3.5,
-     "4066259",
-     null
-    ],
-    -475,
-    0.7793,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4066259-ast-alt5",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "ast",
-     "Over",
-     4.5,
-     "4066259",
-     null
-    ],
-    -220,
-    0.6486,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4066259-ast-alt6",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "ast",
-     "Over",
-     5.5,
-     "4066259",
-     null
-    ],
-    -120,
-    0.5146,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4066354-pts-alt6",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     5.5,
-     "4066354",
-     null
-    ],
-    -2200,
-    0.9024,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4066354-pts-alt7",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     6.5,
-     "4066354",
-     null
-    ],
-    -1400,
-    0.8805,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4066354-pts-alt8",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     7.5,
-     "4066354",
-     null
-    ],
-    -850,
-    0.8441,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4066354-pts-alt9",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     8.5,
-     "4066354",
-     null
-    ],
-    -575,
-    0.8036,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4066354-pts-alt10",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     9.5,
-     "4066354",
-     null
-    ],
-    -400,
-    0.7547,
-    [
-     3,
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4066354-pts-alt11",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     10.5,
-     "4066354",
-     null
-    ],
-    -280,
-    0.6951,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4066354-pts-alt12",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     11.5,
-     "4066354",
-     null
-    ],
-    -205,
-    0.6341,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4066354-pts-alt13",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     12.5,
-     "4066354",
-     null
-    ],
-    -155,
-    0.5734,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4066354-pts-alt14",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     13.5,
-     "4066354",
-     null
-    ],
-    -120,
-    0.5146,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4066354-reb-alt2",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     1.5,
-     "4066354",
-     null
-    ],
-    -525,
-    0.7925,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4066354-reb-alt3",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     2.5,
-     "4066354",
-     null
-    ],
-    -170,
-    0.594,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4066354-ast-alt2",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "ast",
-     "Over",
-     1.5,
-     "4066354",
-     null
-    ],
-    -1800,
-    0.8937,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4066354-ast-alt3",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "ast",
-     "Over",
-     2.5,
-     "4066354",
-     null
-    ],
-    -525,
-    0.7925,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4066354-ast-alt4",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "ast",
-     "Over",
-     3.5,
-     "4066354",
-     null
-    ],
-    -220,
-    0.6486,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4278039-pts-alt10",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     9.5,
-     "4278039",
-     null
-    ],
-    -2500,
-    0.9071,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4278039-pts-alt11",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     10.5,
-     "4278039",
-     null
-    ],
-    -1500,
-    0.8844,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4278039-pts-alt12",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     11.5,
-     "4278039",
-     null
-    ],
-    -1100,
-    0.8648,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4278039-pts-alt13",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     12.5,
-     "4278039",
-     null
-    ],
-    -750,
-    0.8324,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4278039-pts-alt14",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     13.5,
-     "4278039",
-     null
-    ],
-    -575,
-    0.8036,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4278039-pts-alt15",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     14.5,
-     "4278039",
-     null
-    ],
-    -400,
-    0.7547,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4278039-pts-alt16",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     15.5,
-     "4278039",
-     null
-    ],
-    -300,
-    0.7075,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4278039-pts-alt17",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     16.5,
-     "4278039",
-     null
-    ],
-    -245,
-    0.6699,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4278039-pts-alt18",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     17.5,
-     "4278039",
-     null
-    ],
-    -185,
-    0.6124,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4278039-pts-alt19",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     18.5,
-     "4278039",
-     null
-    ],
-    -150,
-    0.566,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4278039-pts-alt20",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     19.5,
-     "4278039",
-     null
-    ],
-    -120,
-    0.5146,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4278039-reb-alt2",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     1.5,
-     "4278039",
-     null
-    ],
-    -500,
-    0.7862,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4278039-reb-alt3",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     2.5,
-     "4278039",
-     null
-    ],
-    -165,
-    0.5874,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4278039-ast-alt2",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "ast",
-     "Over",
-     1.5,
-     "4278039",
-     null
-    ],
-    -300,
-    0.7075,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4280151-pts-alt5",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     4.5,
-     "4280151",
-     null
-    ],
-    -550,
-    0.7983,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4280151-pts-alt6",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     5.5,
-     "4280151",
-     null
-    ],
-    -340,
-    0.729,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4280151-pts-alt7",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     6.5,
-     "4280151",
-     null
-    ],
-    -230,
-    0.6575,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4280151-pts-alt8",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     7.5,
-     "4280151",
-     null
-    ],
-    -165,
-    0.5874,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4280151-pts-alt9",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     8.5,
-     "4280151",
-     null
-    ],
-    -115,
-    0.5046,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4280151-reb-alt2",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     1.5,
-     "4280151",
-     null
-    ],
-    -180,
-    0.6065,
-    [
-     0,
-     1,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4351852-reb-alt2",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     1.5,
-     "4351852",
-     null
-    ],
-    -1300,
-    0.876,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4351852-reb-alt3",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     2.5,
-     "4351852",
-     null
-    ],
-    -700,
-    0.8255,
-    [
-     0,
-     1,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4351852-reb-alt4",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     3.5,
-     "4351852",
-     null
-    ],
-    -400,
-    0.7547,
-    [
-     0,
-     1,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4351852-reb-alt5",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     4.5,
-     "4351852",
-     null
-    ],
-    -235,
-    0.6618,
-    [
-     0,
-     1,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4351852-reb-alt6",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     5.5,
-     "4351852",
-     null
-    ],
-    -155,
-    0.5734,
-    [
-     0,
-     1,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4395630-pts-alt5",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     4.5,
-     "4395630",
-     null
-    ],
-    -1500,
-    0.8844,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4395630-pts-alt6",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     5.5,
-     "4395630",
-     null
-    ],
-    -900,
-    0.8491,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4395630-pts-alt7",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     6.5,
-     "4395630",
-     null
-    ],
-    -550,
-    0.7983,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4395630-pts-alt8",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     7.5,
-     "4395630",
-     null
-    ],
-    -375,
-    0.7448,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4395630-pts-alt9",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     8.5,
-     "4395630",
-     null
-    ],
-    -255,
-    0.6777,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4395630-pts-alt10",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     9.5,
-     "4395630",
-     null
-    ],
-    -180,
-    0.6065,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4395630-pts-alt11",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     10.5,
-     "4395630",
-     null
-    ],
-    -135,
-    0.542,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4395630-reb-alt2",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     1.5,
-     "4395630",
-     null
-    ],
-    -1100,
-    0.8648,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4395630-reb-alt3",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     2.5,
-     "4395630",
-     null
-    ],
-    -300,
-    0.7075,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4395630-reb-alt4",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     3.5,
-     "4395630",
-     null
-    ],
-    -120,
-    0.5146,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4395630-ast-alt2",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "ast",
-     "Over",
-     1.5,
-     "4395630",
-     null
-    ],
-    -350,
-    0.7338,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4395630-ast-alt3",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "ast",
-     "Over",
-     2.5,
-     "4395630",
-     null
-    ],
-    -115,
-    0.5046,
-    [
-     0,
-     1,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4395723-pts-alt5",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     4.5,
-     "4395723",
-     null
-    ],
-    -320,
-    0.7188,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4395723-pts-alt6",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     5.5,
-     "4395723",
-     null
-    ],
-    -195,
-    0.6236,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4395723-pts-alt7",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     6.5,
-     "4395723",
-     null
-    ],
-    -125,
-    0.5241,
-    [
-     0,
-     1,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4395723-reb-alt2",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     1.5,
-     "4395723",
-     null
-    ],
-    -1200,
-    0.8708,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4395723-reb-alt3",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     2.5,
-     "4395723",
-     null
-    ],
-    -375,
-    0.7448,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4395723-reb-alt4",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     3.5,
-     "4395723",
-     null
-    ],
-    -150,
-    0.566,
-    [
-     0,
-     1,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4397183-pts-alt6",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     5.5,
-     "4397183",
-     null
-    ],
-    -2200,
-    0.9024,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4397183-pts-alt7",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     6.5,
-     "4397183",
-     null
-    ],
-    -1400,
-    0.8805,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4397183-pts-alt8",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     7.5,
-     "4397183",
-     null
-    ],
-    -900,
-    0.8491,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4397183-pts-alt9",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     8.5,
-     "4397183",
-     null
-    ],
-    -600,
-    0.8086,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4397183-pts-alt10",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     9.5,
-     "4397183",
-     null
-    ],
-    -425,
-    0.7637,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4397183-pts-alt11",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     10.5,
-     "4397183",
-     null
-    ],
-    -300,
-    0.7075,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4397183-pts-alt12",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     11.5,
-     "4397183",
-     null
-    ],
-    -230,
-    0.6575,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4397183-pts-alt13",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     12.5,
-     "4397183",
-     null
-    ],
-    -180,
-    0.6065,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4397183-pts-alt14",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     13.5,
-     "4397183",
-     null
-    ],
-    -135,
-    0.542,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4397183-reb-alt2",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     1.5,
-     "4397183",
-     null
-    ],
-    -950,
-    0.8535,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4397183-reb-alt3",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     2.5,
-     "4397183",
-     null
-    ],
-    -280,
-    0.6951,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4397183-reb-alt4",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     3.5,
-     "4397183",
-     null
-    ],
-    -120,
-    0.5146,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4397183-ast-alt2",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "ast",
-     "Over",
-     1.5,
-     "4397183",
-     null
-    ],
-    -165,
-    0.5874,
-    [
-     0,
-     1,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4397424-pts-alt5",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     4.5,
-     "4397424",
-     null
-    ],
-    -900,
-    0.8491,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4397424-pts-alt6",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     5.5,
-     "4397424",
-     null
-    ],
-    -650,
-    0.8176,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4397424-pts-alt7",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     6.5,
-     "4397424",
-     null
-    ],
-    -350,
-    0.7338,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4397424-pts-alt8",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     7.5,
-     "4397424",
-     null
-    ],
-    -255,
-    0.6777,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4397424-pts-alt9",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     8.5,
-     "4397424",
-     null
-    ],
-    -165,
-    0.5874,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4397424-pts-alt10",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     9.5,
-     "4397424",
-     null
-    ],
-    -125,
-    0.5241,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4397424-reb-alt3",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     2.5,
-     "4397424",
-     null
-    ],
-    -2800,
-    0.9109,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4397424-reb-alt4",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     3.5,
-     "4397424",
-     null
-    ],
-    -1100,
-    0.8648,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4397424-reb-alt5",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     4.5,
-     "4397424",
-     null
-    ],
-    -475,
-    0.7793,
-    [
-     0,
-     1,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4397424-reb-alt6",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     5.5,
-     "4397424",
-     null
-    ],
-    -235,
-    0.6618,
-    [
-     0,
-     1,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4397424-reb-alt7",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     6.5,
-     "4397424",
-     null
-    ],
-    -135,
-    0.542,
-    [
-     0,
-     1,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4397424-ast-alt2",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "ast",
-     "Over",
-     1.5,
-     "4397424",
-     null
-    ],
-    -135,
-    0.542,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4431680-pts-alt5",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     4.5,
-     "4431680",
-     null
-    ],
-    -2800,
-    0.9109,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4431680-pts-alt6",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     5.5,
-     "4431680",
-     null
-    ],
-    -1500,
-    0.8844,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4431680-pts-alt7",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     6.5,
-     "4431680",
-     null
-    ],
-    -950,
-    0.8535,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4431680-pts-alt8",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     7.5,
-     "4431680",
-     null
-    ],
-    -650,
-    0.8176,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4431680-pts-alt9",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     8.5,
-     "4431680",
-     null
-    ],
-    -425,
-    0.7637,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4431680-pts-alt10",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     9.5,
-     "4431680",
-     null
-    ],
-    -300,
-    0.7075,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4431680-pts-alt11",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     10.5,
-     "4431680",
-     null
-    ],
-    -210,
-    0.6391,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4431680-pts-alt12",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     11.5,
-     "4431680",
-     null
-    ],
-    -165,
-    0.5874,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4431680-pts-alt13",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     12.5,
-     "4431680",
-     null
-    ],
-    -125,
-    0.5241,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4431680-reb-alt4",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     3.5,
-     "4431680",
-     null
-    ],
-    -1400,
-    0.8805,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4431680-reb-alt5",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     4.5,
-     "4431680",
-     null
-    ],
-    -575,
-    0.8036,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4431680-reb-alt6",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     5.5,
-     "4431680",
-     null
-    ],
-    -280,
-    0.6951,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4431680-reb-alt7",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     6.5,
-     "4431680",
-     null
-    ],
-    -155,
-    0.5734,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4431680-ast-alt2",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "ast",
-     "Over",
-     1.5,
-     "4431680",
-     null
-    ],
-    -230,
-    0.6575,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4432810-pts-alt5",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     4.5,
-     "4432810",
-     null
-    ],
-    -750,
-    0.8324,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4432810-pts-alt6",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     5.5,
-     "4432810",
-     null
-    ],
-    -450,
-    0.7719,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4432810-pts-alt7",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     6.5,
-     "4432810",
-     null
-    ],
-    -300,
-    0.7075,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4432810-pts-alt8",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     7.5,
-     "4432810",
-     null
-    ],
-    -205,
-    0.6341,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4432810-pts-alt9",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     8.5,
-     "4432810",
-     null
-    ],
-    -140,
-    0.5503,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4432810-reb-alt2",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     1.5,
-     "4432810",
-     null
-    ],
-    -1400,
-    0.8805,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4432810-reb-alt3",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     2.5,
-     "4432810",
-     null
-    ],
-    -450,
-    0.7719,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4432810-reb-alt4",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     3.5,
-     "4432810",
-     null
-    ],
-    -195,
-    0.6236,
-    [
-     0,
-     1,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4433083-pts-alt7",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     6.5,
-     "4433083",
-     null
-    ],
-    -3000,
-    0.913,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4433083-pts-alt8",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     7.5,
-     "4433083",
-     null
-    ],
-    -1800,
-    0.8937,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4433083-pts-alt9",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     8.5,
-     "4433083",
-     null
-    ],
-    -1200,
-    0.8708,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4433083-pts-alt10",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     9.5,
-     "4433083",
-     null
-    ],
-    -800,
-    0.8386,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4433083-pts-alt11",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     10.5,
-     "4433083",
-     null
-    ],
-    -550,
-    0.7983,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4433083-pts-alt12",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     11.5,
-     "4433083",
-     null
-    ],
-    -400,
-    0.7547,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4433083-pts-alt13",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     12.5,
-     "4433083",
-     null
-    ],
-    -300,
-    0.7075,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4433083-pts-alt14",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     13.5,
-     "4433083",
-     null
-    ],
-    -220,
-    0.6486,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4433083-pts-alt15",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     14.5,
-     "4433083",
-     null
-    ],
-    -170,
-    0.594,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4433083-pts-alt16",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     15.5,
-     "4433083",
-     null
-    ],
-    -135,
-    0.542,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4433083-reb-alt2",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     1.5,
-     "4433083",
-     null
-    ],
-    -850,
-    0.8441,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4433083-reb-alt3",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     2.5,
-     "4433083",
-     null
-    ],
-    -265,
-    0.6849,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4433083-ast-alt4",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "ast",
-     "Over",
-     3.5,
-     "4433083",
-     null
-    ],
-    -1300,
-    0.876,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4433083-ast-alt5",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "ast",
-     "Over",
-     4.5,
-     "4433083",
-     null
-    ],
-    -550,
-    0.7983,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4433083-ast-alt6",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "ast",
-     "Over",
-     5.5,
-     "4433083",
-     null
-    ],
-    -275,
-    0.6918,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4433083-ast-alt7",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "ast",
-     "Over",
-     6.5,
-     "4433083",
-     null
-    ],
-    -150,
-    0.566,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4592479-pts-alt5",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     4.5,
-     "4592479",
-     null
-    ],
-    -425,
-    0.7637,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4592479-pts-alt6",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     5.5,
-     "4592479",
-     null
-    ],
-    -275,
-    0.6918,
-    [
-     0,
-     1,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4592479-pts-alt7",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     6.5,
-     "4592479",
-     null
-    ],
-    -155,
-    0.5734,
-    [
-     0,
-     1,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4592479-pts-alt8",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     7.5,
-     "4592479",
-     null
-    ],
-    -125,
-    0.5241,
-    [
-     0,
-     1,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4592479-reb-alt2",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     1.5,
-     "4592479",
-     null
-    ],
-    -1300,
-    0.876,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4592479-reb-alt3",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     2.5,
-     "4592479",
-     null
-    ],
-    -375,
-    0.7448,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4592479-reb-alt4",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     3.5,
-     "4592479",
-     null
-    ],
-    -150,
-    0.566,
-    [
-     0,
-     1,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4593841-pts-alt5",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     4.5,
-     "4593841",
-     null
-    ],
-    -125,
-    0.5241,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4593841-reb-alt2",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     1.5,
-     "4593841",
-     null
-    ],
-    -275,
-    0.6918,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4593841-reb-alt3",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     2.5,
-     "4593841",
-     null
-    ],
-    -125,
-    0.5241,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4594326-pts-alt5",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     4.5,
-     "4594326",
-     null
-    ],
-    -235,
-    0.6618,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4594326-pts-alt6",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     5.5,
-     "4594326",
-     null
-    ],
-    -150,
-    0.566,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4594326-reb-alt2",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     1.5,
-     "4594326",
-     null
-    ],
-    -1200,
-    0.8708,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4594326-reb-alt3",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     2.5,
-     "4594326",
-     null
-    ],
-    -350,
-    0.7338,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4594326-reb-alt4",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     3.5,
-     "4594326",
-     null
-    ],
-    -150,
-    0.566,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4594326-ast-alt2",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "ast",
-     "Over",
-     1.5,
-     "4594326",
-     null
-    ],
-    -135,
-    0.542,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4600663-pts-alt5",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     4.5,
-     "4600663",
-     null
-    ],
-    -575,
-    0.8036,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4600663-pts-alt6",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     5.5,
-     "4600663",
-     null
-    ],
-    -400,
-    0.7547,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4600663-pts-alt7",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     6.5,
-     "4600663",
-     null
-    ],
-    -230,
-    0.6575,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4600663-pts-alt8",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     7.5,
-     "4600663",
-     null
-    ],
-    -155,
-    0.5734,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4600663-reb-alt3",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     2.5,
-     "4600663",
-     null
-    ],
-    -3000,
-    0.913,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4600663-reb-alt4",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     3.5,
-     "4600663",
-     null
-    ],
-    -1200,
-    0.8708,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4600663-reb-alt5",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     4.5,
-     "4600663",
-     null
-    ],
-    -550,
-    0.7983,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4600663-reb-alt6",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     5.5,
-     "4600663",
-     null
-    ],
-    -280,
-    0.6951,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4600663-reb-alt7",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     6.5,
-     "4600663",
-     null
-    ],
-    -165,
-    0.5874,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4683689-pts-alt5",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     4.5,
-     "4683689",
-     null
-    ],
-    -120,
-    0.5146,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4683689-reb-alt2",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     1.5,
-     "4683689",
-     null
-    ],
-    -500,
-    0.7862,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4683689-reb-alt3",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     2.5,
-     "4683689",
-     null
-    ],
-    -185,
-    0.6124,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4684806-pts-alt5",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     4.5,
-     "4684806",
-     null
-    ],
-    -320,
-    0.7188,
-    [
-     0,
-     1,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4684806-pts-alt6",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     5.5,
-     "4684806",
-     null
-    ],
-    -205,
-    0.6341,
-    [
-     0,
-     1,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4684806-pts-alt7",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     6.5,
-     "4684806",
-     null
-    ],
-    -140,
-    0.5503,
-    [
-     0,
-     1,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4684806-reb-alt2",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     1.5,
-     "4684806",
-     null
-    ],
-    -700,
-    0.8255,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4684806-reb-alt3",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     2.5,
-     "4684806",
-     null
-    ],
-    -265,
-    0.6849,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4684806-reb-alt4",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     3.5,
-     "4684806",
-     null
-    ],
-    -125,
-    0.5241,
-    [
-     0,
-     1,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4701230-pts-alt11",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     10.5,
-     "4701230",
-     null
-    ],
-    -3000,
-    0.913,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4701230-pts-alt12",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     11.5,
-     "4701230",
-     null
-    ],
-    -1800,
-    0.8937,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4701230-pts-alt13",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     12.5,
-     "4701230",
-     null
-    ],
-    -1300,
-    0.876,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4701230-pts-alt14",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     13.5,
-     "4701230",
-     null
-    ],
-    -900,
-    0.8491,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4701230-pts-alt15",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     14.5,
-     "4701230",
-     null
-    ],
-    -650,
-    0.8176,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4701230-pts-alt16",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     15.5,
-     "4701230",
-     null
-    ],
-    -475,
-    0.7793,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4701230-pts-alt17",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     16.5,
-     "4701230",
-     null
-    ],
-    -375,
-    0.7448,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4701230-pts-alt18",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     17.5,
-     "4701230",
-     null
-    ],
-    -265,
-    0.6849,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4701230-pts-alt19",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     18.5,
-     "4701230",
-     null
-    ],
-    -210,
-    0.6391,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4701230-pts-alt20",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     19.5,
-     "4701230",
-     null
-    ],
-    -165,
-    0.5874,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4701230-pts-alt21",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     20.5,
-     "4701230",
-     null
-    ],
-    -135,
-    0.542,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4701230-reb-alt5",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     4.5,
-     "4701230",
-     null
-    ],
-    -3000,
-    0.913,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4701230-reb-alt6",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     5.5,
-     "4701230",
-     null
-    ],
-    -1200,
-    0.8708,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4701230-reb-alt7",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     6.5,
-     "4701230",
-     null
-    ],
-    -600,
-    0.8086,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4701230-reb-alt8",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     7.5,
-     "4701230",
-     null
-    ],
-    -320,
-    0.7188,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4701230-reb-alt9",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     8.5,
-     "4701230",
-     null
-    ],
-    -185,
-    0.6124,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4701230-reb-alt10",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     9.5,
-     "4701230",
-     null
-    ],
-    -115,
-    0.5046,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4701230-ast-alt3",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "ast",
-     "Over",
-     2.5,
-     "4701230",
-     null
-    ],
-    -1500,
-    0.8844,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4701230-ast-alt4",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "ast",
-     "Over",
-     3.5,
-     "4701230",
-     null
-    ],
-    -575,
-    0.8036,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4701230-ast-alt5",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "ast",
-     "Over",
-     4.5,
-     "4701230",
-     null
-    ],
-    -265,
-    0.6849,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4701230-ast-alt6",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "ast",
-     "Over",
-     5.5,
-     "4701230",
-     null
-    ],
-    -140,
-    0.5503,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4845367-pts-alt8",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     7.5,
-     "4845367",
-     null
-    ],
-    -2200,
-    0.9024,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4845367-pts-alt9",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     8.5,
-     "4845367",
-     null
-    ],
-    -1400,
-    0.8805,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4845367-pts-alt10",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     9.5,
-     "4845367",
-     null
-    ],
-    -900,
-    0.8491,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4845367-pts-alt11",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     10.5,
-     "4845367",
-     null
-    ],
-    -600,
-    0.8086,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4845367-pts-alt12",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     11.5,
-     "4845367",
-     null
-    ],
-    -425,
-    0.7637,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4845367-pts-alt13",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     12.5,
-     "4845367",
-     null
-    ],
-    -300,
-    0.7075,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4845367-pts-alt14",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     13.5,
-     "4845367",
-     null
-    ],
-    -230,
-    0.6575,
-    [
-     0,
-     1,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4845367-pts-alt15",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     14.5,
-     "4845367",
-     null
-    ],
-    -170,
-    0.594,
-    [
-     0,
-     1,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4845367-pts-alt16",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     15.5,
-     "4845367",
-     null
-    ],
-    -125,
-    0.5241,
-    [
-     0,
-     1,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4845367-reb-alt3",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     2.5,
-     "4845367",
-     null
-    ],
-    -1100,
-    0.8648,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4845367-reb-alt4",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     3.5,
-     "4845367",
-     null
-    ],
-    -400,
-    0.7547,
-    [
-     3,
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4845367-reb-alt5",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     4.5,
-     "4845367",
-     null
-    ],
-    -180,
-    0.6065,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4845367-ast-alt3",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "ast",
-     "Over",
-     2.5,
-     "4845367",
-     null
-    ],
-    -2800,
-    0.9109,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4845367-ast-alt4",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "ast",
-     "Over",
-     3.5,
-     "4845367",
-     null
-    ],
-    -900,
-    0.8491,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4845367-ast-alt5",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "ast",
-     "Over",
-     4.5,
-     "4845367",
-     null
-    ],
-    -400,
-    0.7547,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4845367-ast-alt6",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "ast",
-     "Over",
-     5.5,
-     "4845367",
-     null
-    ],
-    -205,
-    0.6341,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4869342-pts-alt5",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     4.5,
-     "4869342",
-     null
-    ],
-    -950,
-    0.8535,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4869342-pts-alt6",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     5.5,
-     "4869342",
-     null
-    ],
-    -700,
-    0.8255,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4869342-pts-alt7",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     6.5,
-     "4869342",
-     null
-    ],
-    -375,
-    0.7448,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4869342-pts-alt8",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     7.5,
-     "4869342",
-     null
-    ],
-    -255,
-    0.6777,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4869342-pts-alt9",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     8.5,
-     "4869342",
-     null
-    ],
-    -165,
-    0.5874,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4869342-pts-alt10",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     9.5,
-     "4869342",
-     null
-    ],
-    -120,
-    0.5146,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4869342-reb-alt4",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     3.5,
-     "4869342",
-     null
-    ],
-    -2500,
-    0.9071,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4869342-reb-alt5",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     4.5,
-     "4869342",
-     null
-    ],
-    -950,
-    0.8535,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4869342-reb-alt6",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     5.5,
-     "4869342",
-     null
-    ],
-    -450,
-    0.7719,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4869342-reb-alt7",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     6.5,
-     "4869342",
-     null
-    ],
-    -245,
-    0.6699,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4869342-reb-alt8",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     7.5,
-     "4869342",
-     null
-    ],
-    -140,
-    0.5503,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4869342-ast-alt3",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "ast",
-     "Over",
-     2.5,
-     "4869342",
-     null
-    ],
-    -1400,
-    0.8805,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4869342-ast-alt4",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "ast",
-     "Over",
-     3.5,
-     "4869342",
-     null
-    ],
-    -500,
-    0.7862,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4869342-ast-alt5",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "ast",
-     "Over",
-     4.5,
-     "4869342",
-     null
-    ],
-    -230,
-    0.6575,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4869342-ast-alt6",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "ast",
-     "Over",
-     5.5,
-     "4869342",
-     null
-    ],
-    -115,
-    0.5046,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4903027-pts-alt8",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     7.5,
-     "4903027",
-     null
-    ],
-    -2500,
-    0.9071,
-    [
-     0
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4903027-pts-alt9",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     8.5,
-     "4903027",
-     null
-    ],
-    -1500,
-    0.8844,
-    [
-     0
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4903027-pts-alt10",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     9.5,
-     "4903027",
-     null
-    ],
-    -950,
-    0.8535,
-    [
-     0
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4903027-pts-alt11",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     10.5,
-     "4903027",
-     null
-    ],
-    -700,
-    0.8255,
-    [
-     0
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4903027-pts-alt12",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     11.5,
-     "4903027",
-     null
-    ],
-    -475,
-    0.7793,
-    [
-     0
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4903027-pts-alt13",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     12.5,
-     "4903027",
-     null
-    ],
-    -350,
-    0.7338,
-    [
-     0
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4903027-pts-alt14",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     13.5,
-     "4903027",
-     null
-    ],
-    -265,
-    0.6849,
-    [
-     0
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4903027-pts-alt15",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     14.5,
-     "4903027",
-     null
-    ],
-    -205,
-    0.6341,
-    [
-     0
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4903027-pts-alt16",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     15.5,
-     "4903027",
-     null
-    ],
-    -155,
-    0.5734,
-    [
-     0
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4903027-pts-alt17",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     16.5,
-     "4903027",
-     null
-    ],
-    -120,
-    0.5146,
-    [
-     0
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4903027-reb-alt4",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     3.5,
-     "4903027",
-     null
-    ],
-    -1400,
-    0.8805,
-    [
-     0
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4903027-reb-alt5",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     4.5,
-     "4903027",
-     null
-    ],
-    -600,
-    0.8086,
-    [
-     0
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4903027-reb-alt6",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     5.5,
-     "4903027",
-     null
-    ],
-    -300,
-    0.7075,
-    [
-     0
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4903027-reb-alt7",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     6.5,
-     "4903027",
-     null
-    ],
-    -165,
-    0.5874,
-    [
-     0
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4903027-ast-alt2",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "ast",
-     "Over",
-     1.5,
-     "4903027",
-     null
-    ],
-    -650,
-    0.8176,
-    [
-     0
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|4903027-ast-alt3",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "ast",
-     "Over",
-     2.5,
-     "4903027",
-     null
-    ],
-    -220,
-    0.6486,
-    [
-     0
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5037871-pts-alt10",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     9.5,
-     "5037871",
-     null
-    ],
-    -2200,
-    0.9024,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5037871-pts-alt11",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     10.5,
-     "5037871",
-     null
-    ],
-    -1400,
-    0.8805,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5037871-pts-alt12",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     11.5,
-     "5037871",
-     null
-    ],
-    -950,
-    0.8535,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5037871-pts-alt13",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     12.5,
-     "5037871",
-     null
-    ],
-    -700,
-    0.8255,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5037871-pts-alt14",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     13.5,
-     "5037871",
-     null
-    ],
-    -500,
-    0.7862,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5037871-pts-alt15",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     14.5,
-     "5037871",
-     null
-    ],
-    -375,
-    0.7448,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5037871-pts-alt16",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     15.5,
-     "5037871",
-     null
-    ],
-    -280,
-    0.6951,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5037871-pts-alt17",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     16.5,
-     "5037871",
-     null
-    ],
-    -210,
-    0.6391,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5037871-pts-alt18",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     17.5,
-     "5037871",
-     null
-    ],
-    -165,
-    0.5874,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5037871-pts-alt19",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     18.5,
-     "5037871",
-     null
-    ],
-    -125,
-    0.5241,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5037871-reb-alt2",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     1.5,
-     "5037871",
-     null
-    ],
-    -2000,
-    0.8985,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5037871-reb-alt3",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     2.5,
-     "5037871",
-     null
-    ],
-    -600,
-    0.8086,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5037871-reb-alt4",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     3.5,
-     "5037871",
-     null
-    ],
-    -245,
-    0.6699,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5037871-ast-alt2",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "ast",
-     "Over",
-     1.5,
-     "5037871",
-     null
-    ],
-    -1500,
-    0.8844,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5037871-ast-alt3",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "ast",
-     "Over",
-     2.5,
-     "5037871",
-     null
-    ],
-    -450,
-    0.7719,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5037871-ast-alt4",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "ast",
-     "Over",
-     3.5,
-     "5037871",
-     null
-    ],
-    -180,
-    0.6065,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5104157-pts-alt18",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     17.5,
-     "5104157",
-     null
-    ],
-    -3000,
-    0.913,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5104157-pts-alt19",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     18.5,
-     "5104157",
-     null
-    ],
-    -2200,
-    0.9024,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5104157-pts-alt20",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     19.5,
-     "5104157",
-     null
-    ],
-    -1500,
-    0.8844,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5104157-pts-alt21",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     20.5,
-     "5104157",
-     null
-    ],
-    -1100,
-    0.8648,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5104157-pts-alt22",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     21.5,
-     "5104157",
-     null
-    ],
-    -800,
-    0.8386,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5104157-pts-alt23",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     22.5,
-     "5104157",
-     null
-    ],
-    -650,
-    0.8176,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5104157-pts-alt24",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     23.5,
-     "5104157",
-     null
-    ],
-    -475,
-    0.7793,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5104157-pts-alt25",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     24.5,
-     "5104157",
-     null
-    ],
-    -400,
-    0.7547,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5104157-pts-alt26",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     25.5,
-     "5104157",
-     null
-    ],
-    -320,
-    0.7188,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5104157-pts-alt27",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     26.5,
-     "5104157",
-     null
-    ],
-    -245,
-    0.6699,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5104157-pts-alt28",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     27.5,
-     "5104157",
-     null
-    ],
-    -195,
-    0.6236,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5104157-pts-alt29",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     28.5,
-     "5104157",
-     null
-    ],
-    -155,
-    0.5734,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5104157-pts-alt30",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     29.5,
-     "5104157",
-     null
-    ],
-    -125,
-    0.5241,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5104157-reb-alt7",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     6.5,
-     "5104157",
-     null
-    ],
-    -2200,
-    0.9024,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5104157-reb-alt8",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     7.5,
-     "5104157",
-     null
-    ],
-    -1100,
-    0.8648,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5104157-reb-alt9",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     8.5,
-     "5104157",
-     null
-    ],
-    -600,
-    0.8086,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5104157-reb-alt10",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     9.5,
-     "5104157",
-     null
-    ],
-    -350,
-    0.7338,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5104157-reb-alt11",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     10.5,
-     "5104157",
-     null
-    ],
-    -220,
-    0.6486,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5104157-reb-alt12",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     11.5,
-     "5104157",
-     null
-    ],
-    -140,
-    0.5503,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5104157-ast-alt2",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "ast",
-     "Over",
-     1.5,
-     "5104157",
-     null
-    ],
-    -575,
-    0.8036,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5104157-ast-alt3",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "ast",
-     "Over",
-     2.5,
-     "5104157",
-     null
-    ],
-    -195,
-    0.6236,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5106262-pts-alt5",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     4.5,
-     "5106262",
-     null
-    ],
-    -140,
-    0.5503,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5106262-reb-alt2",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     1.5,
-     "5106262",
-     null
-    ],
-    -600,
-    0.8086,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5106262-reb-alt3",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     2.5,
-     "5106262",
-     null
-    ],
-    -230,
-    0.6575,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5112087-pts-alt5",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     4.5,
-     "5112087",
-     null
-    ],
-    -1100,
-    0.8648,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5112087-pts-alt6",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     5.5,
-     "5112087",
-     null
-    ],
-    -600,
-    0.8086,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5112087-pts-alt7",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     6.5,
-     "5112087",
-     null
-    ],
-    -425,
-    0.7637,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5112087-pts-alt8",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     7.5,
-     "5112087",
-     null
-    ],
-    -280,
-    0.6951,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5112087-pts-alt9",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     8.5,
-     "5112087",
-     null
-    ],
-    -195,
-    0.6236,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5112087-pts-alt10",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "pts",
-     "Over",
-     9.5,
-     "5112087",
-     null
-    ],
-    -135,
-    0.542,
-    [
-     0,
-     1,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5112087-reb-alt2",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     1.5,
-     "5112087",
-     null
-    ],
-    -500,
-    0.7862,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5112087-reb-alt3",
-    "2026-12-08",
-    [
-     "401937080",
-     "stat",
-     "reb",
-     "Over",
-     2.5,
-     "5112087",
-     null
-    ],
-    -170,
-    0.594,
-    [
-     0,
-     1,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5149077-pts-alt5",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     4.5,
-     "5149077",
-     null
-    ],
-    -450,
-    0.7719,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5149077-pts-alt6",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     5.5,
-     "5149077",
-     null
-    ],
-    -300,
-    0.7075,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5149077-pts-alt7",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     6.5,
-     "5149077",
-     null
-    ],
-    -195,
-    0.6236,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5149077-pts-alt8",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "pts",
-     "Over",
-     7.5,
-     "5149077",
-     null
-    ],
-    -135,
-    0.542,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5149077-reb-alt2",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     1.5,
-     "5149077",
-     null
-    ],
-    -650,
-    0.8176,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5149077-reb-alt3",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "reb",
-     "Over",
-     2.5,
-     "5149077",
-     null
-    ],
-    -210,
-    0.6391,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5149077-ast-alt2",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "ast",
-     "Over",
-     1.5,
-     "5149077",
-     null
-    ],
-    -1800,
-    0.8937,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5149077-ast-alt3",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "ast",
-     "Over",
-     2.5,
-     "5149077",
-     null
-    ],
-    -525,
-    0.7925,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-08|5149077-ast-alt4",
-    "2026-12-08",
-    [
-     "401937079",
-     "stat",
-     "ast",
-     "Over",
-     3.5,
-     "5149077",
-     null
-    ],
-    -210,
-    0.6391,
-    [
-     0,
-     2
-    ],
-    [
-     3
-    ]
-   ]
-  ],
-  "parlays": [
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|4251-pts-alt14",
-      null,
-      -400
-     ]
-    ],
-    [
-     4
-    ],
-    0.7547
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|4066354-pts-alt10",
-      null,
-      -400
-     ]
-    ],
-    [
-     4
-    ],
-    0.7547
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|4278039-pts-alt15",
-      null,
-      -400
-     ]
-    ],
-    [
-     4
-    ],
-    0.7547
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|4351852-reb-alt4",
-      null,
-      -400
-     ]
-    ],
-    [
-     4
-    ],
-    0.7547
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|4433083-pts-alt12",
-      null,
-      -400
-     ]
-    ],
-    [
-     4
-    ],
-    0.7547
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|4600663-pts-alt6",
-      null,
-      -400
-     ]
-    ],
-    [
-     4
-    ],
-    0.7547
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|4251-pts-alt14",
-      null,
-      -400
-     ],
-     [
-      "2026-12-08|4845367-reb-alt4",
-      null,
-      -400
-     ]
-    ],
-    [
-     5
-    ],
-    0.5696
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|4066354-pts-alt10",
-      null,
-      -400
-     ],
-     [
-      "2026-12-08|4395723-reb-alt3",
-      null,
-      -375
-     ]
-    ],
-    [
-     5
-    ],
-    0.5621
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|4278039-pts-alt15",
-      null,
-      -400
-     ],
-     [
-      "2026-12-08|4592479-reb-alt3",
-      null,
-      -375
-     ]
-    ],
-    [
-     5
-    ],
-    0.5621
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|4351852-reb-alt4",
-      null,
-      -400
-     ],
-     [
-      "2026-12-08|4433083-pts-alt12",
-      null,
-      -400
-     ]
-    ],
-    [
-     5
-    ],
-    0.5696
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|4600663-pts-alt6",
-      null,
-      -400
-     ],
-     [
-      "2026-12-08|3078576-ast-alt4",
-      null,
-      -320
-     ]
-    ],
-    [
-     5
-    ],
-    0.5425
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|5104157-pts-alt25",
-      null,
-      -400
-     ],
-     [
-      "2026-12-08|4701230-reb-alt8",
-      null,
-      -320
-     ]
-    ],
-    [
-     5
-    ],
-    0.5425
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|4251-pts-alt14",
-      null,
-      -400
-     ],
-     [
-      "2026-12-08|4066354-pts-alt10",
-      null,
-      -400
-     ],
-     [
-      "2026-12-08|4845367-reb-alt4",
-      null,
-      -400
-     ]
-    ],
-    [
-     6,
-     7
-    ],
-    0.4302
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|4278039-pts-alt15",
-      null,
-      -400
-     ],
-     [
-      "2026-12-08|4351852-reb-alt4",
-      null,
-      -400
-     ],
-     [
-      "2026-12-08|4433083-pts-alt12",
-      null,
-      -400
-     ]
-    ],
-    [
-     6
-    ],
-    0.4296
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|4600663-pts-alt6",
-      null,
-      -400
-     ],
-     [
-      "2026-12-08|5104157-pts-alt25",
-      null,
-      -400
-     ],
-     [
-      "2026-12-08|3078576-ast-alt4",
-      null,
-      -320
-     ]
-    ],
-    [
-     6
-    ],
-    0.4107
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|4065648-pts-alt21",
-      null,
-      -375
-     ],
-     [
-      "2026-12-08|4395630-pts-alt8",
-      null,
-      -375
-     ],
-     [
-      "2026-12-08|4395723-reb-alt3",
-      null,
-      -375
-     ]
-    ],
-    [
-     6
-    ],
-    0.4152
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|4592479-reb-alt3",
-      null,
-      -375
-     ],
-     [
-      "2026-12-08|4701230-pts-alt17",
-      null,
-      -375
-     ],
-     [
-      "2026-12-08|4869342-pts-alt7",
-      null,
-      -375
-     ]
-    ],
-    [
-     6
-    ],
-    0.4135
-   ],
-   [
-    "2026-12-08",
-    [
-     [
-      "2026-12-08|5037871-pts-alt15",
-      null,
-      -375
-     ],
-     [
-      "2026-12-08|4397424-pts-alt7",
-      null,
-      -350
-     ],
-     [
-      "2026-12-08|4594326-reb-alt3",
-      null,
-      -350
-     ]
-    ],
-    [
-     6
-    ],
-    0.4004
-   ]
-  ]
+  "g": [],
+  "c": [],
+  "per": {},
+  "days": {},
+  "legs": [],
+  "parlays": []
  }
 }
