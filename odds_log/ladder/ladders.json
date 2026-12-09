@@ -177,56 +177,37 @@
       {
        "n": 1,
        "stake": 10.0,
-       "status": "projected",
-       "picked": "2026-12-09T04:04Z",
+       "status": "ready",
+       "picked": "2026-12-09T06:56Z",
        "book": "Fanatics",
-       "p": 0.693,
-       "ret": 1.386,
+       "p": 0.6629,
+       "ret": 1.5128,
        "legs": [
         {
          "sport": "NFL",
          "day": "2026_wk14",
-         "id": "t-00-0039139",
-         "label": "Jahmyr Gibbs anytime TD",
+         "id": "t-00-0036555",
+         "label": "Chuba Hubbard anytime TD",
          "kind": "TD",
-         "game": "TEN @ DET",
+         "game": "NO @ CAR",
          "start": "2026-12-13T18:00:00Z",
-         "price": -500,
-         "p": 0.8494,
+         "price": -195,
+         "p": 0.6629,
          "book": "Fanatics",
          "projected": false,
          "note": null,
          "sid": null,
-         "fx": "6103940:812802560:1998273674",
+         "fx": "6103924:812810893:1998295044",
          "fd": null,
          "offers": {
-          "Fanatics": -500
+          "Fanatics": -195
          },
          "st": {
-          "pk": "NFL|00-0039139",
+          "pk": "NFL|00-0036555",
           "col": 7,
           "line": 0.5,
           "side": "Over"
          }
-        },
-        {
-         "sport": "NFL",
-         "day": null,
-         "id": "proj-00-0036275-rush-25",
-         "label": "D'Andre Swift 25+ rush yds",
-         "kind": "Milestone",
-         "game": "CHI @ MIA",
-         "start": "2026-12-13T18:00:00Z",
-         "price": -645,
-         "p": 0.8159,
-         "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 51 rush yds vs MIA",
-         "sid": null,
-         "fx": null,
-         "fd": null,
-         "offers": null,
-         "st": null
         }
        ]
       }
@@ -421,7 +402,7 @@
        "n": 1,
        "stake": 10.0,
        "status": "projected",
-       "picked": "2026-12-09T04:04Z",
+       "picked": "2026-12-09T06:56Z",
        "book": "Fanatics",
        "p": 0.6737,
        "ret": 1.3846,
@@ -628,7 +609,7 @@
        "n": 3,
        "stake": 19.15,
        "status": "projected",
-       "picked": "2026-12-09T04:04Z",
+       "picked": "2026-12-09T06:56Z",
        "book": "Fanatics",
        "p": 0.6734,
        "ret": 1.3846,
