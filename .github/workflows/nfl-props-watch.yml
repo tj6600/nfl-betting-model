@@ -1,0 +1,111 @@
+# NFL props watcher (Thomas, 2026-12-09): "know when legs come out for every game so you can pull the props as early as
+# possible", "and also notify the user when the props are actually posted".
+# Every 2 hours (about 8 AM to 11 PM ET) scripts/nfl_props_watch.py asks The Odds API whether Fanatics has posted each
+# coming NFL game's player props. "Not yet" costs 0 credits; a game that just posted costs 1 credit, then every props market
+# is pulled for that game only (~9 credits), the NFL board is rebuilt, and phones that ticked "Props posted" get an alert.
+# Thomas approved ~100-200 credits a week for this; the script stops at 200 a week and when the account is under 1,500.
+# Needs the repository secret ODDS_API_KEY (same key as the scheduled runs); without it the run says so and stops.
+name: NFL props watch
+on:
+  schedule:
+    - cron: '7 13,15,17,19,21,23,1,3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write     # starts the Bank Builder workflow after the board update (a push made here doesn't start it)
+concurrency:
+  group: nfl-props-watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120   # Open-Meteo slowdowns can stretch the board rebuild (odds-env-blocker)
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: epa-model
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet -r requirements.txt cryptography
+      - name: Check which games' props are posted
+        id: check
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: |
+          set -u
+          if [ -z "$ODDS_API_KEY" ]; then echo "::warning::Add the ODDS_API_KEY repository secret to turn on the NFL props watch."; exit 0; fi
+          set +e; python scripts/nfl_props_watch.py check; rc=$?; set -e
+          if [ $rc -eq 0 ]; then echo "new=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+          [ $rc -eq 3 ] || exit $rc
+          # nothing new: keep what was learned (games already on the board, credits used)
+          git add odds_log/alerts/props_posted.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Alerts: NFL props watch $(TZ=America/New_York date '+%F %H:%M')"
+          for i in 1 2 3 4; do
+            git push origin HEAD:epa-model && exit 0
+            git pull --rebase -q origin epa-model || { git rebase --abort || true; exit 0; }
+            sleep $((i * 5))
+          done
+      - name: Pull the new games' props and rebuild the NFL board
+        if: steps.check.outputs.new == '1'
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          GOONER_AI_KEY: ${{ secrets.GOONER_AI_KEY }}   # optional: the AI read for the new games (skipped without it)
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -eu
+          python scripts/nfl_props_watch.py pull
+          GIT_LFS_SKIP_SMUDGE=1 git clone -q --depth 1 https://github.com/nflverse/nfldata /tmp/nfldata
+          export NFL_GAMES_CSV=/tmp/nfldata/data/games.csv
+          build() {
+            python scripts/nfl_injuries.py || echo "Injury check failed; using the saved injury list."
+            python scripts/td_picks.py
+            python scripts/yards_picks.py
+            python scripts/td_board.py
+            # the Bank Builder workflow owns these (started below)
+            git checkout HEAD -- board/site/bank.html board/site/bank_old.html board/site/multi.html odds_log/ladder odds_log/bank odds_log/multi 2>/dev/null || true
+          }
+          build
+          LABEL=$(sed -n 1p odds_log/alerts/.props_label); BRIEF=$(sed -n 2p odds_log/alerts/.props_label); rm -f odds_log/alerts/.props_label
+          WEEK=$(python -c "import glob,os;f=sorted(glob.glob('odds_log/picks/*_wk*_td.csv'))[-1].split('/')[-1].split('_');print(f[0]+' week '+str(int(f[1][2:])))")
+          MSG="Odds log: $WEEK props posted ($LABEL)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add odds_log board
+          git commit -q -m "$MSG" -m "NFL props watch: Fanatics posted props for $LABEL; pulled every props market for those games only (about 10 credits a game, approved 2026-12-09)."
+          bash scripts/publish_site.sh || echo "Cloudflare upload failed; Render still gets this update."
+          # keep this run's pulls if another run pushed first and the rebuilt pages clash
+          git diff --name-only HEAD~1 HEAD -- odds_log/props odds_log/alerts/props_posted.json | tar -cf /tmp/pulls.tar -T -
+          ok=0
+          for i in 1 2 3 4; do
+            if git push origin HEAD:epa-model; then ok=1; break; fi
+            if ! git pull --rebase -q origin epa-model; then
+              git rebase --abort || true
+              git fetch -q origin epa-model; git reset -q --hard origin/epa-model
+              tar -xf /tmp/pulls.tar
+              build
+              git add odds_log board
+              git commit -q -m "$MSG" -m "Rebuilt after another run pushed first."
+            fi
+            sleep $((i * 5))
+          done
+          [ $ok -eq 1 ] || exit 1
+          echo "BRIEF=$BRIEF" >> "$GITHUB_ENV"
+      - name: Rebuild the Ladder and Multi-sport pages
+        if: steps.check.outputs.new == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/bank.yml/dispatches" -f ref=epa-model || echo "Could not start Bank Builder; it runs with the next board update."
+      - name: Alert phones that ticked Props posted
+        if: steps.check.outputs.new == '1'
+        env:
+          GG_PUSH: ${{ secrets.GG_PUSH }}
+          PUSH_KEY: ${{ secrets.PUSH_KEY }}
+        run: |
+          python scripts/push_alert.py nfl "Props are up at Fanatics for $BRIEF. The NFL board is re-priced with them, before the lines move." \
+            --title "betting-model: NFL props posted" --kind props --tag nfl-props --delay 150

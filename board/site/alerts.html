@@ -51,16 +51,17 @@ ol li { margin-bottom: 6px; }
 <div class="card">
 <p style="margin-top:0"><strong>1. Pick what to hear about</strong></p>
 <table class="pref">
-<thead><tr><th></th><th>Parlays posted</th><th>Opening lines</th><th>Ladder</th></tr></thead>
+<thead><tr><th></th><th>Parlays posted</th><th>Opening lines</th><th>Props posted</th><th>Ladder</th></tr></thead>
 <tbody>
-<tr><th>NFL</th><td><input type="checkbox" value="nfl.picks" aria-label="NFL parlays posted"></td><td><input type="checkbox" value="nfl.open" aria-label="NFL opening lines"></td><td><input type="checkbox" value="ladder.nfl" aria-label="NFL Ladder"></td></tr>
-<tr><th>NBA</th><td><input type="checkbox" value="nba.picks" aria-label="NBA parlays posted"></td><td><input type="checkbox" value="nba.open" aria-label="NBA opening lines"></td><td><input type="checkbox" value="ladder.nba" aria-label="NBA Ladder"></td></tr>
-<tr><th>NHL</th><td><input type="checkbox" value="nhl.picks" aria-label="NHL parlays posted"></td><td><input type="checkbox" value="nhl.open" aria-label="NHL opening lines"></td><td><input type="checkbox" value="ladder.nhl" aria-label="NHL Ladder"></td></tr>
+<tr><th>NFL</th><td><input type="checkbox" value="nfl.picks" aria-label="NFL parlays posted"></td><td><input type="checkbox" value="nfl.open" aria-label="NFL opening lines"></td><td><input type="checkbox" value="nfl.props" aria-label="NFL props posted"></td><td><input type="checkbox" value="ladder.nfl" aria-label="NFL Ladder"></td></tr>
+<tr><th>NBA</th><td><input type="checkbox" value="nba.picks" aria-label="NBA parlays posted"></td><td><input type="checkbox" value="nba.open" aria-label="NBA opening lines"></td><td class="muted">&ndash;</td><td><input type="checkbox" value="ladder.nba" aria-label="NBA Ladder"></td></tr>
+<tr><th>NHL</th><td><input type="checkbox" value="nhl.picks" aria-label="NHL parlays posted"></td><td><input type="checkbox" value="nhl.open" aria-label="NHL opening lines"></td><td class="muted">&ndash;</td><td><input type="checkbox" value="ladder.nhl" aria-label="NHL Ladder"></td></tr>
 </tbody>
 </table>
 <ul class="muted small">
 <li><strong>Parlays posted</strong>: the day's picks and parlays are up (NBA ~2:47 PM, NHL ~4:13 PM, NFL Monday and Saturday, and game-day injury re-prices).</li>
 <li><strong>Opening lines</strong>: NFL when the Monday opener picks post, before the lines move. NBA and NHL when the books first post lines for the next day's games.</li>
+<li><strong>Props posted</strong>: an NFL game's player props just went up at Fanatics (usually midweek for Sunday games). The board is re-priced with them right away, before the lines move.</li>
 <li><strong>Ladder</strong>: a new rung is set, a rung wins or loses, and the $10 cash-out.</li>
 </ul>
 <p><strong>2. Turn on alerts</strong></p>
@@ -97,11 +98,16 @@ const standalone = matchMedia('(display-mode: standalone)').matches || navigator
 if (ios && !standalone) $('#ios').hidden = false;
 // Alert choices (Thomas, 2026-12-07): per sport "picks" (parlays posted) and "open" (opening lines), plus the Ladder per league.
 // Older codes said only "nfl,nba,nhl": those mean picks + opening lines for each sport and every Ladder.
-const ALL = ['nfl.picks', 'nfl.open', 'nba.picks', 'nba.open', 'nhl.picks', 'nhl.open', 'ladder.nfl', 'ladder.nba', 'ladder.nhl'];
-const expand = list => { list = (list || []).filter(Boolean); if (list.some(x => x.includes('.'))) return list;
-  return list.flatMap(x => [x + '.picks', x + '.open']).concat(['ladder.nfl', 'ladder.nba', 'ladder.nhl']); };
+const ALL = ['nfl.picks', 'nfl.open', 'nfl.props', 'nba.picks', 'nba.open', 'nhl.picks', 'nhl.open', 'ladder.nfl', 'ladder.nba', 'ladder.nhl'];
+// NFL "Props posted" (Thomas, 2026-12-09): codes saved before it existed get it with NFL parlays (as scripts/push_alert.py does);
+// saving now writes nfl.props or nfl.noprops, so an unticked box stays off.
+const expand = list => { list = (list || []).filter(Boolean);
+  if (!list.some(x => x.includes('.'))) list = list.flatMap(x => [x + '.picks', x + '.open']).concat(['ladder.nfl', 'ladder.nba', 'ladder.nhl']);
+  if (list.includes('nfl.picks') && !list.includes('nfl.props') && !list.includes('nfl.noprops')) list = list.concat(['nfl.props']);
+  return list.filter(x => x !== 'nfl.noprops'); };
 const boxes = () => [...document.querySelectorAll('table.pref input')];
 const chosen = () => boxes().filter(i => i.checked).map(i => i.value);
+const toSave = () => { const c = chosen(); return c.includes('nfl.props') ? c : c.concat(['nfl.noprops']); };
 const tick = list => { const on = new Set(expand(list)); boxes().forEach(i => { i.checked = on.has(i.value); }); };
 const readCode = c => { try { return JSON.parse(atob(c.slice(4).replace(/-/g, '+').replace(/_/g, '/'))); } catch (e) { return null; } };
 const makeCode = j => 'gg1.' + b64u(JSON.stringify(j));
@@ -112,7 +118,8 @@ const note = () => { if (!sj) return; const same = chosen().slice().sort().join(
 boxes().forEach(i => i.addEventListener('change', note));
 // Changing choices keeps the same phone sign-up: only the list inside the code changes, saved over the old one in the Worker.
 $('#save').onclick = async () => {
-  const pick = chosen(); if (!pick.length) return say('Pick at least one alert, or leave it as it is.', true);
+  if (!chosen().length) return say('Pick at least one alert, or leave it as it is.', true);
+  const pick = toSave();
   const j = Object.assign({}, sj, {s: pick.join(',')}); const code = makeCode(j);
   $('#save').disabled = true;
   try { await wpost('/push/subscribe', code); localStorage.setItem('gg-alert-code', code); Object.assign(sj, j); if (window.GGS) GGS.set({alerts: pick}); show(code); $('#save').hidden = true; say('Saved. This phone gets the alerts ticked above.'); }
@@ -126,8 +133,8 @@ $('#on').onclick = async () => {
   try {
     if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window))
       return say(ios ? 'Add betting-model to your Home Screen first, then open this page from the icon.' : 'This browser cannot get alerts. Use Chrome, or the installed app.', true);
-    const sports = chosen();
-    if (!sports.length) return say('Pick at least one alert.', true);
+    const sports = toSave();
+    if (!chosen().length) return say('Pick at least one alert.', true);
     if (window.GGS) GGS.set({alerts: sports});
     $('#on').disabled = true; say('Asking for permission...');
     if (await Notification.requestPermission() !== 'granted') { $('#on').disabled = false; return say('Notifications are blocked. Allow them for this app in your phone settings, then try again.', true); }

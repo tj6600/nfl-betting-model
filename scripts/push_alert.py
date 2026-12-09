@@ -19,7 +19,9 @@ PAGES = {'nfl': '/?source=alert', 'nba': '/nba.html?source=alert', 'nhl': '/nhl.
 TITLES = {'nfl': 'NFL picks are up', 'nba': 'NBA picks are up', 'nhl': 'NHL picks are up', 'bank': 'Ladder update'}
 # Alert kinds a phone can pick on alerts.html (Thomas, 2026-12-07): <sport>.picks (parlays posted), <sport>.open (opening
 # lines), ladder.<sport>. Older codes list bare sports ("nfl,nba,nhl"): picks + opening lines for those, and every Ladder.
-KINDS = ['nfl.picks', 'nfl.open', 'nba.picks', 'nba.open', 'nhl.picks', 'nhl.open', 'ladder.nfl', 'ladder.nba', 'ladder.nhl']
+# nfl.props (Thomas, 2026-12-09): a game's NFL player props were just posted (scripts/nfl_props_watch.py). Phones saved before
+# that choice existed get it with NFL parlays; the bell page now saves nfl.props or nfl.noprops explicitly.
+KINDS = ['nfl.picks', 'nfl.open', 'nfl.props', 'nba.picks', 'nba.open', 'nhl.picks', 'nhl.open', 'ladder.nfl', 'ladder.nba', 'ladder.nhl']
 
 
 def wants(code, kind):
@@ -27,6 +29,9 @@ def wants(code, kind):
     if not any('.' in t for t in toks):
         toks = [f'{t}.{k}' for t in toks for k in ('picks', 'open')] + ['ladder.nfl', 'ladder.nba', 'ladder.nhl']
     if kind == 'ladder': return any(t.startswith('ladder.') for t in toks)
+    if 'nfl.props' in kind.split('|') and 'nfl.props' not in toks and 'nfl.noprops' not in toks and \
+            ('nfl.picks' in toks or 'nfl' in str(code.get('s', 'nfl')).split(',')):
+        return True
     return any(k in toks for k in kind.split('|'))   # "nfl.open|nfl.picks": either choice gets it
 
 
@@ -145,7 +150,7 @@ def main(argv=None):
     ap.add_argument('--from-commit', metavar='MESSAGE', help='choose sport and text from a scheduled run commit message; no alert for other commits')
     ap.add_argument('body', nargs='?', default='')
     ap.add_argument('--title')
-    ap.add_argument('--kind', help="which alert this is: picks or open (sport's own), or ladder.<sport>; default picks (ladder for bank)")
+    ap.add_argument('--kind', help="which alert this is: picks, open or props (sport's own), or ladder.<sport>; default picks (ladder for bank)")
     ap.add_argument('--tag', help='alerts with the same tag replace each other on the phone (default: the sport)')
     ap.add_argument('--delay', type=int, default=150, help='seconds to wait first so Render can publish the pushed board (default 150)')
     a = ap.parse_args(argv)

@@ -129,10 +129,12 @@ function alertCard(S) {
   // Alert choices live on the Alerts page now (per sport parlays / opening lines, plus Ladder; Thomas 2026-12-07): this card sums them up.
   const c = h('section', { class: 'st-card' }, h('h2', null, 'Alerts'));
   const have = alertCode();
-  const NAMES = { picks: 'parlays', open: 'opening lines' };
-  const list = have ? (have.some((x) => x.includes('.')) ? have : have.flatMap((x) => [x + '.picks', x + '.open']).concat(['ladder.nfl', 'ladder.nba', 'ladder.nhl'])) : [];
+  const NAMES = { picks: 'parlays', open: 'opening lines', props: 'props posted' };
+  let list = have ? (have.some((x) => x.includes('.')) ? have : have.flatMap((x) => [x + '.picks', x + '.open']).concat(['ladder.nfl', 'ladder.nba', 'ladder.nhl'])) : [];
+  // NFL props posted (2026-12-09): phones saved before it existed get it with NFL parlays (scripts/push_alert.py)
+  if (list.includes('nfl.picks') && !list.includes('nfl.props') && !list.includes('nfl.noprops')) list = list.concat(['nfl.props']);
   const parts = ['nfl', 'nba', 'nhl'].map((sp) => {
-    const kinds = ['picks', 'open'].filter((k) => list.includes(sp + '.' + k)).map((k) => NAMES[k]);
+    const kinds = ['picks', 'open', 'props'].filter((k) => list.includes(sp + '.' + k)).map((k) => NAMES[k]);
     if (list.includes('ladder.' + sp)) kinds.push('Ladder');
     return kinds.length ? sp.toUpperCase() + ': ' + kinds.join(', ') : '';
   }).filter(Boolean);
