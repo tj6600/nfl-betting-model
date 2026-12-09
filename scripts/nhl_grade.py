@@ -29,6 +29,30 @@ def awdog(L, alt):
     return (L.market == 'puckline') & ~alt & (L.line == 1.5) & (L.side == away) & mlp.between(100, 140)
 
 
+TRACK_B2B = 'Tracked only: Under when the home team played yesterday'
+TRACK_DOGU = 'Tracked: big-underdog shooters, main shots Unders'
+TRACK_DOGO = 'Tracked: big-underdog shooters, shots Overs (kept out of suggestions)'
+
+
+def home_b2b(L, games, day):
+    """Game total Unders when the home team also played the day before. Tracked, never suggested (Thomas, 2026-12-09):
+    59.5% vs 52% break-even, +22.8 units over 148 DK closing-line games in 2025-26 + 2026-27, about 1.8 standard errors."""
+    prev = (pd.Timestamp(day) - pd.Timedelta(days=1)).strftime('%Y-%m-%d')
+    g = games[games.game_date == prev]
+    played = set(g.home) | set(g.away)
+    home = L.game.astype(str).str.split(' @ ').str[1]
+    return (L.market == 'total') & (L.side == 'Under') & home.isin(played)
+
+
+def big_dog(L, alt):
+    """Shots legs for a skater whose team the same log gave under 42% to win (scripts/nhl_board.py dog_adjust, 2026-12-09)."""
+    ml = {(r.gid, r.side): r.p for r in L[L.market == 'moneyline'].itertuples()}
+    team = L['team'] if 'team' in L else pd.Series(None, index=L.index)
+    q = pd.Series([ml.get((g, t)) for g, t in zip(L.gid, team)], index=L.index, dtype=float)
+    dog = (L.market == 'sog') & (q < 0.42)
+    return dog & (L.side == 'Under') & ~alt, dog & (L.side == 'Over')
+
+
 def main():
     games, sk, go, tg = D.load()
     logs = {}
@@ -44,6 +68,8 @@ def main():
         L['key'] = L['key'] + alt.map({True: '|alt', False: ''})
         L['lean'] = (L.edge == L.groupby('key').edge.transform('max')) & ~alt   # alt rungs are parlay legs, not leans
         L['awdog'] = awdog(L, alt)
+        L['hb2b'] = home_b2b(L, games, day)
+        L['dogu'], L['dogo'] = big_dog(L, alt)
         g = games[games.game_date == day]
         for l in L.itertuples():
             home, away = l.game.split(' @ ')[1], l.game.split(' @ ')[0]
@@ -51,7 +77,8 @@ def main():
             if not len(m):   # no final score yet: the page's Refresh results button can grade it from ESPN
                 wait.append(dict(day=day, id=l.id, kind=l.kind, lean=bool(l.lean), cat=l.cat if isinstance(l.cat, str) else '', pick=bool(getattr(l, 'pick', False)),
                                  price=l.price, p=l.p, edge=l.edge, gid=l.gid, game=l.game, market=l.market, side=l.side, line=l.line,
-                                 pid=l.pid if l.pid == l.pid else 0, label=l.label, alt=bool(alt.loc[l.Index]), awdog=bool(l.awdog)))
+                                 pid=l.pid if l.pid == l.pid else 0, label=l.label, alt=bool(alt.loc[l.Index]), awdog=bool(l.awdog),
+                                 hb2b=bool(l.hb2b), dogu=bool(l.dogu), dogo=bool(l.dogo)))
                 continue
             m = m.iloc[0]
             res = None
@@ -80,7 +107,7 @@ def main():
             rows.append(dict(day=day, kind=l.kind, lean=bool(l.lean), cat=l.cat if isinstance(l.cat, str) else '', pick=bool(getattr(l, 'pick', False)),
                              flagged=bool(l.flagged), price=l.price, p=l.p, edge=l.edge, won=bool(res), units=(dec(l.price) - 1) if res else -1.0,
                              gid=l.gid, market=l.market, line=l.line, pid=l.pid if l.pid == l.pid else 0, alt=bool(alt.loc[l.Index]),
-                             awdog=bool(l.awdog)))
+                             awdog=bool(l.awdog), hb2b=bool(l.hb2b), dogu=bool(l.dogu), dogo=bool(l.dogo)))
     import parlays as PZ
     import calib as CAL
     ALL = pd.DataFrame(rows)
@@ -103,6 +130,9 @@ def main():
             for k in ['Shots on goal', 'Saves', 'Puck line', 'Total']:
                 grp(f'{k} leans with an edge', R[R.plus & (R.kind == k)])
             grp(TRACK, R[R.awdog])
+            grp(TRACK_B2B, R[R.hb2b])
+            grp(TRACK_DOGU, R[R.dogu])
+            grp(TRACK_DOGO, R[R.dogo])
             last = R.day.max()
             lp = props[props.day == last]; lw = R[R.pick & (R.day == last)]
             out['latest_day'] = dict(day=last, props_won=int(lp.won.sum()), props_lost=int((~lp.won).sum()),
@@ -158,6 +188,9 @@ def main():
         if plus and r['kind'] in ('Shots on goal', 'Saves'): g.append(('groups', 'Prop leans with an edge (shots + saves)'))
         if plus and r['kind'] in ('Shots on goal', 'Saves', 'Puck line', 'Total'): g.append(('groups', f"{r['kind']} leans with an edge"))
         if r['awdog']: g.append(('groups', TRACK))
+        if r['hb2b']: g.append(('groups', TRACK_B2B))
+        if r['dogu']: g.append(('groups', TRACK_DOGU))
+        if r['dogo']: g.append(('groups', TRACK_DOGO))
         cal = ('cal_sections', 'Alt lines', False, 'Every alt-line rung offered as a parlay leg (overs only, so chances run the full range).') if r['alt'] else \
             ('cal_sections',) + SEC[r['market']][:1] + (True,) + SEC[r['market']][1:] if id(r) in wfav and r['market'] in SEC else None
         PD.add_leg(f"{r['day']}|{r['id']}", r['day'], gx(r), r['price'], r['p'], g, cal)
