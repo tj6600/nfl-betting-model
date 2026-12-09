@@ -155,6 +155,18 @@ These scripts need `ODDS_API_KEY` (free key from the-odds-api.com, 500 credits a
 
 Set `NFL_GAMES_CSV` to a local copy of nflverse `games.csv` (clone `nflverse/nfldata`).
 
+## NFL props watch (`scripts/nfl_props_watch.py`, GitHub Actions)
+
+Pulls each NFL game's player props as soon as Fanatics posts them, instead of waiting for the next scheduled run.
+`.github/workflows/nfl-props-watch.yml` runs every 2 hours (about 8 AM to 11 PM ET; not Monday before 6 PM, when the opener
+run prices the week). For each coming game whose saved props don't yet have Fanatics yards lines, it asks for one market
+(Fanatics receiving yards). An empty answer costs 0 credits; once Fanatics has posted, it costs 1 credit, every props market
+is pulled for that game only (about 9 credits), the NFL board is rebuilt and phones that ticked **Props posted** on the bell
+page get an alert. Stops at 200 credits a week and when the account is under 1,500. Needs the repository secret
+`ODDS_API_KEY` (and optionally `GOONER_AI_KEY` for the AI read). Games it pulled are not paid for again by the Saturday
+refresh (within 6 hours) or the 8:41 AM off-schedule run (within 12 hours). State: `odds_log/alerts/props_posted.json`;
+`python scripts/nfl_props_watch.py status` lists it.
+
 ## Passing yards props (`nflmodel/passing.py`)
 
 QB passing yards over/unders. The data is nflverse weekly player stats (`stats_player_week_<year>.csv`, downloaded from the github.com releases; set `NFL_STATS_DIR` to use a local copy). The model uses gross passing yards, which is what books use.

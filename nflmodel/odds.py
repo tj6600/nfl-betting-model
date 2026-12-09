@@ -107,7 +107,17 @@ def props_snapshot(days=8, markets='player_anytime_td', prefix='anytime_td', onl
         soon = [e for e in evs if dt.datetime.fromisoformat(e['commence_time'].replace('Z', '+00:00')) < now + dt.timedelta(days=days)]
     out, remaining = [], None
     from livecache import saved   # a Refresh odds pull from the last hour is reused, not pulled again (Thomas, 2026-12-01)
+    d = os.path.join(os.path.dirname(SNAP_DIR), 'props')
+    fresh = watched(WATCH_REUSE_HOURS)
+    last = {}
+    if fresh:
+        import glob
+        prev = sorted(glob.glob(os.path.join(d, f'{prefix}_*.json')))
+        last = {e['id']: e for e in (json.load(open(prev[-1])) if prev else []) if e['id'] in fresh and e.get('bookmakers')}
     for e in soon:
+        if e['id'] in last:   # the props watcher pulled this game a few hours ago (Thomas, 2026-12-09): 0 credits
+            print(f"  reused the props watcher's pull for {e['away_team']} @ {e['home_team']} ({markets}): 0 credits")
+            out.append(last[e['id']]); continue
         got = saved('nfl', e['id'], markets)
         if got:
             out.append(got); continue
@@ -117,7 +127,7 @@ def props_snapshot(days=8, markets='player_anytime_td', prefix='anytime_td', onl
                                     'includeSids': 'true', 'includeLinks': 'true'})
         with urllib.request.urlopen(f"{base}/events/{e['id']}/odds?{q}", timeout=60) as r:
             remaining = r.headers.get('x-requests-remaining'); out.append(json.loads(r.read()))
-    d = os.path.join(os.path.dirname(SNAP_DIR), 'props'); os.makedirs(d, exist_ok=True)
+    os.makedirs(d, exist_ok=True)
     if only is not None:
         import glob
         prev = sorted(glob.glob(os.path.join(d, f'{prefix}_*.json')))
@@ -140,16 +150,37 @@ PULLS = [('props', 'player_anytime_td', 'anytime_td'),
          ('altrecs', 'player_receptions_alternate', 'altrecs')]
 
 
+# Props watcher (scripts/nfl_props_watch.py, Thomas 2026-12-09) pulls each game's props as soon as Fanatics posts them.
+# A game it pulled within these hours is not paid for again: the Saturday refresh copies it from the newest file, and the
+# 8:41 AM off-schedule run skips it.
+WATCH_REUSE_HOURS = 6
+WATCH_SKIP_TODAY_HOURS = 12
+
+
+def watched(hours):
+    """Event ids the props watcher pulled within `hours` hours (odds_log/alerts/props_posted.json)."""
+    try:
+        s = json.load(open(os.path.join(ROOT, 'odds_log', 'alerts', 'props_posted.json')))
+    except Exception:
+        return set()
+    cut = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=hours)
+    return {k for k, v in s.get('games', {}).items()
+            if v.get('pulled') and dt.datetime.fromisoformat(v['pulled'].replace('Z', '+00:00')) > cut}
+
+
 def off_schedule(day=None):
     """Today's games (Eastern date) that the Monday opener and Saturday refresh pulls don't price fresh: any game
     kicking off Tuesday to Saturday (Thanksgiving, Thursday night, Friday, Saturday games, a moved game)."""
     from zoneinfo import ZoneInfo
     et = ZoneInfo('America/New_York')
     day = day or dt.datetime.now(et).date()
-    out = []
+    out, skip = [], watched(WATCH_SKIP_TODAY_HOURS)
     for e in events():
         t = dt.datetime.fromisoformat(e['commence_time'].replace('Z', '+00:00')).astimezone(et)
         if t.date() == day and t.weekday() in (1, 2, 3, 4, 5) and t > dt.datetime.now(et):
+            if e['id'] in skip:
+                print(f"skipped {e['away_team']} @ {e['home_team']}: the props watcher pulled it in the last {WATCH_SKIP_TODAY_HOURS} hours")
+                continue
             out.append(e)
     return out
 
