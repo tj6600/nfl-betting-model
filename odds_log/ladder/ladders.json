@@ -403,7 +403,7 @@
        "n": 1,
        "stake": 10.0,
        "status": "projected",
-       "picked": "2026-12-10T01:55Z",
+       "picked": "2026-12-10T05:05Z",
        "book": "Fanatics",
        "p": 0.6739,
        "ret": 1.3846,
@@ -491,7 +491,7 @@
      "id": 2,
      "started": "2026-12-07T02:53Z",
      "status": "live",
-     "balance": 19.15,
+     "balance": 26.66,
      "cashed": 0.0,
      "rungs": [
       {
@@ -609,7 +609,7 @@
       {
        "n": 3,
        "stake": 19.15,
-       "status": "placed",
+       "status": "won",
        "picked": "2026-12-09T21:16Z",
        "book": "DraftKings",
        "p": 0.6923,
@@ -642,7 +642,39 @@
           "line": 1.5,
           "side": "Over"
          },
-         "result": null
+         "result": "win"
+        }
+       ],
+       "paid": 1.3922,
+       "settled": "2026-12-10T05:05Z"
+      },
+      {
+       "n": 4,
+       "stake": 26.66,
+       "status": "projected",
+       "picked": "2026-12-10T05:05Z",
+       "book": "Fanatics",
+       "p": 0.6737,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": null,
+         "id": "proj-8477404-sog-2",
+         "label": "Jake Guentzel 2+ shots",
+         "kind": "Alt shots",
+         "game": "BOS @ TBL",
+         "start": "2026-12-11T00:00:00Z",
+         "price": -260,
+         "p": 0.6737,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 2.5 shots vs BOS",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
         }
        ]
       }
