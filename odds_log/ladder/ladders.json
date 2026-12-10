@@ -402,30 +402,39 @@
       {
        "n": 1,
        "stake": 10.0,
-       "status": "projected",
-       "picked": "2026-12-10T19:40Z",
-       "book": "Fanatics",
-       "p": 0.6739,
+       "status": "ready",
+       "picked": "2026-12-10T19:55Z",
+       "book": "DraftKings",
+       "p": 0.724,
        "ret": 1.3846,
        "legs": [
         {
          "sport": "NBA",
-         "day": null,
-         "id": "proj-5105565-pts-10",
-         "label": "Donovan Clingan 10+ points",
-         "kind": "Alt points",
-         "game": "POR @ DAL",
-         "start": "2026-12-11T01:00:00Z",
+         "day": "2026-12-10",
+         "id": "4395712-ast-alt5",
+         "label": "Andrew Nembhard 5+ assists",
+         "kind": "Alt assists",
+         "game": "IND @ WSH",
+         "start": "2026-12-11T00:00:00Z",
          "price": -260,
-         "p": 0.6739,
-         "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 11.9 points vs DAL",
-         "sid": null,
+         "p": 0.724,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA396492999#2399287222_13L42648Q1-1511404617Q20",
          "fx": null,
          "fd": null,
-         "offers": null,
-         "st": null
+         "offers": {
+          "DraftKings": -260,
+          "FanDuel": -310,
+          "Fanatics": -330
+         },
+         "st": {
+          "pk": "NBA|4395712",
+          "col": 5,
+          "line": 4.5,
+          "side": "Over"
+         }
         }
        ]
       }
@@ -652,7 +661,7 @@
        "n": 4,
        "stake": 26.66,
        "status": "projected",
-       "picked": "2026-12-10T19:40Z",
+       "picked": "2026-12-10T19:55Z",
        "book": "Fanatics",
        "p": 0.6737,
        "ret": 1.3846,
