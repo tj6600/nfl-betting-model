@@ -434,7 +434,8 @@
           "col": 5,
           "line": 4.5,
           "side": "Over"
-         }
+         },
+         "result": null
         }
        ]
       }
@@ -660,30 +661,37 @@
       {
        "n": 4,
        "stake": 26.66,
-       "status": "projected",
-       "picked": "2026-12-10T19:55Z",
+       "status": "ready",
+       "picked": "2026-12-10T21:18Z",
        "book": "Fanatics",
-       "p": 0.6737,
-       "ret": 1.3846,
+       "p": 0.7564,
+       "ret": 1.5263,
        "legs": [
         {
          "sport": "NHL",
-         "day": null,
-         "id": "proj-8477404-sog-2",
-         "label": "Jake Guentzel 2+ shots",
-         "kind": "Alt shots",
-         "game": "BOS @ TBL",
+         "day": "2026-12-10",
+         "id": "8480802-sog-Under",
+         "label": "Ryan McLeod Under 2.5 shots",
+         "kind": "Shots on goal",
+         "game": "EDM @ BUF",
          "start": "2026-12-11T00:00:00Z",
-         "price": -260,
-         "p": 0.6737,
+         "price": -190,
+         "p": 0.7564,
          "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 2.5 shots vs BOS",
+         "projected": false,
+         "note": null,
          "sid": null,
-         "fx": null,
+         "fx": "6190072:818075707:2010550596",
          "fd": null,
-         "offers": null,
-         "st": null
+         "offers": {
+          "Fanatics": -190
+         },
+         "st": {
+          "pk": "NHL|8480802",
+          "col": 3,
+          "line": 2.5,
+          "side": "Under"
+         }
         }
        ]
       }
