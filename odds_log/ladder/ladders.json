@@ -454,7 +454,7 @@
       {
        "n": 1,
        "stake": 10.0,
-       "status": "ready",
+       "status": "placed",
        "picked": "2026-12-11T02:50Z",
        "book": "FanDuel",
        "p": 0.7188,
@@ -486,7 +486,8 @@
           "col": 3,
           "line": 14.5,
           "side": "Over"
-         }
+         },
+         "result": null
         }
        ]
       }
@@ -753,7 +754,7 @@
        "n": 5,
        "stake": 40.69,
        "status": "projected",
-       "picked": "2026-12-11T02:50Z",
+       "picked": "2026-12-11T06:34Z",
        "book": "Fanatics",
        "p": 0.6733,
        "ret": 1.3846,
