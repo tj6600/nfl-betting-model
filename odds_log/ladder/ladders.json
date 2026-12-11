@@ -496,30 +496,39 @@
       {
        "n": 2,
        "stake": 14.0,
-       "status": "projected",
-       "picked": "2026-12-11T13:40Z",
-       "book": "Fanatics",
-       "p": 0.6712,
+       "status": "ready",
+       "picked": "2026-12-11T19:54Z",
+       "book": "FanDuel",
+       "p": 0.6849,
        "ret": 1.3846,
        "legs": [
         {
          "sport": "NBA",
-         "day": null,
-         "id": "proj-4066259-pts-10",
-         "label": "De'Aaron Fox 10+ points",
+         "day": "2026-12-11",
+         "id": "3078576-pts-alt10",
+         "label": "Derrick White 10+ points",
          "kind": "Alt points",
          "game": "SA @ BOS",
          "start": "2026-12-12T01:00:00Z",
          "price": -260,
-         "p": 0.6712,
-         "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 11.8 points vs BOS",
+         "p": 0.6849,
+         "book": "FanDuel",
+         "projected": false,
+         "note": null,
          "sid": null,
          "fx": null,
-         "fd": null,
-         "offers": null,
-         "st": null
+         "fd": "42.632987094:23197538",
+         "offers": {
+          "FanDuel": -260,
+          "Fanatics": -265,
+          "DraftKings": -271
+         },
+         "st": {
+          "pk": "NBA|3078576",
+          "col": 3,
+          "line": 9.5,
+          "side": "Over"
+         }
         }
        ]
       }
@@ -786,7 +795,7 @@
        "n": 5,
        "stake": 40.69,
        "status": "projected",
-       "picked": "2026-12-11T13:40Z",
+       "picked": "2026-12-11T19:54Z",
        "book": "Fanatics",
        "p": 0.6726,
        "ret": 1.3846,
