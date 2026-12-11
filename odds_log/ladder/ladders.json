@@ -528,7 +528,8 @@
           "col": 3,
           "line": 9.5,
           "side": "Over"
-         }
+         },
+         "result": null
         }
        ]
       }
@@ -794,30 +795,39 @@
       {
        "n": 5,
        "stake": 40.69,
-       "status": "projected",
-       "picked": "2026-12-11T19:54Z",
+       "status": "ready",
+       "picked": "2026-12-11T21:16Z",
        "book": "Fanatics",
-       "p": 0.6726,
-       "ret": 1.3846,
+       "p": 0.6967,
+       "ret": 1.5263,
        "legs": [
         {
          "sport": "NHL",
-         "day": null,
-         "id": "proj-8482679-sog-2",
-         "label": "Matt Coronato 2+ shots",
-         "kind": "Alt shots",
+         "day": "2026-12-11",
+         "id": "8480797-sog-Under",
+         "label": "Joel Farabee Under 2.5 shots",
+         "kind": "Shots on goal",
          "game": "CGY @ PHI",
          "start": "2026-12-12T00:00:00Z",
-         "price": -260,
-         "p": 0.6726,
+         "price": -190,
+         "p": 0.6967,
          "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 2.5 shots vs PHI",
+         "projected": false,
+         "note": null,
          "sid": null,
-         "fx": null,
+         "fx": "6200636:818703295:2011983536",
          "fd": null,
-         "offers": null,
-         "st": null
+         "offers": {
+          "Fanatics": -190,
+          "DraftKings": -190,
+          "FanDuel": -196
+         },
+         "st": {
+          "pk": "NHL|8480797",
+          "col": 3,
+          "line": 2.5,
+          "side": "Under"
+         }
         }
        ]
       }
