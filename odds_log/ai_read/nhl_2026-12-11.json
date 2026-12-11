@@ -1,0 +1,115 @@
+{
+ "games": {
+  "NYR @ DET": {
+   "at": "2026-12-11T21:14",
+   "model": "claude-opus-5-5",
+   "note": "Braden Schneider was traded from the Rangers to Buffalo, so his defense minutes go to other New York blueliners. Simon Edvinsson's return to Detroit's defense cuts into depth defensemen's ice time.",
+   "adj": [
+    {
+     "player": "Braden Schneider",
+     "k": "bradenschneider",
+     "team": "NYR",
+     "stat": "toi",
+     "mult": 0.6,
+     "conf": "high",
+     "eff": 0.6,
+     "reason": "Traded to Buffalo for Ryan McLeod on Dec. 11, so he will not play for the Rangers."
+    },
+    {
+     "player": "Braden Schneider",
+     "k": "bradenschneider",
+     "team": "NYR",
+     "stat": "shots",
+     "mult": 0.6,
+     "conf": "high",
+     "eff": 0.6,
+     "reason": "Traded to Buffalo for Ryan McLeod, so he will not suit up for New York."
+    },
+    {
+     "player": "Matthew Robertson",
+     "k": "matthewrobertson",
+     "team": "NYR",
+     "stat": "toi",
+     "mult": 1.15,
+     "conf": "medium",
+     "eff": 1.087,
+     "reason": "With Schneider traded and Smits out, Robertson should pick up extra defense minutes."
+    },
+    {
+     "player": "William Wallinder",
+     "k": "williamwallinder",
+     "team": "DET",
+     "stat": "toi",
+     "mult": 0.75,
+     "conf": "medium",
+     "eff": 0.841,
+     "reason": "Edvinsson's return dropped Wallinder to 10 minutes last game, well below his 16.7-minute baseline."
+    },
+    {
+     "player": "William Wallinder",
+     "k": "williamwallinder",
+     "team": "DET",
+     "stat": "shots",
+     "mult": 0.8,
+     "conf": "medium",
+     "eff": 0.875,
+     "reason": "Less ice time with Edvinsson back means fewer chances to shoot."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-11T21:14",
+     "model": "claude-opus-5-5",
+     "in_tok": 8904,
+     "out_tok": 932,
+     "usd": 0.0543
+    }
+   ]
+  },
+  "CGY @ PHI": {
+   "at": "2026-12-11T21:14",
+   "model": "claude-opus-5-5",
+   "note": "Both starting goalies are confirmed, so the goalie save numbers stand as projected. Philadelphia's Porter Martone is out, but with no line information it is unclear which forward takes his minutes, so no player is adjusted.",
+   "adj": [],
+   "calls": [
+    {
+     "at": "2026-12-11T21:14",
+     "model": "claude-opus-5-5",
+     "in_tok": 7391,
+     "out_tok": 527,
+     "usd": 0.0401
+    }
+   ]
+  },
+  "NYI @ CAR": {
+   "at": "2026-12-11T21:15",
+   "model": "claude-opus-5-5",
+   "note": "Both starting goalies are confirmed, and the Islanders' injuries (Pulock, Duclair, Palmieri) were already in place for recent games, so the model's numbers already reflect them. The Islanders are on the second night of back-to-back games against a strong Carolina team, but nothing reported changes any individual player's role.",
+   "adj": [],
+   "calls": [
+    {
+     "at": "2026-12-11T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 7387,
+     "out_tok": 384,
+     "usd": 0.0372
+    }
+   ]
+  },
+  "LAK @ SJS": {
+   "at": "2026-12-11T21:15",
+   "model": "claude-opus-5-5",
+   "note": "Both starting goalies are confirmed and no new injuries affect either lineup; Gustafsson's absence for LA is old news already reflected in recent games. This is the second half of a home-and-home after LA won 6-3, with no clear role changes to price in.",
+   "adj": [],
+   "calls": [
+    {
+     "at": "2026-12-11T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 7342,
+     "out_tok": 99,
+     "usd": 0.0313
+    }
+   ]
+  }
+ }
+}
