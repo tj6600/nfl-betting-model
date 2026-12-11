@@ -395,14 +395,14 @@
     {
      "id": 3,
      "started": "2026-12-09T02:38Z",
-     "status": "live",
-     "balance": 10.0,
+     "status": "busted",
+     "balance": 0.0,
      "cashed": 0.0,
      "rungs": [
       {
        "n": 1,
        "stake": 10.0,
-       "status": "ready",
+       "status": "lost",
        "picked": "2026-12-10T19:55Z",
        "book": "DraftKings",
        "p": 0.724,
@@ -435,7 +435,58 @@
           "line": 4.5,
           "side": "Over"
          },
-         "result": null
+         "result": "loss"
+        }
+       ],
+       "settled": "2026-12-11T02:50Z"
+      }
+     ],
+     "ended": "2026-12-11T02:50Z",
+     "lost": 10.0
+    },
+    {
+     "id": 4,
+     "started": "2026-12-11T02:50Z",
+     "status": "live",
+     "balance": 10.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "ready",
+       "picked": "2026-12-11T02:50Z",
+       "book": "FanDuel",
+       "p": 0.7188,
+       "ret": 1.4,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": "2026-12-10",
+         "id": "4397002-pts-alt15",
+         "label": "Ayo Dosunmu 15+ points",
+         "kind": "Alt points",
+         "game": "MIN @ SAC",
+         "start": "2026-12-11T03:00:00Z",
+         "price": -250,
+         "p": 0.7188,
+         "book": "FanDuel",
+         "projected": false,
+         "note": null,
+         "sid": null,
+         "fx": null,
+         "fd": "42.632711723:26799196",
+         "offers": {
+          "FanDuel": -250,
+          "DraftKings": -263,
+          "Fanatics": -320
+         },
+         "st": {
+          "pk": "NBA|4397002",
+          "col": 3,
+          "line": 14.5,
+          "side": "Over"
+         }
         }
        ]
       }
@@ -501,7 +552,7 @@
      "id": 2,
      "started": "2026-12-07T02:53Z",
      "status": "live",
-     "balance": 26.66,
+     "balance": 40.69,
      "cashed": 0.0,
      "rungs": [
       {
@@ -661,7 +712,7 @@
       {
        "n": 4,
        "stake": 26.66,
-       "status": "ready",
+       "status": "won",
        "picked": "2026-12-10T21:18Z",
        "book": "Fanatics",
        "p": 0.7564,
@@ -692,7 +743,39 @@
           "line": 2.5,
           "side": "Under"
          },
-         "result": null
+         "result": "win"
+        }
+       ],
+       "paid": 1.5263,
+       "settled": "2026-12-11T02:50Z"
+      },
+      {
+       "n": 5,
+       "stake": 40.69,
+       "status": "projected",
+       "picked": "2026-12-11T02:50Z",
+       "book": "Fanatics",
+       "p": 0.6733,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": null,
+         "id": "proj-8474150-sog-2",
+         "label": "Mikael Backlund 2+ shots",
+         "kind": "Alt shots",
+         "game": "CGY @ PHI",
+         "start": "2026-12-12T00:00:00Z",
+         "price": -260,
+         "p": 0.6733,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 2.5 shots vs PHI",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
         }
        ]
       }
