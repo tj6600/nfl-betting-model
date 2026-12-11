@@ -448,13 +448,13 @@
      "id": 4,
      "started": "2026-12-11T02:50Z",
      "status": "live",
-     "balance": 10.0,
+     "balance": 14.0,
      "cashed": 0.0,
      "rungs": [
       {
        "n": 1,
        "stake": 10.0,
-       "status": "placed",
+       "status": "won",
        "picked": "2026-12-11T02:50Z",
        "book": "FanDuel",
        "p": 0.7188,
@@ -487,7 +487,39 @@
           "line": 14.5,
           "side": "Over"
          },
-         "result": null
+         "result": "win"
+        }
+       ],
+       "paid": 1.4,
+       "settled": "2026-12-11T13:16Z"
+      },
+      {
+       "n": 2,
+       "stake": 14.0,
+       "status": "projected",
+       "picked": "2026-12-11T13:38Z",
+       "book": "Fanatics",
+       "p": 0.6712,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": null,
+         "id": "proj-4066259-pts-10",
+         "label": "De'Aaron Fox 10+ points",
+         "kind": "Alt points",
+         "game": "SA @ BOS",
+         "start": "2026-12-12T01:00:00Z",
+         "price": -260,
+         "p": 0.6712,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 11.8 points vs BOS",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
         }
        ]
       }
@@ -754,21 +786,21 @@
        "n": 5,
        "stake": 40.69,
        "status": "projected",
-       "picked": "2026-12-11T06:34Z",
+       "picked": "2026-12-11T13:38Z",
        "book": "Fanatics",
-       "p": 0.6733,
+       "p": 0.6726,
        "ret": 1.3846,
        "legs": [
         {
          "sport": "NHL",
          "day": null,
-         "id": "proj-8474150-sog-2",
-         "label": "Mikael Backlund 2+ shots",
+         "id": "proj-8482679-sog-2",
+         "label": "Matt Coronato 2+ shots",
          "kind": "Alt shots",
          "game": "CGY @ PHI",
          "start": "2026-12-12T00:00:00Z",
          "price": -260,
-         "p": 0.6733,
+         "p": 0.6726,
          "book": "Fanatics",
          "projected": true,
          "note": "we expect 2.5 shots vs PHI",
