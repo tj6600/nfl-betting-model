@@ -448,7 +448,7 @@
      "id": 4,
      "started": "2026-12-11T02:50Z",
      "status": "live",
-     "balance": 14.0,
+     "balance": 19.38,
      "cashed": 0.0,
      "rungs": [
       {
@@ -496,7 +496,7 @@
       {
        "n": 2,
        "stake": 14.0,
-       "status": "ready",
+       "status": "won",
        "picked": "2026-12-11T19:54Z",
        "book": "FanDuel",
        "p": 0.6849,
@@ -529,7 +529,39 @@
           "line": 9.5,
           "side": "Over"
          },
-         "result": null
+         "result": "win"
+        }
+       ],
+       "paid": 1.3846,
+       "settled": "2026-12-12T04:02Z"
+      },
+      {
+       "n": 3,
+       "stake": 19.38,
+       "status": "projected",
+       "picked": "2026-12-12T04:02Z",
+       "book": "Fanatics",
+       "p": 0.6724,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": null,
+         "id": "proj-4683747-ast-2",
+         "label": "Jaylon Tyson 2+ assists",
+         "kind": "Alt assists",
+         "game": "GS @ CLE",
+         "start": "2026-12-13T01:00:00Z",
+         "price": -260,
+         "p": 0.6724,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 2.2 assists vs GS",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
         }
        ]
       }
@@ -594,8 +626,8 @@
     {
      "id": 2,
      "started": "2026-12-07T02:53Z",
-     "status": "live",
-     "balance": 40.69,
+     "status": "busted",
+     "balance": 0.0,
      "cashed": 0.0,
      "rungs": [
       {
@@ -795,7 +827,7 @@
       {
        "n": 5,
        "stake": 40.69,
-       "status": "ready",
+       "status": "lost",
        "picked": "2026-12-11T21:16Z",
        "book": "Fanatics",
        "p": 0.6967,
@@ -828,7 +860,49 @@
           "line": 2.5,
           "side": "Under"
          },
-         "result": null
+         "result": "loss"
+        }
+       ],
+       "settled": "2026-12-12T04:02Z"
+      }
+     ],
+     "ended": "2026-12-12T04:02Z",
+     "lost": 40.69
+    },
+    {
+     "id": 3,
+     "started": "2026-12-12T04:02Z",
+     "status": "live",
+     "balance": 10.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "projected",
+       "picked": "2026-12-12T04:02Z",
+       "book": "Fanatics",
+       "p": 0.6716,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": null,
+         "id": "proj-8476853-sog-1",
+         "label": "Morgan Rielly 1+ shots",
+         "kind": "Alt shots",
+         "game": "VGK @ TOR",
+         "start": "2026-12-13T00:00:00Z",
+         "price": -260,
+         "p": 0.6716,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 1.2 shots vs VGK",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
         }
        ]
       }
