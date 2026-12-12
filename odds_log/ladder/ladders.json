@@ -538,30 +538,39 @@
       {
        "n": 3,
        "stake": 19.38,
-       "status": "projected",
-       "picked": "2026-12-12T13:53Z",
-       "book": "Fanatics",
-       "p": 0.6725,
-       "ret": 1.3846,
+       "status": "ready",
+       "picked": "2026-12-12T19:59Z",
+       "book": "DraftKings",
+       "p": 0.7075,
+       "ret": 1.3802,
        "legs": [
         {
          "sport": "NBA",
-         "day": null,
-         "id": "proj-4683747-ast-2",
-         "label": "Jaylon Tyson 2+ assists",
+         "day": "2026-12-12",
+         "id": "3062679-ast-alt4",
+         "label": "Josh Hart 4+ assists",
          "kind": "Alt assists",
-         "game": "GS @ CLE",
-         "start": "2026-12-13T01:00:00Z",
-         "price": -260,
-         "p": 0.6725,
-         "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 2.2 assists vs GS",
-         "sid": null,
+         "game": "NY @ MIA",
+         "start": "2026-12-13T01:30:00Z",
+         "price": -263,
+         "p": 0.7075,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA397137109#2402057519_13L42648Q11039188610Q20",
          "fx": null,
          "fd": null,
-         "offers": null,
-         "st": null
+         "offers": {
+          "DraftKings": -263,
+          "FanDuel": -265,
+          "Fanatics": -300
+         },
+         "st": {
+          "pk": "NBA|3062679",
+          "col": 5,
+          "line": 3.5,
+          "side": "Over"
+         }
         }
        ]
       }
@@ -880,7 +889,7 @@
        "n": 1,
        "stake": 10.0,
        "status": "projected",
-       "picked": "2026-12-12T13:53Z",
+       "picked": "2026-12-12T19:59Z",
        "book": "Fanatics",
        "p": 0.6716,
        "ret": 1.3846,
