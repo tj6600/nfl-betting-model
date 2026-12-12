@@ -1,0 +1,362 @@
+{
+ "games": {
+  "MIL @ MEM": {
+   "at": "2026-12-12T19:51",
+   "model": "claude-opus-5-5",
+   "note": "Milwaukee is without Kuzma and Turner, so frontcourt minutes are thin and Ousmane Dieng may start. Memphis is again without Jerome, which keeps Cam Spencer as the main ball-handler.",
+   "adj": [
+    {
+     "player": "Ousmane Dieng",
+     "k": "ousmanedieng",
+     "team": "MIL",
+     "stat": "minutes",
+     "mult": 1.1,
+     "conf": "low",
+     "eff": 1.029,
+     "reason": "Beat writer says Kuzma's absence could open a starting spot for Dieng."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-12T19:51",
+     "model": "claude-opus-5-5",
+     "in_tok": 6204,
+     "out_tok": 471,
+     "usd": 0.0342
+    }
+   ]
+  },
+  "CHA @ WSH": {
+   "at": "2026-12-12T19:51",
+   "model": "claude-opus-5-5",
+   "note": "Washington center Deandre Ayton is questionable with an illness; if he sits, Khris Middleton, Will Riley and Tre Johnson are expected to pick up extra minutes. Charlotte's rotation is unchanged, with Kon Knueppel still out.",
+   "adj": [
+    {
+     "player": "Khris Middleton",
+     "k": "khrismiddleton",
+     "team": "WSH",
+     "stat": "minutes",
+     "mult": 1.06,
+     "conf": "low",
+     "eff": 1.018,
+     "reason": "Beat writer says Middleton could see more minutes if Ayton misses the game with illness; Ayton is questionable."
+    },
+    {
+     "player": "Will Riley",
+     "k": "willriley",
+     "team": "WSH",
+     "stat": "minutes",
+     "mult": 1.06,
+     "conf": "low",
+     "eff": 1.018,
+     "reason": "Named as a likely beneficiary if Ayton, listed questionable with illness, sits tonight."
+    },
+    {
+     "player": "Tre Johnson",
+     "k": "trejohnson",
+     "team": "WSH",
+     "stat": "minutes",
+     "mult": 1.04,
+     "conf": "low",
+     "eff": 1.012,
+     "reason": "Report says Johnson could gain minutes if Ayton is ruled out with illness."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-12T19:51",
+     "model": "claude-opus-5-5",
+     "in_tok": 5052,
+     "out_tok": 719,
+     "usd": 0.0346
+    }
+   ]
+  },
+  "ORL @ PHI": {
+   "at": "2026-12-12T19:51",
+   "model": "claude-opus-5-5",
+   "note": "Philadelphia is again without Jaylen Brown and Dean Wade, so Dominick Barlow keeps starting at forward. Orlando is still missing Paolo Banchero, which keeps Franz Wagner and Desmond Bane in heavy-usage roles that the model already prices in.",
+   "adj": [
+    {
+     "player": "Dominick Barlow",
+     "k": "dominickbarlow",
+     "team": "PHI",
+     "stat": "minutes",
+     "mult": 1.15,
+     "conf": "medium",
+     "eff": 1.087,
+     "reason": "Starting again with Brown and Wade out; he has played 23-30 minutes in that role, above his 19-minute baseline."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-12T19:51",
+     "model": "claude-opus-5-5",
+     "in_tok": 5378,
+     "out_tok": 656,
+     "usd": 0.0346
+    }
+   ]
+  },
+  "GS @ CLE": {
+   "at": "2026-12-12T19:51",
+   "model": "claude-opus-5-5",
+   "note": "Golden State is without Draymond Green again, and Charles Bassey is questionable, so center minutes could shift to Al Horford. Stephen Curry's baseline looks too low because it includes the game he left early with injury.",
+   "adj": [
+    {
+     "player": "Stephen Curry",
+     "k": "stephencurry",
+     "team": "GS",
+     "stat": "minutes",
+     "mult": 1.12,
+     "conf": "medium",
+     "eff": 1.07,
+     "reason": "Baseline is dragged down by a 6-minute game where he got hurt; he has played 31 and 27 minutes since returning."
+    },
+    {
+     "player": "Charles Bassey",
+     "k": "charlesbassey",
+     "team": "GS",
+     "stat": "minutes",
+     "mult": 0.85,
+     "conf": "low",
+     "eff": 0.952,
+     "reason": "Questionable with a sore quad; he may sit or be limited."
+    },
+    {
+     "player": "Al Horford",
+     "k": "alhorford",
+     "team": "GS",
+     "stat": "minutes",
+     "mult": 1.12,
+     "conf": "low",
+     "eff": 1.035,
+     "reason": "Beat writers expect Horford to take most center minutes if Bassey can't go, with Green already out."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-12T19:51",
+     "model": "claude-opus-5-5",
+     "in_tok": 6442,
+     "out_tok": 617,
+     "usd": 0.0381
+    }
+   ]
+  },
+  "NY @ MIA": {
+   "at": "2026-12-12T19:52",
+   "model": "claude-opus-5-5",
+   "note": "Myron Gardner is expected to start for Miami with Pelle Larsson out. OG Anunoby is questionable for New York, and his return would cut into Landry Shamet's minutes.",
+   "adj": [
+    {
+     "player": "Myron Gardner",
+     "k": "myrongardner",
+     "team": "MIA",
+     "stat": "minutes",
+     "mult": 1.45,
+     "conf": "medium",
+     "eff": 1.25,
+     "reason": "Report names him the favorite to replace the injured Larsson in the starting lineup, well above his bench baseline."
+    },
+    {
+     "player": "Landry Shamet",
+     "k": "landryshamet",
+     "team": "NY",
+     "stat": "minutes",
+     "mult": 0.92,
+     "conf": "low",
+     "eff": 0.975,
+     "reason": "Anunoby is questionable and may return from his hamstring injury, which would take minutes from Shamet."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-12T19:52",
+     "model": "claude-opus-5-5",
+     "in_tok": 5185,
+     "out_tok": 638,
+     "usd": 0.0335
+    }
+   ]
+  },
+  "MIN @ PHX": {
+   "at": "2026-12-12T19:52",
+   "model": "claude-opus-5-5",
+   "note": "Phoenix's Luke Kennard is doubtful, which should push more bench minutes to Jordan Goodwin and Collin Gillespie. Minnesota's Shannon and Beringer are both questionable, so Bones Hyland and Trey Lyles could see bigger roles.",
+   "adj": [
+    {
+     "player": "Luke Kennard",
+     "k": "lukekennard",
+     "team": "PHX",
+     "stat": "minutes",
+     "mult": 0.6,
+     "conf": "medium",
+     "eff": 0.736,
+     "reason": "Listed doubtful with back soreness and likely to miss a second straight game."
+    },
+    {
+     "player": "Jordan Goodwin",
+     "k": "jordangoodwin",
+     "team": "PHX",
+     "stat": "minutes",
+     "mult": 1.1,
+     "conf": "medium",
+     "eff": 1.059,
+     "reason": "Beat writer says Goodwin would pick up bench minutes if Kennard sits; Kennard is doubtful."
+    },
+    {
+     "player": "Collin Gillespie",
+     "k": "collingillespie",
+     "team": "PHX",
+     "stat": "minutes",
+     "mult": 1.06,
+     "conf": "low",
+     "eff": 1.018,
+     "reason": "Expected to split Kennard's minutes with Goodwin if Kennard misses."
+    },
+    {
+     "player": "Dejounte Murray",
+     "k": "dejountemurray",
+     "team": "PHX",
+     "stat": "minutes",
+     "mult": 0.85,
+     "conf": "low",
+     "eff": 0.952,
+     "reason": "Just made his Suns debut Thursday and played only 18 minutes off the bench."
+    },
+    {
+     "player": "Terrence Shannon Jr.",
+     "k": "terrenceshannon",
+     "team": "MIN",
+     "stat": "minutes",
+     "mult": 0.85,
+     "conf": "low",
+     "eff": 0.952,
+     "reason": "Questionable with a new wrist bruise, so there is real risk he sits or is limited."
+    },
+    {
+     "player": "Bones Hyland",
+     "k": "boneshyland",
+     "team": "MIN",
+     "stat": "minutes",
+     "mult": 1.08,
+     "conf": "low",
+     "eff": 1.023,
+     "reason": "Would likely start in Shannon's place if Shannon's wrist keeps him out."
+    },
+    {
+     "player": "Joan Beringer",
+     "k": "joanberinger",
+     "team": "MIN",
+     "stat": "minutes",
+     "mult": 0.75,
+     "conf": "low",
+     "eff": 0.917,
+     "reason": "Missed Thursday with a knee injury and is questionable again."
+    },
+    {
+     "player": "Trey Lyles",
+     "k": "treylyles",
+     "team": "MIN",
+     "stat": "minutes",
+     "mult": 1.08,
+     "conf": "low",
+     "eff": 1.023,
+     "reason": "Report says Lyles gets more chances if Beringer sits again with his knee injury."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-12T19:52",
+     "model": "claude-opus-5-5",
+     "in_tok": 5753,
+     "out_tok": 1194,
+     "usd": 0.0469
+    }
+   ]
+  },
+  "DEN @ UTAH": {
+   "at": "2026-12-12T19:52",
+   "model": "claude-opus-5-5",
+   "note": "Utah's center minutes are the main question: Jusuf Nurkic is questionable with an illness, and Jaxson Hayes would likely start if he sits. Denver's rotation looks stable with Spencer Jones already out.",
+   "adj": [
+    {
+     "player": "Jusuf Nurkic",
+     "k": "jusufnurkic",
+     "team": "UTAH",
+     "stat": "minutes",
+     "mult": 0.9,
+     "conf": "low",
+     "eff": 0.969,
+     "reason": "Questionable with an illness; even if he plays, he could be limited."
+    },
+    {
+     "player": "Jaxson Hayes",
+     "k": "jaxsonhayes",
+     "team": "UTAH",
+     "stat": "minutes",
+     "mult": 1.06,
+     "conf": "low",
+     "eff": 1.018,
+     "reason": "Would likely start if Nurkic sits; already playing about 26 minutes a night, above his baseline."
+    },
+    {
+     "player": "Mo Bamba",
+     "k": "mobamba",
+     "team": "UTAH",
+     "stat": "minutes",
+     "mult": 0.65,
+     "conf": "medium",
+     "eff": 0.772,
+     "reason": "Out of the rotation lately: 4 and 3 minutes in his last two games and no listed minutes in others. Only a Nurkic absence opens time."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-12T19:52",
+     "model": "claude-opus-5-5",
+     "in_tok": 5307,
+     "out_tok": 819,
+     "usd": 0.0376
+    }
+   ]
+  },
+  "ATL @ POR": {
+   "at": "2026-12-12T19:52",
+   "model": "claude-opus-5-5",
+   "note": "Atlanta is without Dort and McCollum, which opens bench wing minutes for Wiggins and Kispert. Portland is again missing Holiday and Lillard, and the model already reflects that.",
+   "adj": [
+    {
+     "player": "Aaron Wiggins",
+     "k": "aaronwiggins",
+     "team": "ATL",
+     "stat": "minutes",
+     "mult": 1.1,
+     "conf": "medium",
+     "eff": 1.059,
+     "reason": "With Dort out, Wiggins played 34 minutes last game, and beat writers expect him to get more playing time."
+    },
+    {
+     "player": "Corey Kispert",
+     "k": "coreykispert",
+     "team": "ATL",
+     "stat": "minutes",
+     "mult": 1.12,
+     "conf": "low",
+     "eff": 1.035,
+     "reason": "Kispert played 24 minutes in the first game without Dort, well above his baseline, and is named as a candidate for more minutes."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-12T19:52",
+     "model": "claude-opus-5-5",
+     "in_tok": 5679,
+     "out_tok": 740,
+     "usd": 0.0375
+    }
+   ]
+  }
+ }
+}
