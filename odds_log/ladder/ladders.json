@@ -889,30 +889,66 @@
       {
        "n": 1,
        "stake": 10.0,
-       "status": "projected",
-       "picked": "2026-12-12T20:15Z",
-       "book": "Fanatics",
-       "p": 0.6716,
-       "ret": 1.3846,
+       "status": "ready",
+       "picked": "2026-12-12T21:17Z",
+       "book": "DraftKings",
+       "p": 0.7098,
+       "ret": 1.3968,
        "legs": [
         {
          "sport": "NHL",
-         "day": null,
-         "id": "proj-8477932-sog-1",
-         "label": "Aaron Ekblad 1+ shots",
+         "day": "2026-12-12",
+         "id": "8477935-sog-alt1",
+         "label": "Sam Bennett 1+ shots",
          "kind": "Alt shots",
          "game": "FLA @ DET",
          "start": "2026-12-13T00:00:00Z",
-         "price": -260,
-         "p": 0.6716,
-         "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 1.2 shots vs DET",
-         "sid": null,
+         "price": -700,
+         "p": 0.8623,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA397170783#2402251259_13L42133Q1-1223955114Q20",
          "fx": null,
          "fd": null,
-         "offers": null,
-         "st": null
+         "offers": {
+          "DraftKings": -700,
+          "Fanatics": -950,
+          "FanDuel": -1050
+         },
+         "st": {
+          "pk": "NHL|8477935",
+          "col": 3,
+          "line": 0.5,
+          "side": "Over"
+         }
+        },
+        {
+         "sport": "NHL",
+         "day": "2026-12-12",
+         "id": "8471214-sog-alt1",
+         "label": "Alex Ovechkin 1+ shots",
+         "kind": "Alt shots",
+         "game": "WSH @ COL",
+         "start": "2026-12-13T02:00:00Z",
+         "price": -450,
+         "p": 0.8231,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA397141963#2402089512_13L42133Q1-1223955114Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -450,
+          "Fanatics": -525
+         },
+         "st": {
+          "pk": "NHL|8471214",
+          "col": 3,
+          "line": 0.5,
+          "side": "Over"
+         }
         }
        ]
       }
