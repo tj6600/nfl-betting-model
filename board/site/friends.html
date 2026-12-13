@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="betting-model">
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
-<meta name="gg-built" content="2026-12-13T17:11:37Z">
+<meta name="gg-built" content="2026-12-13T20:24:24Z">
 <title>Friends parlay</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -828,7 +828,10 @@ function liveSrc(sport, src) {
 }
 
 // ESPN box scores -> a result for each waiting leg whose game is final
-async function liveCheck(sport, P, say, store) {   // store: localStorage name for the results (default: the sport's own)
+async function liveCheck(sport, P, say, store, clinch) {   // store: localStorage name for the results (default: the sport's own)
+  // clinch (the Ladder's Check results, Thomas 2026-12-13: Hubbard's anytime TD scored at halftime but the button said
+  // nothing had finished): also read games still in progress and count a leg already won for sure (a TD scored, an Over
+  // past its line, an alt rung reached); everything else waits for the final, as nfl_ladder_live.py does.
   const get = async (u) => { const r = await fetch(u, { cache: 'no-store' }); if (!r.ok) throw new Error(r.status); return r.json(); };
   const base = ESPN + ESPN_SPORT[sport];
   const st = liveLoad(store || sport) || {}; const res = Object.assign({}, st.res || {});
@@ -856,7 +859,8 @@ async function liveCheck(sport, P, say, store) {   // store: localStorage name f
     try {
       const d = await get(`${base}/summary?event=${id}`);
       const comp = d.header.competitions[0];
-      if (!comp.status.type.completed) return;
+      const final = !!comp.status.type.completed;
+      if (!final && (!clinch || comp.status.type.state === 'pre')) return;
       const sc = {}; comp.competitors.forEach((c) => { sc[c.homeAway] = Number(c.score); });
       const byId = {}, byName = {}, byCat = {};
       for (const t of (d.boxscore && d.boxscore.players) || []) {
@@ -881,7 +885,7 @@ async function liveCheck(sport, P, say, store) {   // store: localStorage name f
           }
         }
       }
-      box[id] = { sc, byId, byName, byCat };
+      box[id] = { sc, byId, byName, byCat, final };
     } catch (e) { failed += 1; /* this game's box score didn't load: it stays waiting */ }
   }));
   let n = 0;
@@ -889,6 +893,7 @@ async function liveCheck(sport, P, say, store) {   // store: localStorage name f
     const b = box[L._ev]; if (!b) continue;
     const [, m, stat, sd, ln, who] = L[2]; let x;
     const hm = b.sc.home - b.sc.away;
+    if (!b.final && ['ml', 'sp', 'tot'].includes(m)) continue;   // a game line is only settled at the final
     if (m === 'ml') x = sd === 'home' ? hm : -hm;
     else if (m === 'sp') x = (sd === 'home' ? hm : -hm) + ln;
     else if (m === 'tot') x = (b.sc.home + b.sc.away - ln) * (sd === 'Over' ? 1 : -1);
@@ -906,16 +911,17 @@ async function liveCheck(sport, P, say, store) {   // store: localStorage name f
       if (sport === 'nhl' && stat === 'saves' && p && !p.s.starter) v = undefined;
       if (stat === 'td' && p && v === undefined) v = 0;   // listed in the box score with no touches: an anytime TD loses
       if (v === undefined && sport === 'nfl') continue;   // no line for this stat in ESPN's box: leave it for the grading run
-      if (v === undefined) { res[L[0]] = 'void'; n += 1; continue; }
+      if (v === undefined) { if (b.final) { res[L[0]] = 'void'; n += 1; } continue; }
       x = (v - ln) * (sd === 'Over' ? 1 : -1);
     }
+    if (!b.final && !(sd === 'Over' && x > 0)) continue;   // mid-game: only a clinched Over counts
     res[L[0]] = x > 0 ? 'win' : x < 0 ? 'loss' : 'push'; n += 1;
   }
   if (evs.length && failed === evs.length) { say('Could not reach ESPN. Check the connection and try again.', 'bad'); return 0; }
   liveSave(store || sport, { res, at: Date.now() });
-  const left = want.length - n, fin = Object.keys(box).length;
-  say(n ? `Graded ${n} bet${n === 1 ? '' : 's'} from ${fin} finished game${fin === 1 ? '' : 's'}.${left ? ` ${left} still waiting for their games to finish or for the overnight grading.` : ''}`
-    : fin ? 'No new results yet.' : 'No games have finished yet. Try again after they end.', n ? 'ok' : '');
+  const left = want.length - n, fin = Object.values(box).filter((b) => b.final).length, live = Object.keys(box).length - fin;
+  say(n ? `Graded ${n} bet${n === 1 ? '' : 's'}${fin ? ` from ${fin} finished game${fin === 1 ? '' : 's'}` : ''}${live ? ` (${live} still on: clinched only)` : ''}.${left ? ` ${left} still waiting for their games to finish or for the overnight grading.` : ''}`
+    : fin ? 'No new results yet.' : live ? 'Nothing clinched yet. The game is still on; try again later.' : 'No games have finished yet. Try again after they end.', n ? 'ok' : '');
   return n;
 }
 
