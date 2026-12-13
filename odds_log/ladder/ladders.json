@@ -538,7 +538,7 @@
       {
        "n": 3,
        "stake": 19.38,
-       "status": "ready",
+       "status": "placed",
        "picked": "2026-12-12T19:59Z",
        "book": "DraftKings",
        "p": 0.7075,
@@ -882,14 +882,14 @@
     {
      "id": 3,
      "started": "2026-12-12T04:02Z",
-     "status": "live",
-     "balance": 10.0,
+     "status": "busted",
+     "balance": 0.0,
      "cashed": 0.0,
      "rungs": [
       {
        "n": 1,
        "stake": 10.0,
-       "status": "ready",
+       "status": "lost",
        "picked": "2026-12-12T21:17Z",
        "book": "DraftKings",
        "p": 0.7098,
@@ -922,7 +922,7 @@
           "line": 0.5,
           "side": "Over"
          },
-         "result": null
+         "result": "loss"
         },
         {
          "sport": "NHL",
@@ -951,6 +951,48 @@
           "side": "Over"
          },
          "result": null
+        }
+       ],
+       "settled": "2026-12-13T03:00Z"
+      }
+     ],
+     "ended": "2026-12-13T03:00Z",
+     "lost": 10.0
+    },
+    {
+     "id": 4,
+     "started": "2026-12-13T03:00Z",
+     "status": "live",
+     "balance": 10.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "projected",
+       "picked": "2026-12-13T03:00Z",
+       "book": "Fanatics",
+       "p": 0.6707,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": null,
+         "id": "proj-8475167-sog-1",
+         "label": "Victor Hedman 1+ shots",
+         "kind": "Alt shots",
+         "game": "TBL @ STL",
+         "start": "2026-12-14T01:00:00Z",
+         "price": -260,
+         "p": 0.6707,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 1.2 shots vs STL",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
         }
        ]
       }
