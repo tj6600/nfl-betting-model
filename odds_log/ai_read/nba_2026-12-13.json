@@ -1,0 +1,340 @@
+{
+ "games": {
+  "BOS @ BKN": {
+   "at": "2026-12-13T19:51",
+   "model": "claude-opus-5-5",
+   "note": "Michael Porter Jr. was traded to New Orleans on Dec. 11 and should not play for Brooklyn, so his priced minutes are likely zero. Boston is missing George, Pritchard and Queta, but the model already shifts their minutes to teammates.",
+   "adj": [
+    {
+     "player": "Michael Porter Jr.",
+     "k": "michaelporter",
+     "team": "BKN",
+     "stat": "minutes",
+     "mult": 0.6,
+     "conf": "high",
+     "eff": 0.6,
+     "reason": "Reported traded to the Pelicans on Dec. 11, so he likely won't play for Brooklyn. 0.6 is the lowest allowed; true expectation is near zero."
+    },
+    {
+     "player": "Noah Clowney",
+     "k": "noahclowney",
+     "team": "BKN",
+     "stat": "minutes",
+     "mult": 1.1,
+     "conf": "low",
+     "eff": 1.029,
+     "reason": "With Porter traded and Grant Nelson out, forward minutes open up, at least until newly acquired Trey Murphy settles in."
+    },
+    {
+     "player": "Danny Wolf",
+     "k": "dannywolf",
+     "team": "BKN",
+     "stat": "minutes",
+     "mult": 1.05,
+     "conf": "low",
+     "eff": 1.015,
+     "reason": "Porter's trade and Nelson's ankle injury thin the forward group, leaving extra minutes for Wolf."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-13T19:51",
+     "model": "claude-opus-5-5",
+     "in_tok": 5084,
+     "out_tok": 896,
+     "usd": 0.0383
+    }
+   ]
+  },
+  "TOR @ OKC": {
+   "at": "2026-12-13T19:51",
+   "model": "claude-opus-5-5",
+   "note": "OKC is without Isaiah Hartenstein, so Aday Mara should see more time at center, though Jaylin Williams returning will share those minutes. Toronto runs through Scottie Barnes again with Kawhi Leonard and Collin Murray-Boyles out.",
+   "adj": [
+    {
+     "player": "Aday Mara",
+     "k": "adaymara",
+     "team": "OKC",
+     "stat": "minutes",
+     "mult": 1.1,
+     "conf": "medium",
+     "eff": 1.059,
+     "reason": "Hartenstein ruled out with back spasms; report says Mara should get a major minutes bump, though Jaylin Williams returns too."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-13T19:51",
+     "model": "claude-opus-5-5",
+     "in_tok": 5984,
+     "out_tok": 528,
+     "usd": 0.0345
+    }
+   ]
+  },
+  "DET @ IND": {
+   "at": "2026-12-13T19:52",
+   "model": "claude-opus-5-5",
+   "note": "Detroit is again without Cunningham, Duren, Reed and Green, so Collins and Holland keep extra work. Haliburton is questionable with calf tightness; check shootaround news before betting Pacers guards.",
+   "adj": [
+    {
+     "player": "Tyrese Haliburton",
+     "k": "tyresehaliburton",
+     "team": "IND",
+     "stat": "minutes",
+     "mult": 0.9,
+     "conf": "low",
+     "eff": 0.969,
+     "reason": "Questionable with right calf tightness and has played only 16-26 minutes lately; risk of limited minutes or early exit."
+    },
+    {
+     "player": "Ronald Holland II",
+     "k": "ronaldholland",
+     "team": "DET",
+     "stat": "minutes",
+     "mult": 1.08,
+     "conf": "low",
+     "eff": 1.023,
+     "reason": "Javonte Green and Duren are out, and the reports name Holland for more minutes; he played 19 last game."
+    },
+    {
+     "player": "John Collins",
+     "k": "johncollins",
+     "team": "DET",
+     "stat": "minutes",
+     "mult": 1.04,
+     "conf": "low",
+     "eff": 1.012,
+     "reason": "Duren and Reed are both out, and the report says Collins should get all the run he can handle at center."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-13T19:52",
+     "model": "claude-opus-5-5",
+     "in_tok": 5565,
+     "out_tok": 699,
+     "usd": 0.0362
+    }
+   ]
+  },
+  "HOU @ CHI": {
+   "at": "2026-12-13T19:52",
+   "model": "claude-opus-5-5",
+   "note": "Chicago is without Norman Powell, Caleb Wilson and Leonard Miller, so its guard and wing minutes shift. Buddy Hield could step into the starting lineup. Houston has no injuries and needs no changes.",
+   "adj": [
+    {
+     "player": "Buddy Hield",
+     "k": "buddyhield",
+     "team": "CHI",
+     "stat": "minutes",
+     "mult": 1.1,
+     "conf": "low",
+     "eff": 1.029,
+     "reason": "Beat writer says Hield could start with Norman Powell resting his hamstring, which would mean more minutes than his bench role."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-13T19:52",
+     "model": "claude-opus-5-5",
+     "in_tok": 5019,
+     "out_tok": 393,
+     "usd": 0.0279
+    }
+   ]
+  },
+  "LAC @ SA": {
+   "at": "2026-12-13T19:52",
+   "model": "claude-opus-5-5",
+   "note": "Spurs are short-handed with Fox out and both Wembanyama and Harper questionable. Tobias Harris is reported to debut tonight even though the model has him ruled out, which should cut minutes for the bench forwards.",
+   "adj": [
+    {
+     "player": "Harrison Barnes",
+     "k": "harrisonbarnes",
+     "team": "SA",
+     "stat": "minutes",
+     "mult": 0.85,
+     "conf": "medium",
+     "eff": 0.907,
+     "reason": "Tobias Harris is expected to make his debut tonight, though the model treats him as out. He should take bench forward minutes."
+    },
+    {
+     "player": "Carter Bryant",
+     "k": "carterbryant",
+     "team": "SA",
+     "stat": "minutes",
+     "mult": 0.88,
+     "conf": "medium",
+     "eff": 0.926,
+     "reason": "Harris's expected return, even on limited minutes, likely eats into Bryant's forward minutes."
+    },
+    {
+     "player": "Julian Champagnie",
+     "k": "julianchampagnie",
+     "team": "SA",
+     "stat": "minutes",
+     "mult": 0.94,
+     "conf": "low",
+     "eff": 0.982,
+     "reason": "Harris's debut adds another forward, slightly trimming Champagnie's extra minutes from Johnson's absence."
+    },
+    {
+     "player": "Jordan McLaughlin",
+     "k": "jordanmclaughlin",
+     "team": "SA",
+     "stat": "minutes",
+     "mult": 1.25,
+     "conf": "medium",
+     "eff": 1.143,
+     "reason": "Fox is out and Harper is questionable; reports name McLaughlin as a primary ballhandler needing more minutes."
+    },
+    {
+     "player": "Victor Wembanyama",
+     "k": "victorwembanyama",
+     "team": "SA",
+     "stat": "minutes",
+     "mult": 0.93,
+     "conf": "low",
+     "eff": 0.978,
+     "reason": "Questionable with a bruised hip on a back-to-back after the Cup Final; minutes could be managed, especially if lopsided."
+    },
+    {
+     "player": "Dylan Harper",
+     "k": "dylanharper",
+     "team": "SA",
+     "stat": "minutes",
+     "mult": 0.92,
+     "conf": "low",
+     "eff": 0.975,
+     "reason": "Questionable with ankle soreness; if he plays, he may be eased along."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-13T19:52",
+     "model": "claude-opus-5-5",
+     "in_tok": 5795,
+     "out_tok": 1038,
+     "usd": 0.0439
+    }
+   ]
+  },
+  "NO @ SAC": {
+   "at": "2026-12-13T19:52",
+   "model": "claude-opus-5-5",
+   "note": "New Orleans traded Trey Murphy and Jordan Poole to Brooklyn, so about 55 minutes of wing and guard time opens up. It is unclear if Michael Porter Jr. and Terance Mann can play yet. Keegan Murray is questionable for Sacramento with an ankle injury.",
+   "adj": [
+    {
+     "player": "Trey Murphy III",
+     "k": "treymurphy",
+     "team": "NO",
+     "stat": "minutes",
+     "mult": 0.6,
+     "conf": "high",
+     "eff": 0.6,
+     "reason": "Reported traded to the Nets on Dec. 11; he should not play for New Orleans tonight."
+    },
+    {
+     "player": "Jordan Poole",
+     "k": "jordanpoole",
+     "team": "NO",
+     "stat": "minutes",
+     "mult": 0.6,
+     "conf": "high",
+     "eff": 0.6,
+     "reason": "Reported traded to the Nets along with Murphy; he should not suit up for New Orleans."
+    },
+    {
+     "player": "Saddiq Bey",
+     "k": "saddiqbey",
+     "team": "NO",
+     "stat": "minutes",
+     "mult": 1.1,
+     "conf": "medium",
+     "eff": 1.059,
+     "reason": "With Murphy traded, Bey is the natural forward to pick up extra minutes, possibly as a starter."
+    },
+    {
+     "player": "Jalen Green",
+     "k": "jalengreen",
+     "team": "NO",
+     "stat": "minutes",
+     "mult": 1.08,
+     "conf": "medium",
+     "eff": 1.047,
+     "reason": "Poole's backup guard minutes are gone after the trade, and Green should absorb some of them."
+    },
+    {
+     "player": "Bryce McGowens",
+     "k": "brycemcgowens",
+     "team": "NO",
+     "stat": "minutes",
+     "mult": 1.2,
+     "conf": "medium",
+     "eff": 1.116,
+     "reason": "Two rotation players were traded away; he has played 31-34 minutes recently when given the chance."
+    },
+    {
+     "player": "Herbert Jones",
+     "k": "herbertjones",
+     "team": "NO",
+     "stat": "minutes",
+     "mult": 1.06,
+     "conf": "low",
+     "eff": 1.018,
+     "reason": "Wing minutes open up with Murphy gone, unless the newly acquired players can play right away."
+    },
+    {
+     "player": "Trendon Watford",
+     "k": "trendonwatford",
+     "team": "NO",
+     "stat": "minutes",
+     "mult": 1.08,
+     "conf": "low",
+     "eff": 1.023,
+     "reason": "The thinner forward group after the Murphy trade should mean a few more minutes for him."
+    },
+    {
+     "player": "Keegan Murray",
+     "k": "keeganmurray",
+     "team": "SAC",
+     "stat": "minutes",
+     "mult": 0.9,
+     "conf": "low",
+     "eff": 0.969,
+     "reason": "Questionable with a left ankle injury; there is some risk he sits or plays limited minutes."
+    },
+    {
+     "player": "Leaky Black",
+     "k": "leakyblack",
+     "team": "SAC",
+     "stat": "minutes",
+     "mult": 1.05,
+     "conf": "low",
+     "eff": 1.015,
+     "reason": "The beat report names him as a beneficiary if Murray is limited or sits."
+    },
+    {
+     "player": "Precious Achiuwa",
+     "k": "preciousachiuwa",
+     "team": "SAC",
+     "stat": "minutes",
+     "mult": 1.05,
+     "conf": "low",
+     "eff": 1.015,
+     "reason": "The beat report says he gains work if Murray's ankle keeps him out."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-13T19:52",
+     "model": "claude-opus-5-5",
+     "in_tok": 5438,
+     "out_tok": 1346,
+     "usd": 0.0487
+    }
+   ]
+  }
+ }
+}
