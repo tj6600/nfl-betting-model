@@ -21,26 +21,27 @@
   "2026-12-08",
   "2026-12-09",
   "2026-12-10",
-  "2026-12-11"
+  "2026-12-11",
+  "2026-12-12"
  ],
  "groups": [
   {
    "group": "Board picks (every match)",
-   "bets": 259,
-   "won": 166,
+   "bets": 264,
+   "won": 171,
    "lost": 93,
-   "hit": 0.640926640926641,
-   "exp_hit": 0.6276911196911197,
+   "hit": 0.6477272727272727,
+   "exp_hit": 0.6264583333333333,
    "units": 5.61,
    "roi": 0.35083428455596477
   },
   {
    "group": "Board picks, main draw",
-   "bets": 247,
-   "won": 161,
+   "bets": 248,
+   "won": 162,
    "lost": 86,
-   "hit": 0.6518218623481782,
-   "exp_hit": 0.6282712550607287,
+   "hit": 0.6532258064516129,
+   "exp_hit": 0.6280887096774194,
    "units": 5.61,
    "roi": 0.35083428455596477
   },
@@ -69,30 +70,30 @@
   {
    "name": "Board picks",
    "note": "The player the board gave the better chance, every match.",
-   "n": 259,
-   "won": 166,
+   "n": 264,
+   "won": 171,
    "lost": 93,
-   "said": 0.6277,
-   "hit": 0.6409,
+   "said": 0.6265,
+   "hit": 0.6477,
    "units": 5.61,
-   "roi": 0.0217,
+   "roi": 0.0213,
    "buckets": [
     {
      "label": "50\u201360%",
-     "n": 113,
-     "won": 66,
+     "n": 117,
+     "won": 70,
      "lost": 47,
-     "said": 0.5441,
-     "hit": 0.5841,
+     "said": 0.5442,
+     "hit": 0.5983,
      "units": 0.0
     },
     {
      "label": "60\u201370%",
-     "n": 92,
-     "won": 63,
+     "n": 93,
+     "won": 64,
      "lost": 29,
-     "said": 0.6478,
-     "hit": 0.6848,
+     "said": 0.6475,
+     "hit": 0.6882,
      "units": 4.78
     },
     {
@@ -189,6 +190,10 @@
  "by_period": {
   "menu": {
    "day": [
+    {
+     "key": "d:2026-12-12",
+     "label": "Sat Dec 12"
+    },
     {
      "key": "d:2026-12-11",
      "label": "Fri Dec 11"
@@ -308,6 +313,70 @@
    ]
   },
   "reports": {
+   "d:2026-12-12": {
+    "days": [
+     "2026-12-12"
+    ],
+    "groups": [
+     {
+      "group": "Board picks (every match)",
+      "bets": 5,
+      "won": 5,
+      "lost": 0,
+      "hit": 1.0,
+      "exp_hit": 0.5626,
+      "units": null,
+      "roi": null
+     },
+     {
+      "group": "Board picks, main draw",
+      "bets": 1,
+      "won": 1,
+      "lost": 0,
+      "hit": 1.0,
+      "exp_hit": 0.583,
+      "units": null,
+      "roi": null
+     }
+    ],
+    "cal_sections": [
+     {
+      "name": "Board picks",
+      "note": "The player the board gave the better chance, every match.",
+      "n": 5,
+      "won": 5,
+      "lost": 0,
+      "said": 0.5626,
+      "hit": 1.0,
+      "units": 0.0,
+      "roi": 0.0,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 4,
+        "won": 4,
+        "lost": 0,
+        "said": 0.5485,
+        "hit": 1.0,
+        "units": 0.0
+       },
+       {
+        "label": "60\u201370%",
+        "n": 1,
+        "won": 1,
+        "lost": 0,
+        "said": 0.619,
+        "hit": 1.0,
+        "units": 0.0
+       }
+      ]
+     }
+    ],
+    "parlays": {
+     "days": [],
+     "groups": []
+    }
+   },
    "d:2026-12-11": {
     "days": [
      "2026-12-11"
@@ -2095,26 +2164,27 @@
      "2026-12-08",
      "2026-12-09",
      "2026-12-10",
-     "2026-12-11"
+     "2026-12-11",
+     "2026-12-12"
     ],
     "groups": [
      {
       "group": "Board picks (every match)",
-      "bets": 26,
-      "won": 17,
+      "bets": 31,
+      "won": 22,
       "lost": 9,
-      "hit": 0.6538461538461539,
-      "exp_hit": 0.6391923076923077,
+      "hit": 0.7096774193548387,
+      "exp_hit": 0.6268387096774193,
       "units": null,
       "roi": null
      },
      {
       "group": "Board picks, main draw",
-      "bets": 26,
-      "won": 17,
+      "bets": 27,
+      "won": 18,
       "lost": 9,
-      "hit": 0.6538461538461539,
-      "exp_hit": 0.6391923076923077,
+      "hit": 0.6666666666666666,
+      "exp_hit": 0.6371111111111112,
       "units": null,
       "roi": null
      }
@@ -2123,30 +2193,30 @@
      {
       "name": "Board picks",
       "note": "The player the board gave the better chance, every match.",
-      "n": 26,
-      "won": 17,
+      "n": 31,
+      "won": 22,
       "lost": 9,
-      "said": 0.6392,
-      "hit": 0.6538,
+      "said": 0.6268,
+      "hit": 0.7097,
       "units": 0.0,
       "roi": 0.0,
       "buckets": [
        {
         "label": "50\u201360%",
-        "n": 9,
-        "won": 7,
+        "n": 13,
+        "won": 11,
         "lost": 2,
-        "said": 0.5383,
-        "hit": 0.7778,
+        "said": 0.5415,
+        "hit": 0.8462,
         "units": 0.0
        },
        {
         "label": "60\u201370%",
-        "n": 10,
-        "won": 6,
+        "n": 11,
+        "won": 7,
         "lost": 4,
-        "said": 0.6494,
-        "hit": 0.6,
+        "said": 0.6466,
+        "hit": 0.6364,
         "units": 0.0
        },
        {
@@ -2530,26 +2600,27 @@
      "2026-12-08",
      "2026-12-09",
      "2026-12-10",
-     "2026-12-11"
+     "2026-12-11",
+     "2026-12-12"
     ],
     "groups": [
      {
       "group": "Board picks (every match)",
-      "bets": 100,
-      "won": 61,
+      "bets": 105,
+      "won": 66,
       "lost": 39,
-      "hit": 0.61,
-      "exp_hit": 0.6311800000000001,
+      "hit": 0.6285714285714286,
+      "exp_hit": 0.6279142857142856,
       "units": null,
       "roi": null
      },
      {
       "group": "Board picks, main draw",
-      "bets": 100,
-      "won": 61,
+      "bets": 101,
+      "won": 62,
       "lost": 39,
-      "hit": 0.61,
-      "exp_hit": 0.6311800000000001,
+      "hit": 0.6138613861386139,
+      "exp_hit": 0.6307029702970297,
       "units": null,
       "roi": null
      }
@@ -2558,30 +2629,30 @@
      {
       "name": "Board picks",
       "note": "The player the board gave the better chance, every match.",
-      "n": 100,
-      "won": 61,
+      "n": 105,
+      "won": 66,
       "lost": 39,
-      "said": 0.6312,
-      "hit": 0.61,
+      "said": 0.6279,
+      "hit": 0.6286,
       "units": 0.0,
       "roi": 0.0,
       "buckets": [
        {
         "label": "50\u201360%",
-        "n": 45,
-        "won": 30,
+        "n": 49,
+        "won": 34,
         "lost": 15,
-        "said": 0.5418,
-        "hit": 0.6667,
+        "said": 0.5423,
+        "hit": 0.6939,
         "units": 0.0
        },
        {
         "label": "60\u201370%",
-        "n": 27,
-        "won": 15,
+        "n": 28,
+        "won": 16,
         "lost": 12,
-        "said": 0.6471,
-        "hit": 0.5556,
+        "said": 0.6461,
+        "hit": 0.5714,
         "units": 0.0
        },
        {
