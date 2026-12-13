@@ -632,30 +632,39 @@
       {
        "n": 1,
        "stake": 10.0,
-       "status": "projected",
-       "picked": "2026-12-13T19:54Z",
-       "book": "Fanatics",
-       "p": 0.6715,
-       "ret": 1.3846,
+       "status": "ready",
+       "picked": "2026-12-13T19:56Z",
+       "book": "FanDuel",
+       "p": 0.729,
+       "ret": 1.4167,
        "legs": [
         {
          "sport": "NBA",
-         "day": null,
-         "id": "proj-4711294-reb-4",
-         "label": "Matas Buzelis 4+ rebounds",
+         "day": "2026-12-13",
+         "id": "5174983-reb-alt8",
+         "label": "Aday Mara 8+ rebounds",
          "kind": "Alt rebounds",
-         "game": "HOU @ CHI",
-         "start": "2026-12-13T23:00:00Z",
-         "price": -260,
-         "p": 0.6715,
-         "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 4.3 rebounds vs HOU",
+         "game": "TOR @ OKC",
+         "start": "2026-12-13T20:30:00Z",
+         "price": -240,
+         "p": 0.729,
+         "book": "FanDuel",
+         "projected": false,
+         "note": null,
          "sid": null,
          "fx": null,
-         "fd": null,
-         "offers": null,
-         "st": null
+         "fd": "42.633559066:94480205",
+         "offers": {
+          "FanDuel": -240,
+          "Fanatics": -340,
+          "DraftKings": -362
+         },
+         "st": {
+          "pk": "NBA|5174983",
+          "col": 4,
+          "line": 7.5,
+          "side": "Over"
+         }
         }
        ]
       }
@@ -1054,7 +1063,7 @@
        "n": 1,
        "stake": 10.0,
        "status": "projected",
-       "picked": "2026-12-13T19:54Z",
+       "picked": "2026-12-13T19:56Z",
        "book": "Fanatics",
        "p": 0.6723,
        "ret": 1.3846,
