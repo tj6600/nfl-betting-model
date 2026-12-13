@@ -447,8 +447,8 @@
     {
      "id": 4,
      "started": "2026-12-11T02:50Z",
-     "status": "live",
-     "balance": 19.38,
+     "status": "busted",
+     "balance": 0.0,
      "cashed": 0.0,
      "rungs": [
       {
@@ -538,7 +538,7 @@
       {
        "n": 3,
        "stake": 19.38,
-       "status": "placed",
+       "status": "lost",
        "picked": "2026-12-12T19:59Z",
        "book": "DraftKings",
        "p": 0.7075,
@@ -571,7 +571,49 @@
           "line": 3.5,
           "side": "Over"
          },
-         "result": null
+         "result": "loss"
+        }
+       ],
+       "settled": "2026-12-13T13:15Z"
+      }
+     ],
+     "ended": "2026-12-13T13:15Z",
+     "lost": 19.38
+    },
+    {
+     "id": 5,
+     "started": "2026-12-13T13:15Z",
+     "status": "live",
+     "balance": 10.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "projected",
+       "picked": "2026-12-13T13:22Z",
+       "book": "Fanatics",
+       "p": 0.6715,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": null,
+         "id": "proj-4711294-reb-4",
+         "label": "Matas Buzelis 4+ rebounds",
+         "kind": "Alt rebounds",
+         "game": "HOU @ CHI",
+         "start": "2026-12-13T23:00:00Z",
+         "price": -260,
+         "p": 0.6715,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 4.3 rebounds vs HOU",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
         }
        ]
       }
@@ -970,24 +1012,24 @@
        "n": 1,
        "stake": 10.0,
        "status": "projected",
-       "picked": "2026-12-13T03:00Z",
+       "picked": "2026-12-13T13:22Z",
        "book": "Fanatics",
-       "p": 0.6707,
+       "p": 0.6723,
        "ret": 1.3846,
        "legs": [
         {
          "sport": "NHL",
          "day": null,
-         "id": "proj-8475167-sog-1",
-         "label": "Victor Hedman 1+ shots",
+         "id": "proj-8484762-sog-2",
+         "label": "Beckett Sennecke 2+ shots",
          "kind": "Alt shots",
-         "game": "TBL @ STL",
-         "start": "2026-12-14T01:00:00Z",
+         "game": "ANA @ TOR",
+         "start": "2026-12-14T00:00:00Z",
          "price": -260,
-         "p": 0.6707,
+         "p": 0.6723,
          "book": "Fanatics",
          "projected": true,
-         "note": "we expect 1.2 shots vs STL",
+         "note": "we expect 2.5 shots vs TOR",
          "sid": null,
          "fx": null,
          "fd": null,

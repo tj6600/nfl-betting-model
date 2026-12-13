@@ -1,22 +1,22 @@
 {
  "sport": "nba",
  "base": "pm",
- "made": "2026-12-12T23:33Z",
+ "made": "2026-12-13T13:15Z",
  "all": {
-  "n": 586,
-  "brier_plain": 0.1897,
-  "brier_ai": 0.1864,
-  "plain_n": 507,
-  "plain_won": 380,
-  "ai_n": 520,
-  "ai_won": 392,
-  "flips": 43,
-  "flips_ai_right": 27,
-  "raised": 398,
-  "raised_won": 301,
-  "exp_plain": 0.6435,
-  "exp_ai": 0.653,
-  "actual": 0.7338
+  "n": 708,
+  "brier_plain": 0.1908,
+  "brier_ai": 0.1881,
+  "plain_n": 604,
+  "plain_won": 451,
+  "ai_n": 623,
+  "ai_won": 465,
+  "flips": 51,
+  "flips_ai_right": 30,
+  "raised": 482,
+  "raised_won": 355,
+  "exp_plain": 0.6417,
+  "exp_ai": 0.6523,
+  "actual": 0.726
  },
  "days": {
   "2026-12-02": {
@@ -146,6 +146,22 @@
    "exp_plain": 0.6632,
    "exp_ai": 0.6599,
    "actual": 0.6697
+  },
+  "2026-12-12": {
+   "n": 122,
+   "brier_plain": 0.1962,
+   "brier_ai": 0.1963,
+   "plain_n": 97,
+   "plain_won": 71,
+   "ai_n": 103,
+   "ai_won": 73,
+   "flips": 8,
+   "flips_ai_right": 3,
+   "raised": 84,
+   "raised_won": 54,
+   "exp_plain": 0.6334,
+   "exp_ai": 0.6487,
+   "actual": 0.6885
   }
  }
 }
