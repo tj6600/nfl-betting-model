@@ -511,7 +511,7 @@ document.querySelectorAll('.chkbtn').forEach((b) => b.addEventListener('click', 
   const card = b.closest('.card'), msg = card.querySelector('.chkmsg'), legs = JSON.parse(b.dataset.chk), store = 'ladder-' + b.dataset.sport;
   const say = (t, c) => { msg.textContent = t; msg.className = 'chkmsg ' + (c || 'muted'); };
   try {
-    await liveCheck(b.dataset.sport, { legs: legs.map((l) => l.slice()) }, say, store);
+    await liveCheck(b.dataset.sport, { legs: legs.map((l) => l.slice()) }, say, store, true);
     const res = (liveLoad(store) || {}).res || {}, rs = legs.map((l) => res[l[0]]);
     legs.forEach((l, i) => { const el = card.querySelector(`.leg[data-key="${CSS.escape(l[0])}"] .lres`); const r = rs[i];
       if (el && r) el.innerHTML = r === 'win' ? '<span class="lw">✓</span>' : r === 'loss' ? '<span class="ll">✗</span>' : '<span class="lp">' + r + '</span>'; });
