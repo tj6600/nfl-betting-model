@@ -632,7 +632,7 @@
       {
        "n": 1,
        "stake": 10.0,
-       "status": "ready",
+       "status": "placed",
        "picked": "2026-12-13T19:56Z",
        "book": "FanDuel",
        "p": 0.729,
@@ -1063,30 +1063,39 @@
       {
        "n": 1,
        "stake": 10.0,
-       "status": "projected",
-       "picked": "2026-12-13T20:24Z",
-       "book": "Fanatics",
-       "p": 0.6723,
-       "ret": 1.3846,
+       "status": "ready",
+       "picked": "2026-12-13T21:15Z",
+       "book": "DraftKings",
+       "p": 0.6869,
+       "ret": 1.4762,
        "legs": [
         {
          "sport": "NHL",
-         "day": null,
-         "id": "proj-8484762-sog-2",
-         "label": "Beckett Sennecke 2+ shots",
+         "day": "2026-12-13",
+         "id": "8484166-sog-alt2",
+         "label": "Adam Fantilli 2+ shots",
          "kind": "Alt shots",
-         "game": "ANA @ TOR",
-         "start": "2026-12-14T00:00:00Z",
-         "price": -260,
-         "p": 0.6723,
-         "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 2.5 shots vs TOR",
-         "sid": null,
+         "game": "CBJ @ NYR",
+         "start": "2026-12-13T23:00:00Z",
+         "price": -210,
+         "p": 0.6869,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA397295189#2402824616_13L42133Q1-2049213758Q20",
          "fx": null,
          "fd": null,
-         "offers": null,
-         "st": null
+         "offers": {
+          "DraftKings": -210,
+          "Fanatics": -235,
+          "FanDuel": -235
+         },
+         "st": {
+          "pk": "NHL|8484166",
+          "col": 3,
+          "line": 1.5,
+          "side": "Over"
+         }
         }
        ]
       }
