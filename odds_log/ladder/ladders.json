@@ -170,8 +170,8 @@
     {
      "id": 2,
      "started": "2026-12-08T04:13Z",
-     "status": "live",
-     "balance": 15.13,
+     "status": "busted",
+     "balance": 0.0,
      "cashed": 0.0,
      "rungs": [
       {
@@ -217,7 +217,7 @@
       {
        "n": 2,
        "stake": 15.13,
-       "status": "placed",
+       "status": "lost",
        "picked": "2026-12-13T19:54Z",
        "book": "DraftKings",
        "p": 0.671,
@@ -248,6 +248,58 @@
           "pk": "NFL|00-0041042",
           "col": 6,
           "line": 19.5,
+          "side": "Over"
+         },
+         "result": "loss"
+        }
+       ],
+       "settled": "2026-12-14T00:54Z"
+      }
+     ],
+     "ended": "2026-12-14T00:54Z",
+     "lost": 15.13
+    },
+    {
+     "id": 3,
+     "started": "2026-12-14T00:54Z",
+     "status": "live",
+     "balance": 10.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "ready",
+       "picked": "2026-12-14T00:54Z",
+       "book": "DraftKings",
+       "p": 0.6576,
+       "ret": 1.495,
+       "legs": [
+        {
+         "sport": "NFL",
+         "day": "2026_wk14",
+         "id": "m-00-0034857-Pass-200",
+         "label": "Josh Allen 200+ pass yds",
+         "kind": "Milestone",
+         "game": "BUF @ GB",
+         "start": "2026-12-14T01:20:00Z",
+         "price": -202,
+         "p": 0.6576,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA396098235#2397577067_13L88808Q11625228795Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -202,
+          "Fanatics": -215,
+          "FanDuel": -215
+         },
+         "st": {
+          "pk": "NFL|00-0034857",
+          "col": 3,
+          "line": 199.5,
           "side": "Over"
          },
          "result": null
@@ -626,13 +678,13 @@
      "id": 5,
      "started": "2026-12-13T13:15Z",
      "status": "live",
-     "balance": 10.0,
+     "balance": 14.17,
      "cashed": 0.0,
      "rungs": [
       {
        "n": 1,
        "stake": 10.0,
-       "status": "placed",
+       "status": "won",
        "picked": "2026-12-13T19:56Z",
        "book": "FanDuel",
        "p": 0.729,
@@ -665,7 +717,47 @@
           "line": 7.5,
           "side": "Over"
          },
-         "result": null
+         "result": "win"
+        }
+       ],
+       "paid": 1.4167,
+       "settled": "2026-12-14T00:54Z"
+      },
+      {
+       "n": 2,
+       "stake": 14.17,
+       "status": "ready",
+       "picked": "2026-12-14T00:54Z",
+       "book": "DraftKings",
+       "p": 0.6849,
+       "ret": 1.3817,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": "2026-12-13",
+         "id": "4395628-ast-alt3",
+         "label": "Zion Williamson 3+ assists",
+         "kind": "Alt assists",
+         "game": "NO @ SAC",
+         "start": "2026-12-14T02:00:00Z",
+         "price": -262,
+         "p": 0.6849,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA397423670#2403540784_13L42648Q1-1776130718Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -262,
+          "Fanatics": -265
+         },
+         "st": {
+          "pk": "NBA|4395628",
+          "col": 5,
+          "line": 2.5,
+          "side": "Over"
+         }
         }
        ]
       }
