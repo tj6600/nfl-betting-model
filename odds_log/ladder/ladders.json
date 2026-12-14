@@ -809,30 +809,39 @@
       {
        "n": 3,
        "stake": 19.58,
-       "status": "projected",
-       "picked": "2026-12-14T19:40Z",
-       "book": "Fanatics",
-       "p": 0.6738,
-       "ret": 1.3846,
+       "status": "ready",
+       "picked": "2026-12-14T19:56Z",
+       "book": "DraftKings",
+       "p": 0.7075,
+       "ret": 1.3831,
        "legs": [
         {
          "sport": "NBA",
-         "day": null,
-         "id": "proj-5175737-ast-4",
-         "label": "Yaxel Lendeborg 4+ assists",
-         "kind": "Alt assists",
-         "game": "GS @ MEM",
-         "start": "2026-12-15T01:00:00Z",
-         "price": -260,
-         "p": 0.6738,
-         "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 4.6 assists vs MEM",
-         "sid": null,
+         "day": "2026-12-14",
+         "id": "4433287-pts-alt15",
+         "label": "Brandon Miller 15+ points",
+         "kind": "Alt points",
+         "game": "TOR @ CHA",
+         "start": "2026-12-15T00:00:00Z",
+         "price": -261,
+         "p": 0.7075,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA397636401#2404576996_13L42648Q11337895931Q20",
          "fx": null,
          "fd": null,
-         "offers": null,
-         "st": null
+         "offers": {
+          "DraftKings": -261,
+          "Fanatics": -300,
+          "FanDuel": -310
+         },
+         "st": {
+          "pk": "NBA|4433287",
+          "col": 3,
+          "line": 14.5,
+          "side": "Over"
+         }
         }
        ]
       }
@@ -1283,7 +1292,7 @@
        "n": 1,
        "stake": 10.0,
        "status": "projected",
-       "picked": "2026-12-14T19:40Z",
+       "picked": "2026-12-14T19:56Z",
        "book": "Fanatics",
        "p": 0.6718,
        "ret": 1.3846,
