@@ -263,13 +263,13 @@
      "id": 3,
      "started": "2026-12-14T00:54Z",
      "status": "live",
-     "balance": 10.0,
+     "balance": 14.95,
      "cashed": 0.0,
      "rungs": [
       {
        "n": 1,
        "stake": 10.0,
-       "status": "ready",
+       "status": "won",
        "picked": "2026-12-14T00:54Z",
        "book": "DraftKings",
        "p": 0.6576,
@@ -302,7 +302,48 @@
           "line": 199.5,
           "side": "Over"
          },
-         "result": null
+         "result": "win"
+        }
+       ],
+       "paid": 1.495,
+       "settled": "2026-12-14T13:19Z"
+      },
+      {
+       "n": 2,
+       "stake": 14.95,
+       "status": "ready",
+       "picked": "2026-12-14T13:19Z",
+       "book": "DraftKings",
+       "p": 0.603,
+       "ret": 1.4651,
+       "legs": [
+        {
+         "sport": "NFL",
+         "day": "2026_wk14",
+         "id": "m-00-0035640-Rec-30",
+         "label": "DK Metcalf 30+ rec yds",
+         "kind": "Milestone",
+         "game": "PIT @ JAX",
+         "start": "2026-12-15T01:15:00Z",
+         "price": -215,
+         "p": 0.603,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA396155370#2397809852_13L88808Q1628754404Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -215,
+          "Fanatics": -230,
+          "FanDuel": -230
+         },
+         "st": {
+          "pk": "NFL|00-0035640",
+          "col": 6,
+          "line": 29.5,
+          "side": "Over"
+         }
         }
        ]
       }
@@ -678,7 +719,7 @@
      "id": 5,
      "started": "2026-12-13T13:15Z",
      "status": "live",
-     "balance": 14.17,
+     "balance": 19.58,
      "cashed": 0.0,
      "rungs": [
       {
@@ -726,7 +767,7 @@
       {
        "n": 2,
        "stake": 14.17,
-       "status": "ready",
+       "status": "won",
        "picked": "2026-12-14T00:54Z",
        "book": "DraftKings",
        "p": 0.6849,
@@ -758,7 +799,39 @@
           "line": 2.5,
           "side": "Over"
          },
-         "result": null
+         "result": "win"
+        }
+       ],
+       "paid": 1.3817,
+       "settled": "2026-12-14T13:15Z"
+      },
+      {
+       "n": 3,
+       "stake": 19.58,
+       "status": "projected",
+       "picked": "2026-12-14T13:19Z",
+       "book": "Fanatics",
+       "p": 0.6738,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": null,
+         "id": "proj-5175737-ast-4",
+         "label": "Yaxel Lendeborg 4+ assists",
+         "kind": "Alt assists",
+         "game": "GS @ MEM",
+         "start": "2026-12-15T01:00:00Z",
+         "price": -260,
+         "p": 0.6738,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 4.6 assists vs MEM",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
         }
        ]
       }
@@ -1149,14 +1222,14 @@
     {
      "id": 4,
      "started": "2026-12-13T03:00Z",
-     "status": "live",
-     "balance": 10.0,
+     "status": "busted",
+     "balance": 0.0,
      "cashed": 0.0,
      "rungs": [
       {
        "n": 1,
        "stake": 10.0,
-       "status": "placed",
+       "status": "lost",
        "picked": "2026-12-13T21:16Z",
        "book": "DraftKings",
        "p": 0.6869,
@@ -1189,7 +1262,49 @@
           "line": 1.5,
           "side": "Over"
          },
-         "result": null
+         "result": "loss"
+        }
+       ],
+       "settled": "2026-12-14T13:16Z"
+      }
+     ],
+     "ended": "2026-12-14T13:16Z",
+     "lost": 10.0
+    },
+    {
+     "id": 5,
+     "started": "2026-12-14T13:16Z",
+     "status": "live",
+     "balance": 10.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "projected",
+       "picked": "2026-12-14T13:19Z",
+       "book": "Fanatics",
+       "p": 0.6724,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": null,
+         "id": "proj-8481596-sog-2",
+         "label": "Shane Pinto 2+ shots",
+         "kind": "Alt shots",
+         "game": "BUF @ OTT",
+         "start": "2026-12-14T19:00:00Z",
+         "price": -260,
+         "p": 0.6724,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 2.5 shots vs BUF",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
         }
        ]
       }
