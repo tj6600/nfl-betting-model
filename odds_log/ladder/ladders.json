@@ -841,7 +841,8 @@
           "col": 3,
           "line": 14.5,
           "side": "Over"
-         }
+         },
+         "result": null
         }
        ]
       }
@@ -1291,30 +1292,39 @@
       {
        "n": 1,
        "stake": 10.0,
-       "status": "projected",
-       "picked": "2026-12-14T19:56Z",
-       "book": "Fanatics",
-       "p": 0.6718,
-       "ret": 1.3846,
+       "status": "ready",
+       "picked": "2026-12-14T21:17Z",
+       "book": "DraftKings",
+       "p": 0.7023,
+       "ret": 1.3922,
        "legs": [
         {
          "sport": "NHL",
-         "day": null,
-         "id": "proj-8484227-sog-2",
-         "label": "Will Smith 2+ shots",
+         "day": "2026-12-14",
+         "id": "8475172-sog-alt2",
+         "label": "Nazem Kadri 2+ shots",
          "kind": "Alt shots",
-         "game": "VAN @ SJS",
-         "start": "2026-12-15T03:00:00Z",
-         "price": -260,
-         "p": 0.6718,
-         "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 2.5 shots vs VAN",
-         "sid": null,
+         "game": "UTA @ COL",
+         "start": "2026-12-15T02:00:00Z",
+         "price": -255,
+         "p": 0.7023,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA397587368#2404279408_13L42133Q1-2049213758Q20",
          "fx": null,
          "fd": null,
-         "offers": null,
-         "st": null
+         "offers": {
+          "DraftKings": -255,
+          "FanDuel": -280,
+          "Fanatics": -285
+         },
+         "st": {
+          "pk": "NHL|8475172",
+          "col": 3,
+          "line": 1.5,
+          "side": "Over"
+         }
         }
        ]
       }
