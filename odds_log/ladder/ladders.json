@@ -924,7 +924,8 @@
           "col": 5,
           "line": 5.5,
           "side": "Over"
-         }
+         },
+         "result": null
         }
        ]
       }
@@ -1426,30 +1427,67 @@
       {
        "n": 1,
        "stake": 10.0,
-       "status": "projected",
-       "picked": "2026-12-15T19:59Z",
-       "book": "Fanatics",
-       "p": 0.674,
+       "status": "ready",
+       "picked": "2026-12-15T21:18Z",
+       "book": "DraftKings",
+       "p": 0.7269,
        "ret": 1.3846,
        "legs": [
         {
          "sport": "NHL",
-         "day": null,
-         "id": "proj-8480817-sog-2",
-         "label": "K'Andre Miller 2+ shots",
+         "day": "2026-12-15",
+         "id": "8477942-sog-alt1",
+         "label": "Kevin Fiala 1+ shots",
          "kind": "Alt shots",
-         "game": "CAR @ CBJ",
-         "start": "2026-12-16T00:00:00Z",
-         "price": -260,
-         "p": 0.674,
-         "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 2.5 shots vs CBJ",
-         "sid": null,
+         "game": "LAK @ DET",
+         "start": "2026-12-16T00:30:00Z",
+         "price": -650,
+         "p": 0.8575,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA397837579#2405675349_13L42133Q1-1223955114Q20",
          "fx": null,
          "fd": null,
-         "offers": null,
-         "st": null
+         "offers": {
+          "DraftKings": -650,
+          "FanDuel": -780,
+          "Fanatics": -800
+         },
+         "st": {
+          "pk": "NHL|8477942",
+          "col": 3,
+          "line": 0.5,
+          "side": "Over"
+         }
+        },
+        {
+         "sport": "NHL",
+         "day": "2026-12-15",
+         "id": "8481559-sog-alt2",
+         "label": "Jack Hughes 2+ shots",
+         "kind": "Alt shots",
+         "game": "NYR @ NJD",
+         "start": "2026-12-16T00:00:00Z",
+         "price": -500,
+         "p": 0.8477,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA397831385#2405648958_13L42133Q1-2049213758Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -500,
+          "Fanatics": -800,
+          "FanDuel": -900
+         },
+         "st": {
+          "pk": "NHL|8481559",
+          "col": 3,
+          "line": 1.5,
+          "side": "Over"
+         }
         }
        ]
       }
