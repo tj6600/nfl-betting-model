@@ -1,0 +1,86 @@
+{
+ "games": {
+  "SA @ CLE": {
+   "at": "2026-12-15T19:51",
+   "model": "claude-opus-5-5",
+   "note": "Tobias Harris's minutes estimate assumes a full role, but he played just 15 minutes in his season debut. With Fox out and Harper questionable, Gillespie could see real backcourt minutes. Mobley (illness) is questionable on a back-to-back, so check his status before betting Cavs bigs.",
+   "adj": [
+    {
+     "player": "Tobias Harris",
+     "k": "tobiasharris",
+     "team": "SA",
+     "stat": "minutes",
+     "mult": 0.7,
+     "conf": "medium",
+     "eff": 0.807,
+     "reason": "He just made his season debut after a calf strain and played only 15 minutes. He is likely still being eased in."
+    },
+    {
+     "player": "Ja'Kobi Gillespie",
+     "k": "jakobigillespie",
+     "team": "SA",
+     "stat": "minutes",
+     "mult": 1.25,
+     "conf": "low",
+     "eff": 1.069,
+     "reason": "With Fox out for weeks and Harper questionable, he played 24 minutes last game. He is named as a candidate for more time."
+    },
+    {
+     "player": "Carter Bryant",
+     "k": "carterbryant",
+     "team": "SA",
+     "stat": "minutes",
+     "mult": 1.1,
+     "conf": "low",
+     "eff": 1.029,
+     "reason": "Keldon Johnson is out and Harris is likely limited. Bryant played 31 minutes last game and is named for extra work."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-15T19:51",
+     "model": "claude-opus-5-5",
+     "in_tok": 6021,
+     "out_tok": 846,
+     "usd": 0.041
+    }
+   ]
+  },
+  "DEN @ POR": {
+   "at": "2026-12-15T19:51",
+   "model": "claude-opus-5-5",
+   "note": "Portland is again without Holiday, Lillard and Hansen, so Morant, Henderson and Cissoko keep heavy guard minutes. Watch Camara's illness status before betting Portland wings.",
+   "adj": [
+    {
+     "player": "Jayson Kent",
+     "k": "jaysonkent",
+     "team": "POR",
+     "stat": "minutes",
+     "mult": 1.3,
+     "conf": "medium",
+     "eff": 1.17,
+     "reason": "Started last game and played 26 minutes; with Holiday and Lillard still out, he likely keeps a bigger role than his 12-minute baseline."
+    },
+    {
+     "player": "Toumani Camara",
+     "k": "toumanicamara",
+     "team": "POR",
+     "stat": "minutes",
+     "mult": 0.92,
+     "conf": "low",
+     "eff": 0.975,
+     "reason": "Questionable with an illness; even if he plays, he could be limited."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-15T19:51",
+     "model": "claude-opus-5-5",
+     "in_tok": 5416,
+     "out_tok": 672,
+     "usd": 0.0351
+    }
+   ]
+  }
+ }
+}
