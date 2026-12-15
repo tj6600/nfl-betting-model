@@ -263,7 +263,7 @@
      "id": 3,
      "started": "2026-12-14T00:54Z",
      "status": "live",
-     "balance": 14.95,
+     "balance": 21.9,
      "cashed": 0.0,
      "rungs": [
       {
@@ -311,7 +311,7 @@
       {
        "n": 2,
        "stake": 14.95,
-       "status": "ready",
+       "status": "won",
        "picked": "2026-12-14T13:19Z",
        "book": "DraftKings",
        "p": 0.603,
@@ -344,7 +344,47 @@
           "line": 29.5,
           "side": "Over"
          },
-         "result": null
+         "result": "win"
+        }
+       ],
+       "paid": 1.4651,
+       "settled": "2026-12-15T13:19Z"
+      },
+      {
+       "n": 3,
+       "stake": 21.9,
+       "status": "ready",
+       "picked": "2026-12-15T13:19Z",
+       "book": "Fanatics",
+       "p": 0.6624,
+       "ret": 1.4878,
+       "legs": [
+        {
+         "sport": "NFL",
+         "day": "2026_wk15",
+         "id": "t-00-0036223",
+         "label": "Jonathan Taylor anytime TD",
+         "kind": "TD",
+         "game": "IND @ TEN",
+         "start": "2026-12-20T18:00:00Z",
+         "price": -205,
+         "p": 0.6624,
+         "book": "Fanatics",
+         "projected": false,
+         "note": null,
+         "sid": null,
+         "fx": "6175035:823760969:2023683787",
+         "fd": null,
+         "offers": {
+          "Fanatics": -205,
+          "DraftKings": -205
+         },
+         "st": {
+          "pk": "NFL|00-0036223",
+          "col": 7,
+          "line": 0.5,
+          "side": "Over"
+         }
         }
        ]
       }
@@ -720,7 +760,7 @@
      "id": 5,
      "started": "2026-12-13T13:15Z",
      "status": "live",
-     "balance": 19.58,
+     "balance": 27.08,
      "cashed": 0.0,
      "rungs": [
       {
@@ -809,7 +849,7 @@
       {
        "n": 3,
        "stake": 19.58,
-       "status": "ready",
+       "status": "won",
        "picked": "2026-12-14T19:56Z",
        "book": "DraftKings",
        "p": 0.7075,
@@ -842,7 +882,39 @@
           "line": 14.5,
           "side": "Over"
          },
-         "result": null
+         "result": "win"
+        }
+       ],
+       "paid": 1.3831,
+       "settled": "2026-12-15T13:16Z"
+      },
+      {
+       "n": 4,
+       "stake": 27.08,
+       "status": "projected",
+       "picked": "2026-12-15T13:19Z",
+       "book": "Fanatics",
+       "p": 0.671,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": null,
+         "id": "proj-4397002-pts-15",
+         "label": "Ayo Dosunmu 15+ points",
+         "kind": "Alt points",
+         "game": "LAL @ MIN",
+         "start": "2026-12-17T02:30:00Z",
+         "price": -260,
+         "p": 0.671,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 17.9 points vs LAL",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
         }
        ]
       }
@@ -1285,14 +1357,14 @@
     {
      "id": 5,
      "started": "2026-12-14T13:16Z",
-     "status": "live",
-     "balance": 10.0,
+     "status": "busted",
+     "balance": 0.0,
      "cashed": 0.0,
      "rungs": [
       {
        "n": 1,
        "stake": 10.0,
-       "status": "ready",
+       "status": "lost",
        "picked": "2026-12-14T21:17Z",
        "book": "DraftKings",
        "p": 0.7023,
@@ -1325,7 +1397,49 @@
           "line": 1.5,
           "side": "Over"
          },
-         "result": null
+         "result": "loss"
+        }
+       ],
+       "settled": "2026-12-15T13:14Z"
+      }
+     ],
+     "ended": "2026-12-15T13:14Z",
+     "lost": 10.0
+    },
+    {
+     "id": 6,
+     "started": "2026-12-15T13:14Z",
+     "status": "live",
+     "balance": 10.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "projected",
+       "picked": "2026-12-15T13:19Z",
+       "book": "Fanatics",
+       "p": 0.674,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": null,
+         "id": "proj-8480817-sog-2",
+         "label": "K'Andre Miller 2+ shots",
+         "kind": "Alt shots",
+         "game": "CAR @ CBJ",
+         "start": "2026-12-16T00:00:00Z",
+         "price": -260,
+         "p": 0.674,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 2.5 shots vs CBJ",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
         }
        ]
       }
