@@ -892,30 +892,39 @@
       {
        "n": 4,
        "stake": 27.08,
-       "status": "projected",
-       "picked": "2026-12-15T13:22Z",
-       "book": "Fanatics",
-       "p": 0.671,
-       "ret": 1.3846,
+       "status": "ready",
+       "picked": "2026-12-15T19:59Z",
+       "book": "FanDuel",
+       "p": 0.6849,
+       "ret": 1.4,
        "legs": [
         {
          "sport": "NBA",
-         "day": null,
-         "id": "proj-4397002-pts-15",
-         "label": "Ayo Dosunmu 15+ points",
-         "kind": "Alt points",
-         "game": "LAL @ MIN",
-         "start": "2026-12-17T02:30:00Z",
-         "price": -260,
-         "p": 0.671,
-         "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 17.9 points vs LAL",
+         "day": "2026-12-15",
+         "id": "4683021-ast-alt6",
+         "label": "Deni Avdija 6+ assists",
+         "kind": "Alt assists",
+         "game": "DEN @ POR",
+         "start": "2026-12-16T04:00:00Z",
+         "price": -250,
+         "p": 0.6849,
+         "book": "FanDuel",
+         "projected": false,
+         "note": null,
          "sid": null,
          "fx": null,
-         "fd": null,
-         "offers": null,
-         "st": null
+         "fd": "42.634044662:27001685",
+         "offers": {
+          "FanDuel": -250,
+          "Fanatics": -265,
+          "DraftKings": -282
+         },
+         "st": {
+          "pk": "NBA|4683021",
+          "col": 5,
+          "line": 5.5,
+          "side": "Over"
+         }
         }
        ]
       }
@@ -1418,7 +1427,7 @@
        "n": 1,
        "stake": 10.0,
        "status": "projected",
-       "picked": "2026-12-15T13:22Z",
+       "picked": "2026-12-15T19:59Z",
        "book": "Fanatics",
        "p": 0.674,
        "ret": 1.3846,
