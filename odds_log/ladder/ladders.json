@@ -966,7 +966,8 @@
           "col": 3,
           "line": 9.5,
           "side": "Over"
-         }
+         },
+         "result": null
         }
        ]
       }
@@ -1539,30 +1540,38 @@
       {
        "n": 2,
        "stake": 13.85,
-       "status": "projected",
-       "picked": "2026-12-16T19:56Z",
+       "status": "ready",
+       "picked": "2026-12-16T21:17Z",
        "book": "Fanatics",
-       "p": 0.6713,
-       "ret": 1.3846,
+       "p": 0.7095,
+       "ret": 1.4348,
        "legs": [
         {
          "sport": "NHL",
-         "day": null,
-         "id": "proj-8481711-sog-1",
-         "label": "Matias Maccelli 1+ shots",
-         "kind": "Alt shots",
-         "game": "NYI @ COL",
-         "start": "2026-12-17T02:00:00Z",
-         "price": -260,
-         "p": 0.6713,
+         "day": "2026-12-16",
+         "id": "8475200-sog-Under",
+         "label": "Dmitry Orlov Under 1.5 shots",
+         "kind": "Shots on goal",
+         "game": "SJS @ VGK",
+         "start": "2026-12-17T03:00:00Z",
+         "price": -230,
+         "p": 0.7095,
          "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 1.2 shots vs COL",
+         "projected": false,
+         "note": null,
          "sid": null,
-         "fx": null,
+         "fx": "6253355:826601263:2030312465",
          "fd": null,
-         "offers": null,
-         "st": null
+         "offers": {
+          "Fanatics": -230,
+          "DraftKings": -235
+         },
+         "st": {
+          "pk": "NHL|8475200",
+          "col": 3,
+          "line": 1.5,
+          "side": "Under"
+         }
         }
        ]
       }
