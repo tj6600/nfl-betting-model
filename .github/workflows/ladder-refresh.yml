@@ -1,0 +1,72 @@
+# Ladder refresh (Thomas, 2026-12-16: "Add a refresh button for the ladder so the user can ask you to recheck probabilities on
+# the chosen leg to ensure the freshest information is being used, add it for all three ladders").
+# The Ladder page's "Refresh chance" button asks the gooner-odds Worker (/ladder-refresh/<league>), which starts this workflow
+# by hand with the league. scripts/ladder_refresh.py re-prices that league's open rung from the books' current odds (only its
+# own markets: about 1-2 Odds API credits a game, free if pulled in the last 10 minutes, at most LADDER_REFRESH_CAP a day for
+# all three ladders), checks ESPN's injury report, asks the AI read about its player(s), and rebuilds the Ladder page.
+# The rung is re-picked only if a leg is void (player out, or no book offers that bet any more).
+name: Ladder refresh
+on:
+  workflow_dispatch:
+    inputs:
+      league:
+        description: Which ladder's open rung to recheck
+        required: true
+        type: choice
+        options: [NFL, NBA, NHL]
+permissions:
+  contents: write
+concurrency:
+  group: ladder-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: epa-model
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet -r requirements.txt cryptography anthropic
+      - name: Recheck the open rung and rebuild the Ladder page
+        env:
+          LEAGUE: ${{ inputs.league }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          GOONER_AI_KEY: ${{ secrets.GOONER_AI_KEY }}   # optional: the AI read (skipped without it)
+          LADDER_REFRESH_CAP: '30'
+          GG_PUSH: ${{ secrets.GG_PUSH }}
+          PUSH_KEY: ${{ secrets.PUSH_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -u
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp odds_log/ladder/ladders.json /tmp/ladder_before.json
+          set +e; python scripts/ladder_refresh.py "$LEAGUE"; rc=$?; set -e
+          [ "$rc" = 2 ] && { echo "Nothing to refresh."; exit 0; }
+          [ "$rc" = 0 ] || exit "$rc"
+          cp odds_log/ladder/ladders.json /tmp/ladder_mine.json
+          tar -cf /tmp/mine.tar odds_log/ladder/refresh_log.json $(ls odds_log/ai_read/*_ladder.json 2>/dev/null)
+          paths="board/site/bank.html odds_log/ladder odds_log/ai_read"
+          git add $paths
+          git diff --cached --quiet && { echo "Ladder unchanged."; exit 0; }
+          git commit -q -m "Ladder: $LEAGUE rung rechecked from the page $(TZ=America/New_York date '+%F %H:%M')"
+          ok=0
+          for i in 1 2 3 4; do
+            git push origin HEAD:epa-model && { ok=1; break; }
+            # another run pushed first: put this recheck back on the fresh state (no second odds pull)
+            git fetch -q origin epa-model; git reset -q --hard origin/epa-model; tar -xf /tmp/mine.tar
+            python scripts/ladder_refresh.py "$LEAGUE" --reapply /tmp/ladder_mine.json
+            git add $paths
+            git commit -q -m "Ladder: $LEAGUE rung rechecked from the page $(TZ=America/New_York date '+%F %H:%M')" || true
+            sleep $((i * 5))
+          done
+          [ "$ok" = 1 ] || exit 1
+          bash scripts/publish_site.sh || echo "Cloudflare upload skipped or failed; Render still gets this push."
+          # a re-picked rung (leg ruled out) alerts phones that ticked this league's Ladder
+          python scripts/ladder_alert.py /tmp/ladder_before.json --delay 90 || true
