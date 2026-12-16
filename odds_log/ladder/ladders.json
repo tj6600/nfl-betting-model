@@ -934,30 +934,39 @@
       {
        "n": 5,
        "stake": 37.91,
-       "status": "projected",
-       "picked": "2026-12-16T19:40Z",
-       "book": "Fanatics",
-       "p": 0.6709,
-       "ret": 1.3846,
+       "status": "ready",
+       "picked": "2026-12-16T19:56Z",
+       "book": "DraftKings",
+       "p": 0.7075,
+       "ret": 1.3953,
        "legs": [
         {
          "sport": "NBA",
-         "day": null,
-         "id": "proj-4397002-pts-15",
-         "label": "Ayo Dosunmu 15+ points",
+         "day": "2026-12-16",
+         "id": "4871145-pts-alt10",
+         "label": "Josh Giddey 10+ points",
          "kind": "Alt points",
-         "game": "LAL @ MIN",
-         "start": "2026-12-17T02:30:00Z",
-         "price": -260,
-         "p": 0.6709,
-         "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 17.9 points vs LAL",
-         "sid": null,
+         "game": "UTAH @ CHI",
+         "start": "2026-12-17T01:00:00Z",
+         "price": -253,
+         "p": 0.7075,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA398040426#2406634309_13L42648Q1243631508Q20",
          "fx": null,
          "fd": null,
-         "offers": null,
-         "st": null
+         "offers": {
+          "DraftKings": -253,
+          "FanDuel": -260,
+          "Fanatics": -300
+         },
+         "st": {
+          "pk": "NBA|4871145",
+          "col": 3,
+          "line": 9.5,
+          "side": "Over"
+         }
         }
        ]
       }
@@ -1531,7 +1540,7 @@
        "n": 2,
        "stake": 13.85,
        "status": "projected",
-       "picked": "2026-12-16T19:40Z",
+       "picked": "2026-12-16T19:56Z",
        "book": "Fanatics",
        "p": 0.6713,
        "ret": 1.3846,
