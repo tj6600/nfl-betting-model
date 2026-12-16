@@ -892,7 +892,7 @@
       {
        "n": 4,
        "stake": 27.08,
-       "status": "ready",
+       "status": "placed",
        "picked": "2026-12-15T19:59Z",
        "book": "FanDuel",
        "p": 0.6849,
@@ -1421,13 +1421,13 @@
      "id": 6,
      "started": "2026-12-15T13:14Z",
      "status": "live",
-     "balance": 10.0,
+     "balance": 13.85,
      "cashed": 0.0,
      "rungs": [
       {
        "n": 1,
        "stake": 10.0,
-       "status": "ready",
+       "status": "won",
        "picked": "2026-12-15T21:18Z",
        "book": "DraftKings",
        "p": 0.7269,
@@ -1459,7 +1459,8 @@
           "col": 3,
           "line": 0.5,
           "side": "Over"
-         }
+         },
+         "result": "win"
         },
         {
          "sport": "NHL",
@@ -1487,7 +1488,40 @@
           "col": 3,
           "line": 1.5,
           "side": "Over"
-         }
+         },
+         "result": "win"
+        }
+       ],
+       "paid": 1.3846,
+       "settled": "2026-12-16T04:51Z"
+      },
+      {
+       "n": 2,
+       "stake": 13.85,
+       "status": "projected",
+       "picked": "2026-12-16T04:51Z",
+       "book": "Fanatics",
+       "p": 0.674,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": null,
+         "id": "proj-8477476-sog-2",
+         "label": "Artturi Lehkonen 2+ shots",
+         "kind": "Alt shots",
+         "game": "NYI @ COL",
+         "start": "2026-12-17T02:00:00Z",
+         "price": -260,
+         "p": 0.674,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 2.5 shots vs NYI",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
         }
        ]
       }
