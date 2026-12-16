@@ -761,7 +761,7 @@
      "id": 5,
      "started": "2026-12-13T13:15Z",
      "status": "live",
-     "balance": 27.08,
+     "balance": 37.91,
      "cashed": 0.0,
      "rungs": [
       {
@@ -892,7 +892,7 @@
       {
        "n": 4,
        "stake": 27.08,
-       "status": "placed",
+       "status": "won",
        "picked": "2026-12-15T19:59Z",
        "book": "FanDuel",
        "p": 0.6849,
@@ -925,7 +925,39 @@
           "line": 5.5,
           "side": "Over"
          },
-         "result": null
+         "result": "win"
+        }
+       ],
+       "paid": 1.4,
+       "settled": "2026-12-16T13:15Z"
+      },
+      {
+       "n": 5,
+       "stake": 37.91,
+       "status": "projected",
+       "picked": "2026-12-16T13:17Z",
+       "book": "Fanatics",
+       "p": 0.6709,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": null,
+         "id": "proj-4397002-pts-15",
+         "label": "Ayo Dosunmu 15+ points",
+         "kind": "Alt points",
+         "game": "LAL @ MIN",
+         "start": "2026-12-17T02:30:00Z",
+         "price": -260,
+         "p": 0.6709,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 17.9 points vs LAL",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
         }
        ]
       }
@@ -1499,24 +1531,24 @@
        "n": 2,
        "stake": 13.85,
        "status": "projected",
-       "picked": "2026-12-16T06:30Z",
+       "picked": "2026-12-16T13:17Z",
        "book": "Fanatics",
-       "p": 0.674,
+       "p": 0.6713,
        "ret": 1.3846,
        "legs": [
         {
          "sport": "NHL",
          "day": null,
-         "id": "proj-8477476-sog-2",
-         "label": "Artturi Lehkonen 2+ shots",
+         "id": "proj-8481711-sog-1",
+         "label": "Matias Maccelli 1+ shots",
          "kind": "Alt shots",
          "game": "NYI @ COL",
          "start": "2026-12-17T02:00:00Z",
          "price": -260,
-         "p": 0.674,
+         "p": 0.6713,
          "book": "Fanatics",
          "projected": true,
-         "note": "we expect 2.5 shots vs NYI",
+         "note": "we expect 1.2 shots vs COL",
          "sid": null,
          "fx": null,
          "fd": null,
