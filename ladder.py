@@ -341,6 +341,50 @@ def _check_leg(L):
     return [f"{L['day']}|{L['id']}", _et(L['start'], '%Y-%m-%d'), x, L['price'], L['p'], [], []]
 
 
+# Refresh (Thomas, 2026-12-16: "a refresh button for the ladder so the user can ask you to recheck probabilities on the chosen
+# leg ... for all three ladders"): the button asks the gooner-odds Worker (/ladder-refresh/<league>), which starts the Ladder
+# refresh workflow: scripts/ladder_refresh.py re-prices this rung from the books' current odds (only its markets), checks
+# ESPN's injury report and has the AI read its player(s), then rebuilds this page. The rung is re-picked only if a leg is void.
+def _refresh_cost(R):
+    """Odds API credits a refresh of this rung costs: one per market (main + alt ladder), per game."""
+    if R['status'] == 'projected': return 0
+    n = 0
+    for L in R['legs']:
+        n += 1 if (L['sport'] == 'NFL' and L['kind'] == 'TD') or (L['sport'] == 'NBA' and L['kind'].startswith('Alt')) else 2
+    return n
+
+
+def _refresh_html(R, sport):
+    e = html.escape
+    c = _refresh_cost(R)
+    cost = 'no odds credits (no lines yet)' if not c else f'about {c} odds credit{"s" if c != 1 else ""}, free if rechecked in the last 10 minutes'
+    return (f'<button type="button" class="chkbtn rfbtn" data-lg="{e(sport.lower())}" data-at="{e((R.get("refresh") or {}).get("at", ""))}">'
+            f'<span class="ico">⟳</span> Refresh chance</button>'
+            f'<p class="rfmsg muted" aria-live="polite">Rechecks this rung\'s price at all three books, the injury report and the AI read ({cost}). Takes about 3 minutes.</p>')
+
+
+def _refreshed_html(R):
+    f = R.get('refresh')
+    if not f: return ''
+    e = html.escape
+    w = f.get('was') or {}
+    pct = lambda x: f'{x * 100:.1f}%' if x is not None else '?'
+    pr = lambda a: ' / '.join(f'{x:+d}' if x > 0 else str(x) for x in a)
+    px = '' if w.get('prices') == [L['price'] for L in R['legs']] and w.get('book') == R['book'] else \
+        f' · price {pr(w.get("prices") or [])} ({e(str(w.get("book")))}) → <b>{pr([L["price"] for L in R["legs"]])}</b> ({e(R["book"])})'
+    moved = (f'chance {pct(w.get("p"))} → <b>{pct(R["p"])}</b> · pays {w.get("ret", R["ret"]):.2f}x → <b>{R["ret"]:.2f}x</b>{px}'
+             if not f.get('repicked') else f'<b>new pick</b>: {e(", ".join(f["repicked"]))} {"is" if len(f["repicked"]) == 1 else "are"} out or off the board')
+    rows = []
+    for li in f.get('legs', []):
+        bits = [f'injury report: {e(li["inj"])}' if li.get('inj') else 'not on the injury report',
+                f'odds: {e(li["odds"])}' if li.get('odds') else '']
+        if li.get('ai'): bits.append(f'AI read: {e(li["ai"])}')
+        rows.append(f'<li><b>{e(li["who"])}</b>: ' + ' · '.join(b for b in bits if b) + '</li>')
+    note = f'<div class="rfnote">{e(f["game_note"])}</div>' if f.get('game_note') else ''
+    return (f'<div class="rfbox"><div>Rechecked {_et(f["at"].replace("Z", ":00Z"), "%a %-I:%M %p")} ET: {moved}</div>'
+            f'<ul>{"".join(rows)}</ul>{note}<div class="rfnote">The AI read is shown for context; it does not change the chance (it has not beaten the board yet).</div></div>')
+
+
 def _bar(lad, live=False):
     cells = []
     for i in range(1, RUNGS + 1):
@@ -410,8 +454,10 @@ def page1(S, now, sport):
         chk = [c for c in (_check_leg(L) for L in R['legs']) if c] if st != 'projected' else []
         btn = (f'<button type="button" class="chkbtn" data-chk="{e(json.dumps(chk))}" data-sport="{e(sport.lower())}"><span class="ico">↻</span> Check results</button>'
                f'<p class="chkmsg muted" aria-live="polite"></p>') if chk else ''
+        if st in ('ready', 'projected') and min(_t(x['start']) for x in R['legs']) > now:
+            btn = _refresh_html(R, sport) + btn
         card = (f'<section class="card"><div class="chead"><h2>Rung {R["n"]}</h2><span class="muted">{R["p"] * 100:.0f}% to hit · {R["ret"]:.2f}x</span></div>'
-                f'<div class="stages">{bar}</div>' + ''.join(_leg_html(L) for L in R['legs']) + warn + btn + '</section>')
+                f'<div class="stages">{bar}</div>' + ''.join(_leg_html(L) for L in R['legs']) + _refreshed_html(R) + warn + btn + '</section>')
     else:
         card = f'<section class="card"><h2>Next step</h2><p class="muted">No {sport} bet in the next 7 days pays {band(sport)[0]:.2f}x to {band(sport)[1]:.2f}x at a good chance yet. The ladder checks again after every board update.</p></section>'
     cash = ''
@@ -494,6 +540,9 @@ CSS = """
 .rrow summary::-webkit-details-marker { display: none; }
 .chkbtn { align-self: flex-start; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: 700 14px var(--display); letter-spacing: .04em; text-transform: uppercase; cursor: pointer; }
 .chkbtn[aria-busy="true"] { opacity: .6; } .chkbtn .ico { font-size: 16px; margin-right: 4px; }
+.rfbox { font-size: 13px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: var(--bg); }
+.rfbox ul { margin: 6px 0 0; padding-left: 18px; } .rfbox li { margin: 2px 0; } .rfnote { color: var(--muted); margin-top: 6px; }
+.rfmsg { font-size: 12px; margin: -4px 0 0; } .rfmsg.ok { color: var(--pos); } .rfmsg.bad { color: var(--neg); }
 .chkmsg { font-size: 13px; margin: 0; } .chkmsg.ok { color: var(--pos); } .chkmsg.bad { color: var(--neg); }
 .pname { font: 700 14px var(--body); color: var(--ink); background: none; border: 0; padding: 0; text-align: left; cursor: pointer;
   text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 3px; min-height: 24px; }
@@ -530,6 +579,36 @@ document.querySelectorAll('.chkbtn').forEach((b) => b.addEventListener('click', 
     }
   } catch (e) { console.log('ladder check failed', e && e.message); say('Could not reach ESPN. Check the connection and try again.', 'bad'); }
   b.setAttribute('aria-busy', 'false');
+}));
+// Refresh chance: the Worker starts the Ladder refresh workflow for this league; the page reloads once the rebuilt Ladder is live
+document.querySelectorAll('.rfbtn').forEach((b) => b.addEventListener('click', async () => {
+  if (b.getAttribute('aria-busy') === 'true') return;
+  b.setAttribute('aria-busy', 'true');
+  const msg = b.nextElementSibling, lg = b.dataset.lg, was = b.dataset.at;
+  const say = (t, c) => { msg.textContent = t; msg.className = 'rfmsg ' + (c || 'muted'); };
+  say('Asking for a recheck…');
+  try {
+    const r = await fetch((window.GG_ODDS_WORKER || '') + '/ladder-refresh/' + lg, { cache: 'no-store' });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.ok) throw new Error(j.error || r.status);
+    say(j.note || 'Rechecking odds, injuries and the AI read. This page updates by itself in about 3 minutes.', 'ok');
+    const t0 = Date.now();
+    const poll = async () => {   // the rebuilt page carries this rung's new "rechecked" time (or a new rung)
+      try {
+        const h = await (await fetch(location.pathname + '?r=' + Date.now(), { cache: 'no-store' })).text();
+        const d = new DOMParser().parseFromString(h, 'text/html'), nb = d.querySelector(`.rfbtn[data-lg="${lg}"]`);
+        if (!nb || nb.dataset.at !== was) { location.reload(); return; }
+      } catch (e) {}
+      if (Date.now() - t0 < 480000) setTimeout(poll, 20000);
+      else { say('Still working on it. Pull down to reload in a minute.', 'muted'); b.setAttribute('aria-busy', 'false'); }
+    };
+    setTimeout(poll, 60000);
+  } catch (e) {
+    console.log('ladder refresh', e && e.message);
+    const m = String(e && e.message || '');
+    say(m.length > 12 ? m : 'Could not start the recheck. Try again in a minute.', 'bad');
+    b.setAttribute('aria-busy', 'false');
+  }
 }));
 // player card: the leg's player, from his game log (cols/rows as multi.py builds them), on the sport pages' card (player.js)
 (function () {

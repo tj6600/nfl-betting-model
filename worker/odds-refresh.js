@@ -11,6 +11,8 @@
 //                               2026-12-06): grades every league's open rung from ESPN and picks the next. No odds credits.
 //                               Needs secret GH_TOKEN (fine-grained GitHub token, this repo only, Actions: Read and write);
 //                               var GH_REPO (default tj6600/nfl-betting-model). At most one start every 2 minutes.
+//          GET /ladder-refresh/<nfl|nba|nhl>   starts the "Ladder refresh" workflow for that league (the Ladder page's Refresh
+//                               chance button, Thomas 2026-12-16): re-prices the open rung, injuries, AI read. Same GH_TOKEN.
 //          POST /push/subscribe   body: a phone's alert code (gg1....) from the bell page. Saved in ODDS_KV, so nobody has to
 //          POST /push/unsubscribe       paste codes into GitHub any more (Thomas, 2026-12-07). Max 1,000 phones.
 //          GET  /push/list        { codes } for the runs' alerts (scripts/push_alert.py); needs header X-Push-Key = secret PUSH_KEY
@@ -83,6 +85,24 @@ async function handle(req, env, headers, ok) {
       });
       if (r.status !== 204) return reply({ error: `GitHub said ${r.status}: ${(await r.text()).slice(0, 200)}` }, 502, headers);
       await env.ODDS_KV.put('ladder:last', String(Date.now()), { expirationTtl: 3600 });
+      return reply({ ok: true }, 200, headers);
+    }
+    // Ladder Refresh chance button (Thomas, 2026-12-16): starts the "Ladder refresh" workflow for one league, which re-prices
+    // that ladder's open rung (its own markets only, ~1-2 credits a game, capped per day in scripts/ladder_refresh.py),
+    // checks injuries and the AI read, and rebuilds the Ladder page. At most one start per league every 2 minutes.
+    if (parts[0] === 'ladder-refresh') {
+      const lg = String(parts[1] || '').toUpperCase();
+      if (!['NFL', 'NBA', 'NHL'].includes(lg)) return reply({ error: 'Unknown league.' }, 404, headers);
+      if (!env.GH_TOKEN) return reply({ error: 'The Worker has no GH_TOKEN secret yet (a GitHub token that can start Actions on the repo).' }, 500, headers);
+      const lk = 'ladder:refresh:' + lg, last = num(await env.ODDS_KV.get(lk), 0);
+      if (Date.now() - last < 120000) return reply({ ok: true, note: 'A recheck of this rung started under 2 minutes ago. This page updates by itself when it is done.' }, 200, headers);
+      const repo = env.GH_REPO || 'tj6600/nfl-betting-model';
+      const r = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/ladder-refresh.yml/dispatches`, {
+        method: 'POST', body: JSON.stringify({ ref: 'epa-model', inputs: { league: lg } }),
+        headers: { Authorization: 'Bearer ' + env.GH_TOKEN, Accept: 'application/vnd.github+json', 'User-Agent': 'betting-model-ladder', 'Content-Type': 'application/json' },
+      });
+      if (r.status !== 204) return reply({ error: `GitHub said ${r.status}: ${(await r.text()).slice(0, 200)}` }, 502, headers);
+      await env.ODDS_KV.put(lk, String(Date.now()), { expirationTtl: 3600 });
       return reply({ ok: true }, 200, headers);
     }
     if (parts[0] === 'status') {   // what a tap would cost right now: shown under the board's button
