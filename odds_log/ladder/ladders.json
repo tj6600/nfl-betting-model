@@ -1018,7 +1018,8 @@
           "col": 3,
           "line": 9.5,
           "side": "Over"
-         }
+         },
+         "result": null
         }
        ]
       }
@@ -1642,30 +1643,39 @@
       {
        "n": 1,
        "stake": 10.0,
-       "status": "projected",
-       "picked": "2026-12-17T19:55Z",
+       "status": "ready",
+       "picked": "2026-12-17T21:17Z",
        "book": "Fanatics",
-       "p": 0.6722,
+       "p": 0.7101,
        "ret": 1.3846,
        "legs": [
         {
          "sport": "NHL",
-         "day": null,
-         "id": "proj-8477404-sog-2",
-         "label": "Jake Guentzel 2+ shots",
+         "day": "2026-12-17",
+         "id": "8484166-sog-alt2",
+         "label": "Adam Fantilli 2+ shots",
          "kind": "Alt shots",
-         "game": "CGY @ TBL",
+         "game": "SEA @ CBJ",
          "start": "2026-12-18T00:00:00Z",
          "price": -260,
-         "p": 0.6722,
+         "p": 0.7101,
          "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 2.5 shots vs CGY",
+         "projected": false,
+         "note": null,
          "sid": null,
-         "fx": null,
+         "fx": "6260988:828222105:2034048848",
          "fd": null,
-         "offers": null,
-         "st": null
+         "offers": {
+          "Fanatics": -260,
+          "DraftKings": -270,
+          "FanDuel": -280
+         },
+         "st": {
+          "pk": "NHL|8484166",
+          "col": 3,
+          "line": 1.5,
+          "side": "Over"
+         }
         }
        ]
       }
