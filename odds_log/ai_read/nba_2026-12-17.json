@@ -1,0 +1,152 @@
+{
+ "games": {
+  "POR @ IND": {
+   "at": "2026-12-17T19:51",
+   "model": "claude-opus-5-5",
+   "note": "Indiana is on the second night of a back-to-back without Haliburton, and McConnell may rest his hamstring, which would push more guard minutes to Nembhard and Braden Smith. Portland's guard picture is unchanged, with Lillard and Holiday out again.",
+   "adj": [
+    {
+     "player": "T.J. McConnell",
+     "k": "tjmcconnell",
+     "team": "IND",
+     "stat": "minutes",
+     "mult": 0.75,
+     "conf": "medium",
+     "eff": 0.841,
+     "reason": "Questionable with a hamstring issue and named a rest candidate on the second night of a back-to-back. He could sit or play less."
+    },
+    {
+     "player": "Braden Smith",
+     "k": "bradensmith",
+     "team": "IND",
+     "stat": "minutes",
+     "mult": 1.15,
+     "conf": "low",
+     "eff": 1.043,
+     "reason": "Started last game. With Haliburton out and McConnell possibly resting, he is the next point guard in line for minutes."
+    },
+    {
+     "player": "Andrew Nembhard",
+     "k": "andrewnembhard",
+     "team": "IND",
+     "stat": "minutes",
+     "mult": 1.04,
+     "conf": "low",
+     "eff": 1.012,
+     "reason": "Main ball-handler with Haliburton out. He picks up a bit more if McConnell rests or plays limited minutes."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-17T19:51",
+     "model": "claude-opus-5-5",
+     "in_tok": 6604,
+     "out_tok": 816,
+     "usd": 0.0427
+    }
+   ]
+  },
+  "DAL @ PHI": {
+   "at": "2026-12-17T19:51",
+   "model": "claude-opus-5-5",
+   "note": "Dallas is on the second night of a back-to-back without Kyrie Irving and P.J. Washington, so Flagg carries a heavy load again. Philadelphia's Jabari Walker is questionable with an illness and was already playing a small role.",
+   "adj": [
+    {
+     "player": "Jabari Walker",
+     "k": "jabariwalker",
+     "team": "PHI",
+     "stat": "minutes",
+     "mult": 0.75,
+     "conf": "medium",
+     "eff": 0.841,
+     "reason": "Downgraded to questionable with an illness and averaging only about 8 minutes lately, well below his 13.5-minute baseline."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-17T19:51",
+     "model": "claude-opus-5-5",
+     "in_tok": 6694,
+     "out_tok": 620,
+     "usd": 0.0392
+    }
+   ]
+  },
+  "ATL @ DEN": {
+   "at": "2026-12-17T19:52",
+   "model": "claude-opus-5-5",
+   "note": "Aaron Gordon was traded to the Clippers and the three players Denver got back cannot play yet, so the Nuggets are very thin at forward. Trevon Brazile, Julian Strawther, Cameron Johnson and Marvin Bagley should all see extra minutes.",
+   "adj": [
+    {
+     "player": "Aaron Gordon",
+     "k": "aarongordon",
+     "team": "DEN",
+     "stat": "minutes",
+     "mult": 0.6,
+     "conf": "high",
+     "eff": 0.6,
+     "reason": "Traded to the Clippers Wednesday, so he should not play for Denver at all. 0.6 is the lowest allowed; treat as out."
+    },
+    {
+     "player": "Trevon Brazile",
+     "k": "trevonbrazile",
+     "team": "DEN",
+     "stat": "minutes",
+     "mult": 1.3,
+     "conf": "medium",
+     "eff": 1.17,
+     "reason": "Gordon traded and the new forwards can't play yet; the beat report names Brazile as a worthy pickup Thursday."
+    },
+    {
+     "player": "Julian Strawther",
+     "k": "julianstrawther",
+     "team": "DEN",
+     "stat": "minutes",
+     "mult": 1.2,
+     "conf": "medium",
+     "eff": 1.116,
+     "reason": "With Gordon traded and newly acquired wing Derrick Jones out, the report says Strawther should get more run."
+    },
+    {
+     "player": "Cameron Johnson",
+     "k": "cameronjohnson",
+     "team": "DEN",
+     "stat": "minutes",
+     "mult": 1.1,
+     "conf": "medium",
+     "eff": 1.059,
+     "reason": "Starting forward should play more with Gordon traded and his replacements not yet able to play."
+    },
+    {
+     "player": "Marvin Bagley III",
+     "k": "marvinbagley",
+     "team": "DEN",
+     "stat": "minutes",
+     "mult": 1.15,
+     "conf": "low",
+     "eff": 1.043,
+     "reason": "Gordon and backup big Zeke Nnaji both traded, leaving fewer frontcourt bodies behind Jokic."
+    },
+    {
+     "player": "Jalen Wilson",
+     "k": "jalenwilson",
+     "team": "ATL",
+     "stat": "minutes",
+     "mult": 0.7,
+     "conf": "medium",
+     "eff": 0.807,
+     "reason": "Baseline leans on last April's big minutes; he played only 3 minutes in his only recent game."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-17T19:52",
+     "model": "claude-opus-5-5",
+     "in_tok": 6476,
+     "out_tok": 1029,
+     "usd": 0.0465
+    }
+   ]
+  }
+ }
+}
