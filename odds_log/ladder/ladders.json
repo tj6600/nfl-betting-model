@@ -760,8 +760,8 @@
     {
      "id": 5,
      "started": "2026-12-13T13:15Z",
-     "status": "live",
-     "balance": 37.91,
+     "status": "busted",
+     "balance": 0.0,
      "cashed": 0.0,
      "rungs": [
       {
@@ -934,7 +934,7 @@
       {
        "n": 5,
        "stake": 37.91,
-       "status": "placed",
+       "status": "lost",
        "picked": "2026-12-16T19:56Z",
        "book": "DraftKings",
        "p": 0.7075,
@@ -967,7 +967,49 @@
           "line": 9.5,
           "side": "Over"
          },
-         "result": null
+         "result": "loss"
+        }
+       ],
+       "settled": "2026-12-17T13:16Z"
+      }
+     ],
+     "ended": "2026-12-17T13:16Z",
+     "lost": 37.91
+    },
+    {
+     "id": 6,
+     "started": "2026-12-17T13:16Z",
+     "status": "live",
+     "balance": 10.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "projected",
+       "picked": "2026-12-17T13:20Z",
+       "book": "Fanatics",
+       "p": 0.6736,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": null,
+         "id": "proj-4065648-pts-25",
+         "label": "Jayson Tatum 25+ points",
+         "kind": "Alt points",
+         "game": "UTAH @ BOS",
+         "start": "2026-12-19T00:30:00Z",
+         "price": -260,
+         "p": 0.6736,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 27.7 points vs UTAH",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
         }
        ]
       }
@@ -1462,8 +1504,8 @@
     {
      "id": 6,
      "started": "2026-12-15T13:14Z",
-     "status": "live",
-     "balance": 13.85,
+     "status": "busted",
+     "balance": 0.0,
      "cashed": 0.0,
      "rungs": [
       {
@@ -1540,7 +1582,7 @@
       {
        "n": 2,
        "stake": 13.85,
-       "status": "placed",
+       "status": "lost",
        "picked": "2026-12-16T21:17Z",
        "book": "Fanatics",
        "p": 0.7095,
@@ -1572,7 +1614,49 @@
           "line": 1.5,
           "side": "Under"
          },
-         "result": null
+         "result": "loss"
+        }
+       ],
+       "settled": "2026-12-17T13:18Z"
+      }
+     ],
+     "ended": "2026-12-17T13:18Z",
+     "lost": 13.85
+    },
+    {
+     "id": 7,
+     "started": "2026-12-17T13:18Z",
+     "status": "live",
+     "balance": 10.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "projected",
+       "picked": "2026-12-17T13:20Z",
+       "book": "Fanatics",
+       "p": 0.6722,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": null,
+         "id": "proj-8477404-sog-2",
+         "label": "Jake Guentzel 2+ shots",
+         "kind": "Alt shots",
+         "game": "CGY @ TBL",
+         "start": "2026-12-18T00:00:00Z",
+         "price": -260,
+         "p": 0.6722,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 2.5 shots vs CGY",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
         }
        ]
       }
