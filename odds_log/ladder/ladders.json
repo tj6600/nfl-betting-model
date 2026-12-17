@@ -986,30 +986,39 @@
       {
        "n": 1,
        "stake": 10.0,
-       "status": "projected",
-       "picked": "2026-12-17T18:21Z",
-       "book": "Fanatics",
-       "p": 0.6736,
-       "ret": 1.3846,
+       "status": "ready",
+       "picked": "2026-12-17T19:55Z",
+       "book": "DraftKings",
+       "p": 0.7075,
+       "ret": 1.3876,
        "legs": [
         {
          "sport": "NBA",
-         "day": null,
-         "id": "proj-4065648-pts-25",
-         "label": "Jayson Tatum 25+ points",
+         "day": "2026-12-17",
+         "id": "4278049-pts-alt10",
+         "label": "Daniel Gafford 10+ points",
          "kind": "Alt points",
-         "game": "UTAH @ BOS",
-         "start": "2026-12-19T00:30:00Z",
-         "price": -260,
-         "p": 0.6736,
-         "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 27.7 points vs UTAH",
-         "sid": null,
+         "game": "DAL @ PHI",
+         "start": "2026-12-18T00:00:00Z",
+         "price": -258,
+         "p": 0.7075,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA398316964#2407948587_13L42648Q1243631508Q20",
          "fx": null,
          "fd": null,
-         "offers": null,
-         "st": null
+         "offers": {
+          "DraftKings": -258,
+          "Fanatics": -300,
+          "FanDuel": -310
+         },
+         "st": {
+          "pk": "NBA|4278049",
+          "col": 3,
+          "line": 9.5,
+          "side": "Over"
+         }
         }
        ]
       }
@@ -1634,7 +1643,7 @@
        "n": 1,
        "stake": 10.0,
        "status": "projected",
-       "picked": "2026-12-17T18:21Z",
+       "picked": "2026-12-17T19:55Z",
        "book": "Fanatics",
        "p": 0.6722,
        "ret": 1.3846,
