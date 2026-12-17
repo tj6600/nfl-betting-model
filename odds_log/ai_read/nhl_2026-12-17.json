@@ -1,0 +1,280 @@
+{
+ "games": {
+  "STL @ BOS": {
+   "at": "2026-12-17T21:15",
+   "model": "claude-opus-5-5",
+   "note": "David Pastrnak was activated and returns for Boston, which should pull shots and power-play time away from the Bruins forwards who filled in for him. Robert Thomas may return for St. Louis, which would push Otto Stenberg out of the lineup.",
+   "adj": [
+    {
+     "player": "Morgan Geekie",
+     "k": "morgangeekie",
+     "team": "BOS",
+     "stat": "shots",
+     "mult": 0.92,
+     "conf": "medium",
+     "eff": 0.951,
+     "reason": "Pastrnak returns from injury and should take back top power-play shots that Geekie has been getting."
+    },
+    {
+     "player": "JJ Peterka",
+     "k": "jjpeterka",
+     "team": "BOS",
+     "stat": "shots",
+     "mult": 0.95,
+     "conf": "low",
+     "eff": 0.985,
+     "reason": "Pastrnak's return adds a high-volume shooter to the top lines, cutting into Peterka's share slightly."
+    },
+    {
+     "player": "Pavel Zacha",
+     "k": "pavelzacha",
+     "team": "BOS",
+     "stat": "shots",
+     "mult": 0.95,
+     "conf": "low",
+     "eff": 0.985,
+     "reason": "Pastrnak's return should take some power-play shots away from Zacha."
+    },
+    {
+     "player": "Alex Steeves",
+     "k": "alexsteeves",
+     "team": "BOS",
+     "stat": "toi",
+     "mult": 0.8,
+     "conf": "low",
+     "eff": 0.935,
+     "reason": "With Pastrnak activated, a depth forward like Steeves may lose minutes or sit out."
+    },
+    {
+     "player": "Otto Stenberg",
+     "k": "ottostenberg",
+     "team": "STL",
+     "stat": "toi",
+     "mult": 0.8,
+     "conf": "low",
+     "eff": 0.935,
+     "reason": "Robert Thomas is traveling and may play; the report says Stenberg would likely leave the lineup if he does."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-17T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 8367,
+     "out_tok": 799,
+     "usd": 0.0494
+    }
+   ]
+  },
+  "CGY @ TBL": {
+   "at": "2026-12-17T21:15",
+   "model": "claude-opus-5-5",
+   "note": "Nikita Kucherov is expected back for Tampa Bay after missing seven games, though it is not official until near puck drop. His return should cut ice time for Tampa's fourth-line forwards. Calgary's Jonathan Huberdeau played only 12 minutes in his first game back from hip surgery.",
+   "adj": [
+    {
+     "player": "Jonathan Huberdeau",
+     "k": "jonathanhuberdeau",
+     "team": "CGY",
+     "stat": "toi",
+     "mult": 0.85,
+     "conf": "medium",
+     "eff": 0.907,
+     "reason": "Second game back from hip surgery; he played only 12 minutes in his return, below his old baseline."
+    },
+    {
+     "player": "Scott Sabourin",
+     "k": "scottsabourin",
+     "team": "TBL",
+     "stat": "toi",
+     "mult": 0.85,
+     "conf": "low",
+     "eff": 0.952,
+     "reason": "Kucherov is expected back, which likely pushes fourth-liners down the lineup or out of it."
+    },
+    {
+     "player": "Jeffrey Viel",
+     "k": "jeffreyviel",
+     "team": "TBL",
+     "stat": "toi",
+     "mult": 0.9,
+     "conf": "low",
+     "eff": 0.969,
+     "reason": "Kucherov's likely return adds a top forward, trimming depth forwards' minutes."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-17T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 7928,
+     "out_tok": 836,
+     "usd": 0.0484
+    }
+   ]
+  },
+  "LAK @ PIT": {
+   "at": "2026-12-17T21:15",
+   "model": "claude-opus-5-5",
+   "note": "Both starting goalies are confirmed, and there is no clear change to anyone's role. Pittsburgh's absences (Lizotte, Pickering) are depth players, and the recent games likely already reflect them.",
+   "adj": [],
+   "calls": [
+    {
+     "at": "2026-12-17T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 7265,
+     "out_tok": 306,
+     "usd": 0.0352
+    }
+   ]
+  },
+  "DET @ WSH": {
+   "at": "2026-12-17T21:15",
+   "model": "claude-opus-5-5",
+   "note": "Both goalies are confirmed starters (Postava for DET, Thompson for WSH). New absences for Boone Jenner (WSH) and Michael Rasmussen (DET) free up some center minutes, but it is unclear who absorbs them.",
+   "adj": [
+    {
+     "player": "Ilya Protas",
+     "k": "ilyaprotas",
+     "team": "WSH",
+     "stat": "toi",
+     "mult": 1.06,
+     "conf": "low",
+     "eff": 1.018,
+     "reason": "Boone Jenner is ruled out, so his center minutes likely get spread to depth forwards like Protas."
+    },
+    {
+     "player": "Justin Sourdif",
+     "k": "justinsourdif",
+     "team": "WSH",
+     "stat": "toi",
+     "mult": 1.05,
+     "conf": "low",
+     "eff": 1.015,
+     "reason": "With Boone Jenner out, Sourdif could pick up some of the open forward ice time."
+    },
+    {
+     "player": "Marco Kasper",
+     "k": "marcokasper",
+     "team": "DET",
+     "stat": "toi",
+     "mult": 1.05,
+     "conf": "low",
+     "eff": 1.015,
+     "reason": "Michael Rasmussen is ruled out, opening some center minutes that Kasper could absorb."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-17T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 7388,
+     "out_tok": 687,
+     "usd": 0.0433
+    }
+   ]
+  },
+  "SEA @ CBJ": {
+   "at": "2026-12-17T21:15",
+   "model": "claude-opus-5-5",
+   "note": "Both starting goalies are confirmed. Seattle just lost Mackie Samoskevich to injured reserve on Dec. 10, which opens forward minutes; Jacob Melanson has absorbed some of them.",
+   "adj": [
+    {
+     "player": "Jacob Melanson",
+     "k": "jacobmelanson",
+     "team": "SEA",
+     "stat": "toi",
+     "mult": 1.15,
+     "conf": "low",
+     "eff": 1.043,
+     "reason": "Since Samoskevich went on injured reserve Dec. 10, Melanson has played 12-14 minutes a night, above the model's 10.2-minute expectation."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-17T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 7307,
+     "out_tok": 513,
+     "usd": 0.0395
+    }
+   ]
+  },
+  "TOR @ NJD": {
+   "at": "2026-12-17T21:15",
+   "model": "claude-opus-5-5",
+   "note": "Both goalies are confirmed, and there is no fresh lineup news. New Jersey's defense is still missing Brett Pesce, which has pushed more ice time to its remaining defensemen.",
+   "adj": [
+    {
+     "player": "Anton Silaev",
+     "k": "antonsilaev",
+     "team": "NJD",
+     "stat": "toi",
+     "mult": 1.08,
+     "conf": "low",
+     "eff": 1.023,
+     "reason": "With Pesce out long-term, Silaev has played 18-19 minutes in each game, above his 16.4-minute baseline."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-17T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 7970,
+     "out_tok": 560,
+     "usd": 0.0431
+    }
+   ]
+  },
+  "DAL @ EDM": {
+   "at": "2026-12-17T21:15",
+   "model": "claude-opus-5-5",
+   "note": "Both goalies are confirmed, and no injury news changes a priced skater's role. Dallas already played without Myers on 12-15, and Edmonton's Frederic is likely replaced by Matt Savoie, who isn't priced.",
+   "adj": [],
+   "calls": [
+    {
+     "at": "2026-12-17T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 8126,
+     "out_tok": 327,
+     "usd": 0.039
+    }
+   ]
+  },
+  "CAR @ UTA": {
+   "at": "2026-12-17T21:15",
+   "model": "claude-opus-5-5",
+   "note": "Utah defenseman Mikhail Sergachev is a game-time decision after missing eight games. If he plays, his 24 minutes a night take ice time and power-play work from Utah's other defensemen. Carolina has no news that changes anyone's role.",
+   "adj": [
+    {
+     "player": "Zac Jones",
+     "k": "zacjones",
+     "team": "UTA",
+     "stat": "toi",
+     "mult": 0.88,
+     "conf": "low",
+     "eff": 0.962,
+     "reason": "Sergachev is close to returning. That would cut Jones's minutes and power-play time, and he could even be scratched."
+    },
+    {
+     "player": "Dmitri Simashev",
+     "k": "dmitrisimashev",
+     "team": "UTA",
+     "stat": "toi",
+     "mult": 0.95,
+     "conf": "low",
+     "eff": 0.985,
+     "reason": "Simashev has played about 23 minutes with Sergachev out. If Sergachev returns tonight, those extra minutes likely shrink."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-17T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 7191,
+     "out_tok": 678,
+     "usd": 0.0423
+    }
+   ]
+  }
+ }
+}
