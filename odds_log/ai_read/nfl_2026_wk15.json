@@ -1,39 +1,69 @@
 {
  "games": {
   "SF @ LAC": {
-   "at": "2026-12-14T18:47",
+   "at": "2026-12-17T13:47",
    "model": "claude-opus-5-5",
-   "note": "Chargers backfield runs through Omarion Hampton with Kimani Vidal out and Keaton Mitchell barely used in new play-caller Shane Day's debut. Chargers are big underdogs, which could tilt them toward passing late.",
+   "note": "Tre' Harris was downgraded to a full non-practice Wednesday and looks unlikely to play, which pushes more targets to Johnston and McConkey. SF's backfield is strictly McCaffrey and Black, with Jordan James out of the offense.",
    "adj": [
     {
-     "player": "Omarion Hampton",
-     "k": "omarionhampton",
-     "team": "LAC",
+     "player": "Jordan James",
+     "k": "jordanjames",
+     "team": "SF",
      "stat": "carries",
-     "mult": 1.07,
-     "conf": "medium",
-     "eff": 1.041,
-     "reason": "Kimani Vidal is out again. Hampton has 16-22 carries without him, and the baseline still includes games where Vidal shared work."
+     "mult": 0.6,
+     "conf": "high",
+     "eff": 0.6,
+     "reason": "No offensive snaps three straight games; McCaffrey and Kaelon Black are getting all running back work."
     },
     {
-     "player": "Keaton Mitchell",
-     "k": "keatonmitchell",
-     "team": "LAC",
-     "stat": "carries",
-     "mult": 0.7,
+     "player": "Jordan Watkins",
+     "k": "jordanwatkins",
+     "team": "SF",
+     "stat": "targets",
+     "mult": 0.65,
      "conf": "medium",
-     "eff": 0.807,
-     "reason": "Played just 5% of snaps with one carry in the new coordinator's first game. The beat writer calls his outlook poor."
+     "eff": 0.772,
+     "reason": "Fell to fifth receiver with all wideouts active, playing just 13 snaps and drawing no targets last game."
     },
     {
-     "player": "Keaton Mitchell",
-     "k": "keatonmitchell",
+     "player": "Tre Harris",
+     "k": "treharris",
      "team": "LAC",
      "stat": "targets",
-     "mult": 0.75,
+     "mult": 0.6,
+     "conf": "medium",
+     "eff": 0.736,
+     "reason": "Back injury; downgraded to no practice Wednesday after missing last game. Unlikely to play or may be limited."
+    },
+    {
+     "player": "Quentin Johnston",
+     "k": "quentinjohnston",
+     "team": "LAC",
+     "stat": "targets",
+     "mult": 1.08,
      "conf": "low",
-     "eff": 0.917,
-     "reason": "No targets and minimal offensive snaps under new play-caller Shane Day. A big underdog script gives him only a slight passing-down cushion."
+     "eff": 1.023,
+     "reason": "With Harris likely out again, Johnston keeps a bigger role, like his 8-target game last week."
+    },
+    {
+     "player": "Ladd McConkey",
+     "k": "laddmcconkey",
+     "team": "LAC",
+     "stat": "targets",
+     "mult": 1.05,
+     "conf": "low",
+     "eff": 1.015,
+     "reason": "Harris likely sidelined, leaving more passes for the top receiver."
+    },
+    {
+     "player": "Gregory Desrosiers",
+     "k": "gregorydesrosiers",
+     "team": "LAC",
+     "stat": "carries",
+     "mult": 0.6,
+     "conf": "low",
+     "eff": 0.858,
+     "reason": "Just claimed off waivers Monday and projected as only the fourth running back behind Hampton, Mitchell and McLaughlin."
     }
    ],
    "calls": [
@@ -43,6 +73,13 @@
      "in_tok": 10570,
      "out_tok": 939,
      "usd": 0.0611
+    },
+    {
+     "at": "2026-12-17T13:47",
+     "model": "claude-opus-5-5",
+     "in_tok": 10263,
+     "out_tok": 1179,
+     "usd": 0.0646
     }
    ]
   },
