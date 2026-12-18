@@ -1028,30 +1028,38 @@
       {
        "n": 2,
        "stake": 13.88,
-       "status": "projected",
-       "picked": "2026-12-18T19:40Z",
-       "book": "Fanatics",
-       "p": 0.6737,
-       "ret": 1.3846,
+       "status": "ready",
+       "picked": "2026-12-18T19:55Z",
+       "book": "DraftKings",
+       "p": 0.7075,
+       "ret": 1.495,
        "legs": [
         {
          "sport": "NBA",
-         "day": null,
-         "id": "proj-4065648-pts-25",
-         "label": "Jayson Tatum 25+ points",
+         "day": "2026-12-18",
+         "id": "4397014-pts-alt10",
+         "label": "Quentin Grimes 10+ points",
          "kind": "Alt points",
-         "game": "UTAH @ BOS",
-         "start": "2026-12-19T00:30:00Z",
-         "price": -260,
-         "p": 0.6737,
-         "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 27.7 points vs UTAH",
-         "sid": null,
+         "game": "LAL @ MIN",
+         "start": "2026-12-19T01:00:00Z",
+         "price": -202,
+         "p": 0.7075,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA398534120#2408945101_13L42648Q1243631508Q20",
          "fx": null,
          "fd": null,
-         "offers": null,
-         "st": null
+         "offers": {
+          "DraftKings": -202,
+          "Fanatics": -300
+         },
+         "st": {
+          "pk": "NBA|4397014",
+          "col": 3,
+          "line": 9.5,
+          "side": "Over"
+         }
         }
        ]
       }
@@ -1718,7 +1726,7 @@
        "n": 2,
        "stake": 13.85,
        "status": "projected",
-       "picked": "2026-12-18T19:40Z",
+       "picked": "2026-12-18T19:55Z",
        "book": "Fanatics",
        "p": 0.67,
        "ret": 1.3922,
