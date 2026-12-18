@@ -3,8 +3,8 @@
 ```
              bets  won  avg_model   units    hit    roi
 category                                               
-Check role     55    4      0.181 -21.000  0.073 -0.382
-Most likely    64   36      0.491   5.657  0.562  0.088
+Check role     56    4      0.181 -22.000  0.071 -0.393
+Most likely    65   37      0.495   5.952  0.569  0.092
 TD value       73   19      0.343 -17.864  0.260 -0.245
 ```
 
