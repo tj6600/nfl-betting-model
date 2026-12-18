@@ -1059,7 +1059,8 @@
           "col": 3,
           "line": 9.5,
           "side": "Over"
-         }
+         },
+         "result": null
         }
        ]
       }
@@ -1725,30 +1726,39 @@
       {
        "n": 2,
        "stake": 13.85,
-       "status": "projected",
-       "picked": "2026-12-18T19:55Z",
-       "book": "Fanatics",
-       "p": 0.67,
+       "status": "ready",
+       "picked": "2026-12-18T21:17Z",
+       "book": "DraftKings",
+       "p": 0.7147,
        "ret": 1.3922,
        "legs": [
         {
          "sport": "NHL",
-         "day": null,
-         "id": "proj-8476887-sog-3",
-         "label": "Filip Forsberg 3+ shots",
+         "day": "2026-12-18",
+         "id": "8478483-sog-alt2",
+         "label": "Mitch Marner 2+ shots",
          "kind": "Alt shots",
-         "game": "NSH @ NYR",
-         "start": "2026-12-19T00:00:00Z",
+         "game": "NYI @ VGK",
+         "start": "2026-12-19T03:00:00Z",
          "price": -255,
-         "p": 0.67,
-         "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 3.8 shots vs NYR",
-         "sid": null,
+         "p": 0.7147,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA398476437#2408706243_13L42133Q1-2049213758Q20",
          "fx": null,
          "fd": null,
-         "offers": null,
-         "st": null
+         "offers": {
+          "DraftKings": -255,
+          "Fanatics": -275,
+          "FanDuel": -310
+         },
+         "st": {
+          "pk": "NHL|8478483",
+          "col": 3,
+          "line": 1.5,
+          "side": "Over"
+         }
         }
        ]
       }
