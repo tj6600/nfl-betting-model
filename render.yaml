@@ -8,3 +8,12 @@ services:
     buildCommand: echo "Board is prebuilt by scripts/td_board.py"
     staticPublishPath: ./board/site
     autoDeploy: true
+  # Test copy of the site (Thomas, 2026-12-19): the "Test site" workflow builds live + the ui-test branch's changes into
+  # the ui-test-site branch (already flat: the site files sit at its top). Changes there never reach the live site above.
+  - type: web
+    name: nfl-props-board-test
+    runtime: static
+    branch: ui-test-site
+    buildCommand: echo "Test site is prebuilt by scripts/test_site.py"
+    staticPublishPath: ./
+    autoDeploy: true

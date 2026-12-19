@@ -1,0 +1,54 @@
+# Test site (Thomas, 2026-12-19): try UI changes without touching the live site.
+# UI changes go on the ui-test branch first. This builds today's live site plus only ui-test's changes
+# (scripts/test_site.py) and force-pushes the result to the ui-test-site branch, which the second Render static site
+# ("nfl-props-board-test" in render.yaml) serves. Nothing is committed to epa-model, no phone alerts, no Odds API key,
+# no credits. Runs on every push to ui-test, three times a day so the test copy keeps fresh data, and from
+# "Run workflow" on the Actions tab. When the change looks right, a pull request ui-test -> epa-model puts it live.
+name: Test site
+on:
+  push:
+    branches: [ui-test]
+  schedule:
+    - cron: '40 14 * * *'   # ~9:40 AM ET, after morning grading
+    - cron: '40 22 * * *'   # ~5:40 PM ET, after the NBA + NHL boards
+    - cron: '40 1 * * *'    # ~8:40 PM ET
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: test-site
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: epa-model
+          fetch-depth: 0
+      - name: Make sure ui-test exists
+        id: has
+        run: |
+          if git fetch -q origin ui-test; then echo "ok=1" >> "$GITHUB_OUTPUT"; else echo "No ui-test branch yet: nothing to build."; fi
+      - uses: actions/setup-python@v5
+        if: steps.has.outputs.ok == '1'
+        with:
+          python-version: '3.12'
+      - if: steps.has.outputs.ok == '1'
+        run: pip install --quiet -r requirements.txt
+      - name: Build the test copy and publish it to ui-test-site
+        if: steps.has.outputs.ok == '1'
+        run: |
+          set -eu
+          export TEST_WHEN="· built $(TZ=America/New_York date '+%b %-d, %-I:%M %p') ET"
+          # the builder from the commit this run started from (so it works before this workflow reaches epa-model)
+          git show "$GITHUB_SHA:scripts/test_site.py" > scripts/test_site.py
+          python scripts/test_site.py "$RUNNER_TEMP/test-site" --live origin/epa-model --test origin/ui-test
+          cd "$RUNNER_TEMP/test-site"
+          git init -q -b ui-test-site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Test site: epa-model $(git -C "$GITHUB_WORKSPACE" rev-parse --short origin/epa-model) + ui-test $(git -C "$GITHUB_WORKSPACE" rev-parse --short origin/ui-test)"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ui-test-site
