@@ -280,6 +280,132 @@ def report(rows):
     return dict(groups=groups, by_sport=by_sport, recent=[r for r in done if r['top']][-15:][::-1], open=sum(r['result'] == 'open' for r in rows), sets=sets)
 
 
+
+# ---- Parlays tab (Thomas, 2026-12-22: "do your idea"): the NFL/NBA/NHL Parlays tab for mixed slips. One card per sports choice
+# (all three, or any two) at its fewest legs and one more, up to 3 options a size (the first 3 of the logged set at Fanatics, so
+# they never share a leg or player), and on top the best cross-sport combo: of every card's likeliest slip, the likeliest that
+# still pays even money or better (else the best expected return). Logged to odds_log/multi_tab/ and graded from the last log
+# before the slip's first game (the same rule as the sport pages' Parlays tabs, daywin.py); legs graded by bank.results().
+TAB_LOG = os.path.join(ROOT, 'odds_log', 'multi_tab')
+TAB_BOOK, TAB_OPTS = 'Fanatics', 3
+
+
+def _tslim(L):
+    return dict(sport=L['sport'], day=L['day'], id=L['gid'], pg=L['id'], label=L['label'], game=L['game'], start=L['start'],
+                price=int(L['price']), p=round(L['p'], 4))
+
+
+def tab(pool, now):
+    cards, tops = [], []
+    for c in COMBOS:
+        key = '+'.join(c); opts = {}
+        for k in (len(c), len(c) + 1):
+            xs = slips(pool, c, k, TAB_OPTS, TAB_BOOK, now)
+            if xs:
+                opts[str(k)] = [dict(legs=[_tslim(L) for L in x['legs']], p=round(x['p'], 4)) for x in xs]
+                tops.append((key, k, xs[0]))
+        if opts: cards.append(dict(key=key, title=' + '.join(c), sub='All three sports' if len(c) == 3 else 'Two sports', opts=opts))
+    best = None
+    for key, k, x in tops:
+        sc = 10 + x['p'] if x['d'] >= EVEN else x['p'] * x['d']
+        if not best or sc > best[0]: best = (sc, key, k, x)
+    if best:
+        _, key, k, x = best
+        cards.insert(0, dict(key='best', title='Best cross-sport combo', sub=key.replace('+', ' + '), best=True,
+                             opts={str(k): [dict(legs=[_tslim(L) for L in x['legs']], p=round(x['p'], 4))]}))
+    return dict(cards=cards)
+
+
+def tab_log(T, now):
+    if not T or not T.get('cards'): return None
+    import glob
+    os.makedirs(TAB_LOG, exist_ok=True)
+    txt = json.dumps(T, separators=(',', ':'))
+    last = sorted(glob.glob(os.path.join(TAB_LOG, '*.json')))[-1:]
+    if last and open(last[0]).read() == txt: return last[0]
+    f = os.path.join(TAB_LOG, now.strftime('%Y-%m-%dT%H%MZ') + '.json')
+    if not os.path.exists(f): open(f, 'w').write(txt)
+    return f
+
+
+def tab_report(part=None):
+    """Same shape as daywin.report() for board/site/sugwin.js GGW.record()."""
+    import glob, math
+    files = sorted(glob.glob(os.path.join(TAB_LOG, '*.json')))
+    if not files: return None
+    res = BANK.results()
+    ch, cuts = {}, {}
+    for f in files:
+        import datetime as dt
+        t = dt.datetime.strptime(os.path.basename(f)[:-5], '%Y-%m-%dT%H%MZ').replace(tzinfo=dt.timezone.utc)
+        T = json.load(open(f))
+        for c in T['cards']:
+            for k, xs in c['opts'].items():
+                for i, x in enumerate(xs, 1):
+                    first = min(_t(L['start']) for L in x['legs'])
+                    if t >= first: continue
+                    import daywin as DW
+                    if not DW.keep(t.isoformat(), part): continue
+                    sig = (c['key'], int(k), i, BANK._gday(min(x['legs'], key=lambda L: L['start'])))
+                    ch[sig] = (x, t)   # the last log before the slip's first game, per card, size, option and day
+    if not ch: return None
+    rows, out = [], []
+    for (key, k, i, day), (x, t) in sorted(ch.items(), key=lambda z: z[0][3]):
+        rr = [res.get((L['sport'], L['day'], L['id'])) for L in x['legs']]
+        if 'loss' in rr: o, u = 'lost', -1.0
+        elif any(r is None for r in rr): o, u = 'open', 0.0
+        else:
+            won = [L for L, r in zip(x['legs'], rr) if r == 'win']
+            o, u = ('push', 0.0) if not won else ('won', math.prod(BANK.dec(L['price']) for L in won) - 1)
+        out.append(dict(day=day, key=key, n=k, opt=i, p=x['p'], result=o, units=round(u, 3), at=t.isoformat(),
+                        legs=[dict(label=f"{L['sport']} · {L['label']}", game=L['game'], price=L['price'], p=L['p'], r=r or '') for L, r in zip(x['legs'], rr)]))
+        if o in ('won', 'lost'): rows.append(dict(key=key, n=k, opt=i, won=o == 'won', p=x['p'], units=u))
+    names = {'best': 'Best combo'} | {'+'.join(c): ' + '.join(c) for c in COMBOS}
+    groups = []
+    for key in names:
+        for k in sorted({r['n'] for r in rows}):
+            x = [r for r in rows if r['key'] == key and r['n'] == k]
+            if not x: continue
+            w = sum(r['won'] for r in x); u = sum(r['units'] for r in x)
+            groups.append(dict(key=key, name=names[key], n=k, bets=len(x), won=w, lost=len(x) - w, hit=w / len(x), said=sum(r['p'] for r in x) / len(x),
+                               units=round(u, 2), roi=u / len(x)))
+    agg = lambda x: dict(bets=len(x), won=sum(r['won'] for r in x), units=round(sum(r['units'] for r in x), 2), said=sum(r['p'] for r in x) / len(x))
+    tot = {str(k): agg(x) for k in sorted({r['n'] for r in rows}) if (x := [r for r in rows if r['key'] != 'best' and r['n'] == k])}
+    byopt = {str(i): agg(x) for i in range(1, TAB_OPTS + 1) if (x := [r for r in rows if r['key'] != 'best' and r['opt'] == i])}
+    return dict(groups=groups, slips=out[::-1], total=tot, byopt=byopt, names=names,
+                note='Each slip is graded as the Parlays tab showed it right before its first game. Every option counts, 1 unit a slip at Fanatics\' leg prices multiplied. "Best combo" repeats one of the cards\' slips, so the totals leave it out.')
+
+
+def tab_backfill():
+    """Parlays tab logs for boards before the tab existed, from the Multi-sport logs (odds_log/multi: each sports choice, leg
+    count and book's first set of slips, saved by every board run). The tab's slips are the first 3 at Fanatics of the same
+    sets, so nothing is rebuilt. Writes only logs that don't exist yet."""
+    import glob
+    os.makedirs(TAB_LOG, exist_ok=True)
+    n = 0
+    for f in sorted(glob.glob(os.path.join(LOG, '*_*T*.json'))):
+        stamp = os.path.basename(f)[:-5].split('_', 1)[1]
+        out = os.path.join(TAB_LOG, stamp + '.json')
+        if os.path.exists(out): continue
+        S = json.load(open(f))
+        cards, tops = [], []
+        for c in COMBOS:
+            key = '+'.join(c); opts = {}
+            for k in (len(c), len(c) + 1):
+                xs = S.get(f'{key}|{k}|{TAB_BOOK}') or []
+                if xs:
+                    opts[str(k)] = [dict(legs=[dict(L, pg=None) for L in x['legs']], p=x['p']) for x in xs[:TAB_OPTS]]
+                    tops.append((key, k, xs[0]))
+            if opts: cards.append(dict(key=key, title=' + '.join(c), sub='', opts=opts))
+        best = None
+        for key, k, x in tops:
+            sc = 10 + x['p'] if x['ret'] >= EVEN else x['p'] * x['ret']
+            if not best or sc > best[0]: best = (sc, key, k, x)
+        if best:
+            cards.insert(0, dict(key='best', title='Best cross-sport combo', sub=best[1], best=True, opts={str(best[2]): [dict(legs=best[3]['legs'], p=best[3]['p'])]}))
+        if cards: json.dump(dict(cards=cards), open(out, 'w'), separators=(',', ':')); n += 1
+    return n
+
 def build(log_it=True, now=None):
     from zoneinfo import ZoneInfo
     import datetime as dt
@@ -290,8 +416,17 @@ def build(log_it=True, now=None):
         if D: taken[sport] = D.get(k)
     pool = legs()
     if log_it: log(pool, now)
+    try:   # Parlays tab: the same gradable legs the log uses
+        g = {(L['sport'], L['id']) for L in BANK.gradable([dict(L, id=L['gid']) for L in pool])}
+        TAB = tab([L for L in pool if (L['sport'], L['gid']) in g], now)
+        if log_it: tab_log(TAB, now)
+        if os.environ.get('GITHUB_WORKFLOW') == 'Test site': tab_backfill()   # test copy only, until this tab is live
+        import daywin as DW
+        TABREC = DW.split(tab_report)
+    except Exception as e:
+        print('Multi-sport Parlays tab skipped:', e); TAB, TABREC = None, None
     D = dict(built=now.strftime('%Y-%m-%dT%H%MZ'), builtET=now.astimezone(ZoneInfo('America/New_York')).strftime(tf('%a %b %-d, %-I:%M %p ET')), taken=taken,
-             legs=[{k: v for k, v in L.items() if k not in ('day', 'gid')} for L in pool], players=PLAYERS, stake=STAKE, record=grade())
+             legs=[{k: v for k, v in L.items() if k not in ('day', 'gid')} for L in pool], players=PLAYERS, stake=STAKE, record=grade(), sug=TAB, winrec=TABREC)
     B = os.path.join(ROOT, 'board')
     head = open(os.path.join(B, 'head.html')).read().replace('<title>Player Props Board</title>', '<title>Multi-sport parlays</title>')
     data = json.dumps(D, separators=(',', ':')).replace('</', '<\\/')

@@ -1,15 +1,15 @@
 <title>Player Props Board</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: a game strip across the top, a filter bar, then a ranked board of player rows that open into a detail panel. */
 :root {
   --bg: #f5f7f4; --panel: #ffffff; --ink: #18211b; --muted: #5d6b61; --line: #dde3dd;
   --turf: #1f6b3a; --turf-soft: #e3efe6; --gold: #a86a00; --gold-soft: #fbf0d9; --risk: #8a5a9e; --risk-soft: #f1e8f5;
   --bar: #cfe3d5; --tick: #18211b; --pos: #1f6b3a; --neg: #b03a2e; --mu-div: #dde3dd;
-  --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
-  --body: "Barlow", "Segoe UI", system-ui, sans-serif;
+  --display: "Archivo Narrow", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
   --r: 10px;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
@@ -35,6 +35,55 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(34px, 6vw, 
 .tabdd .sub { font-size: .72em; color: var(--turf); letter-spacing: .02em; }
 .tabdd .car { font-size: .8em; }
 .tabdd select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; border: 0; appearance: none; -webkit-appearance: none; }
+/* Research / Parlays (test site overhaul, 2026-12-19) */
+.tabs.top .tab { font-size: 22px; padding: 8px 18px 10px; }
+.subtabs { border-bottom: 1px solid var(--line); gap: 2px; margin-top: -12px; }
+.subtabs:empty { display: none; }
+.subtabs .tab { font-size: 15px; padding: 6px 11px 7px; border-bottom-width: 2px; }
+.sgwrap { display: flex; flex-direction: column; gap: 14px; }
+.sgintro { color: var(--muted); margin: 0; max-width: 70ch; }
+.sggrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+.sgcard { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.sgcard.best { border: 2px solid var(--turf); }
+.sghead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.sghead h3 { font: 700 20px/1.1 var(--display); letter-spacing: .02em; margin: 0; text-transform: uppercase; }
+.sghead .when { color: var(--muted); font-size: 13px; text-align: right; }
+.sgsize { display: flex; gap: 4px; }
+.sgsize button { font: 600 13px var(--body); border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 999px; padding: 4px 11px; cursor: pointer; }
+.sgsize button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.sgopt { display: flex; flex-direction: column; gap: 10px; }
+.sgopts { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.sgopts::-webkit-scrollbar { display: none; }
+.sgopts > .sgopt { flex: 0 0 100%; scroll-snap-align: start; min-width: 0; }
+.sgdots { display: flex; justify-content: center; gap: 8px; }
+.sgdots button { width: 9px; height: 9px; padding: 0; border-radius: 50%; border: 0; background: var(--line); cursor: pointer; }
+.sgdots button[aria-current="true"] { background: var(--ink); }
+.sgoptno { font: 700 12px var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.sglegs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.sglegs li { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: baseline; padding-bottom: 6px; border-bottom: 1px dashed var(--line); }
+.sglegs li:last-child { border-bottom: 0; padding-bottom: 0; }
+.sglegs .lg b, .sglegs .lg .namebtn { font-weight: 600; }
+.sglegs .lg .namebtn { font: 600 15px var(--body); color: var(--ink); background: none; border: 0; padding: 0; text-align: left; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
+.sglegs .lg small { display: block; color: var(--muted); font-size: 12px; }
+.sglegs .ch { font-variant-numeric: tabular-nums; color: var(--turf); font-weight: 600; }
+.sglegs .pr { font-variant-numeric: tabular-nums; color: var(--muted); min-width: 44px; text-align: right; }
+.sgsum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: var(--turf-soft); border-radius: 8px; padding: 8px 10px; }
+.sgsum div { display: flex; flex-direction: column; }
+.sgsum span { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.sgsum b { font: 700 20px/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.sgnote { font-size: 12px; color: var(--muted); margin: 0; }
+.sgacts { display: flex; gap: 8px; flex-wrap: wrap; }
+.sgacts a, .sgacts button { font: 600 13px var(--body); border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 8px; padding: 6px 12px; cursor: pointer; text-decoration: none; }
+.sgrec { gap: 12px; display: flex; flex-direction: column; }
+.sgtabw { overflow-x: auto; }
+.sgtab { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 14px; }
+.sgtab th { text-align: left; font: 600 12px var(--body); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.sgtab td { padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.sgtab td.pos { color: var(--pos); font-weight: 600; } .sgtab td.neg { color: var(--neg); font-weight: 600; }
+.sgpast summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+.sgslip { border-left: 3px solid var(--line); padding: 6px 10px; margin: 6px 0; font-size: 13px; display: flex; flex-direction: column; gap: 2px; }
+.sgslip.won { border-left-color: var(--pos); } .sgslip.lost { border-left-color: var(--neg); }
+.sgempty { color: var(--muted); font-size: 14px; margin: 0; }
 .tabdd:focus-within { outline: 2px solid var(--turf); outline-offset: 2px; border-radius: 4px; }
 .range { position: absolute; top: 2px; bottom: 2px; background: var(--bar); border-radius: 3px; }
 .mark { position: absolute; top: -4px; bottom: -4px; width: 3px; border-radius: 2px; background: var(--turf); }
@@ -975,3 +1024,4 @@ const REC_STATUS = { text: '', cls: '' };
 <script src="ask.js"></script>
 <script src="ai.js"></script>
 <script src="player.js"></script>
+<script src="sugwin.js"></script>

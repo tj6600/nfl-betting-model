@@ -531,11 +531,27 @@ function fillWarn() {
 // legs of a loaded suggestion that came from the next-best fill, not the usual pool
 const fillers = (legs) => { if (sugIdx < 0 || !curFill()) return new Set(); const u = new Set(usualPool(legCount).map((L) => L.id)); return new Set(legs.filter((L) => !u.has(L.id)).map((L) => L.id)); };
 
+// two top tabs (Thomas, 2026-12-22, as NFL): Parlays = the slips the board suggests for each tip-off window (board/site/sugwin.js);
+// Research = everything else (games, stats, Build your own, simulation, Model record)
+const TOP = [['parlays', 'Parlays'], ['research', 'Research']];
+try { state.top = localStorage.getItem('nhl-top') === 'research' ? 'research' : 'parlays'; } catch (e) { state.top = 'parlays'; }
+if (!D.sug || !window.GGW) state.top = 'research';
+function setTop(k) { state.top = k; try { localStorage.setItem('nhl-top', k); } catch (e) {} }
 function header() {
   $('eyebrow').textContent = `NHL · ${D.dayLabel}`;
-  $('lede').textContent = 'Tonight\'s winners, puck lines and totals, plus shots on goal and goalie saves, set against ' + BK + '. Chances blend the model with the book; pick a game, open a player for his game log, or build a parlay.';
-  const t = $('tabs'); t.innerHTML = '';
-  TABS.forEach(([k, label]) => { const b = el('button', 'tab', label); b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', state.tab === k); b.onclick = () => { state.tab = k; render(); }; t.append(b); });
+  $('lede').textContent = state.top === 'parlays' ? `Suggested parlays for each tip-off window tonight, built from the likeliest bets at ${BK} that are still fairly priced.` : 'Tonight\'s winners, puck lines and totals, plus shots on goal and goalie saves, set against ' + BK + '. Chances blend the model with the book; pick a game, open a player for his game log, or build a parlay.';
+  const t = $('tabs'); t.innerHTML = ''; t.classList.add('top');
+  if (D.sug && window.GGW) TOP.forEach(([k, label]) => { const b = el('button', 'tab', label); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', state.top === k); b.onclick = () => { if (state.top === k) return; setTop(k); render(); window.scrollTo({ top: 0 }); }; t.append(b); });
+  const sub = $('subtabs') || t; if (sub !== t) sub.innerHTML = '';
+  if (state.top !== 'research') return;
+  TABS.forEach(([k, label]) => { const b = el('button', 'tab', k === 'parlay' ? 'Build your own' : label); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', state.tab === k); b.onclick = () => { state.tab = k; render(); }; sub.append(b); });
+}
+function boardParlays() {
+  for (const id of ['games', 'bar', 'legend']) { const x = $(id); if (x) x.style.display = 'none'; }
+  $('foot').textContent = '';
+  GGW.parlays($('board'), { sport: 'nhl', sug: D.sug, games: D.games || [], leg: (L) => LEG[L.id] || null, label: (L) => legLabel(L), book: BK,
+    link: (ls) => (window.slipLink ? window.slipLink(BK, ls) : null), rerender: render,
+    edit: (ids) => { slip = ids.slice(); sugIdx = -1; saveSlip(); setTop('research'); state.tab = 'parlay'; render(); window.scrollTo({ top: 0 }); } });
 }
 
 function strip() {
@@ -845,6 +861,7 @@ function boardRecord() {
   const M = recordMenus({ sport: 'nhl', src: D.live, rerender: boardRecord,
     views: [['all', 'Everything'], ['bets', 'Bets'], ['parlays', 'Parlays'], ['chance', 'Chance check'], ['sim', 'Simulation'], ['tests', 'Backtests']] });
   B.append(M.bar);
+  if (D.winrec && window.GGW && M.show('parlays')) B.append(GGW.record(D.winrec));   // the Parlays tab's slips (daywin.py)
   const LV = M.rep;
   if (M.show('sim') && (M.view === 'sim' || (D.live && (D.live.sim || []).length))) B.append(renderSimRecord((D.live || {}).sim, { sport: 'nhl', period: M.period, label: M.label }));
   if (window.GGAI && !M.period && M.view === 'all') B.append(GGAI.card(D.aiRecord, D.aiOn));   // AI read shadow record
@@ -994,6 +1011,7 @@ function boardSim() {
   });
 }
 function render() {
+  if (state.top === 'parlays') { header(); boardParlays(); return; }
   if (state.tab !== 'parlay') liveTop();   // boardParlay draws it itself
   header(); strip(); bar();
   if (state.tab === 'games') boardGames();

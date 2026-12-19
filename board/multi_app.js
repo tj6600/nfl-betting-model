@@ -203,6 +203,7 @@ function renderMine(B, R, stake, label) {
 }
 function renderRecord() {
   const B = $('board'), stake = D.stake || 10;
+  if (D.winrec && window.GGW) { B.append(GGW.record(D.winrec)); B.append(el('h2', 'colhead', 'Build your own: saved slips')); }
   const bar = el('div', 'mx-bar'); B.append(bar);
   const { R, label } = recPeriod(bar);
   bar.append(el('p', 'mx-note', `Every board run saves the slips this page shows first (before Shuffle) for each sports choice, leg count and book, and grades them at the saved price once the games finish. A slip shown again by a later run counts once. Profit is $${stake} a slip.`));
@@ -243,8 +244,23 @@ function renderRecord() {
     B.append(l);
   }
 }
-const TABS = [['slips', 'Slips'], ['record', 'Record']];
-let tab = store('multi-tab') === 'record' ? 'record' : 'slips';
+// Parlays tab (Thomas, 2026-12-22, as the NFL/NBA/NHL pages): multi.py tab() builds one card per sports choice plus the best
+// cross-sport combo, drawn by board/site/sugwin.js; the old builder stays as "Build your own"
+const HAS_TAB = !!(D.sug && D.sug.cards && window.GGW);
+const TABS = (HAS_TAB ? [['parlays', 'Parlays']] : []).concat([['slips', HAS_TAB ? 'Build your own' : 'Slips'], ['record', 'Record']]);
+let tab = store('multi-tab');
+if (!TABS.some(([k]) => k === tab)) tab = TABS[0][0];
+function renderParlays() {
+  $('lede').textContent = 'Suggested parlays across NFL, NBA and NHL, built from each sport’s likeliest bets at Fanatics. Every card mixes the sports it names; the options never share a leg or a player.';
+  const page = (L) => D.legs.find((x) => x.sport === L.sport && x.id === L.pg) || null;
+  GGW.parlays($('board'), { sport: 'multi', sug: D.sug, book: 'Fanatics', rerender: render,
+    leg: page,
+    label: (l) => { if (l.st && D.players[l.st.pk]) { const nb = el('button', 'namebtn', l.label); nb.type = 'button'; nb.title = 'See his games'; nb.onclick = () => showLog(l); return nb; } return el('b', null, l.label); },
+    sub: (L) => { const sm = el('small'); sm.append(el('span', 'sp ' + L.sport, L.sport), ' ', window.GGT ? GGT.pill(String(L.sport).toLowerCase(), L.game) : L.game, ` \u00b7 ${when(L.start)}`); return sm; },
+    link: (ls) => (window.slipLink ? window.slipLink('Fanatics', ls.map((l) => ({ fx: (l.ids || {}).Fanatics, sid: (l.ids || {}).DraftKings }))) : null),
+    note: 'Legs are each sport’s own Most likely to hit legs at Fanatics, games not started yet; legs from different games are close to independent, so a slip’s chance is its legs’ chances multiplied. Every option is logged and graded in the Record tab.' });
+  $('foot').textContent = `Boards as of: ${SPORTS.filter((s) => D.taken[s]).map((s) => `${s} ${D.taken[s]}`).join(' · ')}. Built ${D.builtET}. Tracking picks, not betting advice.`;
+}
 function render() {
   const tabs = $('tabs'); tabs.replaceChildren();
   for (const [k, t] of TABS) {
@@ -252,7 +268,7 @@ function render() {
     b.onclick = () => { tab = k; store('multi-tab', k); render(); window.scrollTo(0, 0); }; tabs.append(b);
   }
   $('board').replaceChildren(); $('foot').textContent = '';
-  (tab === 'record' ? renderRecord : renderSlips)();
+  (tab === 'record' ? renderRecord : tab === 'parlays' ? renderParlays : renderSlips)();
 }
 render();
 // a player's games (Thomas, 2026-11-24): tap the player in a slip; the leg's stat column is marked green when the game clears
