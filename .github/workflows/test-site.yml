@@ -42,6 +42,8 @@ jobs:
         run: |
           set -eu
           export TEST_WHEN="· built $(TZ=America/New_York date '+%b %-d, %-I:%M %p') ET"
+          # the builder from the commit this run started from (so it works before this workflow reaches epa-model)
+          git show "$GITHUB_SHA:scripts/test_site.py" > scripts/test_site.py
           python scripts/test_site.py "$RUNNER_TEMP/test-site" --live origin/epa-model --test origin/ui-test
           cd "$RUNNER_TEMP/test-site"
           git init -q -b ui-test-site
