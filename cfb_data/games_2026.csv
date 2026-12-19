@@ -884,8 +884,8 @@ espn_id,season,season_type,week,start,status,home_id,away_id,home,away,home_name
 401856757,2026,2,13,2026-11-29T00:30Z,STATUS_FINAL,333,2,ALA,AUB,Alabama,Auburn,8,8,6.0,,False,True,23.0,30.0,
 401858315,2026,2,13,2026-11-29T00:30Z,STATUS_FINAL,25,221,CAL,PITT,California,Pitt,1,1,,,False,True,41.0,17.0,
 401858541,2026,2,13,2026-11-29T00:30Z,STATUS_FINAL,2483,264,ORE,WASH,Oregon,Washington,5,5,12.0,24.0,False,True,27.0,33.0,
-401864548,2026,2,13,2026-11-29T02:00Z,STATUS_FINAL,2439,2440,UNLV,NEV,UNLV,Nevada,17,17,,,False,True,34.0,14.0,
 401856873,2026,2,13,2026-11-29T02:00Z,STATUS_FINAL,12,9,ARIZ,ASU,Arizona,Arizona St,4,4,16.0,,False,True,42.0,21.0,
+401864548,2026,2,13,2026-11-29T02:00Z,STATUS_FINAL,2439,2440,UNLV,NEV,UNLV,Nevada,17,17,,,False,True,34.0,14.0,
 401856874,2026,2,13,2026-11-29T02:30Z,STATUS_FINAL,248,239,HOU,BAY,Houston,Baylor,4,4,18.0,,False,True,30.0,27.0,
 401860928,2026,2,13,2026-11-29T02:30Z,STATUS_FINAL,328,326,USU,TXST,Utah State,Texas St,9,9,,,False,False,37.0,31.0,
 401860927,2026,2,13,2026-11-29T03:00Z,STATUS_FINAL,278,204,FRES,ORST,Fresno St,Oregon St,9,9,,,False,False,10.0,38.0,
@@ -895,8 +895,8 @@ espn_id,season,season_type,week,start,status,home_id,away_id,home,away,home_name
 401869533,2026,2,14,2026-12-05T01:00Z,STATUS_FINAL,254,2641,UTAH,TTU,Utah,Texas Tech,4,4,2.0,9.0,True,False,34.0,33.0,Edward Jones Big 12 Championship
 401869542,2026,2,14,2026-12-05T01:00Z,STATUS_FINAL,68,21,BOIS,SDSU,Boise St,San Diego St,9,9,,,False,False,28.0,17.0,Pac-12 Championship
 401874049,2026,2,14,2026-12-05T02:00Z,STATUS_FINAL,167,2449,UNM,NDSU,New Mexico,N Dakota St,17,17,,,False,False,30.0,27.0,Mountain West Championship
-401858318,2026,2,14,2026-12-05T17:00Z,STATUS_FINAL,2390,154,MIA,WAKE,Miami,Wake Forest,1,1,6.0,7.0,True,False,31.0,34.0,ACC Championship
 401869536,2026,2,14,2026-12-05T17:00Z,STATUS_FINAL,2084,2649,BUFF,TOL,Buffalo,Toledo,15,15,,,True,False,16.0,17.0,MAC Championship
+401858318,2026,2,14,2026-12-05T17:00Z,STATUS_FINAL,2390,154,MIA,WAKE,Miami,Wake Forest,1,1,6.0,7.0,True,False,31.0,34.0,ACC Championship
 401869545,2026,2,14,2026-12-05T21:00Z,STATUS_FINAL,61,251,UGA,TEX,Georgia,Texas,8,8,1.0,3.0,True,False,34.0,17.0,SEC Championship
 401869534,2026,2,14,2026-12-06T01:00Z,STATUS_FINAL,84,26,IU,UCLA,Indiana,UCLA,5,5,11.0,14.0,True,False,31.0,21.0,Big Ten Championship
 401869532,2026,2,14,2026-12-06T01:00Z,STATUS_FINAL,2636,249,UTSA,UNT,UTSA,North Texas,151,151,,,False,False,39.0,38.0,American Championship
@@ -905,8 +905,8 @@ espn_id,season,season_type,week,start,status,home_id,away_id,home,away,home_name
 401874404,2026,3,1,2026-12-16T02:00Z,STATUS_FINAL,249,2084,UNT,BUFF,North Texas,Buffalo,151,15,,,True,False,44.0,35.0,Frisco Football Classic
 401932016,2026,3,1,2026-12-17T00:30Z,STATUS_FINAL,278,6,FRES,USA,Fresno St,South Alabama,9,37,,,True,False,38.0,7.0,TransPerfect San Juan Bowl
 401874405,2026,3,1,2026-12-18T16:00Z,STATUS_FINAL,2226,41,FAU,CONN,FAU,UConn,151,18,,,False,False,17.0,42.0,CURE Auto Insurance Boca Raton Bowl
-401874406,2026,3,1,2026-12-18T19:30Z,STATUS_IN_PROGRESS,333,2132,ALA,CIN,Alabama,Cincinnati,8,4,13.0,,True,False,,,Union Home Mortgage Gasparilla Bowl
-401874295,2026,3,1,2026-12-19T01:00Z,STATUS_SCHEDULED,252,84,BYU,IU,BYU,Indiana,4,5,8.0,9.0,False,False,,,College Football Playoff First Round Game
+401874406,2026,3,1,2026-12-18T19:30Z,STATUS_FINAL,333,2132,ALA,CIN,Alabama,Cincinnati,8,4,13.0,,True,False,37.0,27.0,Union Home Mortgage Gasparilla Bowl
+401874295,2026,3,1,2026-12-19T01:00Z,STATUS_FINAL,252,84,BYU,IU,BYU,Indiana,4,5,8.0,9.0,False,False,31.0,21.0,College Football Playoff First Round Game
 401874296,2026,3,1,2026-12-19T17:00Z,STATUS_SCHEDULED,2633,2294,TENN,IOWA,Tennessee,Iowa,8,5,6.0,11.0,False,False,,,College Football Playoff First Round Game
 401874297,2026,3,1,2026-12-19T20:30Z,STATUS_SCHEDULED,251,68,TEX,BOIS,Texas,Boise St,8,9,5.0,12.0,False,False,,,College Football Playoff First Round Game
 401874298,2026,3,1,2026-12-20T00:30Z,STATUS_SCHEDULED,2390,2641,MIA,TTU,Miami,Texas Tech,1,4,7.0,10.0,False,False,,,College Football Playoff First Round Game
@@ -939,7 +939,7 @@ espn_id,season,season_type,week,start,status,home_id,away_id,home,away,home_name
 401874430,2026,3,1,2026-12-31T20:45Z,STATUS_SCHEDULED,145,30,MISS,USC,Ole Miss,USC,8,5,21.0,12.0,True,False,,,Las Vegas Bowl
 401874431,2026,3,1,2027-01-01T00:30Z,STATUS_SCHEDULED,142,239,MIZ,BAY,Missouri,Baylor,8,4,,,True,False,,,Kinder's Texas Bowl
 401874320,2026,3,1,2027-01-01T17:00Z,STATUS_SCHEDULED,87,-2,ND,TBD,Notre Dame,TBD,18,,3.0,,True,False,,,College Football Playoff Quarterfinal at the Goodyear Cotton Bowl Classic
-401874342,2026,3,1,2027-01-01T21:00Z,STATUS_SCHEDULED,61,-2,UGA,TBD,Georgia,TBD,8,,1.0,,True,False,,,College Football Playoff Quarterfinal at the Chick-fil-A Peach Bowl
+401874342,2026,3,1,2027-01-01T21:00Z,STATUS_SCHEDULED,61,252,UGA,BYU,Georgia,BYU,8,4,1.0,8.0,True,False,,,College Football Playoff Quarterfinal at the Chick-fil-A Peach Bowl
 401874321,2026,3,1,2027-01-02T01:00Z,STATUS_SCHEDULED,154,-2,WAKE,TBD,Wake Forest,TBD,1,,4.0,,True,False,,,College Football Playoff Quarterfinal at the Rose Bowl Presented by Prudential
 401874432,2026,3,1,2027-01-02T17:00Z,STATUS_SCHEDULED,275,201,WIS,OU,Wisconsin,Oklahoma,5,8,25.0,14.0,True,False,,,Ethos Citrus Bowl
 401874433,2026,3,1,2027-01-02T20:30Z,STATUS_SCHEDULED,2348,235,LT,MEM,Louisiana Tech,Memphis,37,151,,,True,False,,,SERVPRO First Responder Bowl
