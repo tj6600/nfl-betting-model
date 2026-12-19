@@ -1110,7 +1110,8 @@
           "col": 5,
           "line": 4.5,
           "side": "Over"
-         }
+         },
+         "result": null
         }
        ]
       }
@@ -1818,30 +1819,39 @@
       {
        "n": 3,
        "stake": 19.28,
-       "status": "projected",
-       "picked": "2026-12-19T19:55Z",
-       "book": "Fanatics",
-       "p": 0.6712,
-       "ret": 1.3846,
+       "status": "ready",
+       "picked": "2026-12-19T21:16Z",
+       "book": "DraftKings",
+       "p": 0.6988,
+       "ret": 1.4167,
        "legs": [
         {
          "sport": "NHL",
-         "day": null,
-         "id": "proj-8484158-sog-1",
-         "label": "Easton Cowan 1+ shots",
+         "day": "2026-12-19",
+         "id": "8484166-sog-alt2",
+         "label": "Adam Fantilli 2+ shots",
          "kind": "Alt shots",
-         "game": "TBL @ TOR",
+         "game": "LAK @ CBJ",
          "start": "2026-12-20T00:00:00Z",
-         "price": -260,
-         "p": 0.6712,
-         "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 1.2 shots vs TBL",
-         "sid": null,
+         "price": -240,
+         "p": 0.6988,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA398740327#2409942318_13L42133Q1-2049213758Q20",
          "fx": null,
          "fd": null,
-         "offers": null,
-         "st": null
+         "offers": {
+          "DraftKings": -240,
+          "Fanatics": -275,
+          "FanDuel": -290
+         },
+         "st": {
+          "pk": "NHL|8484166",
+          "col": 3,
+          "line": 1.5,
+          "side": "Over"
+         }
         }
        ]
       }
