@@ -1079,30 +1079,38 @@
       {
        "n": 1,
        "stake": 10.0,
-       "status": "projected",
-       "picked": "2026-12-19T19:46Z",
-       "book": "Fanatics",
-       "p": 0.6716,
-       "ret": 1.3846,
+       "status": "ready",
+       "picked": "2026-12-19T19:55Z",
+       "book": "DraftKings",
+       "p": 0.7075,
+       "ret": 1.3861,
        "legs": [
         {
          "sport": "NBA",
-         "day": null,
-         "id": "proj-4711294-reb-4",
-         "label": "Matas Buzelis 4+ rebounds",
-         "kind": "Alt rebounds",
-         "game": "CHI @ DAL",
-         "start": "2026-12-20T01:00:00Z",
-         "price": -260,
-         "p": 0.6716,
-         "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 4.3 rebounds vs DAL",
-         "sid": null,
+         "day": "2026-12-19",
+         "id": "4279888-ast-alt5",
+         "label": "Ja Morant 5+ assists",
+         "kind": "Alt assists",
+         "game": "POR @ CHA",
+         "start": "2026-12-19T23:00:00Z",
+         "price": -259,
+         "p": 0.7075,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA398754838#2410038544_13L42648Q1-1511404617Q20",
          "fx": null,
          "fd": null,
-         "offers": null,
-         "st": null
+         "offers": {
+          "DraftKings": -259,
+          "Fanatics": -300
+         },
+         "st": {
+          "pk": "NBA|4279888",
+          "col": 5,
+          "line": 4.5,
+          "side": "Over"
+         }
         }
        ]
       }
@@ -1811,7 +1819,7 @@
        "n": 3,
        "stake": 19.28,
        "status": "projected",
-       "picked": "2026-12-19T19:46Z",
+       "picked": "2026-12-19T19:55Z",
        "book": "Fanatics",
        "p": 0.6712,
        "ret": 1.3846,
