@@ -979,8 +979,8 @@
     {
      "id": 6,
      "started": "2026-12-17T13:16Z",
-     "status": "live",
-     "balance": 13.88,
+     "status": "busted",
+     "balance": 0.0,
      "cashed": 0.0,
      "rungs": [
       {
@@ -1028,7 +1028,7 @@
       {
        "n": 2,
        "stake": 13.88,
-       "status": "ready",
+       "status": "lost",
        "picked": "2026-12-18T19:55Z",
        "book": "DraftKings",
        "p": 0.7075,
@@ -1060,7 +1060,49 @@
           "line": 9.5,
           "side": "Over"
          },
-         "result": null
+         "result": "loss"
+        }
+       ],
+       "settled": "2026-12-19T13:16Z"
+      }
+     ],
+     "ended": "2026-12-19T13:16Z",
+     "lost": 13.88
+    },
+    {
+     "id": 7,
+     "started": "2026-12-19T13:16Z",
+     "status": "live",
+     "balance": 10.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "projected",
+       "picked": "2026-12-19T13:19Z",
+       "book": "Fanatics",
+       "p": 0.6716,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": null,
+         "id": "proj-4711294-reb-4",
+         "label": "Matas Buzelis 4+ rebounds",
+         "kind": "Alt rebounds",
+         "game": "CHI @ DAL",
+         "start": "2026-12-20T01:00:00Z",
+         "price": -260,
+         "p": 0.6716,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 4.3 rebounds vs DAL",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
         }
        ]
       }
@@ -1678,7 +1720,7 @@
      "id": 7,
      "started": "2026-12-17T13:18Z",
      "status": "live",
-     "balance": 13.85,
+     "balance": 19.28,
      "cashed": 0.0,
      "rungs": [
       {
@@ -1726,7 +1768,7 @@
       {
        "n": 2,
        "stake": 13.85,
-       "status": "ready",
+       "status": "won",
        "picked": "2026-12-18T21:17Z",
        "book": "DraftKings",
        "p": 0.7147,
@@ -1759,7 +1801,39 @@
           "line": 1.5,
           "side": "Over"
          },
-         "result": null
+         "result": "win"
+        }
+       ],
+       "paid": 1.3922,
+       "settled": "2026-12-19T13:17Z"
+      },
+      {
+       "n": 3,
+       "stake": 19.28,
+       "status": "projected",
+       "picked": "2026-12-19T13:19Z",
+       "book": "Fanatics",
+       "p": 0.6712,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": null,
+         "id": "proj-8484158-sog-1",
+         "label": "Easton Cowan 1+ shots",
+         "kind": "Alt shots",
+         "game": "TBL @ TOR",
+         "start": "2026-12-20T00:00:00Z",
+         "price": -260,
+         "p": 0.6712,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 1.2 shots vs TBL",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
         }
        ]
       }
