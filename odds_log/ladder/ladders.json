@@ -262,8 +262,8 @@
     {
      "id": 3,
      "started": "2026-12-14T00:54Z",
-     "status": "live",
-     "balance": 21.9,
+     "status": "busted",
+     "balance": 0.0,
      "cashed": 0.0,
      "rungs": [
       {
@@ -353,7 +353,7 @@
       {
        "n": 3,
        "stake": 21.9,
-       "status": "placed",
+       "status": "lost",
        "picked": "2026-12-15T13:19Z",
        "book": "Fanatics",
        "p": 0.6624,
@@ -383,6 +383,58 @@
           "pk": "NFL|00-0036223",
           "col": 7,
           "line": 0.5,
+          "side": "Over"
+         },
+         "result": "loss"
+        }
+       ],
+       "settled": "2026-12-20T21:12Z"
+      }
+     ],
+     "ended": "2026-12-20T21:12Z",
+     "lost": 21.9
+    },
+    {
+     "id": 4,
+     "started": "2026-12-20T21:12Z",
+     "status": "live",
+     "balance": 10.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "ready",
+       "picked": "2026-12-20T21:12Z",
+       "book": "DraftKings",
+       "p": 0.7411,
+       "ret": 1.4695,
+       "legs": [
+        {
+         "sport": "NFL",
+         "day": "2026_wk15",
+         "id": "m-00-0034348-Recs-2",
+         "label": "Courtland Sutton 2+ receptions",
+         "kind": "Milestone",
+         "game": "DEN @ LV",
+         "start": "2026-12-20T21:25:00Z",
+         "price": -213,
+         "p": 0.7411,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA397719897#2405064487_13L88808Q1-78964909Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -213,
+          "FanDuel": -260,
+          "Fanatics": -265
+         },
+         "st": {
+          "pk": "NFL|00-0034348",
+          "col": 5,
+          "line": 1.5,
           "side": "Over"
          },
          "result": null
@@ -1152,7 +1204,8 @@
           "col": 4,
           "line": 3.5,
           "side": "Over"
-         }
+         },
+         "result": null
         }
        ]
       }
@@ -1903,7 +1956,7 @@
        "n": 4,
        "stake": 27.31,
        "status": "projected",
-       "picked": "2026-12-20T19:56Z",
+       "picked": "2026-12-20T21:12Z",
        "book": "Fanatics",
        "p": 0.6739,
        "ret": 1.3846,
