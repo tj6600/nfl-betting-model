@@ -404,7 +404,7 @@
       {
        "n": 1,
        "stake": 10.0,
-       "status": "ready",
+       "status": "placed",
        "picked": "2026-12-20T21:12Z",
        "book": "DraftKings",
        "p": 0.7411,
@@ -1987,7 +1987,8 @@
           "col": 3,
           "line": 1.5,
           "side": "Over"
-         }
+         },
+         "result": null
         }
        ]
       }
