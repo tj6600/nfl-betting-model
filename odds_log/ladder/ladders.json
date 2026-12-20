@@ -353,7 +353,7 @@
       {
        "n": 3,
        "stake": 21.9,
-       "status": "ready",
+       "status": "placed",
        "picked": "2026-12-15T13:19Z",
        "book": "Fanatics",
        "p": 0.6624,
@@ -1120,30 +1120,39 @@
       {
        "n": 2,
        "stake": 13.86,
-       "status": "projected",
-       "picked": "2026-12-20T13:40Z",
-       "book": "Fanatics",
-       "p": 0.6726,
-       "ret": 1.3846,
+       "status": "ready",
+       "picked": "2026-12-20T19:56Z",
+       "book": "DraftKings",
+       "p": 0.7075,
+       "ret": 1.3802,
        "legs": [
         {
          "sport": "NBA",
-         "day": null,
-         "id": "proj-5144091-reb-4",
-         "label": "Jeremiah Fears 4+ rebounds",
+         "day": "2026-12-20",
+         "id": "4251-reb-alt4",
+         "label": "Paul George 4+ rebounds",
          "kind": "Alt rebounds",
-         "game": "SA @ NO",
-         "start": "2026-12-21T00:00:00Z",
-         "price": -260,
-         "p": 0.6726,
-         "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 4.5 rebounds vs SA",
-         "sid": null,
+         "game": "DET @ BOS",
+         "start": "2026-12-21T01:00:00Z",
+         "price": -263,
+         "p": 0.7075,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA398993134#2411302555_13L42648Q1-229357969Q20",
          "fx": null,
          "fd": null,
-         "offers": null,
-         "st": null
+         "offers": {
+          "DraftKings": -263,
+          "FanDuel": -295,
+          "Fanatics": -300
+         },
+         "st": {
+          "pk": "NBA|4251",
+          "col": 4,
+          "line": 3.5,
+          "side": "Over"
+         }
         }
        ]
       }
@@ -1894,7 +1903,7 @@
        "n": 4,
        "stake": 27.31,
        "status": "projected",
-       "picked": "2026-12-20T13:40Z",
+       "picked": "2026-12-20T19:56Z",
        "book": "Fanatics",
        "p": 0.6739,
        "ret": 1.3846,
