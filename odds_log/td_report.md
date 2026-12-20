@@ -3,9 +3,9 @@
 ```
              bets  won  avg_model   units    hit    roi
 category                                               
-Check role     56    4      0.181 -22.000  0.071 -0.393
-Most likely    65   37      0.495   5.952  0.569  0.092
-TD value       73   19      0.343 -17.864  0.260 -0.245
+Check role     61    4      0.179 -27.000  0.066 -0.443
+Most likely    67   37      0.498   3.952  0.552  0.059
+TD value       75   20      0.342 -16.364  0.267 -0.218
 ```
 
 # Yards, receptions and passing picks: graded at each pick's book (Fanatics, else DraftKings; DraftKings through 2026 week 11)
@@ -14,7 +14,7 @@ TD value       73   19      0.343 -17.864  0.260 -0.245
                  bets  won  units    hit
 market                                  
 Passing yards       2    2  1.794  1.000
-Receiving yards    14    9  2.920  0.643
-Receptions         37   25  5.938  0.676
+Receiving yards    15    9  1.920  0.600
+Receptions         39   27  7.285  0.692
 Rushing yards      12    6 -0.666  0.500
 ```

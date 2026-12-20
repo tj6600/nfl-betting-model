@@ -1073,13 +1073,13 @@
      "id": 7,
      "started": "2026-12-19T13:16Z",
      "status": "live",
-     "balance": 10.0,
+     "balance": 13.86,
      "cashed": 0.0,
      "rungs": [
       {
        "n": 1,
        "stake": 10.0,
-       "status": "placed",
+       "status": "won",
        "picked": "2026-12-19T19:55Z",
        "book": "DraftKings",
        "p": 0.7075,
@@ -1111,7 +1111,39 @@
           "line": 4.5,
           "side": "Over"
          },
-         "result": null
+         "result": "win"
+        }
+       ],
+       "paid": 1.3861,
+       "settled": "2026-12-20T13:16Z"
+      },
+      {
+       "n": 2,
+       "stake": 13.86,
+       "status": "projected",
+       "picked": "2026-12-20T13:38Z",
+       "book": "Fanatics",
+       "p": 0.6726,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": null,
+         "id": "proj-5144091-reb-4",
+         "label": "Jeremiah Fears 4+ rebounds",
+         "kind": "Alt rebounds",
+         "game": "SA @ NO",
+         "start": "2026-12-21T00:00:00Z",
+         "price": -260,
+         "p": 0.6726,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 4.5 rebounds vs SA",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
         }
        ]
       }
@@ -1729,7 +1761,7 @@
      "id": 7,
      "started": "2026-12-17T13:18Z",
      "status": "live",
-     "balance": 19.28,
+     "balance": 27.31,
      "cashed": 0.0,
      "rungs": [
       {
@@ -1819,7 +1851,7 @@
       {
        "n": 3,
        "stake": 19.28,
-       "status": "ready",
+       "status": "won",
        "picked": "2026-12-19T21:16Z",
        "book": "DraftKings",
        "p": 0.6988,
@@ -1852,7 +1884,39 @@
           "line": 1.5,
           "side": "Over"
          },
-         "result": null
+         "result": "win"
+        }
+       ],
+       "paid": 1.4167,
+       "settled": "2026-12-20T13:17Z"
+      },
+      {
+       "n": 4,
+       "stake": 27.31,
+       "status": "projected",
+       "picked": "2026-12-20T13:38Z",
+       "book": "Fanatics",
+       "p": 0.6739,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": null,
+         "id": "proj-8480839-sog-2",
+         "label": "Rasmus Dahlin 2+ shots",
+         "kind": "Alt shots",
+         "game": "LAK @ BUF",
+         "start": "2026-12-20T23:00:00Z",
+         "price": -260,
+         "p": 0.6739,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 2.5 shots vs LAK",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
         }
        ]
       }
