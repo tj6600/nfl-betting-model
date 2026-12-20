@@ -1955,30 +1955,39 @@
       {
        "n": 4,
        "stake": 27.31,
-       "status": "projected",
-       "picked": "2026-12-20T21:12Z",
-       "book": "Fanatics",
-       "p": 0.6739,
-       "ret": 1.3846,
+       "status": "ready",
+       "picked": "2026-12-20T21:16Z",
+       "book": "DraftKings",
+       "p": 0.7314,
+       "ret": 1.4082,
        "legs": [
         {
          "sport": "NHL",
-         "day": null,
-         "id": "proj-8480839-sog-2",
-         "label": "Rasmus Dahlin 2+ shots",
+         "day": "2026-12-20",
+         "id": "8477960-sog-alt2",
+         "label": "Adrian Kempe 2+ shots",
          "kind": "Alt shots",
          "game": "LAK @ BUF",
          "start": "2026-12-20T23:00:00Z",
-         "price": -260,
-         "p": 0.6739,
-         "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 2.5 shots vs LAK",
-         "sid": null,
+         "price": -245,
+         "p": 0.7314,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA398901458#2410791693_13L42133Q1-2049213758Q20",
          "fx": null,
          "fd": null,
-         "offers": null,
-         "st": null
+         "offers": {
+          "DraftKings": -245,
+          "FanDuel": -280,
+          "Fanatics": -300
+         },
+         "st": {
+          "pk": "NHL|8477960",
+          "col": 3,
+          "line": 1.5,
+          "side": "Over"
+         }
         }
        ]
       }
