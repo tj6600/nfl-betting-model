@@ -1177,7 +1177,7 @@
      "id": 7,
      "started": "2026-12-19T13:16Z",
      "status": "live",
-     "balance": 13.86,
+     "balance": 19.13,
      "cashed": 0.0,
      "rungs": [
       {
@@ -1224,7 +1224,7 @@
       {
        "n": 2,
        "stake": 13.86,
-       "status": "placed",
+       "status": "won",
        "picked": "2026-12-20T19:56Z",
        "book": "DraftKings",
        "p": 0.7075,
@@ -1257,7 +1257,39 @@
           "line": 3.5,
           "side": "Over"
          },
-         "result": null
+         "result": "win"
+        }
+       ],
+       "paid": 1.3802,
+       "settled": "2026-12-21T13:16Z"
+      },
+      {
+       "n": 3,
+       "stake": 19.13,
+       "status": "projected",
+       "picked": "2026-12-21T13:22Z",
+       "book": "Fanatics",
+       "p": 0.6726,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": null,
+         "id": "proj-4592492-ast-4",
+         "label": "Bones Hyland 4+ assists",
+         "kind": "Alt assists",
+         "game": "PHX @ MIN",
+         "start": "2026-12-22T01:00:00Z",
+         "price": -260,
+         "p": 0.6726,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 4.5 assists vs PHX",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
         }
        ]
       }
@@ -1875,7 +1907,7 @@
      "id": 7,
      "started": "2026-12-17T13:18Z",
      "status": "live",
-     "balance": 27.31,
+     "balance": 38.46,
      "cashed": 0.0,
      "rungs": [
       {
@@ -2007,7 +2039,7 @@
       {
        "n": 4,
        "stake": 27.31,
-       "status": "placed",
+       "status": "won",
        "picked": "2026-12-20T21:16Z",
        "book": "DraftKings",
        "p": 0.7314,
@@ -2040,7 +2072,39 @@
           "line": 1.5,
           "side": "Over"
          },
-         "result": null
+         "result": "win"
+        }
+       ],
+       "paid": 1.4082,
+       "settled": "2026-12-21T13:17Z"
+      },
+      {
+       "n": 5,
+       "stake": 38.46,
+       "status": "projected",
+       "picked": "2026-12-21T13:22Z",
+       "book": "Fanatics",
+       "p": 0.6724,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": null,
+         "id": "proj-8481581-sog-2",
+         "label": "Thomas Harley 2+ shots",
+         "kind": "Alt shots",
+         "game": "CGY @ DAL",
+         "start": "2026-12-23T01:00:00Z",
+         "price": -260,
+         "p": 0.6724,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 2.5 shots vs CGY",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
         }
        ]
       }
