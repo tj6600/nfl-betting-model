@@ -2120,30 +2120,38 @@
       {
        "n": 5,
        "stake": 38.46,
-       "status": "projected",
-       "picked": "2026-12-21T20:49Z",
-       "book": "Fanatics",
-       "p": 0.6724,
-       "ret": 1.3846,
+       "status": "ready",
+       "picked": "2026-12-21T21:17Z",
+       "book": "DraftKings",
+       "p": 0.6978,
+       "ret": 1.5405,
        "legs": [
         {
          "sport": "NHL",
-         "day": null,
-         "id": "proj-8481581-sog-2",
-         "label": "Thomas Harley 2+ shots",
-         "kind": "Alt shots",
-         "game": "CGY @ DAL",
-         "start": "2026-12-23T01:00:00Z",
-         "price": -260,
-         "p": 0.6724,
-         "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 2.5 shots vs CGY",
-         "sid": null,
+         "day": "2026-12-21",
+         "id": "8484803-sog-Under",
+         "label": "Trevor Connelly Under 2.5 shots",
+         "kind": "Shots on goal",
+         "game": "CAR @ VGK",
+         "start": "2026-12-22T03:00:00Z",
+         "price": -185,
+         "p": 0.6978,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA399273410#2412898807_15L42133Q11542364575Q20",
          "fx": null,
          "fd": null,
-         "offers": null,
-         "st": null
+         "offers": {
+          "DraftKings": -185,
+          "Fanatics": -190
+         },
+         "st": {
+          "pk": "NHL|8484803",
+          "col": 3,
+          "line": 2.5,
+          "side": "Under"
+         }
         }
        ]
       }
