@@ -397,14 +397,14 @@
     {
      "id": 4,
      "started": "2026-12-20T21:12Z",
-     "status": "live",
-     "balance": 10.0,
+     "status": "busted",
+     "balance": 0.0,
      "cashed": 0.0,
      "rungs": [
       {
        "n": 1,
        "stake": 10.0,
-       "status": "placed",
+       "status": "lost",
        "picked": "2026-12-20T21:12Z",
        "book": "DraftKings",
        "p": 0.7411,
@@ -437,7 +437,58 @@
           "line": 1.5,
           "side": "Over"
          },
-         "result": null
+         "result": "loss"
+        }
+       ],
+       "settled": "2026-12-21T01:17Z"
+      }
+     ],
+     "ended": "2026-12-21T01:17Z",
+     "lost": 10.0
+    },
+    {
+     "id": 5,
+     "started": "2026-12-21T01:17Z",
+     "status": "live",
+     "balance": 10.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "ready",
+       "picked": "2026-12-21T01:17Z",
+       "book": "DraftKings",
+       "p": 0.6823,
+       "ret": 1.4673,
+       "legs": [
+        {
+         "sport": "NFL",
+         "day": "2026_wk15",
+         "id": "m-00-0033873-Pass-200",
+         "label": "Patrick Mahomes 200+ pass yds",
+         "kind": "Milestone",
+         "game": "NE @ KC",
+         "start": "2026-12-22T01:15:00Z",
+         "price": -214,
+         "p": 0.6823,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA397615014#2404436752_13L88808Q11625228795Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -214,
+          "FanDuel": -245,
+          "Fanatics": -255
+         },
+         "st": {
+          "pk": "NFL|00-0033873",
+          "col": 3,
+          "line": 199.5,
+          "side": "Over"
+         }
         }
        ]
       }
@@ -1172,7 +1223,7 @@
       {
        "n": 2,
        "stake": 13.86,
-       "status": "ready",
+       "status": "placed",
        "picked": "2026-12-20T19:56Z",
        "book": "DraftKings",
        "p": 0.7075,
