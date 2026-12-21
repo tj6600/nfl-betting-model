@@ -1266,30 +1266,67 @@
       {
        "n": 3,
        "stake": 19.13,
-       "status": "projected",
-       "picked": "2026-12-21T19:40Z",
-       "book": "Fanatics",
-       "p": 0.6726,
-       "ret": 1.3846,
+       "status": "ready",
+       "picked": "2026-12-21T19:56Z",
+       "book": "DraftKings",
+       "p": 0.7157,
+       "ret": 1.387,
        "legs": [
         {
          "sport": "NBA",
-         "day": null,
-         "id": "proj-4592492-ast-4",
-         "label": "Bones Hyland 4+ assists",
-         "kind": "Alt assists",
-         "game": "PHX @ MIN",
-         "start": "2026-12-22T01:00:00Z",
-         "price": -260,
-         "p": 0.6726,
-         "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 4.5 assists vs PHX",
-         "sid": null,
+         "day": "2026-12-21",
+         "id": "5142620-pts-alt15",
+         "label": "Darius Acuff Jr. 15+ points",
+         "kind": "Alt points",
+         "game": "SAC @ ORL",
+         "start": "2026-12-22T00:00:00Z",
+         "price": -597,
+         "p": 0.8535,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA399281374#2412941543_13L42648Q11337895931Q20",
          "fx": null,
          "fd": null,
-         "offers": null,
-         "st": null
+         "offers": {
+          "DraftKings": -597,
+          "Fanatics": -950,
+          "FanDuel": -1000
+         },
+         "st": {
+          "pk": "NBA|5142620",
+          "col": 3,
+          "line": 14.5,
+          "side": "Over"
+         }
+        },
+        {
+         "sport": "NBA",
+         "day": "2026-12-21",
+         "id": "4433247-pts-alt10",
+         "label": "Jonathan Kuminga 10+ points",
+         "kind": "Alt points",
+         "game": "PHX @ MIN",
+         "start": "2026-12-22T01:00:00Z",
+         "price": -532,
+         "p": 0.8386,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA399266679#2412861058_13L42648Q1243631508Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -532,
+          "Fanatics": -800,
+          "FanDuel": -950
+         },
+         "st": {
+          "pk": "NBA|4433247",
+          "col": 3,
+          "line": 9.5,
+          "side": "Over"
+         }
         }
        ]
       }
@@ -2082,7 +2119,7 @@
        "n": 5,
        "stake": 38.46,
        "status": "projected",
-       "picked": "2026-12-21T19:40Z",
+       "picked": "2026-12-21T19:56Z",
        "book": "Fanatics",
        "p": 0.6724,
        "ret": 1.3846,
