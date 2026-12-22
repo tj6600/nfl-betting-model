@@ -3,9 +3,9 @@
 ```
              bets  won  avg_model   units    hit    roi
 category                                               
-Check role     71    5      0.176 -26.500  0.070 -0.373
-Most likely    76   42      0.510   2.574  0.553  0.034
-TD value       83   21      0.328 -19.164  0.253 -0.231
+Check role     72    5      0.176 -27.500  0.069 -0.382
+Most likely    77   43      0.511   3.163  0.558  0.041
+TD value       85   21      0.325 -21.164  0.247 -0.249
 ```
 
 # Yards, receptions and passing picks: graded at each pick's book (Fanatics, else DraftKings; DraftKings through 2026 week 11)
