@@ -2264,30 +2264,38 @@
       {
        "n": 6,
        "stake": 49.25,
-       "status": "projected",
-       "picked": "2026-12-22T20:10Z",
-       "book": "Fanatics",
-       "p": 0.6725,
-       "ret": 1.3846,
+       "status": "ready",
+       "picked": "2026-12-22T21:17Z",
+       "book": "DraftKings",
+       "p": 0.7077,
+       "ret": 1.4,
        "legs": [
         {
          "sport": "NHL",
-         "day": null,
-         "id": "proj-8475753-sog-2",
-         "label": "Justin Faulk 2+ shots",
+         "day": "2026-12-22",
+         "id": "8479705-sog-alt1",
+         "label": "Jeffrey Viel 1+ shots",
          "kind": "Alt shots",
-         "game": "TOR @ DET",
+         "game": "STL @ TBL",
          "start": "2026-12-23T00:00:00Z",
-         "price": -260,
-         "p": 0.6725,
-         "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 2.5 shots vs TOR",
-         "sid": null,
+         "price": -250,
+         "p": 0.7077,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA399449177#2413887745_13L42133Q1-1223955114Q20",
          "fx": null,
          "fd": null,
-         "offers": null,
-         "st": null
+         "offers": {
+          "DraftKings": -250,
+          "Fanatics": -300
+         },
+         "st": {
+          "pk": "NHL|8479705",
+          "col": 3,
+          "line": 0.5,
+          "side": "Over"
+         }
         }
        ]
       }
