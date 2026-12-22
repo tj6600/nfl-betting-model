@@ -1,0 +1,33 @@
+# One-off (2026-12-22): rebuild the NFL page with the new Parlays/Research design right after PR #177, instead of waiting
+# for tomorrow's morning grading run. No Odds API key: no credits. Lives only on this branch; the branch is deleted after.
+name: NFL rebuild once
+on:
+  push:
+    branches: [claude/nfl-rebuild-once]
+permissions:
+  contents: write
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: epa-model
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet -r requirements.txt
+      - name: Rebuild the NFL page and commit it
+        run: |
+          set -eu
+          export NFL_GAMES_CSV=https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv
+          python scripts/td_board.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add board/ odds_log/
+          if git diff --cached --quiet; then echo "No change."; exit 0; fi
+          git commit -q -m "NFL board: rebuild with the Parlays/Research design (no credits)"
+          for i in 1 2 3 4; do git push origin HEAD:epa-model && exit 0; git pull --rebase -q origin epa-model; sleep $((i * 5)); done
+          exit 1
