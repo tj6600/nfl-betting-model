@@ -90,11 +90,24 @@ function propsTab() {
   w.append(sel);
   return w;
 }
+// Two sections (Thomas, 2026-12-19, test site): Research holds every stats/info view (touchdowns, props, simulation,
+// weather, record, the parlay builder) as sub-tabs; Parlays holds only the slips the site suggests, by game window.
+const TOP = [['parlays', 'Parlays'], ['research', 'Research']];
+try { state.top = localStorage.getItem('nfl-top') === 'research' ? 'research' : 'parlays'; } catch (e) { state.top = 'parlays'; }
+function setTop(k) { state.top = k; try { localStorage.setItem('nfl-top', k); } catch (e) {} }
 function renderTabs() {
-  const box = document.getElementById('tabs'); box.replaceChildren();
+  const top = document.getElementById('tabs'); top.replaceChildren();
+  for (const [k, label] of TOP) {
+    const b = el('button', 'tab', label); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', state.top === k);
+    b.onclick = () => { if (state.top === k) return; setTop(k); state.open = null; render(); window.scrollTo({ top: 0 }); };
+    top.append(b);
+  }
+  const box = document.getElementById('subtabs'); box.replaceChildren();
+  if (state.top !== 'research') return;
   let propsDone = false;
-  for (const [k, label] of TABS) {
+  for (const [k, label0] of TABS) {
     if (PROP_TABS.includes(k)) { if (!propsDone) { box.append(propsTab()); propsDone = true; } continue; }
+    const label = k === 'parlay' ? 'Build your own' : label0;
     const b = el('button', 'tab', label); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', state.tab === k);
     b.onclick = () => { if (state.tab === k) return; state.tab = k; state.cat = 'all'; state.pos = 'all'; state.sort = null; state.open = null; render(); };
     box.append(b);
@@ -566,6 +579,56 @@ function renderTest() {
   document.getElementById('foot').textContent = `There are no saved prop lines for week ${B.week}, so touchdowns are graded on whether the player scored, and yards are graded against a stand-in line: his season average before week ${B.week}, rounded to .5. Real books set yards lines a little below the average, because a few big games pull the average up, so the Under results here look better than they would against real lines. Treat this as a check that the chances are sensible. The real test is this week's picks, graded against real lines after the games.`;
 }
 // ---- model record: picks and suggested parlays, graded at DraftKings once the games are final (nflmodel/record.py) ----
+// Parlays tab record (Thomas, 2026-12-19): the window slips, TD parlay and best combo, graded the way the Parlays tab shows them
+// (nflmodel/winrec.py): each slip from the last board before its window's first kickoff, 1 unit at Fanatics' prices multiplied.
+// live since go-live (Thomas, 2026-12-22), with the rebuilt pre-launch history apart
+function renderWinSplit(W, period) {
+  if (!('rebuilt' in W)) return renderWinRecord(W, period);
+  const day = new Date(W.golive).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' });
+  const box = el('div', 'sgwrap');
+  if (W.groups.length || W.slips.length) box.append(renderWinRecord(W, period, `every slip since going live ${day}, graded`));
+  else { const sec = el('section', 'col sgrec'), head = el('div', 'colhead'); head.append(el('h2', null, 'Parlays tab'), el('span', null, `live since ${day}`)); sec.append(head, el('p', 'sgempty', `Nothing graded since the tab went live on ${day} yet. Slips grade after their games finish.`)); box.append(sec); }
+  if (W.rebuilt) {
+    const d = el('details', 'sgpast'); d.append(el('summary', null, 'Before launch: rebuilt history'));
+    d.append(el('p', 'sgnote', 'What the Parlays tab would have shown, rebuilt from the live boards saved before each kickoff (nothing after kickoff was used). Kept apart from the live record above.'));
+    d.append(renderWinRecord(W.rebuilt, period)); box.append(d);
+  }
+  return box;
+}
+function renderWinRecord(W, period, sub) {
+  const sec = el('section', 'col sgrec'), head = el('div', 'colhead');
+  head.append(el('h2', null, 'Parlays tab'), el('span', null, sub || 'every slip it suggested, graded'));
+  sec.append(head);
+  const u = (x) => `${x > 0 ? '+' : ''}${x.toFixed(2)}u`;
+  if (period) sec.append(el('p', 'sgnote', 'Shown for every week (this section has no day or week filter yet).'));
+  const tot = el('div', 'sgsum');
+  for (const n of ['2', '3', '4']) { const t = (W.total || {})[n]; if (!t) continue; const d = el('div'); d.append(el('span', null, `${n}-leg slips`), el('b', null, `${t.won}-${t.bets - t.won}`), el('span', null, `${u(t.units)} · said ${pct(t.said)}`)); tot.append(d); }
+  sec.append(tot);
+  if (Object.keys(W.byopt || {}).length > 1) {   // each window and size shows up to 3 options (from 2026-12-20)
+    const bo = el('div', 'sgsum'); bo.style.marginTop = '8px';
+    for (const [i, t] of Object.entries(W.byopt)) { const d = el('div'); d.append(el('span', null, `Option ${i}`), el('b', null, `${t.won}-${t.bets - t.won}`), el('span', null, `${u(t.units)} · said ${pct(t.said)}`)); bo.append(d); }
+    sec.append(bo);
+  }
+  const tb = el('table', 'sgtab'), hr = el('tr');
+  for (const h of ['Slip', 'Legs', 'Record', 'Hit', 'Said', 'Units']) hr.append(el('th', null, h));
+  tb.append(hr);
+  for (const g of W.groups) {
+    const tr = el('tr');
+    for (const v of [g.name, String(g.n), `${g.won}-${g.lost}`, pct(g.hit), pct(g.said), u(g.units)]) tr.append(el('td', null, v));
+    tr.lastChild.className = g.units >= 0 ? 'pos' : 'neg'; tb.append(tr);
+  }
+  const wrap = el('div', 'sgtabw'); wrap.append(tb); sec.append(wrap);
+  const det = el('details', 'sgpast'); det.append(el('summary', null, `Past slips (${W.slips.length})`));
+  for (const x of W.slips.slice(0, 60)) {
+    const r = el('div', 'sgslip ' + x.result);
+    r.append(el('b', null, `Week ${x.week} · ${W.names[x.key] || x.key} · ${x.n} legs${x.opt > 1 ? ` · option ${x.opt}` : ''} · ${x.result === 'won' ? 'WON ' + u(x.units) : x.result === 'lost' ? 'lost' : x.result === 'push' ? 'push' : 'not graded yet'}`));
+    for (const L of x.legs) r.append(el('div', null, `${L.r === 'win' ? '✓' : L.r === 'loss' ? '✗' : L.r === 'push' || L.r === 'void' ? '–' : '·'} ${L.label} (${L.game}) ${fmtOdds(L.price)} · ${pct(L.p)}`));
+    det.append(r);
+  }
+  sec.append(det);
+  sec.append(el('p', 'sgnote', 'Each slip is graded as the Parlays tab showed it right before its window\'s first kickoff (the touchdown parlay and best combo: before Sunday\'s first game). Every option is graded, 1 unit a slip at Fanatics\' leg prices multiplied; a same-game parlay pays differently in the app.' + (sub ? '' : ' Weeks 12-15 were rebuilt from the boards saved before each kickoff, since the Parlays tab didn\'t exist yet.') + ' "All of Sunday" overlaps the Sunday windows, so the totals above leave it out.'));
+  return sec;
+}
 function renderRecord() {
   const M = recordMenus({ sport: 'nfl', src: D.record, rerender: renderRecord,
     views: [['all', 'Everything'], ['bets', 'Picks'], ['parlays', 'Parlays'], ['chance', 'Chance check'], ['sim', 'Simulation'], ['tests', 'Backtests']],
@@ -577,6 +640,7 @@ function renderRecord() {
   for (const id of ['cats', 'games', 'legend']) document.getElementById(id).replaceChildren();
   document.querySelector('.bar').style.display = 'none';
   const board = document.getElementById('board'); board.replaceChildren(); board.className = 'cols'; board.append(M.bar);
+  if ((D.record || {}).win && (M.view === 'all' || M.view === 'parlays')) board.append(renderWinSplit(D.record.win, M.period));
   if (M.show('sim') && (M.view === 'sim' || (D.record && (D.record.sim || []).length))) board.append(renderSimRecord((D.record || {}).sim, { sport: 'nfl', period: M.period, label: M.label }));
   if (window.GGAI && !M.period && (M.view === 'all' || M.view === 'tests')) board.append(GGAI.card(D.aiRecord, D.aiOn));   // AI read shadow record
   const sg = (u) => `${u > 0 ? '+' : ''}${u.toFixed(2)}`;
@@ -1135,7 +1199,7 @@ const SUG_SIZES = Array.from({ length: MAX_PICK }, (_, i) => i + 1);
 const nLegs = (k) => `${k} leg${k === 1 ? '' : 's'}`;
 const sizeName = (k) => (k === 1 ? 'Straight' : String(k));
 const SS = { size: null, idx: -1 };
-try { SS.size = +localStorage.getItem('props-legs') || null; } catch (e) {}
+try { SS.size = +localStorage.getItem('props-legs-v2') || null; } catch (e) {}   // v2: everyone starts on 2 legs again (2026-12-19)
 let SAVED = []; try { SAVED = JSON.parse(localStorage.getItem('props-saved') || '[]').map((s) => ({ ...s, legs: s.legs.filter((id) => LEG[id]) })).filter((s) => s.legs.length); } catch (e) { SAVED = []; }
 const saveSaved = () => { try { localStorage.setItem('props-saved', JSON.stringify(SAVED)); } catch (e) {} };
 // "Most likely to hit": 3+ leg slips lead with alternate lines that are 70%+ (up to 3 pts juice, -500 or longer), likeliest first, so
@@ -1151,6 +1215,9 @@ const altFirstOk = (l) => l.p >= ALT_FIRST_P && l.edge >= -ALT_JUICE && l.offers
 // together (both 2-leg sets made money), no leg twice. Same rules as parlays.py (HIGH_P, _mix).
 // Main-line rushing Unders stay out of every suggestion: they hit 40% where the board said 60% (43 graded legs at 55%+).
 const HIGH_P = 0.75, HIGH_MIN_PRICE = -400, HIGH_MAX = 3;
+// Best value: straights and 2-leg slips only (Thomas, 2026-12-19): its 3+ leg suggestions went 6-120 (about -50%), while
+// straights made +5% and 2-leg slips +10%. Same rule in parlays.py (VALUE_SIZES).
+const VALUE_MAX = 2;
 const RUSH_UNDER = (l) => l.kind === 'Rush' && !l.alt && l.sl === 'Under';
 const MODE_NAME = { value: 'Best value', likely: 'Most likely to hit', high: 'High hit', mix: '2-leg mix' };
 const byChance = () => PS.mode !== 'value';
@@ -1288,14 +1355,18 @@ function growth(ids) {
   return p * Math.log(1 + f * b) + (1 - p) * Math.log(1 - f);
 }
 function sugState() {
-  const top = {}; withMode(PS.mode === 'mix' ? 'likely' : PS.mode, () => SUG_SIZES.forEach((k) => { if (PS.mode === 'high' && k > HIGH_MAX) return; const t = buildSlips(k, 1)[0]; if (t) top[k] = growth(t); }));   // each size's top slip, built once
+  const top = {}; withMode(PS.mode === 'mix' ? 'likely' : PS.mode, () => SUG_SIZES.forEach((k) => { if (PS.mode === 'high' && k > HIGH_MAX) return; if (PS.mode === 'value' && k > VALUE_MAX) return; const t = buildSlips(k, 1)[0]; if (t) top[k] = growth(t); }));   // each size's top slip, built once
   const sizes = SUG_SIZES.filter((k) => k in top);
   // best parlay size by growth; when no parlay has positive growth (or none can be built), suggest a straight bet
   // (High hit and 2-leg mix: 2 legs, the size the backtest backed)
   const ps = sizes.filter((k) => k > 1 && top[k] > 0);
-  const best = (PS.mode === 'high' || PS.mode === 'mix') && sizes.includes(2) ? 2 : ps.length ? ps.reduce((a, k) => (top[k] > top[a] ? k : a), ps[0]) : sizes.includes(1) ? 1 : null;
+  // ★ = 2 legs in every mode (Thomas, 2026-12-19): the growth pick kept landing on 6-11 leg slips that went 5-19, while 2-leg
+  // Most likely to hit slips made +17%. Straight bet only when no 2-leg slip can be built.
+  void ps;
+  const best = sizes.includes(2) ? 2 : sizes.includes(1) ? 1 : null;
   let size = SS.size >= 1 && SS.size <= MAX_PICK ? SS.size : best || 1;
   if (PS.mode === 'high' && size > HIGH_MAX) size = 2;
+  if (PS.mode === 'value' && size > VALUE_MAX) size = VALUE_MAX;
   const { slips, fills } = slipsFor(size);
   return { sizes, best, size, slips, fills, get fill() { return fills[Math.max(0, SS.idx)] || 0; } };   // fill: the shown slip's relax level
 }
@@ -1481,7 +1552,7 @@ function renderParlay() {
     for (const [k, t] of Object.entries(MODE_NAME)) {
       const b = el('button', null, t); b.type = 'button'; b.setAttribute('aria-pressed', PS.mode === k);
       b.onclick = () => { PS.mode = k; try { localStorage.setItem('props-mode', k); } catch (e) {} SS.idx = -1;
-        if (k === 'high' || k === 'mix') { SS.size = 2; try { localStorage.setItem('props-legs', 2); } catch (e) {} } const g2 = sugState(); if (g2.slips.length) { SS.idx = 0; slip = g2.slips[0].slice(); PS.price = ''; PS.note = ''; saveSlip(); } renderParlay(); };
+        if (k === 'high' || k === 'mix' || (k === 'value' && SS.size > VALUE_MAX)) { SS.size = 2; try { localStorage.setItem('props-legs-v2', 2); } catch (e) {} } const g2 = sugState(); if (g2.slips.length) { SS.idx = 0; slip = g2.slips[0].slice(); PS.price = ''; PS.note = ''; saveSlip(); } renderParlay(); };
       seg.append(b);
     }
     const mk = !PS.kinds.size ? '' : ` Only ${kindsName()} legs (market filter).`;
@@ -1508,10 +1579,10 @@ function renderParlay() {
   if (LEGS.length) {
     const lc = el('div', 'sugnav'); lc.append(el('b', null, 'Legs'));
     const sel = el('select', 'legsel'); sel.setAttribute('aria-label', 'Number of legs');
-    for (const k of SUG_SIZES.filter((k) => (PS.mode === 'high' ? k <= HIGH_MAX : PS.mode === 'mix' ? k === 2 : true))) sel.append(new Option((k === 1 ? '1 · straight bet' : `${k} legs`) + (k === SG.best ? ' ★' : '') + (SG.sizes.includes(k) ? '' : ' ⚠'), k));
+    for (const k of SUG_SIZES.filter((k) => (PS.mode === 'high' ? k <= HIGH_MAX : PS.mode === 'mix' ? k === 2 : PS.mode === 'value' ? k <= VALUE_MAX : true))) sel.append(new Option((k === 1 ? '1 · straight bet' : `${k} legs`) + (k === SG.best ? ' ★' : '') + (SG.sizes.includes(k) ? '' : ' ⚠'), k));
     sel.value = SG.size;
-    sel.onchange = () => { const k = +sel.value; SS.size = k; try { localStorage.setItem('props-legs', k); } catch (e) {} SS.idx = -1; const s2 = slipsFor(k).slips; if (s2.length) { SS.idx = 0; slip = s2[0].slice(); PS.price = ''; PS.note = ''; saveSlip(); } renderParlay(); };
-    lc.append(sel, el('span', 'dim sugbest', (SG.best == null ? `No leg meets the usual bar for ${scopeName()}` : SG.best === 1 ? `★ No parlay is worth it for ${scopeName()}: take a straight bet` : `★ ${SG.best} legs is best for ${scopeName()}`) + '. ⚠ = needs alt lines or next-best legs.')); sl.append(lc);
+    sel.onchange = () => { const k = +sel.value; SS.size = k; try { localStorage.setItem('props-legs-v2', k); } catch (e) {} SS.idx = -1; const s2 = slipsFor(k).slips; if (s2.length) { SS.idx = 0; slip = s2[0].slice(); PS.price = ''; PS.note = ''; saveSlip(); } renderParlay(); };
+    lc.append(sel, el('span', 'dim sugbest', (SG.best == null ? `No leg meets the usual bar for ${scopeName()}` : SG.best === 1 ? `★ No parlay is worth it for ${scopeName()}: take a straight bet` : `★ ${SG.best} legs: the size that has made money in the record`) + '. ⚠ = needs alt lines or next-best legs.')); sl.append(lc);
     const gn = GG.noteEl('nfl'); if (gn) sl.append(gn);
     const got = SG.slips.length ? SG.slips[0].length : 0, fw = [];
     if (SG.fill >= 4) fw.push(`Only ${nLegs(got)} can go in one slip for ${scopeName()}, so this parlay has ${got}, not ${nLegs(SG.size)}.`);
@@ -1790,7 +1861,155 @@ function renderWeather() {
   }
   document.getElementById('foot').textContent = 'Forecasts from Open-Meteo (free). Forecasts change, most of all for rain more than a day or two out. These are tracking notes, not betting advice.';
 }
+// Parlays section (Thomas, 2026-12-19, test site): only the site's own suggested slips, one card per game window, plus the
+// best combination across windows. Legs come from the builder's "Most likely to hit" rules (buildSlips, usual rules only,
+// never filled with next-best legs), so the slips here are the same kind the record already grades.
+const SWIN = [
+  ['thu', 'Thursday night', (g) => g.weekday === 'Thursday'],
+  ['fri', 'Friday', (g) => g.weekday === 'Friday'],
+  ['sat', 'Saturday', (g) => g.weekday === 'Saturday'],
+  ['early', 'Sunday early', (g) => g.weekday === 'Sunday' && +g.time.split(':')[0] < 15],
+  ['late', 'Sunday afternoon', (g) => g.weekday === 'Sunday' && +g.time.split(':')[0] >= 15 && +g.time.split(':')[0] < 19],
+  ['snf', 'Sunday night', (g) => g.weekday === 'Sunday' && +g.time.split(':')[0] >= 19],
+  ['sun', 'All of Sunday', (g) => g.weekday === 'Sunday'],
+  ['mnf', 'Monday night', (g) => g.weekday === 'Monday'],
+];
+const SUG_N = [2, 3, 4];
+const SGS = {};   // card -> leg count shown
+function withScope(gs, fn) {
+  const o = [new Set(state.picked), state.game, new Set(PS.kinds)];
+  setPicked(gs); PS.kinds.clear();   // suggestions use every market, whatever the builder's market filter says
+  try { return fn(); } finally { state.picked = o[0]; state.game = o[1]; PS.kinds = o[2]; }
+}
+const whenOf = (gs) => {
+  const g = games.filter((x) => gs.includes(x.game)), ts = [...new Set(g.map((x) => `${DAY[x.weekday] || x.weekday} ${clock(x.time)}`))];
+  return `${g.length} game${g.length === 1 ? '' : 's'} · ${ts.length > 2 ? ts[0] + ' – ' + ts[ts.length - 1] : ts.join(', ')} ET`;
+};
+function sugCard(title, sub, opts, key, best) {
+  const c = el('section', 'sgcard' + (best ? ' best' : ''));
+  const h = el('div', 'sghead'); h.append(el('h3', null, title), el('span', 'when', sub)); c.append(h);
+  if (typeof opts === 'string') { c.append(el('p', 'sgempty', opts)); return c; }
+  const ns = Object.keys(opts).map(Number);
+  if (!(SGS[key] in opts)) SGS[key] = ns[0];
+  if (ns.length > 1) {
+    const sz = el('div', 'sgsize'); sz.setAttribute('aria-label', 'Number of legs');
+    for (const n of ns) { const b = el('button', null, `${n} legs`); b.type = 'button'; b.setAttribute('aria-pressed', SGS[key] === n); b.onclick = () => { SGS[key] = n; renderSuggest(); }; sz.append(b); }
+    c.append(sz);
+  }
+  // each size can carry up to 3 options that share no leg, player or game winner (Thomas, 2026-12-20)
+  const all = opts[SGS[key]], list = Array.isArray(all[0]) ? all : [all];
+  if (list.length === 1) { c.append(sugOpt(list[0], 0, 1)); return c; }
+  // options sit side by side: swipe left/right (or tap the dots) instead of a stack (Thomas, 2026-12-20). The row loops:
+  // a copy of the last option sits before the first and a copy of the first after the last; landing on a copy jumps
+  // to the real one without animation, so a swipe never stops at either end.
+  const N = list.length, row = el('div', 'sgopts'), dots = el('div', 'sgdots');
+  row.append(sugOpt(list[N - 1], N, N));
+  list.forEach((ids, i) => row.append(sugOpt(ids, i + 1, N)));
+  row.append(sugOpt(list[0], 1, N));
+  const W = () => Math.max(1, row.clientWidth + 14);   // slide width + the 14px gap
+  const go = (k, smooth) => row.scrollTo({ left: k * W(), behavior: smooth ? 'smooth' : 'instant' });
+  const mark = (i) => [...dots.children].forEach((d, j) => d.setAttribute('aria-current', j === i));
+  list.forEach((_, i) => {
+    const d = el('button'); d.type = 'button'; d.setAttribute('aria-label', `Option ${i + 1}`); d.setAttribute('aria-current', i === 0);
+    d.onclick = () => go(i + 1, true); dots.append(d);
+  });
+  let t = null;
+  const settle = () => {
+    const k = Math.round(row.scrollLeft / W());
+    if (k === 0) go(N, false); else if (k === N + 1) go(1, false);
+    mark(((k - 1) % N + N) % N);
+  };
+  row.addEventListener('scroll', () => {
+    mark(((Math.round(row.scrollLeft / W()) - 1) % N + N) % N);
+    clearTimeout(t); t = setTimeout(settle, 140);
+  }, { passive: true });
+  if ('onscrollend' in window) row.addEventListener('scrollend', () => { clearTimeout(t); settle(); });
+  // start on option 1 once the card is on the page (and again if the screen turns)
+  requestAnimationFrame(() => go(1, false));
+  new ResizeObserver(() => { const k = Math.round(row.scrollLeft / W()); if (!k) go(1, false); }).observe(row);
+  c.append(row, dots);
+  return c;
+}
+function sugOpt(ids, no, of) {
+  const c = el('div', 'sgopt');
+  if (no) c.append(el('div', 'sgoptno', `Option ${no} of ${of} · swipe for more`));
+  const m = parlayMath(ids), ls = m.ls;
+  const ul = el('ul', 'sglegs');
+  for (const l of ls) {
+    const g = games.find((x) => x.game === l.game), li = el('li'), lg = el('div', 'lg');
+    // tap a player's name for his stats card, same as everywhere else on the board
+    const nm = l.pid && LOGS[l.pid] ? el('button', 'namebtn', legName(l)) : el('b', null, legName(l));
+    if (nm.tagName === 'BUTTON') { nm.type = 'button'; nm.title = 'Player stats'; nm.onclick = () => showLog(l.pid, logCtx(l)); }
+    lg.append(nm, el('small', null, `${l.game}${g ? ` · ${DAY[g.weekday] || g.weekday} ${clock(g.time)}` : ''}`));
+    const pr = m.book && l.offers[m.book] != null ? l.offers[m.book] : l.price;
+    li.append(lg, el('span', 'ch', pct(l.p)), el('span', 'pr', fmtOdds(pr))); ul.append(li);
+  }
+  c.append(ul);
+  const sum = el('div', 'sgsum');
+  for (const [k, v] of [['Chance', pct1(m.p)], ['Price', fmtOdds(amer(m.d))], ['$10 pays', '$' + (10 * m.d).toFixed(2)]]) { const d = el('div'); d.append(el('span', null, k), el('b', null, v)); sum.append(d); }
+  c.append(sum);
+  const sg = new Set(), dup = ls.some((l) => sg.has(l.game) || !sg.add(l.game));
+  c.append(el('p', 'sgnote', `${m.book ? `Priced at ${m.book}` : 'No one book has every leg'}${dup ? `. Same-game legs: ${m.book || BOOK} prices same-game parlays its own way, so its app will show a different payout` : ''}.`));
+  const acts = el('div', 'sgacts');
+  const [url, xs] = slipLink(ls);
+  if (url && xs.length === ls.length) { const a = el('a', null, `Open in ${BOOK}`); a.href = url; a.target = '_blank'; a.rel = 'noopener'; acts.append(a); }
+  const ed = el('button', null, 'Edit in builder'); ed.type = 'button';
+  ed.onclick = () => { slip = ids.slice(); saveSlip(); setTop('research'); state.tab = 'parlay'; render(); window.scrollTo({ top: 0 }); };
+  acts.append(ed); c.append(acts);
+  return c;
+}
+function renderSuggest() {
+  document.getElementById('lede').textContent = `Suggested parlays for each window of week ${D.week}, built from the likeliest bets that are still fairly priced.`;
+  document.querySelector('.bar').style.display = 'none';
+  const board = document.getElementById('board'); board.replaceChildren(); board.className = 'sgwrap';
+  const grid = el('div', 'sggrid'), box = el('div', 'sgwrap');
+  const ok = (ids) => ids.every((id) => LEG[id]);
+  if (D.sug) {   // built by the board run (nflmodel/winrec.py): exactly the slips the Model record logs and grades
+    const S = D.sug, opts = (m) => { const o = {}; for (const [n, ls] of Object.entries((m && m.slips) || {})) { const xs = ((m.opts && m.opts[n]) || [ls]).map((s) => s.map((L) => L.id)).filter(ok); if (xs.length) o[n] = xs; } return Object.keys(o).length ? o : null; };
+    const WN = Object.fromEntries(SWIN.map(([k, name]) => [k, name]));
+    const c = opts(S.combo); if (c) box.append(sugCard('Best combo across windows', (S.combo.wins || []).map((k) => WN[k] || k).join(' + '), c, 'combo', true));
+    const td = opts(S.td); if (td) box.append(sugCard('Touchdown parlay', 'Whole week · likeliest scorer from each game', td, 'td', true));
+    for (const [k, name, f] of SWIN) {
+      const gs = games.filter(f).map((g) => g.game);
+      if (!gs.length) continue;
+      const o = opts(S[k]);
+      grid.append(sugCard(name, whenOf(gs), o || (gs.every(started) ? 'All games in this window have kicked off.' : 'No legs fit yet. Props may not be posted for these games.'), k));
+    }
+  } else {   // older page data: build in the browser with the same rules
+    const tops = [];
+    withMode('likely', () => {
+      for (const [k, name, f] of SWIN) {
+        const gs = games.filter(f).map((g) => g.game);
+        if (!gs.length) continue;
+        const sub = whenOf(gs);
+        if (gs.every(started)) { grid.append(sugCard(name, sub, 'All games in this window have kicked off.', k)); continue; }
+        const opts = {};
+        withScope(gs, () => {
+          for (const n of SUG_N) { const s = buildSlips(n, 3, 0); if (s.length) opts[n] = s; }
+          if (k !== 'sun') { const t = buildSlips(1, 1, 0)[0]; if (t) tops.push({ k, name, id: t[0] }); }
+        });
+        grid.append(sugCard(name, sub, Object.keys(opts).length ? opts : 'No legs fit yet. Props may not be posted for these games.', k));
+      }
+    });
+    let best = null;
+    const n = tops.length;
+    for (let mask = 1; mask < 1 << n; mask++) {
+      const pick = tops.filter((_, i) => mask & (1 << i)); if (pick.length < 2) continue;
+      const m = parlayMath(pick.map((x) => x.id)); if (!m.book) continue;
+      const even = amer(m.d) >= 100, score = even ? 10 + m.p : m.p * m.d;
+      if (!best || score > best.score) best = { score, pick, even };
+    }
+    if (best) box.append(sugCard('Best combo across windows', best.pick.map((x) => x.name).join(' + '), { [best.pick.length]: best.pick.map((x) => x.id) }, 'combo', true));
+  }
+  box.append(grid);
+  board.append(box);
+  document.getElementById('foot').textContent = `Best combo takes the likeliest leg from each window and picks the mix with the best chance that still pays at least even money. The touchdown parlay takes the likeliest anytime scorer from each game. Model record grades these same slips (Parlays tab section), each window from the last board saved before its first kickoff. Chances come from the same model and game simulation as the parlay builder; prices are ${BOOK}'s (change your book in Build your own or My settings). Odds taken ${D.yardsTaken || D.taken}. Check injury news and current prices before betting. These are tracking picks, not betting advice.`;
+}
 function render() {
+  const shown = (on) => { for (const id of ['cats', 'games', 'legend']) { const e = document.getElementById(id), w = e.parentElement.classList.contains('gd') ? e.parentElement : e; w.style.display = on ? '' : 'none'; } };
+  const np = document.querySelector('.wrap > header .nextpull'); if (np) document.getElementById('subtabs').after(np);   // tabs first, then the Next pull card
+  if (state.top === 'parlays') { liveTop(); renderTabs(); shown(false); renderSuggest(); return; }
+  shown(true);
   if (state.tab !== 'parlay') liveTop();   // renderParlay draws it itself
   if (state.tab === 'test') { renderTabs(); renderTest(); return; }
   if (state.tab === 'record') { renderTabs(); renderRecord(); return; }
@@ -1819,3 +2038,4 @@ document.getElementById('q').addEventListener('input', (e) => { state.q = e.targ
 document.getElementById('sort').addEventListener('change', (e) => { state.sort = e.target.value; render(); });
 document.getElementById('small').addEventListener('change', (e) => { state.small = e.target.checked; render(); });
 render();
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(render, 0));   // nextpull.js and gamedrop.js mount on load: put tabs first, hide the games picker on Parlays

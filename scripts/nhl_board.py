@@ -417,12 +417,19 @@ if any(g['game'] not in EVENTS for g in G):
     try: _take_events(O.slate_events(day))
     except (Exception, SystemExit) as _e: print('free events list unavailable:', _e)
 
+# Parlays tab (daywin.py, Thomas 2026-12-22): slips for each tip-off window, logged and graded
+import daywin as DW
+if os.environ.get('GITHUB_WORKFLOW') == 'Test site':   # test copy only: rebuild past nights' slips from the live boards saved in git
+    import subprocess
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'day_backfill.py'), 'nhl'], check=False)
+_SUG = DW.page_data('nhl', legs, G, players, str(day), log_it=not args.no_log)
+_WIN = DW.safe_report('nhl')
 DATA = dict(day=str(day), dayLabel=pd.Timestamp(day).strftime(tf('%A, %B %-d')), book=BOOK, through=games.game_date.max(),
             propsTaken=os.path.basename(pfile)[len(f'props_{day}_'):-5] if pfile else None, injuries=INJ is not None,
             nb=dict(sog=round(float(sm.r), 4), saves=round(float(vm.r), 4)),   # negative binomial sizes, for the line editor (board/site/lines.js)
             games=G, players=players, goalies=goalies, legs=legs, pool=[l['id'] for l in pool], backtest=small, live=LIVE, weights=W,
             events={g['game']: EVENTS[g['game']] for g in G if g['game'] in EVENTS}, teamNames=TEAM_NAMES,
-            aiNotes=AI.game_notes(AIR), aiRecord=AI.record('nhl'), aiOn=bool(AIR.get('games')))   # AI read, shadow mode
+            aiNotes=AI.game_notes(AIR), aiRecord=AI.record('nhl'), aiOn=bool(AIR.get('games')), sug=_SUG, winrec=_WIN)   # AI read, shadow mode
 
 
 def clean(o):

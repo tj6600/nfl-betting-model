@@ -434,6 +434,7 @@ def page1(S, now, sport):
         b = bal * (R['ret'] if R else top_ret(sport)) if i == cur else b * top_ret(sport)
         amt[i] = b
         if i == CASH_RUNG and not lad['cashed']: b -= CASH_AMT   # the $10 taken out after the cash-out rung stops climbing
+    past = {r['n']: r for r in lad['rungs'] if r['status'] == 'won' and r['n'] < cur}
     steps = []
     cashtag = f'<span class="cashtag">{"took" if lad["cashed"] else "take"} ${CASH_AMT:.0f} out</span>'
     for i in range(RUNGS, 0, -1):
@@ -441,7 +442,11 @@ def page1(S, now, sport):
         val = _money(amt[i])   # every rung shows what it pays back in total if it hits (the stake is the Balance tile;
                                 # Thomas, 2026-12-06: "rung 3 and rung 4 are the same number")
         tick = ' ✓' if i < cur else ''
-        steps.append(f'<div class="lstep" style="padding-left:calc((100% - 150px) * {(i - 1) / (RUNGS - 1):.3f})"><div class="tread {cls}"><span>{i}{tick}</span><span>{val}</span></div>{cashtag if i == CASH_RUNG else ""}</div>')
+        # a climbed rung is a button: tap it to see the bet that rung said (Thomas, 2026-12-20)
+        tr = (f'<button type="button" class="tread {cls}" data-past="{i}" aria-expanded="false" title="See rung {i}\'s bet">' if i in past
+              else f'<div class="tread {cls}">')
+        steps.append(f'<div class="lstep" style="padding-left:calc((100% - 150px) * {(i - 1) / (RUNGS - 1):.3f})">{tr}<span>{i}{tick}</span><span>{val}</span>'
+                     f'{"</button>" if i in past else "</div>"}{cashtag if i == CASH_RUNG else ""}</div>')
     # next-step card
     if R:
         st = R['status']
@@ -471,6 +476,13 @@ def page1(S, now, sport):
              f'<div class="tile"><div class="tl">Top</div><div class="tv gold">{_money(amt[RUNGS])}</div></div></div>')
     climb = (f'<section class="climb"><div class="ctitle"><h1>{sport} #{lad["id"]}</h1><div class="muted">{cur - 1} rung{"s" if cur - 1 != 1 else ""} climbed. '
              f'{RUNGS - cur + 1} to go.</div></div>' + ''.join(steps) + '</section>')
+    if past:   # what each climbed rung bet, shown when its step is tapped
+        climb += (f'<p class="pasthint muted">Tap a climbed rung to see its bet.</p>' + ''.join(
+            f'<section class="card pastrung" data-n="{n}" hidden><div class="chead"><h2>Rung {n} · won</h2>'
+            f'<span class="muted">{r["p"] * 100:.0f}% to hit · {r["ret"]:.2f}x</span></div>'
+            + ''.join(_leg_html(L) for L in r['legs'])
+            + f'<div class="go">Bet {_money(r["stake"])} at {e(r.get("book") or "")} · paid {_money(r["stake"] * r.get("paid", r["ret"]))}</div></section>'
+            for n, r in sorted(past.items())))
     # record tab
     cards = []
     for l in reversed(S['ladders']):
@@ -544,6 +556,9 @@ CSS = """
 .rfbox ul { margin: 6px 0 0; padding-left: 18px; } .rfbox li { margin: 2px 0; } .rfnote { color: var(--muted); margin-top: 6px; }
 .rfmsg { font-size: 12px; margin: -4px 0 0; } .rfmsg.ok { color: var(--pos); } .rfmsg.bad { color: var(--neg); }
 .chkmsg { font-size: 13px; margin: 0; } .chkmsg.ok { color: var(--pos); } .chkmsg.bad { color: var(--neg); }
+button.tread { font: inherit; cursor: pointer; border-top: 0; border-left: 0; border-right: 0; }
+button.tread[aria-expanded="true"] { outline: 2px solid var(--gold); outline-offset: 2px; }
+.pasthint { font-size: 12px; margin: -6px 0 8px; } .pastrung { margin-bottom: 12px; } .pastrung[hidden] { display: none; }
 .pname { font: 700 14px var(--body); color: var(--ink); background: none; border: 0; padding: 0; text-align: left; cursor: pointer;
   text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 3px; min-height: 24px; }
 """
@@ -552,6 +567,14 @@ document.querySelectorAll('.league').forEach(sec => sec.querySelectorAll('.tabs 
   sec.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b ? 'true' : 'false'));
   sec.querySelector('.t-climb').hidden = b.dataset.t !== 'climb';
   sec.querySelector('.t-rec').hidden = b.dataset.t !== 'rec';
+})));
+// climbed rungs: tap one to show the bet it said, tap again to hide it
+document.querySelectorAll('.league').forEach((sec) => sec.querySelectorAll('button.tread[data-past]').forEach((b) => b.addEventListener('click', () => {
+  const open = b.getAttribute('aria-expanded') !== 'true';
+  sec.querySelectorAll('button.tread[data-past]').forEach((x) => x.setAttribute('aria-expanded', open && x === b ? 'true' : 'false'));
+  sec.querySelectorAll('.pastrung').forEach((c) => { c.hidden = !(open && c.dataset.n === b.dataset.past); });
+  const c = sec.querySelector(`.pastrung[data-n="${b.dataset.past}"]`);
+  if (open && c) c.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 })));
 // Check results: grade the open rung's legs from ESPN right away (liveCheck in head.html, as the record pages' Refresh results)
 document.querySelectorAll('.chkbtn').forEach((b) => b.addEventListener('click', async () => {

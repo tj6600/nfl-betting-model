@@ -502,7 +502,25 @@ PZ.log(os.path.join(ROOT, 'odds_log'), f'{season}_wk{week:02d}', taken.strftime(
 for _tag, _gs in REC.early_slates(season, week).items():   # Tue-Sat games' own parlays (wed, thu, fri, sat), counted on their day
     _sl = [l for l in _pre if l['game'] in _gs]
     if _sl: PZ.log(os.path.join(ROOT, 'odds_log'), f'{season}_wk{week:02d}{_tag}', taken.strftime('%Y-%m-%dT%H%MZ'), _sl, nfl=True, pos=_pos)
+# Parlays tab (Thomas, 2026-12-19): window slips, TD parlay and best combo, built once here so the page shows exactly what the
+# record logs and grades (nflmodel/winrec.py)
+from nflmodel import winrec as WR
+try:
+    _wst = dict(D['starts'])   # every game's kickoff (only unstarted games have legs in _pre)
+    D['sug'] = WR.build(_pre, _wst, _pos)
+    WR.log(season, week, pd.Timestamp.now(tz='UTC').strftime('%Y-%m-%dT%H%MZ'), D['sug'], _wst)
+except Exception as e:
+    print('Parlays tab suggestions skipped:', e)
 D['record'] = REC.record()
+if os.environ.get('GITHUB_WORKFLOW') == 'Test site':
+    # test copy only (until the Parlays tab is live and logs itself): add the Parlays tab's slips for every kickoff since the
+    # last logged one, rebuilt from the live boards saved before it, so the record keeps taking in new weeks
+    import subprocess
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'win_backfill.py')])
+try:
+    import daywin as _DW; D['record']['win'] = _DW.split(WR.report)
+except Exception as e:
+    print('Parlays tab record skipped:', e)
 print('model record:', len(D['record']['picks']), 'pick groups,', len(D['record']['parlays']['groups']), 'parlay groups; graded weeks', D['record']['graded'])
 
 # (the old one-off week 9 blind test tab was removed 2026-11-29: Model record grades real picks at real lines)

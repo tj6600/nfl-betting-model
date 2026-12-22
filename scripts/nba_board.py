@@ -340,11 +340,18 @@ if LOGL and not args.no_log:   # today's legs were just logged: grade again so t
     subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'nba_grade.py')], check=False, stdout=subprocess.DEVNULL)
 gr = os.path.join(O.DIR, 'grade_report.json')
 LIVE = json.load(open(gr)) if os.path.exists(gr) else None
+# Parlays tab (daywin.py, Thomas 2026-12-22): slips for each tip-off window, logged and graded
+import daywin as DW
+if os.environ.get('GITHUB_WORKFLOW') == 'Test site':   # test copy only: rebuild past nights' slips from the live boards saved in git
+    import subprocess
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'day_backfill.py'), 'nba'], check=False)
+_SUG = DW.page_data('nba', legs, games, players, str(day), log_it=not args.no_log)
+_WIN = DW.safe_report('nba')
 DATA = dict(live=LIVE, injuries=INJURY is not None, day=day, dayLabel=pd.Timestamp(day).strftime(tf('%A, %B %-d')), taken=taken.strftime(tf('%A %-I:%M %p ET')) if taken is not None else None,
             propsTaken=os.path.basename(pfile)[17:-5] if pfile else None, altTaken=os.path.basename(afile)[15:-5] if afile else None, through=G.date.max(), book=BOOK,
             games=games, players=players, legs=legs, suggested=sug, slips=slips, pool=[l['id'] for l in pool], backtest=bt,
             teams=[dict(team=t.team, off=round(t.off, 1), deff=round(t.deff, 1), net=round(t.net, 1)) for t in teams.itertuples()],
-            aiNotes=AI.game_notes(AIR), aiRecord=AI.record('nba'), aiOn=bool(AIR.get('games')))   # AI read, shadow mode
+            aiNotes=AI.game_notes(AIR), aiRecord=AI.record('nba'), aiOn=bool(AIR.get('games')), sug=_SUG, winrec=_WIN)   # AI read, shadow mode
 B = os.path.join(ROOT, 'board')
 head = open(os.path.join(B, 'head.html')).read().replace('<title>Player Props Board</title>', '<title>NBA Props Board</title>')
 import bank as BANK

@@ -15,25 +15,46 @@ How the copy is made:
      switch. No Odds API key is passed, so a rebuild can never spend credits.
   4. Every page gets a red TEST SITE bar and "TEST ·" in its tab title.
 """
-import argparse, os, re, shutil, subprocess, sys
+import argparse, difflib, os, re, shutil, subprocess, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 SITE = os.path.join(ROOT, 'board', 'site')
 BUILT = ['index.html', 'nba.html', 'nhl.html', 'cfb.html', 'tennis.html', 'bank.html', 'bank_old.html',
          'multi.html', 'friends.html', 'settings.html']
+# logs that only the test branch has so far (a new record being tried out) come from ui-test anyway
+TEST_DATA = ('odds_log/parlays_win/', 'odds_log/nba/parlays_win/', 'odds_log/nhl/parlays_win/', 'odds_log/multi_tab/')
 DATA = ('odds_log/', 'nba_data/', 'nhl_data/', 'cfb_data/', 'tennis_data/', 'output/', 'board/site/group/', 'board/site/spray/')
 # the same no-logging rebuilds the 9 AM grading run uses; td_board.py has no switch but only rewrites pages + Bank Builder logs,
 # which stay in this throwaway checkout
 BUILDS = [['scripts/td_board.py'], ['scripts/nba_board.py', '--no-log'], ['scripts/nhl_board.py', '--no-log'],
           ['scripts/cfb_board.py', '--no-log'], ['scripts/tennis_board.py', '--no-log'], ['scripts/friends_board.py', '--no-grade'],
           ['scripts/bank_board.py', '--no-log']]
-BAR = ('<div id="gg-test-bar" style="position:sticky;top:0;z-index:99999;background:#c62828;color:#fff;'
+BAR = ('<div id="gg-test-bar" style="position:relative;background:#c62828;color:#fff;'
        'font:700 13px/1.3 system-ui,sans-serif;text-align:center;padding:6px 10px;letter-spacing:.04em">'
        'TEST SITE · changes here are not live · data copied from the live site{when}</div>\n')
 
 
 def git(*a):
     return subprocess.run(['git', *a], cwd=ROOT, check=True, capture_output=True).stdout
+
+
+def swap_hunks(pages, old, new):
+    """Swap only the changed lines when a template is in the pages with small edits (head.html gets each page's own <title>).
+    Every changed block of lines must sit in the pages word for word; returns False (rebuild) when one doesn't."""
+    a, b = old.splitlines(keepends=True), new.splitlines(keepends=True)
+    hunks = []
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if tag == 'equal':
+            continue
+        lo, hi = max(0, i1 - 1), min(len(a), i2 + 1)   # one unchanged line each side, so an insert has an anchor
+        o = ''.join(a[lo:hi]); n = ''.join(a[lo:i1] + b[j1:j2] + a[i2:hi])
+        if not o or not any(o in h for h in pages.values()):
+            return False
+        hunks.append((o, n))
+    for o, n in hunks:
+        for p in pages:
+            pages[p] = pages[p].replace(o, n)
+    return True
 
 
 def main():
@@ -44,7 +65,7 @@ def main():
     a = ap.parse_args()
     base = git('merge-base', a.live, a.test).decode().strip()
     changed = [l for l in git('diff', '--name-only', '--no-renames', base, a.test).decode().splitlines()
-               if not l.startswith(DATA) and not (l.startswith('board/site/') and os.path.basename(l) in BUILT)
+               if not (l.startswith(DATA) and not l.startswith(TEST_DATA)) and not (l.startswith('board/site/') and os.path.basename(l) in BUILT)
                and not l.startswith('.github/') and l not in ('scripts/test_site.py', 'render.yaml')]
     print(f'ui-test changes {len(changed)} file(s) since it split from live:', *changed, sep='\n  ')
 
@@ -74,6 +95,8 @@ def main():
                 for p in pages:
                     pages[p] = pages[p].replace(old, new.decode())
                 print(f'  swapped {path} into the built pages')
+            elif old is not None and new is not None and swap_hunks(pages, old, new.decode()):
+                print(f'  swapped the changed lines of {path} into the built pages')
             else:
                 rebuild = True
                 print(f'  {path} is not in the built pages word for word: boards will be rebuilt')

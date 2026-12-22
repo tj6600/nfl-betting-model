@@ -433,9 +433,16 @@ def nfl_suggest(legs, pos=None, book=None):
         if lk and size >= ALT_FIRST_SIZE:   # Most likely to hit only; Best value is unchanged
             seen = set(); pool = [L for L in alt_first + pool if not (L['id'] in seen or seen.add(L['id']))]
         return nfl_build(pool, size, n, metric=(lambda L: L['p']) if lk else (lambda L: L['edge']), sim=sim)
-    out = _pack(pools, builder, SIZES, sim)
+    # Best value: straights and 2-leg slips only; ★ = 2 legs in every mode (Thomas, 2026-12-19; same rule as board/app.js VALUE_MAX)
+    out = _pack({'likely': pools['likely']}, builder, SIZES, sim)
+    out.update(_pack({'value': pools['value']}, builder, NFL_VALUE_SIZES, sim))
     out.update(_pack({'high': high}, lambda pool, k: nfl_build(pool, k, 6, metric=lambda L: L['p'], sim=sim), HIGH_SIZES, sim))
+    for m in out.values():
+        if '2' in m['slips']: m['best'] = 2
     return _mix(out)
+
+
+NFL_VALUE_SIZES = [1, 2]
 
 
 def _name(L): return L['label'] if L['kind'] == 'Game' or not L.get('who') else f"{L['who']} {L['label']}"
