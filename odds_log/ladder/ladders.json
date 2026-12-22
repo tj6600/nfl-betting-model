@@ -449,14 +449,14 @@
     {
      "id": 5,
      "started": "2026-12-21T01:17Z",
-     "status": "live",
-     "balance": 10.0,
+     "status": "busted",
+     "balance": 0.0,
      "cashed": 0.0,
      "rungs": [
       {
        "n": 1,
        "stake": 10.0,
-       "status": "ready",
+       "status": "lost",
        "picked": "2026-12-21T01:17Z",
        "book": "DraftKings",
        "p": 0.6823,
@@ -485,6 +485,57 @@
          },
          "st": {
           "pk": "NFL|00-0033873",
+          "col": 3,
+          "line": 199.5,
+          "side": "Over"
+         },
+         "result": "loss"
+        }
+       ],
+       "settled": "2026-12-22T12:26Z"
+      }
+     ],
+     "ended": "2026-12-22T12:26Z",
+     "lost": 10.0
+    },
+    {
+     "id": 6,
+     "started": "2026-12-22T12:26Z",
+     "status": "live",
+     "balance": 10.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "ready",
+       "picked": "2026-12-22T12:26Z",
+       "book": "DraftKings",
+       "p": 0.6429,
+       "ret": 1.5236,
+       "legs": [
+        {
+         "sport": "NFL",
+         "day": "2026_wk16",
+         "id": "m-00-0039163-Pass-200",
+         "label": "C.J. Stroud 200+ pass yds",
+         "kind": "Milestone",
+         "game": "HOU @ PHI",
+         "start": "2026-12-25T01:15:00Z",
+         "price": -191,
+         "p": 0.6429,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA399215210#2412507160_13L88808Q11625228795Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -191,
+          "FanDuel": -245
+         },
+         "st": {
+          "pk": "NFL|00-0039163",
           "col": 3,
           "line": 199.5,
           "side": "Over"
@@ -1176,8 +1227,8 @@
     {
      "id": 7,
      "started": "2026-12-19T13:16Z",
-     "status": "live",
-     "balance": 19.13,
+     "status": "busted",
+     "balance": 0.0,
      "cashed": 0.0,
      "rungs": [
       {
@@ -1266,7 +1317,7 @@
       {
        "n": 3,
        "stake": 19.13,
-       "status": "ready",
+       "status": "lost",
        "picked": "2026-12-21T19:56Z",
        "book": "DraftKings",
        "p": 0.7157,
@@ -1299,7 +1350,7 @@
           "line": 14.5,
           "side": "Over"
          },
-         "result": null
+         "result": "win"
         },
         {
          "sport": "NBA",
@@ -1328,7 +1379,49 @@
           "line": 9.5,
           "side": "Over"
          },
-         "result": null
+         "result": "loss"
+        }
+       ],
+       "settled": "2026-12-22T12:26Z"
+      }
+     ],
+     "ended": "2026-12-22T12:26Z",
+     "lost": 19.13
+    },
+    {
+     "id": 8,
+     "started": "2026-12-22T12:26Z",
+     "status": "live",
+     "balance": 10.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "projected",
+       "picked": "2026-12-22T12:26Z",
+       "book": "Fanatics",
+       "p": 0.6739,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": null,
+         "id": "proj-5142718-pts-15",
+         "label": "AJ Dybantsa 15+ points",
+         "kind": "Alt points",
+         "game": "TOR @ WSH",
+         "start": "2026-12-23T00:00:00Z",
+         "price": -260,
+         "p": 0.6739,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 16.6 points vs TOR",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
         }
        ]
       }
@@ -1946,8 +2039,8 @@
      "id": 7,
      "started": "2026-12-17T13:18Z",
      "status": "live",
-     "balance": 38.46,
-     "cashed": 0.0,
+     "balance": 49.25,
+     "cashed": 10.0,
      "rungs": [
       {
        "n": 1,
@@ -2120,7 +2213,7 @@
       {
        "n": 5,
        "stake": 38.46,
-       "status": "ready",
+       "status": "won",
        "picked": "2026-12-21T21:17Z",
        "book": "DraftKings",
        "p": 0.6978,
@@ -2152,7 +2245,40 @@
           "line": 2.5,
           "side": "Under"
          },
-         "result": null
+         "result": "win"
+        }
+       ],
+       "paid": 1.5405,
+       "settled": "2026-12-22T12:26Z",
+       "cash_out": 10.0
+      },
+      {
+       "n": 6,
+       "stake": 49.25,
+       "status": "projected",
+       "picked": "2026-12-22T12:26Z",
+       "book": "Fanatics",
+       "p": 0.6724,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": null,
+         "id": "proj-8481581-sog-2",
+         "label": "Thomas Harley 2+ shots",
+         "kind": "Alt shots",
+         "game": "CGY @ DAL",
+         "start": "2026-12-23T01:00:00Z",
+         "price": -260,
+         "p": 0.6724,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 2.5 shots vs CGY",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
         }
        ]
       }
