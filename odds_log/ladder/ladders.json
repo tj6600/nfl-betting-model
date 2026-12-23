@@ -1439,30 +1439,38 @@
       {
        "n": 2,
        "stake": 13.85,
-       "status": "projected",
-       "picked": "2026-12-23T19:40Z",
-       "book": "Fanatics",
-       "p": 0.6739,
-       "ret": 1.3846,
+       "status": "ready",
+       "picked": "2026-12-23T19:55Z",
+       "book": "DraftKings",
+       "p": 0.7075,
+       "ret": 1.4695,
        "legs": [
         {
          "sport": "NBA",
-         "day": null,
-         "id": "proj-3992-reb-4",
-         "label": "James Harden 4+ rebounds",
-         "kind": "Alt rebounds",
-         "game": "CLE @ WSH",
-         "start": "2026-12-24T00:00:00Z",
-         "price": -260,
-         "p": 0.6739,
-         "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 4.3 rebounds vs WSH",
-         "sid": null,
+         "day": "2026-12-23",
+         "id": "3062679-pts-alt8",
+         "label": "Josh Hart 8+ points",
+         "kind": "Alt points",
+         "game": "UTAH @ NY",
+         "start": "2026-12-24T00:30:00Z",
+         "price": -213,
+         "p": 0.7075,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA399616247#2414762810_13L42648Q1258387513Q20",
          "fx": null,
          "fd": null,
-         "offers": null,
-         "st": null
+         "offers": {
+          "DraftKings": -213,
+          "Fanatics": -300
+         },
+         "st": {
+          "pk": "NBA|3062679",
+          "col": 3,
+          "line": 7.5,
+          "side": "Over"
+         }
         }
        ]
       }
@@ -2380,7 +2388,7 @@
        "n": 8,
        "stake": 97.1,
        "status": "projected",
-       "picked": "2026-12-23T19:40Z",
+       "picked": "2026-12-23T19:55Z",
        "book": "Fanatics",
        "p": 0.6726,
        "ret": 1.3846,
