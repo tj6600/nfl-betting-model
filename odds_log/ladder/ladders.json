@@ -2048,7 +2048,7 @@
      "id": 7,
      "started": "2026-12-17T13:18Z",
      "status": "live",
-     "balance": 49.25,
+     "balance": 68.95,
      "cashed": 10.0,
      "rungs": [
       {
@@ -2264,7 +2264,7 @@
       {
        "n": 6,
        "stake": 49.25,
-       "status": "placed",
+       "status": "won",
        "picked": "2026-12-22T21:17Z",
        "book": "DraftKings",
        "p": 0.7077,
@@ -2296,7 +2296,48 @@
           "line": 0.5,
           "side": "Over"
          },
-         "result": null
+         "result": "win"
+        }
+       ],
+       "paid": 1.4,
+       "settled": "2026-12-23T01:18Z"
+      },
+      {
+       "n": 7,
+       "stake": 68.95,
+       "status": "ready",
+       "picked": "2026-12-23T01:18Z",
+       "book": "Fanatics",
+       "p": 0.6835,
+       "ret": 1.4082,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": "2026-12-22",
+         "id": "8484227-sog-alt2",
+         "label": "Will Smith 2+ shots",
+         "kind": "Alt shots",
+         "game": "SJS @ SEA",
+         "start": "2026-12-23T02:40:00Z",
+         "price": -245,
+         "p": 0.6835,
+         "book": "Fanatics",
+         "projected": false,
+         "note": null,
+         "sid": null,
+         "fx": "6307794:835950345:2051864323",
+         "fd": null,
+         "offers": {
+          "Fanatics": -245,
+          "DraftKings": -250,
+          "FanDuel": -255
+         },
+         "st": {
+          "pk": "NHL|8484227",
+          "col": 3,
+          "line": 1.5,
+          "side": "Over"
+         }
         }
        ]
       }
