@@ -1392,13 +1392,13 @@
      "id": 8,
      "started": "2026-12-22T12:26Z",
      "status": "live",
-     "balance": 10.0,
+     "balance": 13.85,
      "cashed": 0.0,
      "rungs": [
       {
        "n": 1,
        "stake": 10.0,
-       "status": "placed",
+       "status": "won",
        "picked": "2026-12-22T20:07Z",
        "book": "FanDuel",
        "p": 0.6951,
@@ -1430,7 +1430,39 @@
           "line": 1.5,
           "side": "Over"
          },
-         "result": null
+         "result": "win"
+        }
+       ],
+       "paid": 1.3846,
+       "settled": "2026-12-23T11:51Z"
+      },
+      {
+       "n": 2,
+       "stake": 13.85,
+       "status": "projected",
+       "picked": "2026-12-23T11:51Z",
+       "book": "Fanatics",
+       "p": 0.672,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": null,
+         "id": "proj-4065648-ast-6",
+         "label": "Jayson Tatum 6+ assists",
+         "kind": "Alt assists",
+         "game": "POR @ BOS",
+         "start": "2026-12-24T00:30:00Z",
+         "price": -260,
+         "p": 0.672,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 6.5 assists vs POR",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
         }
        ]
       }
@@ -2048,7 +2080,7 @@
      "id": 7,
      "started": "2026-12-17T13:18Z",
      "status": "live",
-     "balance": 68.95,
+     "balance": 97.1,
      "cashed": 10.0,
      "rungs": [
       {
@@ -2305,7 +2337,7 @@
       {
        "n": 7,
        "stake": 68.95,
-       "status": "placed",
+       "status": "won",
        "picked": "2026-12-23T01:18Z",
        "book": "Fanatics",
        "p": 0.6835,
@@ -2338,7 +2370,39 @@
           "line": 1.5,
           "side": "Over"
          },
-         "result": null
+         "result": "win"
+        }
+       ],
+       "paid": 1.4082,
+       "settled": "2026-12-23T11:51Z"
+      },
+      {
+       "n": 8,
+       "stake": 97.1,
+       "status": "projected",
+       "picked": "2026-12-23T11:51Z",
+       "book": "Fanatics",
+       "p": 0.6736,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": null,
+         "id": "proj-8483467-sog-1",
+         "label": "Kirill Kudryavtsev 1+ shots",
+         "kind": "Alt shots",
+         "game": "VAN @ CGY",
+         "start": "2026-12-27T03:00:00Z",
+         "price": -260,
+         "p": 0.6736,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 1.2 shots vs CGY",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
         }
        ]
       }
