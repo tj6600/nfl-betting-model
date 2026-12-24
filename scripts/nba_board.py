@@ -351,7 +351,7 @@ DATA = dict(live=LIVE, injuries=INJURY is not None, day=day, dayLabel=pd.Timesta
             propsTaken=os.path.basename(pfile)[17:-5] if pfile else None, altTaken=os.path.basename(afile)[15:-5] if afile else None, through=G.date.max(), book=BOOK,
             games=games, players=players, legs=legs, suggested=sug, slips=slips, pool=[l['id'] for l in pool], backtest=bt,
             teams=[dict(team=t.team, off=round(t.off, 1), deff=round(t.deff, 1), net=round(t.net, 1)) for t in teams.itertuples()],
-            aiNotes=AI.game_notes(AIR), aiRecord=AI.record('nba'), aiOn=bool(AIR.get('games')), sug=_SUG, winrec=_WIN)   # AI read, shadow mode
+            aiNotes=AI.game_notes(AIR), aiRecord=AI.record('nba'), aiOn=bool(AIR.get('games')), sug=_SUG, sugAt=pd.Timestamp.now(tz='UTC').isoformat(), winrec=_WIN)   # AI read, shadow mode
 B = os.path.join(ROOT, 'board')
 head = open(os.path.join(B, 'head.html')).read().replace('<title>Player Props Board</title>', '<title>NBA Props Board</title>')
 import bank as BANK

@@ -13,6 +13,11 @@
 //                               var GH_REPO (default tj6600/nfl-betting-model). At most one start every 2 minutes.
 //          GET /ladder-refresh/<nfl|nba|nhl>   starts the "Ladder refresh" workflow for that league (the Ladder page's Refresh
 //                               chance button, Thomas 2026-12-16): re-prices the open rung, injuries, AI read. Same GH_TOKEN.
+//          POST /sug/<nfl|nhl>   body (JSON): { day, games: [event ids], starts, modes } the Parlays tab as a board re-picked it
+//                               right after a Refresh odds (Thomas, 2026-12-24). Kept 14 days only if every listed game has a pull
+//                               saved here in the last 30 minutes. 0 credits.
+//          GET  /sug/<nfl|nhl>/list   { logs: [{ at, day, starts, modes, games }] } for the board and grading runs (livecache.sug_logs),
+//                               which save each one as a Parlays tab log, so the Model record grades what the page showed.
 //          POST /push/subscribe   body: a phone's alert code (gg1....) from the bell page. Saved in ODDS_KV, so nobody has to
 //          POST /push/unsubscribe       paste codes into GitHub any more (Thomas, 2026-12-07). Max 1,000 phones.
 //          GET  /push/list        { codes } for the runs' alerts (scripts/push_alert.py); needs header X-Push-Key = secret PUSH_KEY
@@ -69,6 +74,7 @@ async function handle(req, env, headers, ok) {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers });
     const path = new URL(req.url).pathname;
     if (path.startsWith('/push/')) return await pushRoute(req, env, headers, ok, path);
+    if (path.startsWith('/sug/')) return await sugRoute(req, env, headers, ok, path);
     if (req.method !== 'GET') return reply({ error: 'GET only' }, 405, headers);
     if (!ok) return reply({ error: `This site (${req.headers.get('Origin') || 'no origin'}) is not in the Worker's ALLOWED_ORIGINS setting.` }, 403, headers);
     if (!env.ODDS_KV) return reply({ error: 'The Worker has no ODDS_KV storage binding yet (Settings, Bindings, KV namespace named ODDS_KV).' }, 500, headers);
@@ -202,4 +208,41 @@ async function pushRoute(req, env, headers, ok, path) {
     return reply({ ok: true }, 200, headers);
   }
   return reply({ error: 'Unknown alerts route.' }, 404, headers);
+}
+
+// Parlays tab slips re-picked in the browser after a Refresh odds (Thomas, 2026-12-24), kept for the record
+async function sugRoute(req, env, headers, ok, path) {
+  if (!ok) return reply({ error: `This site (${req.headers.get('Origin') || 'no origin'}) is not in the Worker's ALLOWED_ORIGINS setting.` }, 403, headers);
+  if (!env.ODDS_KV) return reply({ error: 'The Worker has no ODDS_KV storage binding yet.' }, 500, headers);
+  const parts = path.split('/').filter(Boolean), sp = parts[1];
+  if (!SPORTS[sp]) return reply({ error: 'Unknown sport.' }, 404, headers);
+  if (parts[2] === 'list' && req.method === 'GET') {
+    const logs = []; let cursor;
+    do {
+      const l = await env.ODDS_KV.list({ prefix: `sug:${sp}:`, cursor });
+      for (const k of l.keys) { const v = await env.ODDS_KV.get(k.name, 'json'); if (v) logs.push(v); }
+      cursor = l.list_complete ? null : l.cursor;
+    } while (cursor && logs.length < 500);
+    return reply({ logs }, 200, headers);
+  }
+  if (parts.length !== 2 || req.method !== 'POST') return reply({ error: 'POST only' }, 405, headers);
+  const text = await req.text();
+  if (text.length > 200000) return reply({ error: 'Too big.' }, 413, headers);
+  let b; try { b = JSON.parse(text); } catch (e) { return reply({ error: 'Not JSON.' }, 400, headers); }
+  const dayOk = sp === 'nfl' ? /^\d{4}_wk\d{2}$/ : /^\d{4}-\d{2}-\d{2}$/;
+  if (!b || !dayOk.test(String(b.day || '')) || !Array.isArray(b.games) || !b.games.length || b.games.length > 20 || !b.modes || typeof b.modes !== 'object' || !b.starts || typeof b.starts !== 'object')
+    return reply({ error: 'Bad body.' }, 400, headers);
+  // only right after a real refresh: every game it names was pulled (by anyone) in the last 30 minutes
+  for (const gid of b.games) {
+    if (!/^[0-9a-f]{32}$/.test(String(gid))) return reply({ error: 'Unknown game.' }, 400, headers);
+    const s = await env.ODDS_KV.get(`odds:${sp}:${gid}`, 'json');
+    if (!s || Date.now() - s.at > 30 * 60e3) return reply({ error: 'No fresh Refresh odds pull for this game.' }, 409, headers);
+  }
+  const body = JSON.stringify({ day: b.day, starts: b.starts, modes: b.modes });
+  const hash = await sha(body), lk = `sug:last:${sp}`;
+  if ((await env.ODDS_KV.get(lk)) === hash) return reply({ ok: true, note: 'Same slips as the last save.' }, 200, headers);
+  const at = Date.now();
+  await env.ODDS_KV.put(`sug:${sp}:${new Date(at).toISOString()}`, JSON.stringify({ at, day: b.day, games: b.games, starts: b.starts, modes: b.modes }), { expirationTtl: 14 * 86400 });
+  await env.ODDS_KV.put(lk, hash, { expirationTtl: 14 * 86400 });
+  return reply({ ok: true, at }, 200, headers);
 }

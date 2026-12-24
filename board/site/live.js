@@ -32,6 +32,17 @@
         return { error: e && e.name === 'AbortError' ? 'The live odds service took too long. Try again in a minute.' : 'Couldn\'t reach the live odds service. Check your connection.' };
       } finally { if (t) clearTimeout(t); }
     },
+    // the Parlays tab as re-picked after a Refresh odds (Thomas, 2026-12-24), for the Model record: the Worker keeps it if it
+    // holds a fresh pull of the refreshed games, and the next board or grading run saves it as a log (livecache.sug_logs).
+    // body: { day, games: [event ids refreshed], starts: {game: ISO kickoff}, modes }. Best effort: resolves { ok } or { error }.
+    async saveSug(sport, body) {
+      if (!base()) return { error: 'Live odds are not set up yet.' };
+      try {
+        const r = await fetch(`${base()}/sug/${sport}`, { method: 'POST', body: JSON.stringify(body), headers: { 'Content-Type': 'text/plain' }, cache: 'no-store' });
+        let j = null; try { j = await r.json(); } catch (e) { /* not JSON */ }
+        return r.ok && j && !j.error ? j : { error: (j && j.error) || `The live odds service said ${r.status}.` };
+      } catch (e) { return { error: 'Couldn\'t reach the live odds service.' }; }
+    },
     // the Worker's budget (0 credits): { spent, cap, remaining, floor, cacheMinutes, game: { at, free } }; kept 30 s per game
     async status(sport, eventId) {
       if (!base()) return null;

@@ -429,7 +429,7 @@ DATA = dict(day=str(day), dayLabel=pd.Timestamp(day).strftime(tf('%A, %B %-d')),
             nb=dict(sog=round(float(sm.r), 4), saves=round(float(vm.r), 4)),   # negative binomial sizes, for the line editor (board/site/lines.js)
             games=G, players=players, goalies=goalies, legs=legs, pool=[l['id'] for l in pool], backtest=small, live=LIVE, weights=W,
             events={g['game']: EVENTS[g['game']] for g in G if g['game'] in EVENTS}, teamNames=TEAM_NAMES,
-            aiNotes=AI.game_notes(AIR), aiRecord=AI.record('nhl'), aiOn=bool(AIR.get('games')), sug=_SUG, winrec=_WIN)   # AI read, shadow mode
+            aiNotes=AI.game_notes(AIR), aiRecord=AI.record('nhl'), aiOn=bool(AIR.get('games')), sug=_SUG, sugAt=pd.Timestamp.now(tz='UTC').isoformat(), winrec=_WIN)   # AI read, shadow mode
 
 
 def clean(o):
