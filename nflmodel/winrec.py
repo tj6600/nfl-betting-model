@@ -126,6 +126,7 @@ def _cut(k, slip, starts):
 
 def chosen():
     """{(day, key, n, option): (slip, p, stamp)}: for each week, window, size and option, the slip from the last log before that slip's placement time."""
+    import livecache; livecache.sug_logs('nfl', LOG)   # slips re-picked on the page after a Refresh odds (Thomas, 2026-12-24)
     by = {}
     for f in sorted(glob.glob(os.path.join(LOG, '*.json'))):
         day, stamp = os.path.basename(f)[:-5].rsplit('_', 1)

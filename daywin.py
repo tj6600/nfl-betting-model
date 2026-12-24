@@ -118,6 +118,8 @@ def _cut(k, slip, starts):
 
 def chosen(sport):
     """{(day, key, n, option): (slip, p, stamp)} from the last log before each slip's placement time."""
+    if sport == 'nhl':   # slips re-picked on the page after a Refresh odds (Thomas, 2026-12-24); NBA has no Refresh odds
+        import livecache; livecache.sug_logs(sport, os.path.join(DIRS[sport], 'parlays_win'))
     by = {}
     for f in sorted(glob.glob(os.path.join(DIRS[sport], 'parlays_win', '*.json'))):
         day, stamp = os.path.basename(f)[:-5].split('_', 1)

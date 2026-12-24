@@ -507,8 +507,10 @@ for _tag, _gs in REC.early_slates(season, week).items():   # Tue-Sat games' own 
 from nflmodel import winrec as WR
 try:
     _wst = dict(D['starts'])   # every game's kickoff (only unstarted games have legs in _pre)
+    _now = pd.Timestamp.now(tz='UTC')
     D['sug'] = WR.build(_pre, _wst, _pos)
-    WR.log(season, week, pd.Timestamp.now(tz='UTC').strftime('%Y-%m-%dT%H%MZ'), D['sug'], _wst)
+    D['sugAt'] = _now.isoformat()   # a Refresh odds after this re-picks the page's windows (board/app.js liveSug)
+    WR.log(season, week, _now.strftime('%Y-%m-%dT%H%MZ'), D['sug'], _wst)
 except Exception as e:
     print('Parlays tab suggestions skipped:', e)
 D['record'] = REC.record()

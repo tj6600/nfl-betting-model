@@ -40,6 +40,7 @@
       if (cfg.note) wrap.append(el('p', 'sgnote', cfg.note));
       box.append(wrap); return;
     }
+    if (cfg.live) wrap.append(el('p', 'sgnote sglive', cfg.live));   // windows re-picked after a Refresh odds (liveSug)
     const c = opts(S.combo);
     if (c) wrap.append(card(cfg, 'Best combo across windows', (S.combo.wins || []).map((k) => (WIN.find((w) => w[0] === k) || [k, k])[1]).join(' + '), c, 'combo', true));
     for (const [k, name] of WIN) {
