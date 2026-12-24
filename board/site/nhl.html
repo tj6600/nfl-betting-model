@@ -1313,7 +1313,7 @@ async function liveRefresh(games, btn, out) {
   const errs = [];
   for (const [g, id] of ids) { const r = await GGLive.pull('nhl', LIVE_STAMP, id); if (r.error) errs.push(`${g}: ${r.error}`); }
   if (errs.length === ids.length) { btn.disabled = false; btn.textContent = '↻ Refresh odds'; out.textContent = errs.join(' '); return; }
-  try { sessionStorage.setItem('nhl-live-msg', errs.join(' ')); sessionStorage.setItem('nhl-live-back', JSON.stringify({ tab: state.tab, liveGame: state.liveGame })); } catch (e) {}
+  try { sessionStorage.setItem('nhl-live-msg', errs.join(' ')); sessionStorage.setItem('nhl-live-back', JSON.stringify({ tab: state.tab, liveGame: state.liveGame })); sessionStorage.setItem('nhl-live-sug', '1'); } catch (e) {}
   location.reload();   // every leg, chance and suggestion is rebuilt from the new prices, as the Book switch does
 }
 // "Refresh odds" sits at the top of the page, in the Next pull card (board/site/nextpull.js, Thomas 2026-11-30; it used to be
@@ -1485,7 +1485,8 @@ function many(pool, size, n, pick, used = new Set()) {
 // one market of one game (of one player for props): a slip never holds two of them, e.g. both teams to win
 const sideKey = (L) => `${L.game}|${L.market}|${L.pid && L.kind !== 'Winner' ? L.pid : ''}`;
 // the usual pool for a slip of this size (relax 0 in buildSlips)
-const usualPool = (size) => (mode === 'likely' && size >= ALT_FIRST_SIZE ? dedupe(ALT_FIRST.concat(POOL)) : POOL).filter((L) => kindOk(L) && !started(L.game) && GG.ok(L));
+let SCOPE = null;   // a Parlays tab window's games while it is re-picked after a Refresh odds (liveSug); every market then
+const usualPool = (size) => (mode === 'likely' && size >= ALT_FIRST_SIZE ? dedupe(ALT_FIRST.concat(POOL)) : POOL).filter((L) => (SCOPE ? SCOPE.has(L.game) : kindOk(L)) && !started(L.game) && GG.ok(L));
 // next-best legs (Thomas, 2026-11-19): every other leg not yet started, ranked like the mode (chance for Most likely to hit, edge for
 // Best value), with legs that carry no flags, are priced no shorter than ALT_MIN_PRICE and are 40%+ to hit ahead of the rest
 // fill order (Thomas, 2026-11-19): alt-line rungs that are 60%+ to hit and priced -500 or longer go first (likeliest first, since
@@ -1648,10 +1649,65 @@ function header() {
   if (state.top !== 'research') return;
   TABS.forEach(([k, label]) => { const b = el('button', 'tab', k === 'parlay' ? 'Build your own' : label); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', state.tab === k); b.onclick = () => { state.tab = k; render(); }; sub.append(b); });
 }
+// Refresh odds re-picks the Parlays tab (Thomas, 2026-12-24: "Why doesn't the refresh also rebuild the parlays"). A tip-off window
+// with a game whose odds were refreshed after the board was built (D.sugAt) is re-picked here with the builder's "Most likely to
+// hit" rules, the ones the board run uses (daywin.py), at the new prices and with any legs the refresh added; the best combo
+// too. Other windows keep the board's slips. Right after a refresh made in this browser at Fanatics, the re-picked slips go to
+// the live-odds Worker and the next board or grading run saves them as a log (livecache.sug_logs) for the Model record.
+const SUG_WIN = [['early', 'Early games', (h) => h < 19], ['main', '7-9 PM games', (h) => h >= 19 && h < 21], ['late', 'Late games', (h) => h >= 21], ['all', 'Whole slate', () => true]];
+let SUG_LIVE;
+function liveSug() {
+  if (SUG_LIVE !== undefined) return SUG_LIVE;
+  SUG_LIVE = null;
+  if (!D.sug) return null;
+  const built = D.sugAt ? Date.parse(D.sugAt) : 0, tOf = (a) => (typeof a === 'number' ? a : Date.parse(a)) || 0;
+  const fresh = new Set(Object.keys(LIVE).filter((g) => LIVE[g].at && LIVE[g].books.length && tOf(LIVE[g].at) > built && !started(g)));
+  if (!fresh.size) return null;
+  const hourOf = (iso) => +new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', hourCycle: 'h23' }).format(new Date(iso));
+  const legOut = (L) => ({ id: L.id, label: L.label, game: L.game, price: Math.round(L.price), p: Math.round(L.p * 1e4) / 1e4 });
+  const pOf = (ids) => { const ls = ids.map((i) => LEG[i]), sm = simOf(ls); return Math.round((sm ? sm.p : ls.reduce((a, l) => a * l.p, 1)) * 1e4) / 1e4; };
+  const out = {}, tops = [], rep = [];
+  withMode('likely', () => {
+    for (const [k, name, f] of SUG_WIN) {
+      const gs = (D.games || []).filter((g) => g.start && !started(g.game) && f(hourOf(g.start))).map((g) => g.game);
+      if (!gs.length) continue;
+      const re = gs.some((g) => fresh.has(g));
+      SCOPE = new Set(gs);
+      try {
+        if (re) {
+          const m = { slips: {}, sp: {}, opts: {}, osp: {} };
+          for (const n of [2, 3]) {
+            const xs = buildSlips(n, 3, 0); if (!xs.length) continue;
+            const ys = xs.map((ids) => [ids.map((i) => legOut(LEG[i])), pOf(ids)]), key = String(n);
+            m.slips[key] = ys[0][0]; m.sp[key] = ys[0][1]; m.opts[key] = ys.map((y) => y[0]); m.osp[key] = ys.map((y) => y[1]);
+          }
+          if (Object.keys(m.slips).length) out[k] = m;
+          rep.push(name);
+        } else if (D.sug[k]) out[k] = D.sug[k];
+        const top = usualPool(1)[0];
+        if (k !== 'all' && top) tops.push({ k, L: top });
+      } finally { SCOPE = null; }
+    }
+  });
+  if (!rep.length) return null;
+  // best combo: the likeliest leg of each window (not the whole slate), the mix with the best chance that still pays even money
+  let best = null;
+  for (let mask = 1; mask < 1 << tops.length; mask++) {
+    const pick = tops.filter((_, i) => mask & (1 << i)); if (pick.length < 2) continue;
+    if (new Set(pick.map((x) => x.L.pid || x.L.id)).size < pick.length) continue;
+    const d = pick.reduce((a, x) => a * dec(x.L.price), 1), p = pick.reduce((a, x) => a * x.L.p, 1), score = d >= 2 ? 10 + p : p * d;
+    if (!best || score > best.score) best = { score, pick };
+  }
+  if (best) { const ls = best.pick.map((x) => legOut(x.L)), n = String(ls.length);
+    out.combo = { slips: { [n]: ls }, sp: { [n]: Math.round(ls.reduce((a, l) => a * l.p, 1) * 1e4) / 1e4 }, wins: best.pick.map((x) => x.k) }; }
+  return (SUG_LIVE = { sug: out, rep, games: [...fresh], at: Math.max(...[...fresh].map((g) => tOf(LIVE[g].at))) });
+}
 function boardParlays() {
   for (const id of ['games', 'bar', 'legend']) { const x = $(id); if (x) x.style.display = 'none'; }
   $('foot').textContent = '';
-  GGW.parlays($('board'), { sport: 'nhl', sug: D.sug, games: D.games || [], leg: (L) => LEG[L.id] || null, label: (L) => legLabel(L), book: BK,
+  const LS = liveSug();
+  GGW.parlays($('board'), { sport: 'nhl', sug: LS ? LS.sug : D.sug, games: D.games || [],
+    live: LS ? `Re-picked with the odds refreshed ${GGLive.ago(LS.at)}: ${LS.rep.join(', ')}, plus the best combo. Other windows are from the last board update.` : null, leg: (L) => LEG[L.id] || null, label: (L) => legLabel(L), book: BK,
     link: (ls) => (window.slipLink ? window.slipLink(BK, ls) : null), rerender: render,
     edit: (ids) => { slip = ids.slice(); sugIdx = -1; saveSlip(); setTop('research'); state.tab = 'parlay'; render(); window.scrollTo({ top: 0 }); } });
 }
@@ -2123,6 +2179,13 @@ function render() {
   else boardProps(state.tab);
 }
 render();
+// right after this browser's own Refresh odds: send the re-picked Parlays tab to the Worker for the record (Fanatics prices only,
+// the book the board run logs; the Worker keeps it only if it really holds a fresh pull of the refreshed games)
+(() => {
+  let mine = null; try { mine = sessionStorage.getItem('nhl-live-sug'); sessionStorage.removeItem('nhl-live-sug'); } catch (e) {}
+  const L = mine && BK === 'Fanatics' && window.GGLive && GGLive.saveSug ? liveSug() : null;
+  if (L) GGLive.saveSug('nhl', { day: String(D.day), games: L.games.map((g) => (D.events || {})[g]).filter(Boolean), starts: STARTS, modes: L.sug });
+})();
 // My record (settings.html): a saved slip is also kept there, graded from ESPN where it can be (else marked by hand there)
 function trackSlip(title) {
   const ls = slip.map((i) => LEG[i]).filter(Boolean); if (!ls.length) return;

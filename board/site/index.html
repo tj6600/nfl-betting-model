@@ -2035,7 +2035,7 @@ async function liveRefresh(games, btn, out) {
   const errs = [];
   for (const [g, id] of ids) { const r = await GGLive.pull('nfl', LIVE_STAMP, id); if (r.error) errs.push(`${g}: ${r.error}`); }
   if (errs.length === ids.length) { btn.disabled = false; btn.textContent = '↻ Refresh odds'; out.textContent = errs.join(' '); return; }
-  try { sessionStorage.setItem('nfl-live-msg', errs.join(' ')); sessionStorage.setItem('nfl-live-game', liveGame || ''); } catch (e) {}
+  try { sessionStorage.setItem('nfl-live-msg', errs.join(' ')); sessionStorage.setItem('nfl-live-game', liveGame || ''); sessionStorage.setItem('nfl-live-sug', '1'); } catch (e) {}
   location.reload();   // every leg, chance and suggestion is rebuilt from the new prices, as the Book switch does
 }
 // "Refresh odds" sits at the top of the page, in the Next pull card (board/site/nextpull.js, Thomas 2026-11-30; it used to be
@@ -2964,8 +2964,15 @@ function withScope(gs, fn) {
   setPicked(gs); PS.kinds.clear();   // suggestions use every market, whatever the builder's market filter says
   try { return fn(); } finally { state.picked = o[0]; state.game = o[1]; PS.kinds = o[2]; }
 }
+// every game of the week for the Parlays tab, with games that had no touchdown props when the board was built (a Thursday game
+// whose props came later, through Refresh odds) placed from their kickoff time
+const SGAMES = games.concat(Object.entries(D.starts || {}).filter(([g, t]) => t && !games.some((x) => x.game === g)).map(([game, t]) => {
+  const f = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'long', hour: 'numeric', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(t));
+  const v = (k) => (f.find((x) => x.type === k) || {}).value || '';
+  return { game, weekday: v('weekday'), time: `${v('hour').padStart(2, '0')}:${v('minute')}` };
+})).sort((a, b) => Date.parse((D.starts || {})[a.game] || 0) - Date.parse((D.starts || {})[b.game] || 0));
 const whenOf = (gs) => {
-  const g = games.filter((x) => gs.includes(x.game)), ts = [...new Set(g.map((x) => `${DAY[x.weekday] || x.weekday} ${clock(x.time)}`))];
+  const g = SGAMES.filter((x) => gs.includes(x.game)), ts = [...new Set(g.map((x) => `${DAY[x.weekday] || x.weekday} ${clock(x.time)}`))];
   return `${g.length} game${g.length === 1 ? '' : 's'} · ${ts.length > 2 ? ts[0] + ' – ' + ts[ts.length - 1] : ts.join(', ')} ET`;
 };
 function sugCard(title, sub, opts, key, best) {
@@ -3041,6 +3048,67 @@ function sugOpt(ids, no, of) {
   acts.append(ed); c.append(acts);
   return c;
 }
+// Refresh odds re-picks the Parlays tab (Thomas, 2026-12-24: "Why doesn't the refresh also rebuild the parlays"). A window
+// with a game whose odds were refreshed after the board was built (D.sugAt) is re-picked here with the builder's "Most likely
+// to hit" rules, the ones the board run uses (nflmodel/winrec.py), at the new prices and with any legs the refresh added. The
+// touchdown parlay and best combo are re-picked too; other windows keep the board's slips. Right after a refresh made in this
+// browser at Fanatics, the re-picked slips go to the live-odds Worker, and the next board or grading run saves them as a log
+// (livecache.sug_logs), so the Model record grades what the page showed after the refresh.
+let SUG_LIVE;
+function liveSug() {
+  if (SUG_LIVE !== undefined) return SUG_LIVE;
+  SUG_LIVE = null;
+  if (!D.sug) return null;
+  const built = D.sugAt ? Date.parse(D.sugAt) : 0, tOf = (a) => (typeof a === 'number' ? a : Date.parse(a)) || 0;
+  const fresh = new Set(Object.keys(LIVE).filter((g) => LIVE[g].at && LIVE[g].books.length && tOf(LIVE[g].at) > built && !started(g)));
+  if (!fresh.size) return null;
+  const out = {}, tops = [], rep = [];
+  const legOut = (l) => ({ id: l.id, label: l.kind === 'Game' || !l.who ? l.label : `${l.who} ${l.label}`, game: l.game,
+    price: Math.round(l.offers[BOOK] != null ? l.offers[BOOK] : l.price), p: Math.round(l.p * 1e4) / 1e4 });
+  const slipOut = (ids) => [ids.map((i) => legOut(LEG[i])), Math.round(parlayMath(ids).p * 1e4) / 1e4];
+  const put = (m, n, xs) => { if (!xs.length) return; const k = String(n), ys = xs.map(slipOut);
+    m.slips[k] = ys[0][0]; m.sp[k] = ys[0][1]; m.opts[k] = ys.map((y) => y[0]); m.osp[k] = ys.map((y) => y[1]); };
+  withMode('likely', () => {
+    for (const [k, name, f] of SWIN) {
+      const gs = SGAMES.filter(f).map((g) => g.game).filter((g) => !started(g));
+      if (!gs.length) continue;
+      const re = gs.some((g) => fresh.has(g));
+      withScope(gs, () => {
+        if (re) {
+          const m = { slips: {}, sp: {}, opts: {}, osp: {} };
+          for (const n of SUG_N) put(m, n, buildSlips(n, 3, 0));
+          if (Object.keys(m.slips).length) out[k] = m;
+          rep.push(name);
+        } else if (D.sug[k]) out[k] = D.sug[k];
+        if (k !== 'sun') { const t = buildSlips(1, 1, 0)[0]; if (t) tops.push({ k, id: t[0] }); }
+      });
+    }
+  });
+  if (!rep.length) return null;
+  // best combo: the likeliest leg of each window (not "all of Sunday"), the mix with the best chance that still pays even money
+  let best = null;
+  for (let mask = 1; mask < 1 << tops.length; mask++) {
+    const pick = tops.filter((_, i) => mask & (1 << i)); if (pick.length < 2) continue;
+    const ids = pick.map((x) => x.id), d = ids.reduce((a, i) => a * dec(LEG[i].offers[BOOK] != null ? LEG[i].offers[BOOK] : LEG[i].price), 1);
+    const p = ids.reduce((a, i) => a * LEG[i].p, 1), score = d >= 2 ? 10 + p : p * d;
+    if (!best || score > best.score) best = { score, ids, wins: pick.map((x) => x.k) };
+  }
+  if (best) { const ls = best.ids.map((i) => legOut(LEG[i])), n = String(ls.length);
+    out.combo = { slips: { [n]: ls }, sp: { [n]: Math.round(ls.reduce((a, l) => a * l.p, 1) * 1e4) / 1e4 }, wins: best.wins }; }
+  // touchdown parlay: the likeliest anytime scorer of each game not started, no flagged roles; option 2 = the next likeliest
+  const seen = new Set(), one = LEGS.filter((l) => l.kind === 'TD' && !l.flag && l.offers[BOOK] != null && !started(l.game)).sort((a, b) => b.p - a.p)
+    .filter((l) => !seen.has(l.game) && seen.add(l.game));
+  const td = { slips: {}, sp: {}, opts: {}, osp: {} };
+  for (const n of SUG_N) {
+    const xs = []; for (let i = 0; i < 3 && one.length >= (i + 1) * n; i++) xs.push(one.slice(i * n, (i + 1) * n));
+    if (!xs.length) continue;
+    const ys = xs.map((s) => [s.map(legOut), Math.round(s.reduce((a, l) => a * l.p, 1) * 1e4) / 1e4]), k = String(n);
+    td.slips[k] = ys[0][0]; td.sp[k] = ys[0][1]; td.opts[k] = ys.map((y) => y[0]); td.osp[k] = ys.map((y) => y[1]);
+  }
+  if (Object.keys(td.slips).length) out.td = td;
+  const at = Math.max(...[...fresh].map((g) => tOf(LIVE[g].at)));
+  return (SUG_LIVE = { sug: out, rep, games: [...fresh], at });
+}
 function renderSuggest() {
   document.getElementById('lede').textContent = `Suggested parlays for each window of week ${D.week}, built from the likeliest bets that are still fairly priced.`;
   document.querySelector('.bar').style.display = 'none';
@@ -3048,15 +3116,24 @@ function renderSuggest() {
   const grid = el('div', 'sggrid'), box = el('div', 'sgwrap');
   const ok = (ids) => ids.every((id) => LEG[id]);
   if (D.sug) {   // built by the board run (nflmodel/winrec.py): exactly the slips the Model record logs and grades
-    const S = D.sug, opts = (m) => { const o = {}; for (const [n, ls] of Object.entries((m && m.slips) || {})) { const xs = ((m.opts && m.opts[n]) || [ls]).map((s) => s.map((L) => L.id)).filter(ok); if (xs.length) o[n] = xs; } return Object.keys(o).length ? o : null; };
+    const LS = liveSug();   // windows re-picked after a Refresh odds
+    if (LS) box.append(el('p', 'sgnote sglive', `Re-picked with the odds refreshed ${GGLive.ago(LS.at)}: ${LS.rep.join(', ')}, plus the touchdown parlay and best combo. Other windows are from the board built ${D.yardsTaken || D.taken}.`));
+    const S = LS ? LS.sug : D.sug, opts = (m) => { const o = {}; for (const [n, ls] of Object.entries((m && m.slips) || {})) { const xs = ((m.opts && m.opts[n]) || [ls]).map((s) => s.map((L) => L.id)).filter(ok); if (xs.length) o[n] = xs; } return Object.keys(o).length ? o : null; };
     const WN = Object.fromEntries(SWIN.map(([k, name]) => [k, name]));
     const c = opts(S.combo); if (c) box.append(sugCard('Best combo across windows', (S.combo.wins || []).map((k) => WN[k] || k).join(' + '), c, 'combo', true));
     const td = opts(S.td); if (td) box.append(sugCard('Touchdown parlay', 'Whole week · likeliest scorer from each game', td, 'td', true));
     for (const [k, name, f] of SWIN) {
-      const gs = games.filter(f).map((g) => g.game);
+      const gs = SGAMES.filter(f).map((g) => g.game);
       if (!gs.length) continue;
       const o = opts(S[k]);
-      grid.append(sugCard(name, whenOf(gs), o || (gs.every(started) ? 'All games in this window have kicked off.' : 'No legs fit yet. Props may not be posted for these games.'), k));
+      const why = () => {   // an empty window: no props yet, or too few bets that clear the bar for a slip
+        if (gs.every(started)) return 'All games in this window have kicked off.';
+        const open = gs.filter((g) => !started(g)), props = LEGS.some((l) => open.includes(l.game) && l.kind !== 'Game');
+        const n = withMode('likely', () => withScope(open, () => sugPool(2).length));
+        if (!props) return 'No legs fit yet. Props may not be posted for these games.';
+        return `${n ? `Only ${n} bet${n === 1 ? '' : 's'}` : 'No bet'} in this window ${n === 1 ? 'clears' : 'clear'} the bar (55%+ to hit and fairly priced at ${BOOK}), not enough for a slip. The books price most of these props richer than the model does. Build your own has every leg.`;
+      };
+      grid.append(sugCard(name, whenOf(gs), o || why(), k));
     }
   } else {   // older page data: build in the browser with the same rules
     const tops = [];
@@ -3121,6 +3198,13 @@ document.getElementById('q').addEventListener('input', (e) => { state.q = e.targ
 document.getElementById('sort').addEventListener('change', (e) => { state.sort = e.target.value; render(); });
 document.getElementById('small').addEventListener('change', (e) => { state.small = e.target.checked; render(); });
 render();
+// right after this browser's own Refresh odds: send the re-picked Parlays tab to the Worker for the record (Fanatics prices only,
+// the book the board run logs; the Worker keeps it only if it really holds a fresh pull of the refreshed games)
+(() => {
+  let mine = null; try { mine = sessionStorage.getItem('nfl-live-sug'); sessionStorage.removeItem('nfl-live-sug'); } catch (e) {}
+  const L = mine && BOOK === 'Fanatics' && window.GGLive && GGLive.saveSug ? liveSug() : null;
+  if (L) GGLive.saveSug('nfl', { day: `${D.season}_wk${String(D.week).padStart(2, '0')}`, games: L.games.map((g) => (D.events || {})[g]).filter(Boolean), starts: D.starts, modes: L.sug });
+})();
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(render, 0));   // nextpull.js and gamedrop.js mount on load: put tabs first, hide the games picker on Parlays
 </script>
 </body>
