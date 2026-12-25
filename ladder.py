@@ -235,7 +235,7 @@ def step1(S, now, cands_fn, res):
         if R and R['status'] in ('ready', 'placed'):
             if R['status'] == 'ready' and min(_t(x['start']) for x in R['legs']) <= now:
                 R['status'] = 'placed'
-            if R['status'] == 'ready':
+            if R['status'] == 'ready' and not R.get('manual'):   # a rung Thomas picked by hand stays put
                 # a "Lines out" rung is re-checked on every build until its first game starts, so newer prices (or a
                 # game whose props were pulled days early, then re-priced) can still change it (Thomas, 2026-12-25:
                 # "locking in a leg before today's prices came out is a bug"). It switches only when the new pick is at
@@ -387,7 +387,10 @@ def _was_html(R):
     w = R.get('was')
     if not w: return ''
     e = html.escape
-    return (f'<div class="rfnote">Changed {_et(R["picked"].replace("Z", ":00Z"), "%a %-I:%M %p")} ET from {e(" + ".join(w["labels"]))} '
+    when = _et(R["picked"].replace("Z", ":00Z"), "%a %-I:%M %p")
+    if R.get('manual'):
+        return f'<div class="rfnote">Your pick: switched {when} ET from {e(" + ".join(w["labels"]))} ({e(w["book"])}, {w["p"] * 100:.0f}%). Newer prices won\'t change it.</div>'
+    return (f'<div class="rfnote">Changed {when} ET from {e(" + ".join(w["labels"]))} '
             f'({e(w["book"])}, {w["p"] * 100:.0f}%) after newer prices. If you already bet that one, tell Claude so the ladder grades your bet.</div>')
 
 
@@ -483,7 +486,7 @@ def page1(S, now, sport):
         bar = ''.join(f'<span class="stg{" on" if k == on else " past" if k < on else ""}">{t}</span>' for k, (_, t) in enumerate(stages))
         warn = ('<div class="wait">Wait for real lines before placing this. The pick may change when they post.</div>' if st == 'projected'
                 else f'<div class="go">Bet {_money(R["stake"])} at {e(R["book"])} as a {len(R["legs"])}-leg {"parlay" if len(R["legs"]) > 1 else "straight bet"}.</div>'
-                     f'<div class="rfnote">Until the game starts, newer prices can still swap this for a pick at least 1 point likelier (you get an alert if so).</div>' if st == 'ready'
+                     + ('' if R.get('manual') else f'<div class="rfnote">Until the game starts, newer prices can still swap this for a pick at least 1 point likelier (you get an alert if so).</div>') if st == 'ready'
                 else '<div class="go">Placed. Waiting on results.</div>')
         chk = [c for c in (_check_leg(L) for L in R['legs']) if c] if st != 'projected' else []
         btn = (f'<button type="button" class="chkbtn" data-chk="{e(json.dumps(chk))}" data-sport="{e(sport.lower())}"><span class="ico">↻</span> Check results</button>'
