@@ -11,7 +11,8 @@ book's price says, so nothing beats the price; going for the highest real chance
 - Real legs come from the built boards (bank.legs(raw=True, days=7)): Fanatics first, DraftKings otherwise, one book per
   rung, player props only (game lines and NHL moneylines graded worst), no flagged legs, no two legs from one game.
 - Projected legs (ladder_proj.py) cover games whose lines aren't posted yet. A projected pick is shown with a
-  "wait for lines" marker and is re-picked on every build; once a pick uses only real lines it is "Ready to bet" and frozen.
+  "wait for lines" marker and is re-picked on every build; once a pick uses only real lines it is "Ready to bet", and it is
+  still re-checked on every build until its first game starts (a better pick at newer prices replaces it).
 - A rung whose first game has started counts as placed, and it is graded with the sport graders' leg results
   (bank.results(); NFL legs are graded by nflmodel/record.py through bank.nfl_wanted, which reads this log too).
 
@@ -36,6 +37,7 @@ PRICE_LO, PRICE_HI = -700, -150
 P_MIN = 0.60
 CASH_RUNG, CASH_AMT = 5, 10.0        # take $10 out once rung 5 is won (Thomas, 2026-12-06: "change the $10 takeout to rung 5 not 3")
 PROJ_SHRINK = 0.975                  # a projection must beat a real line by 2.5% to be picked over it
+SWITCH_MIN = 0.01                    # a "Lines out" rung switches to a new pick only if it is 1+ point likelier
 DAY_PENALTY = 0.003                  # 0.3 points a day: a later game has to be that much likelier to wait for it
 LEAD_MIN = int(os.environ.get('LADDER_LEAD_MIN', 20))   # no leg whose game starts within 20 minutes (5 in the Sunday
                                      # 4 PM run, scripts/nfl_ladder_live.py, so a 4:25 PM game can follow a 1 PM rung)
@@ -233,6 +235,24 @@ def step1(S, now, cands_fn, res):
         if R and R['status'] in ('ready', 'placed'):
             if R['status'] == 'ready' and min(_t(x['start']) for x in R['legs']) <= now:
                 R['status'] = 'placed'
+            if R['status'] == 'ready':
+                # a "Lines out" rung is re-checked on every build until its first game starts, so newer prices (or a
+                # game whose props were pulled days early, then re-priced) can still change it (Thomas, 2026-12-25:
+                # "locking in a leg before today's prices came out is a bug"). It switches only when the new pick is at
+                # least SWITCH_MIN likelier than the current legs at today's prices (or those legs are off the board), the
+                # page says what it changed from, and ladder_alert.py pushes the change, in case the old pick was bet.
+                C = cands_fn(now)
+                ls = pick(C, now)
+                key = lambda L: (L['sport'], L['day'], L['id'])
+                if ls and [key(L) for L in ls] != [key(L) for L in R['legs']]:
+                    cur = {key(L): L for L in C if not L['projected'] and L['book'] == R['book']}
+                    have = [cur.get(key(L)) for L in R['legs']]
+                    p_old = math.prod(L['p'] for L in have) if all(have) else 0.0
+                    if math.prod(L['p'] for L in ls) >= p_old + SWITCH_MIN:
+                        N = _rung_from(ls, R['n'], lad['balance'], stamp)
+                        N['was'] = dict(labels=[L['label'] for L in R['legs']], book=R['book'], p=R['p'], picked=R['picked'])
+                        lad['rungs'][-1] = N
+                break
             out = _grade_rung(R, res)
             if out is None: break
             R['status'], R['settled'] = out, stamp
@@ -363,6 +383,14 @@ def _refresh_html(R, sport):
             f'<p class="rfmsg muted" aria-live="polite">Rechecks this rung\'s price at all three books, the injury report and the AI read ({cost}). Takes about 3 minutes.</p>')
 
 
+def _was_html(R):
+    w = R.get('was')
+    if not w: return ''
+    e = html.escape
+    return (f'<div class="rfnote">Changed {_et(R["picked"].replace("Z", ":00Z"), "%a %-I:%M %p")} ET from {e(" + ".join(w["labels"]))} '
+            f'({e(w["book"])}, {w["p"] * 100:.0f}%) after newer prices. If you already bet that one, tell Claude so the ladder grades your bet.</div>')
+
+
 def _refreshed_html(R):
     f = R.get('refresh')
     if not f: return ''
@@ -454,7 +482,8 @@ def page1(S, now, sport):
         on = {'projected': 0, 'ready': 1, 'placed': 2}[st]
         bar = ''.join(f'<span class="stg{" on" if k == on else " past" if k < on else ""}">{t}</span>' for k, (_, t) in enumerate(stages))
         warn = ('<div class="wait">Wait for real lines before placing this. The pick may change when they post.</div>' if st == 'projected'
-                else f'<div class="go">Bet {_money(R["stake"])} at {e(R["book"])} as a {len(R["legs"])}-leg {"parlay" if len(R["legs"]) > 1 else "straight bet"}.</div>' if st == 'ready'
+                else f'<div class="go">Bet {_money(R["stake"])} at {e(R["book"])} as a {len(R["legs"])}-leg {"parlay" if len(R["legs"]) > 1 else "straight bet"}.</div>'
+                     f'<div class="rfnote">Until the game starts, newer prices can still swap this for a pick at least 1 point likelier (you get an alert if so).</div>' if st == 'ready'
                 else '<div class="go">Placed. Waiting on results.</div>')
         chk = [c for c in (_check_leg(L) for L in R['legs']) if c] if st != 'projected' else []
         btn = (f'<button type="button" class="chkbtn" data-chk="{e(json.dumps(chk))}" data-sport="{e(sport.lower())}"><span class="ico">↻</span> Check results</button>'
@@ -462,7 +491,7 @@ def page1(S, now, sport):
         if st in ('ready', 'projected') and min(_t(x['start']) for x in R['legs']) > now:
             btn = _refresh_html(R, sport) + btn
         card = (f'<section class="card"><div class="chead"><h2>Rung {R["n"]}</h2><span class="muted">{R["p"] * 100:.0f}% to hit · {R["ret"]:.2f}x</span></div>'
-                f'<div class="stages">{bar}</div>' + ''.join(_leg_html(L) for L in R['legs']) + _refreshed_html(R) + warn + btn + '</section>')
+                f'<div class="stages">{bar}</div>' + ''.join(_leg_html(L) for L in R['legs']) + _was_html(R) + _refreshed_html(R) + warn + btn + '</section>')
     else:
         card = f'<section class="card"><h2>Next step</h2><p class="muted">No {sport} bet in the next 7 days pays {band(sport)[0]:.2f}x to {band(sport)[1]:.2f}x at a good chance yet. The ladder checks again after every board update.</p></section>'
     cash = ''
