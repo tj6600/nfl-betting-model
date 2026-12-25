@@ -501,14 +501,14 @@
     {
      "id": 6,
      "started": "2026-12-22T12:26Z",
-     "status": "live",
-     "balance": 10.0,
+     "status": "busted",
+     "balance": 0.0,
      "cashed": 0.0,
      "rungs": [
       {
        "n": 1,
        "stake": 10.0,
-       "status": "placed",
+       "status": "lost",
        "picked": "2026-12-22T12:26Z",
        "book": "DraftKings",
        "p": 0.6429,
@@ -540,7 +540,57 @@
           "line": 199.5,
           "side": "Over"
          },
-         "result": null
+         "result": "loss"
+        }
+       ],
+       "settled": "2026-12-25T13:56Z"
+      }
+     ],
+     "ended": "2026-12-25T13:56Z",
+     "lost": 10.0
+    },
+    {
+     "id": 7,
+     "started": "2026-12-25T13:56Z",
+     "status": "live",
+     "balance": 10.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "ready",
+       "picked": "2026-12-25T13:56Z",
+       "book": "Fanatics",
+       "p": 0.7208,
+       "ret": 1.4545,
+       "legs": [
+        {
+         "sport": "NFL",
+         "day": "2026_wk16",
+         "id": "m-00-0039164-Pass-175",
+         "label": "Anthony Richardson 175+ pass yds",
+         "kind": "Milestone",
+         "game": "CIN @ IND",
+         "start": "2026-12-26T21:30:00Z",
+         "price": -220,
+         "p": 0.7208,
+         "book": "Fanatics",
+         "projected": false,
+         "note": null,
+         "sid": null,
+         "fx": "6255289:836839486:2053946959",
+         "fd": null,
+         "offers": {
+          "Fanatics": -220,
+          "FanDuel": -225
+         },
+         "st": {
+          "pk": "NFL|00-0039164",
+          "col": 3,
+          "line": 174.5,
+          "side": "Over"
+         }
         }
        ]
       }
@@ -1481,7 +1531,7 @@
        "n": 3,
        "stake": 20.35,
        "status": "projected",
-       "picked": "2026-12-25T13:32Z",
+       "picked": "2026-12-25T13:56Z",
        "book": "Fanatics",
        "p": 0.672,
        "ret": 1.3846,
@@ -2421,7 +2471,7 @@
        "n": 8,
        "stake": 97.1,
        "status": "projected",
-       "picked": "2026-12-25T13:32Z",
+       "picked": "2026-12-25T13:56Z",
        "book": "Fanatics",
        "p": 0.6726,
        "ret": 1.3846,
