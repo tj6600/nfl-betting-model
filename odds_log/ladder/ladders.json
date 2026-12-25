@@ -1569,30 +1569,39 @@
       {
        "n": 3,
        "stake": 20.35,
-       "status": "projected",
-       "picked": "2026-12-25T19:40Z",
-       "book": "Fanatics",
-       "p": 0.672,
-       "ret": 1.3846,
+       "status": "ready",
+       "picked": "2026-12-25T19:55Z",
+       "book": "DraftKings",
+       "p": 0.6918,
+       "ret": 1.3906,
        "legs": [
         {
          "sport": "NBA",
-         "day": null,
-         "id": "proj-4066457-reb-4",
-         "label": "Austin Reaves 4+ rebounds",
-         "kind": "Alt rebounds",
+         "day": "2026-12-25",
+         "id": "4397014-pts-alt15",
+         "label": "Quentin Grimes 15+ points",
+         "kind": "Alt points",
          "game": "PHI @ LAL",
          "start": "2026-12-25T22:00:00Z",
-         "price": -260,
-         "p": 0.672,
-         "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 4.6 rebounds vs PHI",
-         "sid": null,
+         "price": -256,
+         "p": 0.6918,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA361457455#2251125983_13L42648Q11337895931Q20",
          "fx": null,
          "fd": null,
-         "offers": null,
-         "st": null
+         "offers": {
+          "DraftKings": -256,
+          "FanDuel": -265,
+          "Fanatics": -275
+         },
+         "st": {
+          "pk": "NBA|4397014",
+          "col": 3,
+          "line": 14.5,
+          "side": "Over"
+         }
         }
        ]
       }
@@ -2510,7 +2519,7 @@
        "n": 8,
        "stake": 97.1,
        "status": "projected",
-       "picked": "2026-12-25T19:40Z",
+       "picked": "2026-12-25T19:55Z",
        "book": "Fanatics",
        "p": 0.6726,
        "ret": 1.3846,
