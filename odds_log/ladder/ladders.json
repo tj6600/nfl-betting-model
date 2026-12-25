@@ -560,40 +560,78 @@
        "n": 1,
        "stake": 10.0,
        "status": "ready",
-       "picked": "2026-12-25T13:56Z",
-       "book": "Fanatics",
-       "p": 0.7208,
-       "ret": 1.4545,
+       "picked": "2026-12-25T16:59Z",
+       "book": "FanDuel",
+       "p": 0.6621,
+       "ret": 1.543,
        "legs": [
         {
          "sport": "NFL",
          "day": "2026_wk16",
-         "id": "m-00-0039164-Pass-175",
-         "label": "Anthony Richardson 175+ pass yds",
+         "id": "m-00-0034857-Pass-175",
+         "label": "Josh Allen 175+ pass yds",
          "kind": "Milestone",
-         "game": "CIN @ IND",
-         "start": "2026-12-26T21:30:00Z",
-         "price": -220,
-         "p": 0.7208,
-         "book": "Fanatics",
+         "game": "BUF @ DEN",
+         "start": "2026-12-25T21:30:00Z",
+         "price": -600,
+         "p": 0.8637,
+         "book": "FanDuel",
          "projected": false,
          "note": null,
          "sid": null,
-         "fx": "6255289:836839486:2053946959",
-         "fd": null,
+         "fx": null,
+         "fd": "42.635984237:64189256",
          "offers": {
-          "Fanatics": -220,
-          "FanDuel": -225
+          "FanDuel": -600,
+          "Fanatics": -750
          },
          "st": {
-          "pk": "NFL|00-0039164",
+          "pk": "NFL|00-0034857",
           "col": 3,
           "line": 174.5,
           "side": "Over"
          },
          "result": null
+        },
+        {
+         "sport": "NFL",
+         "day": "2026_wk16",
+         "id": "m-00-0039793-Recs-2",
+         "label": "AJ Barner 2+ receptions",
+         "kind": "Milestone",
+         "game": "LA @ SEA",
+         "start": "2026-12-26T01:15:00Z",
+         "price": -310,
+         "p": 0.7666,
+         "book": "FanDuel",
+         "projected": false,
+         "note": null,
+         "sid": null,
+         "fx": null,
+         "fd": "42.636007561:75834766",
+         "offers": {
+          "DraftKings": -279,
+          "FanDuel": -310,
+          "Fanatics": -320
+         },
+         "st": {
+          "pk": "NFL|00-0039793",
+          "col": 5,
+          "line": 1.5,
+          "side": "Over"
+         },
+         "result": null
         }
-       ]
+       ],
+       "manual": true,
+       "was": {
+        "labels": [
+         "Anthony Richardson 175+ pass yds"
+        ],
+        "book": "Fanatics",
+        "p": 0.7208,
+        "picked": "2026-12-25T13:56Z"
+       }
       }
      ]
     }
@@ -1532,7 +1570,7 @@
        "n": 3,
        "stake": 20.35,
        "status": "projected",
-       "picked": "2026-12-25T16:02Z",
+       "picked": "2026-12-25T17:00Z",
        "book": "Fanatics",
        "p": 0.672,
        "ret": 1.3846,
@@ -2472,7 +2510,7 @@
        "n": 8,
        "stake": 97.1,
        "status": "projected",
-       "picked": "2026-12-25T16:02Z",
+       "picked": "2026-12-25T17:00Z",
        "book": "Fanatics",
        "p": 0.6726,
        "ret": 1.3846,
