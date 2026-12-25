@@ -15,6 +15,6 @@ TD value       85   21      0.325 -21.164  0.247 -0.249
 market                                  
 Passing yards       4    3  1.627  0.750
 Receiving yards    17   10  1.782  0.588
-Receptions         46   30  5.614  0.652
+Receptions         47   31  6.267  0.660
 Rushing yards      15    8  0.113  0.533
 ```
