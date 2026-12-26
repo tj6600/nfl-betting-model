@@ -639,39 +639,48 @@
        "n": 2,
        "stake": 15.43,
        "status": "ready",
-       "picked": "2026-12-26T07:41Z",
-       "book": "Fanatics",
-       "p": 0.7191,
-       "ret": 1.4545,
+       "picked": "2026-12-26T20:28Z",
+       "book": "FanDuel",
+       "p": 0.7138,
+       "ret": 1.5051,
        "legs": [
         {
          "sport": "NFL",
          "day": "2026_wk16",
-         "id": "m-00-0039164-Pass-175",
-         "label": "Anthony Richardson 175+ pass yds",
+         "id": "m-00-0038597-Recs-3",
+         "label": "Chase Brown 3+ receptions",
          "kind": "Milestone",
          "game": "CIN @ IND",
          "start": "2026-12-26T21:30:00Z",
-         "price": -220,
-         "p": 0.7191,
-         "book": "Fanatics",
+         "price": -198,
+         "p": 0.7138,
+         "book": "FanDuel",
          "projected": false,
          "note": null,
          "sid": null,
-         "fx": "6255289:836839486:2053946959",
-         "fd": null,
+         "fx": null,
+         "fd": "42.636753340:64208751",
          "offers": {
-          "Fanatics": -220,
-          "FanDuel": -225
+          "FanDuel": -198,
+          "Fanatics": -235,
+          "DraftKings": -242
          },
          "st": {
-          "pk": "NFL|00-0039164",
-          "col": 3,
-          "line": 174.5,
+          "pk": "NFL|00-0038597",
+          "col": 5,
+          "line": 2.5,
           "side": "Over"
          }
         }
-       ]
+       ],
+       "was": {
+        "labels": [
+         "Anthony Richardson 175+ pass yds"
+        ],
+        "book": "Fanatics",
+        "p": 0.7191,
+        "picked": "2026-12-26T07:41Z"
+       }
       }
      ]
     }
@@ -2600,7 +2609,7 @@
        "n": 8,
        "stake": 97.1,
        "status": "projected",
-       "picked": "2026-12-26T19:57Z",
+       "picked": "2026-12-26T20:28Z",
        "book": "Fanatics",
        "p": 0.6726,
        "ret": 1.3846,
