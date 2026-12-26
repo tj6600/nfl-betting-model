@@ -3,11 +3,11 @@
 | Group | Bets | W-L | Hit | Expected | Units | ROI | CLV checked | Beat close | Lost to close |
 |---|---|---|---|---|---|---|---|---|---|
 | Value legs | 233 | 105-128 | 45.1% | 58.8% | -37.89 | -16.3% | 30 | 63% | 30% |
-| Suggested-parlay legs | 104 | 73-31 | 70.2% | 71.8% | -4.78 | -4.6% | 6 | 50% | 33% |
+| Suggested-parlay legs | 107 | 75-32 | 70.1% | 71.5% | -4.63 | -4.3% | 6 | 50% | 33% |
 | All +edge legs | 1103 | 500-603 | 45.3% | 54.3% | -136.72 | -12.4% | 102 | 51% | 36% |
-| Negative-edge legs (control) | 37635 | 26443-11192 | 70.3% | 69.4% | -1907.99 | -5.1% | 382 | 38% | 42% |
-| Model 3+ pts above book (shadow) | 3020 | 1800-1220 | 59.6% | 59.0% | -123.54 | -4.1% | 9 | 33% | 67% |
-| Every unflagged leg since Nov 24 (compare) | 28606 | 20810-7796 | 72.7% | 72.1% | -1394.32 | -4.9% | 26 | 50% | 50% |
+| Negative-edge legs (control) | 37665 | 26458-11207 | 70.2% | 69.4% | -1909.16 | -5.1% | 382 | 38% | 42% |
+| Model 3+ pts above book (shadow) | 3029 | 1804-1225 | 59.6% | 59.0% | -123.97 | -4.1% | 9 | 33% | 67% |
+| Every unflagged leg since Nov 24 (compare) | 28636 | 20825-7811 | 72.7% | 72.0% | -1395.50 | -4.9% | 26 | 50% | 50% |
 | Assists | 30 | 20-10 | 66.7% | 59.2% | +7.23 | +24.1% | 2 | 100% | 0% |
 | Points | 70 | 28-42 | 40.0% | 58.3% | -17.52 | -25.0% | 12 | 58% | 42% |
 | Pts+Reb+Ast | 72 | 29-43 | 40.3% | 57.8% | -17.42 | -24.2% | 10 | 50% | 30% |
@@ -28,10 +28,10 @@
 | Best value: 5-leg (all suggestions) | 31 | 0-31 | 0.0% | 7.2% | -31.00 | -100.0% |
 | Best value: 6-leg (all suggestions) | 33 | 0-33 | 0.0% | 4.1% | -33.00 | -100.0% |
 | Best value: 11-leg (all suggestions) | 29 | 0-29 | 0.0% | 0.3% | -29.00 | -100.0% |
-| Most likely to hit: ★ suggestion | 34 | 12-22 | 35.3% | 42.3% | -10.93 | -32.1% |
-| Most likely to hit: straight (all suggestions) | 202 | 138-64 | 68.3% | 73.1% | -22.99 | -11.4% |
-| Most likely to hit: 2-leg (all suggestions) | 203 | 103-100 | 50.7% | 53.0% | -29.55 | -14.6% |
-| Most likely to hit: 3-leg (all suggestions) | 201 | 73-128 | 36.3% | 38.9% | -44.19 | -22.0% |
+| Most likely to hit: ★ suggestion | 35 | 12-23 | 34.3% | 42.2% | -11.93 | -34.1% |
+| Most likely to hit: straight (all suggestions) | 205 | 140-65 | 68.3% | 72.9% | -22.85 | -11.1% |
+| Most likely to hit: 2-leg (all suggestions) | 204 | 103-101 | 50.5% | 52.9% | -30.55 | -15.0% |
+| Most likely to hit: 3-leg (all suggestions) | 202 | 73-129 | 36.1% | 38.8% | -45.19 | -22.4% |
 | Most likely to hit: 4-leg (all suggestions) | 35 | 1-34 | 2.9% | 16.2% | -25.88 | -73.9% |
 | Most likely to hit: 5-leg (all suggestions) | 32 | 1-31 | 3.1% | 10.0% | -15.45 | -48.3% |
 | Most likely to hit: 6-leg (all suggestions) | 34 | 0-34 | 0.0% | 5.8% | -34.00 | -100.0% |
