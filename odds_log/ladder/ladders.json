@@ -2608,30 +2608,38 @@
       {
        "n": 8,
        "stake": 97.1,
-       "status": "projected",
-       "picked": "2026-12-26T20:28Z",
-       "book": "Fanatics",
-       "p": 0.6726,
-       "ret": 1.3846,
+       "status": "ready",
+       "picked": "2026-12-26T21:18Z",
+       "book": "DraftKings",
+       "p": 0.706,
+       "ret": 1.5556,
        "legs": [
         {
          "sport": "NHL",
-         "day": null,
-         "id": "proj-8484227-sog-2",
-         "label": "Will Smith 2+ shots",
-         "kind": "Alt shots",
-         "game": "VGK @ SJS",
-         "start": "2026-12-27T03:00:00Z",
-         "price": -260,
-         "p": 0.6726,
-         "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 2.5 shots vs VGK",
-         "sid": null,
+         "day": "2026-12-26",
+         "id": "8475745-sog-Under",
+         "label": "Charlie Coyle Under 2.5 shots",
+         "kind": "Shots on goal",
+         "game": "CBJ @ WSH",
+         "start": "2026-12-27T01:00:00Z",
+         "price": -180,
+         "p": 0.706,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA399843028#2416500284_15L42133Q11542364575Q20",
          "fx": null,
          "fd": null,
-         "offers": null,
-         "st": null
+         "offers": {
+          "DraftKings": -180,
+          "Fanatics": -200
+         },
+         "st": {
+          "pk": "NHL|8475745",
+          "col": 3,
+          "line": 2.5,
+          "side": "Under"
+         }
         }
        ]
       }
