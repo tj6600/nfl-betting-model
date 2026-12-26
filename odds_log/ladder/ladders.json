@@ -553,13 +553,13 @@
      "id": 7,
      "started": "2026-12-25T13:56Z",
      "status": "live",
-     "balance": 10.0,
+     "balance": 15.43,
      "cashed": 0.0,
      "rungs": [
       {
        "n": 1,
        "stake": 10.0,
-       "status": "placed",
+       "status": "won",
        "picked": "2026-12-25T16:59Z",
        "book": "FanDuel",
        "p": 0.6621,
@@ -591,7 +591,7 @@
           "line": 174.5,
           "side": "Over"
          },
-         "result": null
+         "result": "win"
         },
         {
          "sport": "NFL",
@@ -620,7 +620,7 @@
           "line": 1.5,
           "side": "Over"
          },
-         "result": null
+         "result": "win"
         }
        ],
        "manual": true,
@@ -631,7 +631,47 @@
         "book": "Fanatics",
         "p": 0.7208,
         "picked": "2026-12-25T13:56Z"
-       }
+       },
+       "paid": 1.543,
+       "settled": "2026-12-26T07:41Z"
+      },
+      {
+       "n": 2,
+       "stake": 15.43,
+       "status": "ready",
+       "picked": "2026-12-26T07:41Z",
+       "book": "Fanatics",
+       "p": 0.7191,
+       "ret": 1.4545,
+       "legs": [
+        {
+         "sport": "NFL",
+         "day": "2026_wk16",
+         "id": "m-00-0039164-Pass-175",
+         "label": "Anthony Richardson 175+ pass yds",
+         "kind": "Milestone",
+         "game": "CIN @ IND",
+         "start": "2026-12-26T21:30:00Z",
+         "price": -220,
+         "p": 0.7191,
+         "book": "Fanatics",
+         "projected": false,
+         "note": null,
+         "sid": null,
+         "fx": "6255289:836839486:2053946959",
+         "fd": null,
+         "offers": {
+          "Fanatics": -220,
+          "FanDuel": -225
+         },
+         "st": {
+          "pk": "NFL|00-0039164",
+          "col": 3,
+          "line": 174.5,
+          "side": "Over"
+         }
+        }
+       ]
       }
      ]
     }
@@ -1481,7 +1521,7 @@
      "id": 8,
      "started": "2026-12-22T12:26Z",
      "status": "live",
-     "balance": 20.35,
+     "balance": 28.3,
      "cashed": 0.0,
      "rungs": [
       {
@@ -1569,7 +1609,7 @@
       {
        "n": 3,
        "stake": 20.35,
-       "status": "placed",
+       "status": "won",
        "picked": "2026-12-25T19:55Z",
        "book": "DraftKings",
        "p": 0.6918,
@@ -1602,7 +1642,39 @@
           "line": 14.5,
           "side": "Over"
          },
-         "result": null
+         "result": "win"
+        }
+       ],
+       "paid": 1.3906,
+       "settled": "2026-12-26T07:41Z"
+      },
+      {
+       "n": 4,
+       "stake": 28.3,
+       "status": "projected",
+       "picked": "2026-12-26T07:41Z",
+       "book": "Fanatics",
+       "p": 0.6727,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": null,
+         "id": "proj-3149673-reb-4",
+         "label": "Pascal Siakam 4+ rebounds",
+         "kind": "Alt rebounds",
+         "game": "IND @ UTAH",
+         "start": "2026-12-26T22:00:00Z",
+         "price": -260,
+         "p": 0.6727,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 4.6 rebounds vs UTAH",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
         }
        ]
       }
@@ -2520,7 +2592,7 @@
        "n": 8,
        "stake": 97.1,
        "status": "projected",
-       "picked": "2026-12-25T23:36Z",
+       "picked": "2026-12-26T07:41Z",
        "book": "Fanatics",
        "p": 0.6726,
        "ret": 1.3846,
