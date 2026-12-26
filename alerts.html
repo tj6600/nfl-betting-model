@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TEST · betting-model alerts</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f6b3a">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="betting-model">
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
+<script src="settings.js"></script>
+<script src="live-config.js"></script>
+<style>
+:root { --bg:#f5f7f4; --panel:#fff; --ink:#18211b; --muted:#5d6b61; --line:#dde3dd; --turf:#1f6b3a; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0f1511; --panel:#161e18; --ink:#e6ece7; --muted:#95a399; --line:#27322a; --turf:#5fc27f; color-scheme: dark } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font: 16px/1.55 "Segoe UI", system-ui, sans-serif; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 32px 16px 56px; }
+.eyebrow { font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:13px; color:var(--turf); }
+h1 { font-size: 34px; line-height:1.1; margin: 6px 0 16px; }
+h2 { font-size: 19px; margin: 28px 0 6px; }
+p, li { color: var(--ink); } .muted { color: var(--muted); }
+a { color: var(--turf); }
+
+button { font: 600 16px/1 inherit; font-family: inherit; border: 0; border-radius: 10px; padding: 13px 18px; background: var(--turf); color: #fff; cursor: pointer; }
+button.ghost { background: transparent; color: var(--turf); border: 1px solid var(--line); }
+button:disabled { opacity: .5; cursor: default; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin: 18px 0; }
+table.pref { border-collapse: collapse; width: 100%; margin: 4px 0 6px; }
+table.pref th, table.pref td { padding: 8px 4px; text-align: center; border-bottom: 1px solid var(--line); font-size: 14px; }
+table.pref tbody th { text-align: left; }
+table.pref thead th { font-size: 12px; color: var(--muted, #777); font-weight: 600; }
+table.pref input { width: 22px; height: 22px; }
+.small { font-size: 13px; padding-left: 18px; } .small li { margin-bottom: 4px; }
+textarea { width: 100%; min-height: 110px; font: 13px/1.4 ui-monospace, Menlo, monospace; border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: var(--bg); color: var(--ink); word-break: break-all; }
+#status { font-weight: 600; } #status.bad { color: #b03a2e; }
+ol li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<div id="gg-test-bar" style="position:relative;background:#c62828;color:#fff;font:700 13px/1.3 system-ui,sans-serif;text-align:center;padding:6px 10px;letter-spacing:.04em">TEST SITE · changes here are not live · data copied from the live site · built Dec 26, 2:05 PM ET</div>
+
+<div class="wrap">
+<span class="eyebrow">betting-model</span>
+<h1>Alerts</h1>
+<p class="muted">Get a notification on this phone when picks and parlays post, when lines open, and when the Ladder moves. Alerts are sent by the scheduled runs, so they cost no extra Odds API credits.</p>
+
+<div class="card">
+<p style="margin-top:0"><strong>1. Pick what to hear about</strong></p>
+<table class="pref">
+<thead><tr><th></th><th>Parlays posted</th><th>Opening lines</th><th>Props posted</th><th>Ladder</th></tr></thead>
+<tbody>
+<tr><th>NFL</th><td><input type="checkbox" value="nfl.picks" aria-label="NFL parlays posted"></td><td><input type="checkbox" value="nfl.open" aria-label="NFL opening lines"></td><td><input type="checkbox" value="nfl.props" aria-label="NFL props posted"></td><td><input type="checkbox" value="ladder.nfl" aria-label="NFL Ladder"></td></tr>
+<tr><th>NBA</th><td><input type="checkbox" value="nba.picks" aria-label="NBA parlays posted"></td><td><input type="checkbox" value="nba.open" aria-label="NBA opening lines"></td><td class="muted">&ndash;</td><td><input type="checkbox" value="ladder.nba" aria-label="NBA Ladder"></td></tr>
+<tr><th>NHL</th><td><input type="checkbox" value="nhl.picks" aria-label="NHL parlays posted"></td><td><input type="checkbox" value="nhl.open" aria-label="NHL opening lines"></td><td class="muted">&ndash;</td><td><input type="checkbox" value="ladder.nhl" aria-label="NHL Ladder"></td></tr>
+</tbody>
+</table>
+<ul class="muted small">
+<li><strong>Parlays posted</strong>: the day's picks and parlays are up (NBA ~2:47 PM, NHL ~4:13 PM, NFL Monday and Saturday, and game-day injury re-prices).</li>
+<li><strong>Opening lines</strong>: NFL when the Monday opener picks post, before the lines move. NBA and NHL when the books first post lines for the next day's games.</li>
+<li><strong>Props posted</strong>: an NFL game's player props just went up at Fanatics (usually midweek for Sunday games). The board is re-priced with them right away, before the lines move.</li>
+<li><strong>Ladder</strong>: a new rung is set, a rung wins or loses, and the $10 cash-out.</li>
+</ul>
+<p><strong>2. Turn on alerts</strong></p>
+<div class="row"><button id="on">Turn on alerts</button><button id="save" class="ghost" hidden>Save choices</button><button id="test" class="ghost" disabled>Test on this phone</button></div>
+<p id="status" aria-live="polite"></p>
+</div>
+
+<div class="card" id="codebox" hidden>
+<details id="manual"><summary class="muted">Advanced: this phone's alert code (only if the automatic sign-up fails)</summary>
+<textarea id="code" readonly></textarea>
+<div class="row"><button id="copy">Copy code</button></div>
+<ol>
+<li>On GitHub, open your <strong>nfl-betting-model</strong> repository, then <strong>Settings</strong>, <strong>Secrets and variables</strong>, <strong>Actions</strong>.</li>
+<li>Tap <strong>New repository secret</strong>, name it <code>GG_PUSH</code>, paste the code as its value, and save. For a second phone, update the secret with both codes, separated by a space.</li>
+<li>Done. The next time a scheduled run posts a new board, this phone gets an alert.</li>
+</ol>
+<p class="muted">This code lets the runs send alerts to this phone only. Treat it like a password: keep it in that GitHub secret, not in chats, emails or the repository. If you turn alerts on again, a new code replaces this one.</p>
+</details>
+</div>
+
+<p class="muted" id="ios" hidden>On iPhone, alerts only work from the installed app: open this site in Safari, tap Share, then Add to Home Screen, and open this page from the betting-model icon.</p>
+<p><a href="/">Back to the board</a></p>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+// Sign-up with the site's Worker (Thomas, 2026-12-07): the code is saved there, so nobody pastes it into GitHub any more.
+// text/plain keeps it a simple request (no CORS preflight).
+const W = (window.GG_ODDS_WORKER || '').replace(/\/$/, '');
+const wpost = async (route, code) => { if (!W) throw new Error('no Worker'); const r = await fetch(W + route, {method: 'POST', body: code, headers: {'Content-Type': 'text/plain'}}); const j = await r.json().catch(() => ({})); if (!r.ok || !j.ok) throw new Error(j.error || r.status); };
+const b64u = b => btoa(typeof b === 'string' ? b : String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const say = (t, bad) => { $('#status').textContent = t; $('#status').className = bad ? 'bad' : ''; };
+const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+if (ios && !standalone) $('#ios').hidden = false;
+// Alert choices (Thomas, 2026-12-07): per sport "picks" (parlays posted) and "open" (opening lines), plus the Ladder per league.
+// Older codes said only "nfl,nba,nhl": those mean picks + opening lines for each sport and every Ladder.
+const ALL = ['nfl.picks', 'nfl.open', 'nfl.props', 'nba.picks', 'nba.open', 'nhl.picks', 'nhl.open', 'ladder.nfl', 'ladder.nba', 'ladder.nhl'];
+// NFL "Props posted" (Thomas, 2026-12-09): codes saved before it existed get it with NFL parlays (as scripts/push_alert.py does);
+// saving now writes nfl.props or nfl.noprops, so an unticked box stays off.
+const expand = list => { list = (list || []).filter(Boolean);
+  if (!list.some(x => x.includes('.'))) list = list.flatMap(x => [x + '.picks', x + '.open']).concat(['ladder.nfl', 'ladder.nba', 'ladder.nhl']);
+  if (list.includes('nfl.picks') && !list.includes('nfl.props') && !list.includes('nfl.noprops')) list = list.concat(['nfl.props']);
+  return list.filter(x => x !== 'nfl.noprops'); };
+const boxes = () => [...document.querySelectorAll('table.pref input')];
+const chosen = () => boxes().filter(i => i.checked).map(i => i.value);
+const toSave = () => { const c = chosen(); return c.includes('nfl.props') ? c : c.concat(['nfl.noprops']); };
+const tick = list => { const on = new Set(expand(list)); boxes().forEach(i => { i.checked = on.has(i.value); }); };
+const readCode = c => { try { return JSON.parse(atob(c.slice(4).replace(/-/g, '+').replace(/_/g, '/'))); } catch (e) { return null; } };
+const makeCode = j => 'gg1.' + b64u(JSON.stringify(j));
+let saved = null; try { saved = localStorage.getItem('gg-alert-code'); } catch (e) {}
+let sj = saved && readCode(saved);
+tick(sj ? String(sj.s || '').split(',') : (window.GGS ? GGS.get().alerts : ALL));
+const note = () => { if (!sj) return; const same = chosen().slice().sort().join() === expand(String(sj.s || '').split(',')).slice().sort().join(); $('#save').hidden = same; if (!same) say('Tap Save choices to use these on this phone.'); else say('Alerts are on for this phone.'); };
+boxes().forEach(i => i.addEventListener('change', note));
+// Changing choices keeps the same phone sign-up: only the list inside the code changes, saved over the old one in the Worker.
+$('#save').onclick = async () => {
+  if (!chosen().length) return say('Pick at least one alert, or leave it as it is.', true);
+  const pick = toSave();
+  const j = Object.assign({}, sj, {s: pick.join(',')}); const code = makeCode(j);
+  $('#save').disabled = true;
+  try { await wpost('/push/subscribe', code); localStorage.setItem('gg-alert-code', code); Object.assign(sj, j); if (window.GGS) GGS.set({alerts: pick}); show(code); $('#save').hidden = true; say('Saved. This phone gets the alerts ticked above.'); }
+  catch (e) { say('Could not save: ' + e.message, true); }
+  $('#save').disabled = false;
+};
+function show(code) { $('#code').value = code; $('#codebox').hidden = false; $('#test').disabled = false; }
+if (saved) { show(saved); say('Alerts are on for this phone.'); wpost('/push/subscribe', saved).catch(() => {}); }   // re-saves phones set up before the Worker list
+
+$('#on').onclick = async () => {
+  try {
+    if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window))
+      return say(ios ? 'Add betting-model to your Home Screen first, then open this page from the icon.' : 'This browser cannot get alerts. Use Chrome, or the installed app.', true);
+    const sports = toSave();
+    if (!chosen().length) return say('Pick at least one alert.', true);
+    if (window.GGS) GGS.set({alerts: sports});
+    $('#on').disabled = true; say('Asking for permission...');
+    if (await Notification.requestPermission() !== 'granted') { $('#on').disabled = false; return say('Notifications are blocked. Allow them for this app in your phone settings, then try again.', true); }
+    const reg = await navigator.serviceWorker.ready;
+    const old = await reg.pushManager.getSubscription(); if (old) await old.unsubscribe();
+    try { const oc = localStorage.getItem('gg-alert-code'); if (oc) await wpost('/push/unsubscribe', oc); } catch (e) {}
+    // A fresh signing key made on this phone: the private half only ever lives in the code below.
+    const kp = await crypto.subtle.generateKey({name: 'ECDSA', namedCurve: 'P-256'}, true, ['sign']);
+    const pub = await crypto.subtle.exportKey('raw', kp.publicKey);
+    const jwk = await crypto.subtle.exportKey('jwk', kp.privateKey);
+    const sub = (await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: pub})).toJSON();
+    const code = 'gg1.' + b64u(JSON.stringify({d: jwk.d, k: b64u(pub), e: sub.endpoint, a: sub.keys.auth, p: sub.keys.p256dh, s: sports.join(',')}));
+    try { localStorage.setItem('gg-alert-code', code); } catch (e) {}
+    saved = code; sj = readCode(code);
+    show(code);
+    try { await wpost('/push/subscribe', code); say('Alerts are on for this phone. Nothing else to do.'); }
+    catch (e) { $('#manual').open = true; say('Alerts are on, but the automatic sign-up failed (' + e.message + '). Send the code below to the site owner once.', true); }
+    $('#on').disabled = false;
+  } catch (e) { $('#on').disabled = false; say('Could not turn on alerts: ' + e.message, true); }
+};
+$('#test').onclick = async () => {
+  const reg = await navigator.serviceWorker.ready;
+  reg.showNotification('betting-model', {body: 'Alerts work on this phone.', icon: 'icons/icon-192.png', badge: 'icons/icon-192.png'});
+};
+$('#copy').onclick = async () => {
+  try { await navigator.clipboard.writeText($('#code').value); $('#copy').textContent = 'Copied'; }
+  catch (e) { $('#code').select(); document.execCommand('copy'); $('#copy').textContent = 'Copied'; }
+  setTimeout(() => $('#copy').textContent = 'Copy code', 2000);
+};
+</script>
+</body>
+</html>
