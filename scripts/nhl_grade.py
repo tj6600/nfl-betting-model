@@ -53,6 +53,57 @@ def big_dog(L, alt):
     return dog & (L.side == 'Under') & ~alt, dog & (L.side == 'Over')
 
 
+def slip_legs(games, sk, go, results):
+    """Results for Parlays tab legs (odds_log/nhl/parlays_win) that no graded pick log has: weekend matinees start before the
+    4:13 PM log, so the morning page's slips for them were never graded (Thomas, 2026-12-26). Each leg is graded from its
+    own id and label: moneyline, puck line ("DET +1.5"), total ("Over 5.5 goals"), shots and saves ("Under 1.5 shots", alt "2+")."""
+    import re
+    out = {}
+    for f in sorted(glob.glob(os.path.join(O.DIR, 'parlays_win', '*.json'))):
+        day = os.path.basename(f)[:10]
+        for m in json.load(open(f))['modes'].values():
+            for ss in list((m.get('opts') or {}).values()) + [[x] for x in m['slips'].values()]:
+                for s in ss:
+                    for L in s:
+                        k = (day, L['id'])
+                        if k in results or k in out: continue
+                        r = _grade_leg(L, day, games, sk, go, re)
+                        if r: out[k] = r
+    return out
+
+
+def _grade_leg(L, day, games, sk, go, re):
+    try:
+        away, home = L['game'].split(' @ ')
+        g = games[(games.game_date == day) & (games.home == home) & (games.away == away)]
+        if not len(g): return None
+        g = g.iloc[0]; hs, as_ = g.home_score, g.away_score
+        if hs != hs: return None
+        lid, lab = L['id'], L['label']
+        mg = lambda t: (hs - as_) if t == home else (as_ - hs)
+        num = lambda: float(re.findall(r'[-+]?\d+(?:\.\d+)?', lab.split('+')[0] if lid.split('-')[-1].startswith('alt') else lab)[-1])
+        if '-ml-' in lid:
+            return 'win' if mg(lid.rsplit('-', 1)[1]) > 0 else 'loss'
+        if '-pl-' in lid:
+            v = mg(lid.rsplit('-', 1)[1]) + float(re.findall(r'[-+]\d+(?:\.\d+)?', lab)[-1])
+            return 'push' if v == 0 else 'win' if v > 0 else 'loss'
+        if '-to-' in lid:
+            t = hs + as_ - num(); over = lid.endswith('Over')
+            return 'push' if t == 0 else 'win' if (t > 0) == over else 'loss'
+        m = re.match(r'^(\d+)-(sog|sv)-(Over|Under|alt(\d+))$', lid)
+        if not m: return None
+        pid, mk, side = int(m.group(1)), m.group(2), m.group(3)
+        src, col = (sk, 'sog') if mk == 'sog' else (go, 'saves')
+        b = src[(src.game_id == g.game_id) & (src.player_id == pid)]
+        if not len(b) or (mk == 'sv' and not bool(b.starter.iloc[0])): return 'void'
+        v = float(b[col].iloc[0])
+        if side.startswith('alt'): return 'win' if v >= int(m.group(4)) else 'loss'
+        line = num()
+        return 'push' if v == line else 'win' if (v > line) == (side == 'Over') else 'loss'
+    except Exception:
+        return None
+
+
 def main():
     games, sk, go, tg = D.load()
     logs = {}
@@ -199,6 +250,7 @@ def main():
                add_leg=lambda day, L: PD.add_leg(f"{day}|{L['id']}", day, gx(byid[(day, L['id'])]), L['price'], L['p']) if (day, L['id']) in byid else None)
     out['pending'] = PD.out()
     _lr = {}   # leg results for the Bank Builder record (bank.py)
+    for (d, i), r in slip_legs(games, sk, go, results).items(): _lr.setdefault(d, {})[i] = r
     for (d, i), r in results.items(): _lr.setdefault(d, {})[i] = r
     json.dump(_lr, open(os.path.join(O.DIR, 'leg_results.json'), 'w'))
     json.dump(out, open(os.path.join(O.DIR, 'grade_report.json'), 'w'), indent=1)

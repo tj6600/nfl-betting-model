@@ -64,11 +64,43 @@ def _gap_of(l):
 
 
 names = P.drop_duplicates('pid').set_index('pid').name
-for day, f in logs.items():
+PROP = ('pts', 'reb', 'ast', 'fg3m', 'pra')
+
+
+def _jobs():
+    """(day, log, keep, extra) to grade. keep(l) picks the log's rows; extra=True rows only feed leg_results.json.
+    The record grades each day's graded log (the last before the first tip). When an early tip came before the props were
+    posted (Christmas 2026: noon tip, 2:47 PM board), a game with no player props in that log takes them from the first later
+    log saved before that game's own tip, so its props are graded as shown (Thomas, 2026-12-26). Every other log of the day
+    is graded too, but only for leg_results.json, so Parlays tab / Bank / Multi slips picked from any board get a result."""
+    by = {}
+    for f in sorted(glob.glob(os.path.join(O.DIR, 'picks', '*.csv'))):
+        by.setdefault(os.path.basename(f)[:10], []).append(f)
+    for day, f in logs.items():
+        yield day, f, None, False
+        G0 = pd.read_csv(f, usecols=['gid', 'market'])
+        have = set(G0[G0.market.isin(PROP)].gid)
+        taken = set()
+        for f2 in by.get(day, []):
+            if f2 == f: continue
+            t2 = pd.to_datetime(stamp_of(f2), format='%Y-%m-%dT%H%MZ', utc=True)
+            tips = {r.game_id: pd.Timestamp(r.tip).tz_localize('America/New_York') for r in G[G.date.astype(str) == day].itertuples() if isinstance(r.tip, str)}
+            L2 = pd.read_csv(f2, usecols=['gid', 'market'])
+            fill = {g for g in set(L2[L2.market.isin(PROP)].gid) - have - taken if g in tips and tips[g] > t2}
+            taken |= fill
+            if fill: yield day, f2, (lambda l, fill=fill: l.gid in fill and l.market in PROP), False
+            yield day, f2, (lambda l, fill=fill: not (l.gid in fill and l.market in PROP)), True
+
+
+extra_rows, _seen = [], set()
+for day, f, keep, extra in _jobs():
     L = pd.read_csv(f); st = stamp_of(f)
     cp = closing_props(day, st); cg = closing_games(day, st)
     if cp is not None and len(cp): cp = cp.assign(k=key(cp.player))
     for l in L.itertuples():
+        if keep is not None and not keep(l): continue
+        if extra and (day, l.id) in _seen: continue
+        _seen.add((day, l.id))
         r = dict(day=day, id=l.id, kind=l.kind, label=l.label, price=l.price, p=l.p, edge=l.edge, cat=l.cat if isinstance(l.cat, str) else '',
                  suggested=bool(l.suggested), flagged=bool(l.flagged), result=None, profit=None, clv=None, nv_move=None, close_line=None,
                  gid=l.gid, game=l.game, market=l.market, side=l.side, line=l.line, pid=l.pid, alt=bool(getattr(l, 'alt', False) == True), pre=True,
@@ -129,7 +161,7 @@ for day, f in logs.items():
                             r['clv'] = 'beat' if nv1 - nv0 >= 0.005 else 'lost' if nv0 - nv1 >= 0.005 else 'flat'
         if r['result'] in ('win', 'loss', 'push'):
             r['profit'] = round(dec(l.price) - 1, 3) if r['result'] == 'win' else -1.0 if r['result'] == 'loss' else 0.0
-        rows.append(r)
+        (extra_rows if extra else rows).append(r)
 
 R = pd.DataFrame(rows)
 os.makedirs(O.DIR, exist_ok=True)
@@ -236,7 +268,7 @@ PZ.pending(O.DIR, _res, PD, since=_since, logs=PLOGS,
 rep['pending'] = PD.out()
 # leg results for the Bank Builder record (bank.py)
 _lr = {}
-for r in rows:
+for r in extra_rows + rows:   # the record's own rows win when a leg id is in both
     if r['result']: _lr.setdefault(r['day'], {})[r['id']] = r['result']
 json.dump(_lr, open(os.path.join(O.DIR, 'leg_results.json'), 'w'))
 json.dump(rep, open(os.path.join(O.DIR, 'grade_report.json'), 'w'), indent=1)

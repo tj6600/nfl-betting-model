@@ -191,7 +191,7 @@ def moneylines():
             hb = 'fanatics' if str(g.loc[gid, 'gameday'])[:10] >= BK.SINCE and (q.book == 'fanatics').any() else 'draftkings'
             dk = q[q.book == hb]
             if dk.empty: continue
-            first = dk.taken_at.min(); q = q[q.taken_at == q[q.taken_at >= first].groupby('book').taken_at.transform('min')]
+            first = dk.taken_at.min(); q = q[q.taken_at >= first]; q = q[q.taken_at == q.groupby('book').taken_at.transform('min')]   # each book's first snapshot from then on
             best = None
             for x in pg.itertuples():
                 nv = []
