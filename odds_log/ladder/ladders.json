@@ -682,38 +682,77 @@
        "n": 3,
        "stake": 22.44,
        "status": "ready",
-       "picked": "2026-12-27T00:31Z",
-       "book": "Fanatics",
-       "p": 0.7005,
-       "ret": 1.5556,
+       "picked": "2026-12-27T06:32Z",
+       "book": "DraftKings",
+       "p": 0.6897,
+       "ret": 1.4519,
        "legs": [
         {
          "sport": "NFL",
          "day": "2026_wk16",
-         "id": "y-00-0039915-Recs-Under-5.5",
-         "label": "Ladd McConkey Under 5.5 receptions",
-         "kind": "Recs",
-         "game": "LAC @ MIA",
+         "id": "m-00-0040870-Rec-10",
+         "label": "Ja'Kobi Lane 10+ rec yds",
+         "kind": "Milestone",
+         "game": "CLE @ BAL",
          "start": "2026-12-27T18:00:00Z",
-         "price": -180,
-         "p": 0.7005,
-         "book": "Fanatics",
+         "price": -551,
+         "p": 0.8438,
+         "book": "DraftKings",
          "projected": false,
          "note": null,
-         "sid": null,
-         "fx": "6246399:838199693:2057066748",
+         "sid": "0QA399339313#2413211275_13L88808Q1-563917321Q20",
+         "fx": null,
          "fd": null,
          "offers": {
-          "Fanatics": -180
+          "DraftKings": -551,
+          "FanDuel": -750,
+          "Fanatics": -950
          },
          "st": {
-          "pk": "NFL|00-0039915",
-          "col": 5,
-          "line": 5.5,
-          "side": "Under"
+          "pk": "NFL|00-0040870",
+          "col": 6,
+          "line": 9.5,
+          "side": "Over"
+         }
+        },
+        {
+         "sport": "NFL",
+         "day": "2026_wk16",
+         "id": "m-00-0033106-Pass-200",
+         "label": "Jared Goff 200+ pass yds",
+         "kind": "Milestone",
+         "game": "NYG @ DET",
+         "start": "2026-12-29T01:15:00Z",
+         "price": -437,
+         "p": 0.8174,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA399475628#2414046075_13L88808Q11625228795Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -437,
+          "FanDuel": -500,
+          "Fanatics": -650
+         },
+         "st": {
+          "pk": "NFL|00-0033106",
+          "col": 3,
+          "line": 199.5,
+          "side": "Over"
          }
         }
-       ]
+       ],
+       "manual": true,
+       "was": {
+        "labels": [
+         "Ladd McConkey Under 5.5 receptions"
+        ],
+        "book": "Fanatics",
+        "p": 0.7005,
+        "picked": "2026-12-27T00:31Z"
+       }
       }
      ]
     }
