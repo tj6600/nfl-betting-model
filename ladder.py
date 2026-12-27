@@ -607,7 +607,7 @@ CSS = """
 .rrow summary { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); cursor: pointer; padding: 4px 0; list-style: none; min-height: 28px; align-items: center; }
 .rrow summary::-webkit-details-marker { display: none; }
 .chkbtn { align-self: flex-start; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: 700 14px var(--display); letter-spacing: .04em; text-transform: uppercase; cursor: pointer; }
-.chkbtn[aria-busy="true"] { opacity: .6; } .chkbtn .ico { font-size: 16px; margin-right: 4px; }
+.chkbtn[aria-busy="true"] { opacity: .6; } .chkbtn:disabled { cursor: default; } .chkbtn .ico { font-size: 16px; margin-right: 4px; }
 .rfbox { font-size: 13px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: var(--bg); }
 .rfbox ul { margin: 6px 0 0; padding-left: 18px; } .rfbox li { margin: 2px 0; } .rfnote { color: var(--muted); margin-top: 6px; }
 .rfmsg { font-size: 12px; margin: -4px 0 0; } .rfmsg.ok { color: var(--pos); } .rfmsg.bad { color: var(--neg); }
@@ -632,8 +632,68 @@ document.querySelectorAll('.league').forEach((sec) => sec.querySelectorAll('butt
   const c = sec.querySelector(`.pastrung[data-n="${b.dataset.past}"]`);
   if (open && c) c.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 })));
+// Wait countdown (Thomas, 2026-12-27: "make it so there is a countdown and the message stays up until it has refreshed"):
+// once Check results moves the ladder on, or Refresh chance starts a recheck, both buttons on that rung lock, the tapped one
+// counts down from 3:00, the message stays put (also after a reload, via localStorage) and the page reloads itself as soon
+// as the rebuilt Ladder is live (this league's open rung looks different), checked every 20 s after the first minute.
+const WAIT_MS = 180000, GIVEUP_MS = 600000;
+const wKey = (lg) => 'gg_ladder_wait_' + lg;
+const openCard = (root, lg) => { const sec = root.querySelector(`.league[data-lg="${lg}"]`);
+  return sec ? [...sec.querySelectorAll('.card')].find((c) => c.querySelector('.chkbtn')) : null; };
+const rungSig = (root, lg) => { const c = openCard(root, lg); if (!c) return '';
+  const h = c.querySelector('h2'), k = c.querySelector('.chkbtn:not(.rfbtn)'), r = c.querySelector('.rfbtn');
+  return [h ? h.textContent : '', k ? k.dataset.chk : '', r ? r.dataset.at : ''].join('|'); };
+const mmss = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+function ladWait(lg, st) {
+  const card = openCard(document, lg); if (!card) return;
+  const btns = [...card.querySelectorAll('.chkbtn')], mine = card.querySelector(st.kind === 'rf' ? '.rfbtn' : '.chkbtn:not(.rfbtn)');
+  const msg = card.querySelector(st.kind === 'rf' ? '.rfmsg' : '.chkmsg'), label = mine ? mine.innerHTML : '';
+  const verb = st.kind === 'rf' ? 'Rechecking' : 'Updating';
+  btns.forEach((b) => { b.disabled = true; b.setAttribute('aria-busy', 'true'); });
+  let stop = false;
+  const tick = () => {
+    if (stop) return;
+    const gone = Date.now() - st.t, left = WAIT_MS - gone;
+    if (gone > GIVEUP_MS) {
+      stop = true; try { localStorage.removeItem(wKey(lg)); } catch (e) {}
+      btns.forEach((b) => { b.disabled = false; b.setAttribute('aria-busy', 'false'); }); if (mine) mine.innerHTML = label;
+      if (msg) { msg.textContent = 'This is taking longer than usual. Pull down to reload in a minute.'; msg.className = msg.className.split(' ')[0] + ' muted'; }
+      return;
+    }
+    if (mine) mine.innerHTML = `<span class="ico">⏳</span> ${verb}… ${left > 0 ? mmss(left) : ''}`;
+    if (msg) { msg.textContent = st.head + (left > 0 ? ` This page updates by itself in ${mmss(left)}.` : ' Almost done: this page reloads by itself in a moment.');
+      msg.className = msg.className.split(' ')[0] + ' ' + (st.cls || 'ok'); }
+    setTimeout(tick, 1000);
+  };
+  const poll = async () => {   // the rebuilt page shows a different open rung (new rung, or this rung's new "rechecked" time)
+    if (stop) return;
+    try {
+      const h = await (await fetch(location.pathname + '?r=' + Date.now(), { cache: 'no-store' })).text();
+      if (rungSig(new DOMParser().parseFromString(h, 'text/html'), lg) !== st.sig) {
+        stop = true; try { localStorage.removeItem(wKey(lg)); } catch (e) {}
+        if (msg) msg.textContent = 'Updated. Reloading…';
+        location.reload(); return;
+      }
+    } catch (e) {}
+    setTimeout(poll, 20000);
+  };
+  tick();
+  setTimeout(poll, Math.max(0, st.t + 60000 - Date.now()));
+}
+function ladStart(lg, kind, head, cls) {
+  const st = { t: Date.now(), sig: rungSig(document, lg), kind, head, cls };
+  try { localStorage.setItem(wKey(lg), JSON.stringify(st)); } catch (e) {}
+  ladWait(lg, st);
+}
+document.querySelectorAll('.league').forEach((sec) => {   // a wait started before a reload keeps counting down
+  const lg = sec.dataset.lg; let st = null;
+  try { st = JSON.parse(localStorage.getItem(wKey(lg)) || 'null'); } catch (e) {}
+  if (!st) return;
+  if (Date.now() - st.t < GIVEUP_MS && rungSig(document, lg) === st.sig) ladWait(lg, st);
+  else try { localStorage.removeItem(wKey(lg)); } catch (e) {}
+});
 // Check results: grade the open rung's legs from ESPN right away (liveCheck in head.html, as the record pages' Refresh results)
-document.querySelectorAll('.chkbtn').forEach((b) => b.addEventListener('click', async () => {
+document.querySelectorAll('.chkbtn:not(.rfbtn)').forEach((b) => b.addEventListener('click', async () => {
   if (b.getAttribute('aria-busy') === 'true' || typeof liveCheck !== 'function') return;
   b.setAttribute('aria-busy', 'true');
   const card = b.closest('.card'), msg = card.querySelector('.chkmsg'), legs = JSON.parse(b.dataset.chk), store = 'ladder-' + b.dataset.sport;
@@ -646,15 +706,17 @@ document.querySelectorAll('.chkbtn').forEach((b) => b.addEventListener('click', 
     const lost = rs.includes('loss'), won = rs.length && rs.every((r) => r === 'win' || r === 'push' || r === 'void');
     if (lost || won) {   // move the ladder on: the Worker starts the Ladder workflow, which grades, picks the next rung and commits
       say((lost ? 'This rung lost.' : 'This rung won!') + ' Moving the ladder on…', lost ? 'bad' : 'ok');
-      let note = '';
+      const head = lost ? 'This rung lost. A new ladder starts at $10.' : 'This rung won! The next rung is on its way.';
       try {
         const r = await fetch((window.GG_ODDS_WORKER || '') + '/ladder-update', { cache: 'no-store' });
         const j = await r.json().catch(() => ({}));
         if (!r.ok || !j.ok) throw new Error(j.error || r.status);
-        note = ' The next rung is on its way: this page reloads in about 3 minutes.';
-        setTimeout(() => location.reload(), 180000);
-      } catch (e) { note = ' The ladder moves on at the next scheduled update (automatic update is not switched on yet).'; console.log('ladder update', e && e.message); }
-      say((lost ? 'This rung lost. A new ladder starts at $10.' : 'This rung won!') + note, lost ? 'bad' : 'ok');
+        ladStart(b.dataset.sport.toUpperCase(), 'chk', head, lost ? 'bad' : 'ok');
+        return;
+      } catch (e) {
+        console.log('ladder update', e && e.message);
+        say((lost ? 'This rung lost. A new ladder starts at $10.' : 'This rung won!') + ' The ladder moves on at the next scheduled update (automatic update is not switched on yet).', lost ? 'bad' : 'ok');
+      }
     }
   } catch (e) { console.log('ladder check failed', e && e.message); say('Could not reach ESPN. Check the connection and try again.', 'bad'); }
   b.setAttribute('aria-busy', 'false');
@@ -663,25 +725,14 @@ document.querySelectorAll('.chkbtn').forEach((b) => b.addEventListener('click', 
 document.querySelectorAll('.rfbtn').forEach((b) => b.addEventListener('click', async () => {
   if (b.getAttribute('aria-busy') === 'true') return;
   b.setAttribute('aria-busy', 'true');
-  const msg = b.nextElementSibling, lg = b.dataset.lg, was = b.dataset.at;
+  const msg = b.nextElementSibling, lg = b.dataset.lg;
   const say = (t, c) => { msg.textContent = t; msg.className = 'rfmsg ' + (c || 'muted'); };
   say('Asking for a recheck…');
   try {
     const r = await fetch((window.GG_ODDS_WORKER || '') + '/ladder-refresh/' + lg, { cache: 'no-store' });
     const j = await r.json().catch(() => ({}));
     if (!r.ok || !j.ok) throw new Error(j.error || r.status);
-    say(j.note || 'Rechecking odds, injuries and the AI read. This page updates by itself in about 3 minutes.', 'ok');
-    const t0 = Date.now();
-    const poll = async () => {   // the rebuilt page carries this rung's new "rechecked" time (or a new rung)
-      try {
-        const h = await (await fetch(location.pathname + '?r=' + Date.now(), { cache: 'no-store' })).text();
-        const d = new DOMParser().parseFromString(h, 'text/html'), nb = d.querySelector(`.rfbtn[data-lg="${lg}"]`);
-        if (!nb || nb.dataset.at !== was) { location.reload(); return; }
-      } catch (e) {}
-      if (Date.now() - t0 < 480000) setTimeout(poll, 20000);
-      else { say('Still working on it. Pull down to reload in a minute.', 'muted'); b.setAttribute('aria-busy', 'false'); }
-    };
-    setTimeout(poll, 60000);
+    ladStart(lg.toUpperCase(), 'rf', j.note ? 'A recheck of this rung is already running.' : 'Rechecking odds, injuries and the AI read.');
   } catch (e) {
     console.log('ladder refresh', e && e.message);
     const m = String(e && e.message || '');
