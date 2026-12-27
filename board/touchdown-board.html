@@ -675,7 +675,7 @@ function renderParlayHist(H, o) {
   const ph = mk('div', 'phead'); ph.append(mk('h2', null, 'Past slips'), mk('span', null, `${usd(stake)} a slip`)); pc2.append(ph);
   const op = mk('div', 'opts');
   const fl = mk('div', 'chips'); fl.setAttribute('role', 'group'); fl.setAttribute('aria-label', 'Show');
-  [['all', 'All'], ['won', 'Won'], ['lost', 'Lost'], ['star', '★ only']].forEach(([k, lab]) => {
+  [['all', 'All'], ['settled', 'Settled'], ['won', 'Won'], ['lost', 'Lost'], ['wait', 'Waiting'], ['star', '★ only']].forEach(([k, lab]) => {   // Settled + Waiting (Thomas, 2026-12-27)
     const b = mk('button', 'chip', lab); b.type = 'button'; b.setAttribute('aria-pressed', st.filt === k);
     b.onclick = () => { if (st.filt !== k) { st.filt = k; rerender(); } }; fl.append(b);
   });
@@ -684,7 +684,7 @@ function renderParlayHist(H, o) {
   sel.onchange = () => { st.size = sel.value; rerender(); };
   op.append(fl, sel); pc2.append(op);
   const show = rows.filter((r) => (st.size === 'all' || (st.size === '4' ? r.size >= 4 : r.size === +st.size))
-    && (st.filt === 'all' || (st.filt === 'won' && r.out === 'W') || (st.filt === 'lost' && r.out === 'L') || (st.filt === 'star' && r.star)));
+    && (st.filt === 'all' || (st.filt === 'settled' && r.out !== 'P') || (st.filt === 'won' && r.out === 'W') || (st.filt === 'lost' && r.out === 'L') || (st.filt === 'wait' && r.out === 'P') || (st.filt === 'star' && r.star)));
   const days = [...new Set(show.map((r) => r.d))].sort().reverse();
   const nDays = o._days || 3;
   const MARK = { win: '✓', loss: '✗', void: '–', push: '–' }, BADGE = { W: 'Won', L: 'Lost', V: 'Push', P: 'Waiting' };

@@ -281,19 +281,22 @@
     const u = (x) => `${x > 0 ? '+' : ''}${x.toFixed(2)}u`;
     const det = el('details', 'sgpast gp-past'); det.append(el('summary', null, `Past slips (${slips.length})`));
     const body = el('div'); det.append(body);
+    // All / Settled / Won / Lost / Waiting, always all five, remembered between visits (Thomas, 2026-12-27)
+    const FILT = [['all', 'All'], ['settled', 'Settled'], ['won', 'Won'], ['lost', 'Lost'], ['open', 'Waiting']];
+    const fits = (x, k) => k === 'all' || (k === 'settled' ? ['won', 'lost', 'push'].includes(x.result) : k === 'open' ? !['won', 'lost', 'push'].includes(x.result) : x.result === k);
     let filt = 'all', shown = o.cap || 40;
+    try { const f = localStorage.getItem('gg-past-filt'); if (FILT.some(([k]) => k === f)) filt = f; } catch (e) {}
     const draw = () => {
       body.replaceChildren();
       const chips = el('div', 'gp-chips'); chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', 'Show');
-      for (const [k, t] of [['all', 'All'], ['won', 'Won'], ['lost', 'Lost'], ['open', 'Waiting']]) {
-        const n = k === 'all' ? slips.length : slips.filter((x) => x.result === k).length;
-        if (k !== 'all' && !n) continue;
+      for (const [k, t] of FILT) {
+        const n = slips.filter((x) => fits(x, k)).length;
         const b = el('button', null, `${t} ${n}`); b.type = 'button'; b.setAttribute('aria-pressed', filt === k);
-        b.onclick = () => { filt = k; shown = o.cap || 40; draw(); }; chips.append(b);
+        b.onclick = () => { filt = k; shown = o.cap || 40; try { localStorage.setItem('gg-past-filt', k); } catch (e) {} draw(); }; chips.append(b);
       }
       body.append(chips);
-      const xs = slips.filter((x) => filt === 'all' || x.result === filt);
-      if (!xs.length) { body.append(el('p', 'gp-empty', 'No slips here.')); return; }
+      const xs = slips.filter((x) => fits(x, filt));
+      if (!xs.length) { body.append(el('p', 'gp-empty', `No ${filt === 'all' ? '' : FILT.find(([k]) => k === filt)[1].toLowerCase() + ' '}slips here.`)); return; }
       let last = null;
       for (const x of xs.slice(0, shown)) {
         const k = when(x);
