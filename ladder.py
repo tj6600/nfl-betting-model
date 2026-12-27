@@ -38,6 +38,10 @@ P_MIN = 0.60
 CASH_RUNG, CASH_AMT = 5, 10.0        # take $10 out once rung 5 is won (Thomas, 2026-12-06: "change the $10 takeout to rung 5 not 3")
 PROJ_SHRINK = 0.975                  # a projection must beat a real line by 2.5% to be picked over it
 SWITCH_MIN = 0.01                    # a "Lines out" rung switches to a new pick only if it is 1+ point likelier
+FREEZE_MIN = 120                     # ...and not inside 2 hours of its first game (NFL inactives come out 90 minutes before
+                                     # kickoff; 2026-12-26 a 3:28 PM switch put Thomas's Richardson rung on Chase Brown, inactive)
+INJ_SKIP = {'NFL': ('Out', 'Doubtful', 'Questionable'), 'NBA': ('Out', 'Doubtful'), 'NHL': ('Out', 'Doubtful')}
+ESPN_AB = {'NFL': {'WAS': 'WSH', 'LA': 'LAR'}, 'NHL': {'NJD': 'NJ', 'TBL': 'TB', 'LAK': 'LA', 'SJS': 'SJ'}, 'NBA': {'UTA': 'UTAH'}}
 DAY_PENALTY = 0.003                  # 0.3 points a day: a later game has to be that much likelier to wait for it
 LEAD_MIN = int(os.environ.get('LADDER_LEAD_MIN', 20))   # no leg whose game starts within 20 minutes (5 in the Sunday
                                      # 4 PM run, scripts/nfl_ladder_live.py, so a 4:25 PM game can follow a 1 PM rung)
@@ -130,6 +134,24 @@ BOOKS = ('Fanatics', 'DraftKings', 'FanDuel')   # best price across all three (T
                                                 # choice from the best of those three sports book"); the page says where to bet
 
 
+def hurt(sport):
+    """{(ESPN team, player key)} on ESPN's injury report with a status that keeps a player off a rung (free; {} if ESPN fails).
+    NFL Questionable counts too: Chase Brown (ankle, Questionable) was inactive 2026-12-26 after the ladder picked him."""
+    if ('hurt', sport) not in _CANDS:
+        import airead as AI
+        _CANDS[('hurt', sport)] = {(t, AI.key(r.get('name') or '')) for t, rows in AI.espn_injuries(sport.lower()).items()
+                                   for r in rows if r.get('status') in INJ_SKIP[sport]}
+    return _CANDS[('hurt', sport)]
+
+
+def is_hurt(L, who):
+    """Is this leg's player on the injury report? Matched by name within the game's two teams (names repeat across teams)."""
+    import airead as AI
+    H = hurt(L['sport'])
+    k = AI.key(who)
+    return any((ESPN_AB[L['sport']].get(t, t), k) in H for t in L['game'].split(' @ '))
+
+
 def real_legs(now):
     import bank
     out, offers = [], {}
@@ -139,6 +161,7 @@ def real_legs(now):
         if L['kind'] in GAME_KINDS or L.get('flag') or L.get('flags'): continue
         if not price_ok(L) or L['p'] < P_MIN: continue
         w = bank._who(L)
+        if is_hurt(L, w[1] if w else L['label'].replace(' anytime TD', '')): continue
         out.append(dict(sport=L['sport'], day=L['day'], id=L['id'], label=L['label'], kind=L['kind'], game=L['game'], start=L['start'],
                         price=int(L['price']), p=float(L['p']), book=L['book'], who=w[1] if w else L['label'], projected=False,
                         sid=L.get('sid'), fx=L.get('fx'), fd=L.get('fd'), note=(L.get('st') or {}).get('note'), st=L.get('st')))
@@ -150,7 +173,7 @@ def proj_legs(now, have):
     import ladder_proj as LP
     out = []
     for L in LP.legs(now, 7, have):
-        if price_ok(L) and L['p'] >= P_MIN: out.append(L)
+        if price_ok(L) and L['p'] >= P_MIN and not is_hurt(L, L.get('who') or L['label']): out.append(L)
     return out
 
 
@@ -248,7 +271,8 @@ def step1(S, now, cands_fn, res):
                     cur = {key(L): L for L in C if not L['projected'] and L['book'] == R['book']}
                     have = [cur.get(key(L)) for L in R['legs']]
                     p_old = math.prod(L['p'] for L in have) if all(have) else 0.0
-                    if math.prod(L['p'] for L in ls) >= p_old + SWITCH_MIN:
+                    soon = min(_t(x['start']) for x in R['legs']) - dt.timedelta(minutes=FREEZE_MIN) <= now
+                    if math.prod(L['p'] for L in ls) >= p_old + SWITCH_MIN and not (soon and all(have)):
                         N = _rung_from(ls, R['n'], lad['balance'], stamp)
                         N['was'] = dict(labels=[L['label'] for L in R['legs']], book=R['book'], p=R['p'], picked=R['picked'])
                         lad['rungs'][-1] = N
