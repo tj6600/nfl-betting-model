@@ -618,14 +618,7 @@ function renderWinRecord(W, period, sub) {
     tr.lastChild.className = g.units >= 0 ? 'pos' : 'neg'; tb.append(tr);
   }
   const wrap = el('div', 'sgtabw'); wrap.append(tb); sec.append(wrap);
-  const det = el('details', 'sgpast'); det.append(el('summary', null, `Past slips (${W.slips.length})`));
-  for (const x of W.slips.slice(0, 60)) {
-    const r = el('div', 'sgslip ' + x.result);
-    r.append(el('b', null, `Week ${x.week} · ${W.names[x.key] || x.key} · ${x.n} legs${x.opt > 1 ? ` · option ${x.opt}` : ''} · ${x.result === 'won' ? 'WON ' + u(x.units) : x.result === 'lost' ? 'lost' : x.result === 'push' ? 'push' : 'not graded yet'}`));
-    for (const L of x.legs) r.append(el('div', null, `${L.r === 'win' ? '✓' : L.r === 'loss' ? '✗' : L.r === 'push' || L.r === 'void' ? '–' : '·'} ${L.label} (${L.game}) ${fmtOdds(L.price)} · ${pct(L.p)}`));
-    det.append(r);
-  }
-  sec.append(det);
+  if (window.GGW && GGW.past) sec.append(GGW.past(W, { when: (x) => x.week, label: (k) => `Week ${k}`, cap: 60 }));   // shared past-slips list (site/sugwin.js)
   sec.append(el('p', 'sgnote', 'Each slip is graded as the Parlays tab showed it right before its window\'s first kickoff (the touchdown parlay and best combo: before Sunday\'s first game). Every option is graded, 1 unit a slip at Fanatics\' leg prices multiplied; a same-game parlay pays differently in the app.' + (sub ? '' : ' Weeks 12-15 were rebuilt from the boards saved before each kickoff, since the Parlays tab didn\'t exist yet.') + ' "All of Sunday" overlaps the Sunday windows, so the totals above leave it out.'));
   return sec;
 }

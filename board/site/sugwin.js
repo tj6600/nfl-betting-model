@@ -140,17 +140,119 @@
       tr.lastChild.className = g.units >= 0 ? 'pos' : 'neg'; tb.append(tr);
     }
     const tw = el('div', 'sgtabw'); tw.style.overflowX = 'auto'; tw.append(tb); sec.append(tw);
-    const det = el('details', 'sgpast'); det.append(el('summary', null, `Past slips (${W.slips.length})`));
-    for (const x of W.slips.slice(0, 80)) {
-      const r = el('div', 'sgslip ' + x.result);
-      r.append(el('b', null, `${x.day} · ${W.names[x.key] || x.key} · ${x.n} legs${x.opt > 1 ? ` · option ${x.opt}` : ''} · ${x.result === 'won' ? 'WON ' + u(x.units) : x.result === 'lost' ? 'lost' : x.result === 'push' ? 'push' : 'not graded yet'}`));
-      for (const L of x.legs) r.append(el('div', null, `${L.r === 'win' ? '✓' : L.r === 'loss' ? '✗' : L.r ? '–' : '·'} ${L.label} (${L.game}) ${fo(L.price)} · ${pct(L.p)}`));
-      det.append(r);
-    }
-    sec.append(det);
+    sec.append(past(W, { when: (x) => x.day, cap: 80 }));
     sec.append(el('p', 'sgnote', W.note || 'Each slip is graded as the Parlays tab showed it right before its window\'s first tip (best combo: before its first game). Every option counts, 1 unit a slip at the legs\' prices multiplied; a same-game parlay pays differently in the app. "Whole slate" overlaps the other windows, so the totals leave it out.'));
     return sec;
   }
 
-  window.GGW = { parlays, record };
+  // Past slips list (Thomas, 2026-12-27: "easier to see what hit/missed, a little congested"): grouped by day (NFL: week), each slip a
+  // card with a WON/LOST badge, legs hit count and units on top, then one row per leg with a green ✓ / red ✗ circle, the game and
+  // chance on a small second line and the price on the right. Chips filter All / Won / Lost / Waiting.
+  // W: daywin/winrec report (slips newest first, names), o.when(x) -> day key or label, o.label(key) -> heading, o.cap
+  const RES = { won: ['Won', 'won'], lost: ['Lost', 'lost'], push: ['Push', 'push'], open: ['Waiting', 'open'] };
+  const MK = { win: ['✓', 'win'], loss: ['✗', 'loss'], push: ['–', 'push'], void: ['–', 'push'] };
+  const dayName = (d) => { const x = new Date(String(d).slice(0, 10) + 'T12:00:00'); return isNaN(x) ? String(d) : x.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); };
+  function style() {
+    if (document.getElementById('gg-past-css')) return;
+    const st = el('style'); st.id = 'gg-past-css';
+    st.textContent = `
+.gp-past > summary { cursor: pointer; font: 700 16px var(--display, inherit); padding: 10px 0; }
+.gp-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 2px; }
+.gp-chips button { font: 600 13px var(--body, inherit); padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+.gp-chips button[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+.gp-day { display: flex; justify-content: space-between; gap: 8px; font: 700 13px var(--body, inherit); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 18px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+.gp-day span + span { text-transform: none; }
+.gp-day .pos { color: var(--pos); } .gp-day .neg { color: var(--neg); }
+.gp-slip { border: 1px solid var(--line); border-left: 5px solid var(--line); border-radius: 10px; padding: 10px 12px 6px; margin: 0 0 10px; background: var(--panel); }
+.gp-slip.won { border-left-color: var(--pos); background: var(--turf-soft); }
+.gp-slip.lost { border-left-color: var(--neg); }
+.gp-top { display: flex; align-items: center; gap: 8px; }
+.gp-bd { font: 800 11.5px var(--body, inherit); letter-spacing: .05em; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; background: var(--bg); color: var(--muted); flex: 0 0 auto; }
+.gp-bd.won { background: var(--pos); color: var(--panel); } .gp-bd.lost { background: var(--neg); color: var(--panel); }
+.gp-name { font: 700 15px var(--body, inherit); flex: 1; min-width: 0; }
+.gp-u { font: 700 16px var(--display, inherit); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gp-u.pos { color: var(--pos); } .gp-u.neg { color: var(--neg); } .gp-u.dim { color: var(--muted); }
+.gp-sub { font-size: 12.5px; color: var(--muted); margin: 3px 0 6px; }
+.gp-sub b { color: var(--ink); }
+.gp-leg { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); }
+.gp-mk { width: 22px; height: 22px; flex: 0 0 22px; border-radius: 50%; display: grid; place-items: center; font: 800 13px/1 var(--body, inherit); background: var(--bg); color: var(--muted); box-shadow: inset 0 0 0 1.5px var(--line); }
+.gp-mk.win { background: var(--pos); color: var(--panel); box-shadow: none; }
+.gp-mk.loss { background: var(--neg); color: var(--panel); box-shadow: none; }
+.gp-lb { flex: 1; min-width: 0; font-size: 14.5px; line-height: 1.25; color: var(--ink); }
+.gp-lb small { display: block; font-size: 12px; color: var(--muted); margin-top: 1px; }
+.gp-leg.loss .gp-lb { color: var(--neg); font-weight: 600; }
+.gp-leg.loss .gp-lb small { color: var(--muted); font-weight: 400; }
+.gp-leg.push .gp-lb { text-decoration: line-through; color: var(--muted); }
+.gp-pr { font-size: 13.5px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gp-more { display: block; width: 100%; font: 600 14px var(--body, inherit); color: var(--turf); background: none; border: 0; padding: 10px; cursor: pointer; }
+.gp-empty { color: var(--muted); font-size: 14px; margin: 10px 0; }`;
+    document.head.append(st);
+  }
+  function past(W, o) {
+    style();
+    o = o || {};
+    const when = o.when || ((x) => x.day), label = o.label || dayName, slips = W.slips || [];
+    const u = (x) => `${x > 0 ? '+' : ''}${x.toFixed(2)}u`;
+    const det = el('details', 'sgpast gp-past'); det.append(el('summary', null, `Past slips (${slips.length})`));
+    const body = el('div'); det.append(body);
+    let filt = 'all', shown = o.cap || 40;
+    const draw = () => {
+      body.replaceChildren();
+      const chips = el('div', 'gp-chips'); chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', 'Show');
+      for (const [k, t] of [['all', 'All'], ['won', 'Won'], ['lost', 'Lost'], ['open', 'Waiting']]) {
+        const n = k === 'all' ? slips.length : slips.filter((x) => x.result === k).length;
+        if (k !== 'all' && !n) continue;
+        const b = el('button', null, `${t} ${n}`); b.type = 'button'; b.setAttribute('aria-pressed', filt === k);
+        b.onclick = () => { filt = k; shown = o.cap || 40; draw(); }; chips.append(b);
+      }
+      body.append(chips);
+      const xs = slips.filter((x) => filt === 'all' || x.result === filt);
+      if (!xs.length) { body.append(el('p', 'gp-empty', 'No slips here.')); return; }
+      let last = null;
+      for (const x of xs.slice(0, shown)) {
+        const k = when(x);
+        if (k !== last) {   // day header with that day's record
+          last = k;
+          const g = xs.filter((y) => when(y) === k && (y.result === 'won' || y.result === 'lost'));
+          const w = g.filter((y) => y.result === 'won').length, un = g.reduce((a, y) => a + (y.units || 0), 0);
+          const h = el('div', 'gp-day'); h.append(el('span', null, label(k)));
+          const r = el('span', g.length ? (un >= 0 ? 'pos' : 'neg') : null, g.length ? `${w}-${g.length - w} · ${u(un)}` : 'waiting');
+          h.append(r); body.append(h);
+        }
+        body.append(slipCard(W, x, u));
+      }
+      if (xs.length > shown) {
+        const b = el('button', 'gp-more', `Show ${Math.min(40, xs.length - shown)} more`); b.type = 'button';
+        b.onclick = () => { shown += 40; draw(); }; body.append(b);
+      }
+    };
+    draw();
+    return det;
+  }
+  function slipCard(W, x, u) {
+    const r = RES[x.result] || RES.open, c = el('div', 'gp-slip ' + r[1]);
+    const top = el('div', 'gp-top');
+    top.append(el('span', 'gp-bd ' + r[1], r[0]), el('span', 'gp-name', `${x.n || x.legs.length}-leg · ${(W.names || {})[x.key] || x.key || 'Slip'}`));
+    top.append(el('span', 'gp-u ' + (x.result === 'won' ? 'pos' : x.result === 'lost' ? 'neg' : 'dim'), x.result === 'won' || x.result === 'lost' ? u(x.units || 0) : '—'));
+    c.append(top);
+    const done = x.legs.filter((L) => L.r === 'win' || L.r === 'loss'), hit = done.filter((L) => L.r === 'win').length, miss = done.length - hit;
+    const sub = el('div', 'gp-sub');
+    const bits = [];
+    if (x.opt > 1) bits.push(`Option ${x.opt}`);
+    if (done.length) bits.push(miss ? `${hit} of ${x.legs.length} hit · missed ${miss}` : `${hit} of ${x.legs.length} hit`);
+    if (x.price) bits.push(`paid ${am(x.price)}`);
+    if (x.p != null) bits.push(`said ${pct(x.p)}`);
+    sub.textContent = bits.join(' · ');
+    c.append(sub);
+    for (const L of x.legs) {
+      const m = MK[L.r] || ['', 'wait'], row = el('div', 'gp-leg ' + m[1]);
+      row.append(el('span', 'gp-mk ' + m[1], m[0]));
+      const lb = el('span', 'gp-lb', L.label); lb.append(el('small', null, [L.game, L.p != null ? pct(L.p) : null].filter(Boolean).join(' · '))); row.append(lb);
+      row.append(el('span', 'gp-pr', L.price != null ? fo(L.price) : ''));
+      c.append(row);
+    }
+    return c;
+  }
+
+  window.GGW = { parlays, record, past };
 })();
