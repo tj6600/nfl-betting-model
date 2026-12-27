@@ -1694,6 +1694,7 @@ function renderWinRecord(W, period, sub) {
   const tot = el('div', 'sgsum');
   for (const n of ['2', '3', '4']) { const t = (W.total || {})[n]; if (!t) continue; const d = el('div'); d.append(el('span', null, `${n}-leg slips`), el('b', null, `${t.won}-${t.bets - t.won}`), el('span', null, `${u(t.units)} · said ${pct(t.said)}`)); tot.append(d); }
   sec.append(tot);
+  if (window.GGW && GGW.waiting) { const wt = GGW.waiting(W); if (wt) sec.append(wt); }   // slips not graded yet, by window (Thomas, 2026-12-27)
   if (Object.keys(W.byopt || {}).length > 1) {   // each window and size shows up to 3 options (from 2026-12-20)
     const bo = el('div', 'sgsum'); bo.style.marginTop = '8px';
     for (const [i, t] of Object.entries(W.byopt)) { const d = el('div'); d.append(el('span', null, `Option ${i}`), el('b', null, `${t.won}-${t.bets - t.won}`), el('span', null, `${u(t.units)} · said ${pct(t.said)}`)); bo.append(d); }
@@ -1708,7 +1709,7 @@ function renderWinRecord(W, period, sub) {
     tr.lastChild.className = g.units >= 0 ? 'pos' : 'neg'; tb.append(tr);
   }
   const wrap = el('div', 'sgtabw'); wrap.append(tb); sec.append(wrap);
-  if (window.GGW && GGW.past) sec.append(GGW.past(W, { when: (x) => x.week, label: (k) => `Week ${k}`, cap: 60 }));   // shared past-slips list (site/sugwin.js)
+  if (window.GGW && GGW.past) sec.append(GGW.past(W, { when: (x) => `${x.week}|${((x.k || []).find((k) => k.startsWith('d:')) || '').slice(2)}`, label: (k) => { const [w, d] = k.split('|'); return d ? `Week ${w} · ${new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}` : `Week ${w}`; }, cap: 60 }));   // shared past-slips list (site/sugwin.js)
   sec.append(el('p', 'sgnote', 'Each slip is graded as the Parlays tab showed it right before its window\'s first kickoff (the touchdown parlay and best combo: before Sunday\'s first game). Every option is graded, 1 unit a slip at Fanatics\' leg prices multiplied; a same-game parlay pays differently in the app.' + (sub ? '' : ' Weeks 12-15 were rebuilt from the boards saved before each kickoff, since the Parlays tab didn\'t exist yet.') + ' "All of Sunday" overlaps the Sunday windows, so the totals above leave it out.'));
   return sec;
 }

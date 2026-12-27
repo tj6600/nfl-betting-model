@@ -138,6 +138,7 @@
     if (own && label && !W.slips.length) { sec.append(el('p', 'sgempty', `No Parlays tab slips for ${label}.`)); return sec; }
     const tiles = (src, name) => { const t = el('div', 'sgsum'); for (const [k, x] of Object.entries(src || {})) { if (k === '0') continue; const d = el('div'); d.append(el('span', null, name(k)), el('b', null, `${x.won}-${x.bets - x.won}`), el('span', null, `${u(x.units)} · said ${pct(x.said)}`)); t.append(d); } return t; };
     sec.append(tiles(W.total, (k) => `${k}-leg slips`));
+    const wt = waiting(W); if (wt) sec.append(wt);
     if (Object.keys(W.byopt || {}).length > 1) sec.append(tiles(W.byopt, (k) => `Option ${k}`));
     const tb = el('table', 'sgtab'), hr = el('tr');
     for (const h of ['Slip', 'Legs', 'Record', 'Hit', 'Said', 'Units']) hr.append(el('th', null, h));
@@ -150,6 +151,18 @@
     sec.append(past(W, { when: (x) => x.day, cap: 80 }));
     sec.append(el('p', 'sgnote', W.note || 'Each slip is graded as the Parlays tab showed it right before its window\'s first tip (best combo: before its first game). Every option counts, 1 unit a slip at the legs\' prices multiplied; a same-game parlay pays differently in the app. "Whole slate" overlaps the other windows, so the totals leave it out.'));
     return sec;
+  }
+
+  // Slips still waiting on their games (Thomas, 2026-12-27: "it does not show saturdays only fridays"): the tiles and table count
+  // graded slips only, so name the waiting ones by window; their cards are in Past slips.
+  function waiting(W) {
+    const by = {};
+    for (const x of W.slips || []) if (x.result === 'open') { const nm = (W.names || {})[x.key] || x.key; by[nm] = (by[nm] || 0) + 1; }
+    const ks = Object.keys(by); if (!ks.length) return null;
+    const p = el('p', 'sgnote gp-wait'); p.style.cssText = 'margin:0;padding:8px 10px;border:1px dashed var(--line);border-radius:8px;font-size:13px;';
+    const b = el('b', null, 'Waiting on results: '); b.style.color = 'var(--ink)';
+    p.append(b, ks.map((k) => `${k} ${by[k]}`).join(' · ') + '. Not counted above until graded; see Past slips.');
+    return p;
   }
 
   // What an empty period says (Thomas, 2026-12-27: "why does nhl parlays tab for week 13 show nothing"): weeks before the tab went
@@ -262,7 +275,9 @@
   function past(W, o) {
     style();
     o = o || {};
-    const when = o.when || ((x) => x.day), label = o.label || dayName, slips = W.slips || [];
+    const when = o.when || ((x) => x.day), label = o.label || dayName;
+    const gd = (x) => ((x.k || []).find((k) => k.startsWith('d:')) || 'd:' + (x.day || '')).slice(2);   // newest game day first (NFL: Saturday before Friday within a week)
+    const slips = (W.slips || []).map((x, i) => [x, i]).sort((a, b) => (gd(b[0]) > gd(a[0]) ? 1 : gd(b[0]) < gd(a[0]) ? -1 : a[1] - b[1])).map((z) => z[0]);
     const u = (x) => `${x > 0 ? '+' : ''}${x.toFixed(2)}u`;
     const det = el('details', 'sgpast gp-past'); det.append(el('summary', null, `Past slips (${slips.length})`));
     const body = el('div'); det.append(body);
@@ -325,5 +340,5 @@
     return c;
   }
 
-  window.GGW = { parlays, record, past, emptyNote, forPeriod, live };
+  window.GGW = { parlays, record, past, emptyNote, waiting, forPeriod, live };
 })();
