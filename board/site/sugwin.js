@@ -116,15 +116,17 @@
   // With one picked, only that period's slips show and every total is counted from them (Thomas, 2026-12-27).
   function record(W, period, label, sport) {
     if (sport) W = live(W, sport);
+    const all = W;
     if (period) W = forPeriod(W, period);
     if (!('rebuilt' in W)) return part(W, true, label);
     const sec = el('section', 'sgrec');
     const day = new Date(W.golive).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' });
     const head = el('div', 'sghead'); head.append(el('h3', null, 'Parlays tab'), el('span', 'when', label ? `${label} · every slip it suggested, graded` : `every slip it suggested since going live ${day}, graded`)); sec.append(head);
     if (W.groups.length || W.slips.length) sec.append(part(W, false));
-    else sec.append(el('p', 'sgempty', label ? `No slips from the live Parlays tab for ${label}.` : `Nothing graded since the tab went live on ${day} yet. Slips grade after their games finish.`));
+    else sec.append(el('p', 'sgempty', label ? emptyNote(all, W, label, day) : `Nothing graded since the tab went live on ${day} yet. Slips grade after their games finish.`));
     if (W.rebuilt && (!label || W.rebuilt.slips.length)) {
       const d = el('details', 'sgpast'); d.append(el('summary', null, 'Before launch: rebuilt history'));
+      if (label && !W.slips.length) d.open = true;   // a week from before launch: show its rebuilt slips right away (Thomas, 2026-12-27)
       d.append(el('p', 'sgnote', 'What the Parlays tab would have shown, rebuilt from the live boards saved before each game (nothing after kickoff was used). Kept apart from the live record above.'));
       d.append(part(W.rebuilt, false)); sec.append(d);
     }
@@ -148,6 +150,15 @@
     sec.append(past(W, { when: (x) => x.day, cap: 80 }));
     sec.append(el('p', 'sgnote', W.note || 'Each slip is graded as the Parlays tab showed it right before its window\'s first tip (best combo: before its first game). Every option counts, 1 unit a slip at the legs\' prices multiplied; a same-game parlay pays differently in the app. "Whole slate" overlaps the other windows, so the totals leave it out.'));
     return sec;
+  }
+
+  // What an empty period says (Thomas, 2026-12-27: "why does nhl parlays tab for week 13 show nothing"): weeks before the tab went
+  // live have only rebuilt slips (opened below), and weeks before the rebuilt history starts have none at all.
+  function emptyNote(all, W, label, day) {
+    if (W.rebuilt && W.rebuilt.slips.length) return `The Parlays tab went live ${day}, so ${label} has no live slips. Below is what it would have shown then, rebuilt from the boards saved before each game.`;
+    const rs = ((all.rebuilt || {}).slips || []), first = rs.length ? rs[rs.length - 1] : null;
+    const since = first ? (first.day ? dayName(first.day) : `week ${first.week}`) : null;
+    return `No Parlays tab slips for ${label}. The tab went live ${day}${since ? `, and the rebuilt history before that starts ${since}` : ''}.`;
   }
 
   // Day / week / month filter for the record (Thomas, 2026-12-27): a slip's period keys come from the report (x.k, NFL: the day of its last
@@ -314,5 +325,5 @@
     return c;
   }
 
-  window.GGW = { parlays, record, past, forPeriod, live };
+  window.GGW = { parlays, record, past, emptyNote, forPeriod, live };
 })();
