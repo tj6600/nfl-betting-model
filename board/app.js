@@ -582,13 +582,15 @@ function renderTest() {
 // Parlays tab record (Thomas, 2026-12-19): the window slips, TD parlay and best combo, graded the way the Parlays tab shows them
 // (nflmodel/winrec.py): each slip from the last board before its window's first kickoff, 1 unit at Fanatics' prices multiplied.
 // live since go-live (Thomas, 2026-12-22), with the rebuilt pre-launch history apart
-function renderWinSplit(W, period) {
-  if (!('rebuilt' in W)) return renderWinRecord(W, period);
+function renderWinSplit(W, period, label) {
+  if (period && window.GGW && GGW.forPeriod) W = GGW.forPeriod(W, period);   // only the picked day/week/month (Thomas, 2026-12-27)
+  else period = null;
+  if (!('rebuilt' in W)) return renderWinRecord(W, period, label ? `${label} · every slip it suggested, graded` : null);
   const day = new Date(W.golive).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' });
   const box = el('div', 'sgwrap');
-  if (W.groups.length || W.slips.length) box.append(renderWinRecord(W, period, `every slip since going live ${day}, graded`));
-  else { const sec = el('section', 'col sgrec'), head = el('div', 'colhead'); head.append(el('h2', null, 'Parlays tab'), el('span', null, `live since ${day}`)); sec.append(head, el('p', 'sgempty', `Nothing graded since the tab went live on ${day} yet. Slips grade after their games finish.`)); box.append(sec); }
-  if (W.rebuilt) {
+  if (W.groups.length || W.slips.length) box.append(renderWinRecord(W, period, label ? `${label} · every slip, graded` : `every slip since going live ${day}, graded`));
+  else { const sec = el('section', 'col sgrec'), head = el('div', 'colhead'); head.append(el('h2', null, 'Parlays tab'), el('span', null, label || `live since ${day}`)); sec.append(head, el('p', 'sgempty', label ? `No slips from the live Parlays tab for ${label}.` : `Nothing graded since the tab went live on ${day} yet. Slips grade after their games finish.`)); box.append(sec); }
+  if (W.rebuilt && (!period || W.rebuilt.slips.length)) {
     const d = el('details', 'sgpast'); d.append(el('summary', null, 'Before launch: rebuilt history'));
     d.append(el('p', 'sgnote', 'What the Parlays tab would have shown, rebuilt from the live boards saved before each kickoff (nothing after kickoff was used). Kept apart from the live record above.'));
     d.append(renderWinRecord(W.rebuilt, period)); box.append(d);
@@ -600,7 +602,6 @@ function renderWinRecord(W, period, sub) {
   head.append(el('h2', null, 'Parlays tab'), el('span', null, sub || 'every slip it suggested, graded'));
   sec.append(head);
   const u = (x) => `${x > 0 ? '+' : ''}${x.toFixed(2)}u`;
-  if (period) sec.append(el('p', 'sgnote', 'Shown for every week (this section has no day or week filter yet).'));
   const tot = el('div', 'sgsum');
   for (const n of ['2', '3', '4']) { const t = (W.total || {})[n]; if (!t) continue; const d = el('div'); d.append(el('span', null, `${n}-leg slips`), el('b', null, `${t.won}-${t.bets - t.won}`), el('span', null, `${u(t.units)} · said ${pct(t.said)}`)); tot.append(d); }
   sec.append(tot);
@@ -633,7 +634,7 @@ function renderRecord() {
   for (const id of ['cats', 'games', 'legend']) document.getElementById(id).replaceChildren();
   document.querySelector('.bar').style.display = 'none';
   const board = document.getElementById('board'); board.replaceChildren(); board.className = 'cols'; board.append(M.bar);
-  if ((D.record || {}).win && (M.view === 'all' || M.view === 'parlays')) board.append(renderWinSplit(D.record.win, M.period));
+  if ((D.record || {}).win && (M.view === 'all' || M.view === 'parlays')) board.append(renderWinSplit(D.record.win, M.period, M.label));
   if (M.show('sim') && (M.view === 'sim' || (D.record && (D.record.sim || []).length))) board.append(renderSimRecord((D.record || {}).sim, { sport: 'nfl', period: M.period, label: M.label }));
   if (window.GGAI && !M.period && (M.view === 'all' || M.view === 'tests')) board.append(GGAI.card(D.aiRecord, D.aiOn));   // AI read shadow record
   const sg = (u) => `${u > 0 ? '+' : ''}${u.toFixed(2)}`;

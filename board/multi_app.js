@@ -155,7 +155,7 @@ function recPeriod(bar) {
     nav.append(prev, sel, next); const r2 = el('div', 'mx-row'); r2.append(nav); bar.append(r2);
     bar.append(el('p', 'mx-note', (st.kind === 'week' ? 'Weeks run Monday to Sunday. ' : '') + 'A slip counts on the day of its last game.'));
   }
-  return { R: key ? (bp.reports[key] || EMPTY) : R, label: key ? bp.menu[st.kind].find((x) => x.key === key).label : '' };
+  return { key, R: key ? (bp.reports[key] || EMPTY) : R, label: key ? bp.menu[st.kind].find((x) => x.key === key).label : '' };
 }
 // the setting you pick (Thomas, 2026-11-25): the record leads with the slips for one Sports / Legs / Book choice, the same
 // slips the Slips tab showed for it; the all-settings tables follow
@@ -203,10 +203,10 @@ function renderMine(B, R, stake, label) {
 }
 function renderRecord() {
   const B = $('board'), stake = D.stake || 10;
-  if (D.winrec && window.GGW) { B.append(GGW.record(D.winrec)); B.append(el('h2', 'colhead', 'Build your own: saved slips')); }
   const bar = el('div', 'mx-bar'); B.append(bar);
-  const { R, label } = recPeriod(bar);
-  bar.append(el('p', 'mx-note', `Every board run saves the slips this page shows first (before Shuffle) for each sports choice, leg count and book, and grades them at the saved price once the games finish. A slip shown again by a later run counts once. Profit is $${stake} a slip.`));
+  const { R, label, key } = recPeriod(bar);   // the day/week/month picker now sits on top and filters the Parlays tab slips too (Thomas, 2026-12-27)
+  if (D.winrec && window.GGW) { B.append(GGW.record(D.winrec, key, label)); B.append(el('h2', 'colhead', 'Build your own: saved slips')); }
+  B.append(el('p', 'mx-note', `Every board run saves the slips this page shows first (before Shuffle) for each sports choice, leg count and book, and grades them at the saved price once the games finish. A slip shown again by a later run counts once. Profit is $${stake} a slip.`));
   if (!R.groups.length) {
     B.append(el('div', 'bk-empty', (label ? `No graded slips for ${label}` : 'No graded slips yet') + (R.open ? `: ${R.open} saved slips are waiting on their games.` : '.')
       + ' Results post after each sport’s grading run (overnight, and after Sunday’s NFL games).'));

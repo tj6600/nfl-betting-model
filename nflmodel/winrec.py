@@ -157,6 +157,14 @@ def report(part=None):
         want.setdefault(REC._week(day), {}).update({L['id']: L['game'] for L in s})
     try: res = REC.results(want)
     except Exception as e: print('NFL window record: grading skipped,', e); res = {}
+    starts = {}   # game -> kickoff, for each slip's game day (the record's day/week/month menus; Thomas, 2026-12-27)
+    for f in glob.glob(os.path.join(LOG, '*.json')):
+        try: starts.update({g: v for g, v in json.load(open(f)).get('starts', {}).items() if v})
+        except Exception: pass
+    def pkeys(day, s):
+        ts = [_et(starts[L['game']]) for L in s if starts.get(L['game'])]
+        g = max(ts).strftime('%Y-%m-%d') if ts else None   # a parlay counts on the day of its last game
+        return (['d:' + g, 'm:' + g[:7]] if g else []) + ['w:' + day]
     rows, slips = [], []
     for (day, k, n, i), (s, p, t) in sorted(ch.items()):
         rr = [res.get((day, L['id'])) for L in s]
@@ -166,7 +174,7 @@ def report(part=None):
             live = [L for L, r in zip(s, rr) if r == 'win']
             out, u = ('push', 0.0) if not live else ('won', math.prod(PZ.dec(L['price']) for L in live) - 1)
         pay = math.prod(PZ.dec(L['price']) for L in s)
-        slips.append(dict(week=int(day.split('_wk')[1]), key=k, n=n, opt=i, p=p, price=round(pay, 3), result=out, units=round(u, 3), at=t,
+        slips.append(dict(week=int(day.split('_wk')[1]), key=k, n=n, opt=i, p=p, price=round(pay, 3), result=out, units=round(u, 3), at=t, k=pkeys(day, s),
                           legs=[dict(label=L['label'], game=L['game'], price=L['price'], p=L['p'], r=r or '') for L, r in zip(s, rr)]))
         if out in ('won', 'lost'): rows.append(dict(key=k, n=n, opt=i, won=out == 'won', p=p, units=u))
     groups = []
