@@ -114,7 +114,8 @@
   // W: slips logged since the tab went live, W.rebuilt: the history rebuilt from boards saved before launch (shown apart)
   // period/label: the Model record menu's day, week or month (key d:2026-12-25 / w:<week> / m:2026-12, and its name), or null.
   // With one picked, only that period's slips show and every total is counted from them (Thomas, 2026-12-27).
-  function record(W, period, label) {
+  function record(W, period, label, sport) {
+    if (sport) W = live(W, sport);
     if (period) W = forPeriod(W, period);
     if (!('rebuilt' in W)) return part(W, true, label);
     const sec = el('section', 'sgrec');
@@ -155,7 +156,12 @@
   const keysOf = (x) => x.k || (x.day ? ['d:' + x.day, 'w:' + monday(x.day), 'm:' + x.day.slice(0, 7)] : []);
   function forPeriod(W, period) {
     if (!W || !period) return W;
-    const slips = (W.slips || []).filter((x) => keysOf(x).includes(period));
+    const out = recount(W, (W.slips || []).filter((x) => keysOf(x).includes(period)));
+    if (W.rebuilt) out.rebuilt = forPeriod(W.rebuilt, period);
+    return out;
+  }
+  // totals, per-option and per-window rows counted from the given slips, as the server's report counts them
+  function recount(W, slips) {
     const ov = (W.names || {}).sun ? 'sun' : 'all';   // the overlapping "whole slate" card stays out of the totals, as on the server
     const done = slips.filter((x) => x.result === 'won' || x.result === 'lost');
     const agg = (xs) => ({ bets: xs.length, won: xs.filter((x) => x.result === 'won').length, units: xs.reduce((a, x) => a + (x.units || 0), 0), said: xs.reduce((a, x) => a + (x.p || 0), 0) / xs.length });
@@ -169,7 +175,33 @@
       byopt: Object.fromEntries(Object.entries(byopt).map(([i, xs]) => [i, agg(xs)])),
       groups: keys.map((k) => { const xs = gk[k], a = agg(xs), [key, n] = k.split('|'); return { key, name: (W.names || {})[key] || key, n: +n, bets: a.bets, won: a.won, lost: a.bets - a.won, hit: a.won / a.bets, said: a.said, units: a.units }; }),
     });
-    if (W.rebuilt) out.rebuilt = forPeriod(W.rebuilt, period);
+    return out;
+  }
+
+  // Refresh results (Thomas, 2026-12-27: "does the refresh button work correctly"): the Model record's Refresh results grades the
+  // waiting legs from ESPN in the browser and keeps them in localStorage gg-live-<sport> (head.html liveCheck). Each slip leg
+  // carries k, its key there (daywin.report / winrec.report), so the slips still waiting take those results, their WON/LOST and
+  // units follow, and the totals are counted again. The next grading run makes them official.
+  function live(W, sport) {
+    if (!W || !W.slips) return W;
+    let st = null; try { st = JSON.parse(localStorage.getItem('gg-live-' + sport) || 'null'); } catch (e) { st = null; }
+    const res = (st && st.res) || {};
+    let changed = 0;
+    const slips = W.slips.map((x) => {
+      if (x.result !== 'open' || !x.legs.some((L) => !L.r && L.k && res[L.k])) return x;
+      const legs = x.legs.map((L) => (!L.r && L.k && res[L.k] ? Object.assign({}, L, { r: res[L.k], live: 1 }) : L));
+      const rs = legs.map((L) => L.r || null);
+      let result = 'open', units = 0;
+      if (rs.includes('loss')) { result = 'lost'; units = -1; }
+      else if (!rs.includes(null)) {
+        const won = legs.filter((L) => L.r === 'win');
+        if (won.length) { result = 'won'; units = Math.round((won.reduce((a, L) => a * dec(L.price), 1) - 1) * 1000) / 1000; } else result = 'push';
+      }
+      changed += 1;
+      return Object.assign({}, x, { legs, result, units, live: result !== 'open' ? 1 : 0 });
+    });
+    const out = changed ? recount(W, slips) : Object.assign({}, W);
+    if (W.rebuilt) out.rebuilt = live(W.rebuilt, sport);
     return out;
   }
 
@@ -282,5 +314,5 @@
     return c;
   }
 
-  window.GGW = { parlays, record, past, forPeriod };
+  window.GGW = { parlays, record, past, forPeriod, live };
 })();

@@ -171,7 +171,8 @@ def report(sport, part=None):
             live = [L for L, r in zip(s, rr) if r == 'win']
             out, u = ('push', 0.0) if not live else ('won', math.prod(PZ.dec(L['price']) for L in live) - 1)
         slips.append(dict(day=day, key=k, n=n, opt=i, p=p, price=round(math.prod(PZ.dec(L['price']) for L in s), 3), result=out,
-                          units=round(u, 3), at=t, legs=[dict(label=L['label'], game=L['game'], price=L['price'], p=L['p'], r=r or '') for L, r in zip(s, rr)]))
+                          units=round(u, 3), at=t, legs=[dict(label=L['label'], game=L['game'], price=L['price'], p=L['p'], r=r or '', k=f"{day}|{L['id']}")
+                                for L, r in zip(s, rr)]))   # k: the leg's key in the record's pending list, for Refresh results
         if out in ('won', 'lost'): rows.append(dict(key=k, n=n, opt=i, won=out == 'won', p=p, units=u))
     groups = []
     for k in [w for w, _, _ in WINDOWS] + ['combo']:

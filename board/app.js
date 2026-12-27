@@ -583,6 +583,7 @@ function renderTest() {
 // (nflmodel/winrec.py): each slip from the last board before its window's first kickoff, 1 unit at Fanatics' prices multiplied.
 // live since go-live (Thomas, 2026-12-22), with the rebuilt pre-launch history apart
 function renderWinSplit(W, period, label) {
+  if (window.GGW && GGW.live) W = GGW.live(W, 'nfl');   // results from Refresh results fill the slips still waiting (Thomas, 2026-12-27)
   if (period && window.GGW && GGW.forPeriod) W = GGW.forPeriod(W, period);   // only the picked day/week/month (Thomas, 2026-12-27)
   else period = null;
   if (!('rebuilt' in W)) return renderWinRecord(W, period, label ? `${label} · every slip it suggested, graded` : null);
