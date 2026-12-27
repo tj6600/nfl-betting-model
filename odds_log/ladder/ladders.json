@@ -2774,30 +2774,39 @@
       {
        "n": 9,
        "stake": 151.05,
-       "status": "projected",
-       "picked": "2026-12-27T20:34Z",
-       "book": "Fanatics",
-       "p": 0.6737,
-       "ret": 1.3846,
+       "status": "ready",
+       "picked": "2026-12-27T21:16Z",
+       "book": "DraftKings",
+       "p": 0.7106,
+       "ret": 1.4082,
        "legs": [
         {
          "sport": "NHL",
-         "day": null,
-         "id": "proj-8478854-sog-1",
-         "label": "Ryan Shea 1+ shots",
+         "day": "2026-12-27",
+         "id": "8481604-sog-alt2",
+         "label": "Pavel Dorofeyev 2+ shots",
          "kind": "Alt shots",
-         "game": "EDM @ CBJ",
-         "start": "2026-12-27T23:00:00Z",
-         "price": -260,
-         "p": 0.6737,
-         "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 1.2 shots vs CBJ",
-         "sid": null,
+         "game": "NYR @ STL",
+         "start": "2026-12-27T22:00:00Z",
+         "price": -245,
+         "p": 0.7106,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA400132564#2417273465_13L42133Q1-2049213758Q20",
          "fx": null,
          "fd": null,
-         "offers": null,
-         "st": null
+         "offers": {
+          "DraftKings": -245,
+          "Fanatics": -260,
+          "FanDuel": -260
+         },
+         "st": {
+          "pk": "NHL|8481604",
+          "col": 3,
+          "line": 1.5,
+          "side": "Over"
+         }
         }
        ]
       }
