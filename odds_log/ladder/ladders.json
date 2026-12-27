@@ -677,6 +677,43 @@
        "paid": 1.4545,
        "settled": "2026-12-27T00:35Z",
        "note": "Restored by hand 2026-12-26: a 3:28 PM ET auto-switch moved this rung to Chase Brown (Questionable, then inactive); Thomas had Richardson."
+      },
+      {
+       "n": 3,
+       "stake": 22.44,
+       "status": "ready",
+       "picked": "2026-12-27T00:31Z",
+       "book": "Fanatics",
+       "p": 0.7005,
+       "ret": 1.5556,
+       "legs": [
+        {
+         "sport": "NFL",
+         "day": "2026_wk16",
+         "id": "y-00-0039915-Recs-Under-5.5",
+         "label": "Ladd McConkey Under 5.5 receptions",
+         "kind": "Recs",
+         "game": "LAC @ MIA",
+         "start": "2026-12-27T18:00:00Z",
+         "price": -180,
+         "p": 0.7005,
+         "book": "Fanatics",
+         "projected": false,
+         "note": null,
+         "sid": null,
+         "fx": "6246399:838199693:2057066748",
+         "fd": null,
+         "offers": {
+          "Fanatics": -180
+         },
+         "st": {
+          "pk": "NFL|00-0039915",
+          "col": 5,
+          "line": 5.5,
+          "side": "Under"
+         }
+        }
+       ]
       }
      ]
     }
@@ -1656,7 +1693,7 @@
       {
        "n": 4,
        "stake": 28.3,
-       "status": "ready",
+       "status": "placed",
        "picked": "2026-12-26T19:57Z",
        "book": "DraftKings",
        "p": 0.7075,
@@ -1687,7 +1724,8 @@
           "col": 3,
           "line": 7.5,
           "side": "Over"
-         }
+         },
+         "result": null
         }
        ]
       }
