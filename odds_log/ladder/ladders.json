@@ -553,7 +553,7 @@
      "id": 7,
      "started": "2026-12-25T13:56Z",
      "status": "live",
-     "balance": 15.43,
+     "balance": 22.44,
      "cashed": 0.0,
      "rungs": [
       {
@@ -638,50 +638,45 @@
       {
        "n": 2,
        "stake": 15.43,
-       "status": "placed",
-       "picked": "2026-12-26T20:28Z",
-       "book": "FanDuel",
-       "p": 0.7138,
-       "ret": 1.5051,
+       "status": "won",
+       "picked": "2026-12-26T07:41Z",
+       "book": "Fanatics",
+       "p": 0.7191,
+       "ret": 1.4545,
        "legs": [
         {
          "sport": "NFL",
          "day": "2026_wk16",
-         "id": "m-00-0038597-Recs-3",
-         "label": "Chase Brown 3+ receptions",
+         "id": "m-00-0039164-Pass-175",
+         "label": "Anthony Richardson 175+ pass yds",
          "kind": "Milestone",
          "game": "CIN @ IND",
          "start": "2026-12-26T21:30:00Z",
-         "price": -198,
-         "p": 0.7138,
-         "book": "FanDuel",
+         "price": -220,
+         "p": 0.7191,
+         "book": "Fanatics",
          "projected": false,
          "note": null,
          "sid": null,
-         "fx": null,
-         "fd": "42.636753340:64208751",
+         "fx": "6255289:836839486:2053946959",
+         "fd": null,
          "offers": {
-          "FanDuel": -198,
-          "Fanatics": -235,
-          "DraftKings": -242
+          "Fanatics": -220,
+          "FanDuel": -225
          },
          "st": {
-          "pk": "NFL|00-0038597",
-          "col": 5,
-          "line": 2.5,
+          "pk": "NFL|00-0039164",
+          "col": 3,
+          "line": 174.5,
           "side": "Over"
          },
-         "result": null
+         "result": "win"
         }
        ],
-       "was": {
-        "labels": [
-         "Anthony Richardson 175+ pass yds"
-        ],
-        "book": "Fanatics",
-        "p": 0.7191,
-        "picked": "2026-12-26T07:41Z"
-       }
+       "manual": true,
+       "paid": 1.4545,
+       "settled": "2026-12-27T00:35Z",
+       "note": "Restored by hand 2026-12-26: a 3:28 PM ET auto-switch moved this rung to Chase Brown (Questionable, then inactive); Thomas had Richardson."
       }
      ]
     }
