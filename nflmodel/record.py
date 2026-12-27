@@ -381,6 +381,17 @@ def record():
                         g = [('legs', f'{name}: every suggested leg'), ('legs', f"{name}: {'alt' if L['id'].startswith('m-') else 'main'}-line legs")]
                         if str(m['best']) == k and i == 0: g.append(('legs', f'{name}: ★ suggestion legs'))
                         PD.add_leg(wkey(day, L['id']), d, x, L['price'], L['p'], g, ('cal', 'Legs in suggested parlays', False, LGN), week_of=week_of)
+    # every leg of the Parlays tab's window slips (nflmodel/winrec.py), so Refresh results can grade its Past slips too (Thomas,
+    # 2026-12-27): its TD parlay legs are often in no other pick or parlay log. No groups: they only feed the slips' results.
+    try:
+        from nflmodel import winrec as WR
+        for (day, *_), (sl, _p, _t) in WR.chosen().items():
+            for L in sl:
+                d = day_of(day, L['game'])
+                if res.get((wkey(day, L['id']).split('|')[0], L['id'])) or not d or d < since: continue
+                x = gx(day, L['id'], L['game'], L['label'])
+                if x is not None: PD.add_leg(wkey(day, L['id']), d, x, L['price'], L['p'], week_of=week_of)
+    except Exception as e: print('NFL record: Parlays tab legs left out of Refresh results,', e)
     PZ.pending(LOG, graded, PD, leg_key=lambda day, L: wkey(day, L['id']), when=slip_day, since=since, week_of=week_of, logs=plogs,
                add_leg=lambda day, L: PD.add_leg(wkey(day, L['id']), day_of(day, L['game']), gx(day, L['id'], L['game'], L['label']), L['price'], L['p'], week_of=week_of)
                if gx(day, L['id'], L['game'], L['label']) else None)

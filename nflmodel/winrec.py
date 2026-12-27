@@ -175,7 +175,8 @@ def report(part=None):
             out, u = ('push', 0.0) if not live else ('won', math.prod(PZ.dec(L['price']) for L in live) - 1)
         pay = math.prod(PZ.dec(L['price']) for L in s)
         slips.append(dict(week=int(day.split('_wk')[1]), key=k, n=n, opt=i, p=p, price=round(pay, 3), result=out, units=round(u, 3), at=t, k=pkeys(day, s),
-                          legs=[dict(label=L['label'], game=L['game'], price=L['price'], p=L['p'], r=r or '') for L, r in zip(s, rr)]))
+                          legs=[dict(label=L['label'], game=L['game'], price=L['price'], p=L['p'], r=r or '', k='%d_wk%02d|%s' % (REC._week(day) + (L['id'],)))
+                                for L, r in zip(s, rr)]))   # k: the leg's key in record.pending, for Refresh results
         if out in ('won', 'lost'): rows.append(dict(key=k, n=n, opt=i, won=out == 'won', p=p, units=u))
     groups = []
     for k in [w for w, _ in WINDOWS] + [e for e, _ in EXTRA]:
