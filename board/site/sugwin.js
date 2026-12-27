@@ -112,23 +112,27 @@
 
   // Model record section: every slip the Parlays tab showed, graded (daywin.report)
   // W: slips logged since the tab went live, W.rebuilt: the history rebuilt from boards saved before launch (shown apart)
-  function record(W) {
-    if (!('rebuilt' in W)) return part(W, true);
+  // period/label: the Model record menu's day, week or month (key d:2026-12-25 / w:<week> / m:2026-12, and its name), or null.
+  // With one picked, only that period's slips show and every total is counted from them (Thomas, 2026-12-27).
+  function record(W, period, label) {
+    if (period) W = forPeriod(W, period);
+    if (!('rebuilt' in W)) return part(W, true, label);
     const sec = el('section', 'sgrec');
     const day = new Date(W.golive).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' });
-    const head = el('div', 'sghead'); head.append(el('h3', null, 'Parlays tab'), el('span', 'when', `every slip it suggested since going live ${day}, graded`)); sec.append(head);
+    const head = el('div', 'sghead'); head.append(el('h3', null, 'Parlays tab'), el('span', 'when', label ? `${label} · every slip it suggested, graded` : `every slip it suggested since going live ${day}, graded`)); sec.append(head);
     if (W.groups.length || W.slips.length) sec.append(part(W, false));
-    else sec.append(el('p', 'sgempty', `Nothing graded since the tab went live on ${day} yet. Slips grade after their games finish.`));
-    if (W.rebuilt) {
+    else sec.append(el('p', 'sgempty', label ? `No slips from the live Parlays tab for ${label}.` : `Nothing graded since the tab went live on ${day} yet. Slips grade after their games finish.`));
+    if (W.rebuilt && (!label || W.rebuilt.slips.length)) {
       const d = el('details', 'sgpast'); d.append(el('summary', null, 'Before launch: rebuilt history'));
       d.append(el('p', 'sgnote', 'What the Parlays tab would have shown, rebuilt from the live boards saved before each game (nothing after kickoff was used). Kept apart from the live record above.'));
       d.append(part(W.rebuilt, false)); sec.append(d);
     }
     return sec;
   }
-  function part(W, own) {
+  function part(W, own, label) {
     const sec = el(own ? 'section' : 'div', 'sgrec'), u = (x) => `${x > 0 ? '+' : ''}${x.toFixed(2)}u`;
-    if (own) { const head = el('div', 'sghead'); head.append(el('h3', null, 'Parlays tab'), el('span', 'when', 'every slip it suggested, graded')); sec.append(head); }
+    if (own) { const head = el('div', 'sghead'); head.append(el('h3', null, 'Parlays tab'), el('span', 'when', `${label ? label + ' · ' : ''}every slip it suggested, graded`)); sec.append(head); }
+    if (own && label && !W.slips.length) { sec.append(el('p', 'sgempty', `No Parlays tab slips for ${label}.`)); return sec; }
     const tiles = (src, name) => { const t = el('div', 'sgsum'); for (const [k, x] of Object.entries(src || {})) { if (k === '0') continue; const d = el('div'); d.append(el('span', null, name(k)), el('b', null, `${x.won}-${x.bets - x.won}`), el('span', null, `${u(x.units)} · said ${pct(x.said)}`)); t.append(d); } return t; };
     sec.append(tiles(W.total, (k) => `${k}-leg slips`));
     if (Object.keys(W.byopt || {}).length > 1) sec.append(tiles(W.byopt, (k) => `Option ${k}`));
@@ -143,6 +147,30 @@
     sec.append(past(W, { when: (x) => x.day, cap: 80 }));
     sec.append(el('p', 'sgnote', W.note || 'Each slip is graded as the Parlays tab showed it right before its window\'s first tip (best combo: before its first game). Every option counts, 1 unit a slip at the legs\' prices multiplied; a same-game parlay pays differently in the app. "Whole slate" overlaps the other windows, so the totals leave it out.'));
     return sec;
+  }
+
+  // Day / week / month filter for the record (Thomas, 2026-12-27): a slip's period keys come from the report (x.k, NFL: the day of its last
+  // game, the NFL week, the month), else from its day (Monday-to-Sunday weeks, as the NBA/NHL/Multi menus use).
+  const monday = (d) => { const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() - ((x.getUTCDay() + 6) % 7)); return x.toISOString().slice(0, 10); };
+  const keysOf = (x) => x.k || (x.day ? ['d:' + x.day, 'w:' + monday(x.day), 'm:' + x.day.slice(0, 7)] : []);
+  function forPeriod(W, period) {
+    if (!W || !period) return W;
+    const slips = (W.slips || []).filter((x) => keysOf(x).includes(period));
+    const ov = (W.names || {}).sun ? 'sun' : 'all';   // the overlapping "whole slate" card stays out of the totals, as on the server
+    const done = slips.filter((x) => x.result === 'won' || x.result === 'lost');
+    const agg = (xs) => ({ bets: xs.length, won: xs.filter((x) => x.result === 'won').length, units: xs.reduce((a, x) => a + (x.units || 0), 0), said: xs.reduce((a, x) => a + (x.p || 0), 0) / xs.length });
+    const total = {}, byopt = {}, order = (W.groups || []).map((g) => g.key + '|' + g.n), gk = {};
+    for (const x of done) if (x.key !== ov) { (total[x.n] = total[x.n] || []).push(x); (byopt[x.opt || 1] = byopt[x.opt || 1] || []).push(x); }
+    for (const x of done) (gk[x.key + '|' + x.n] = gk[x.key + '|' + x.n] || []).push(x);
+    const keys = Object.keys(gk).sort((a, b) => ((order.indexOf(a) + 1) || 999) - ((order.indexOf(b) + 1) || 999));
+    const out = Object.assign({}, W, {
+      slips,
+      total: Object.fromEntries(Object.entries(total).map(([n, xs]) => [n, agg(xs)])),
+      byopt: Object.fromEntries(Object.entries(byopt).map(([i, xs]) => [i, agg(xs)])),
+      groups: keys.map((k) => { const xs = gk[k], a = agg(xs), [key, n] = k.split('|'); return { key, name: (W.names || {})[key] || key, n: +n, bets: a.bets, won: a.won, lost: a.bets - a.won, hit: a.won / a.bets, said: a.said, units: a.units }; }),
+    });
+    if (W.rebuilt) out.rebuilt = forPeriod(W.rebuilt, period);
+    return out;
   }
 
   // Past slips list (Thomas, 2026-12-27: "easier to see what hit/missed, a little congested"): grouped by day (NFL: week), each slip a
@@ -254,5 +282,5 @@
     return c;
   }
 
-  window.GGW = { parlays, record, past };
+  window.GGW = { parlays, record, past, forPeriod };
 })();

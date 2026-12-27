@@ -569,7 +569,7 @@ function boardRecord() {
   const M = recordMenus({ sport: 'nba', src: D.live, rerender: boardRecord,
     views: [['all', 'Everything'], ['bets', 'Bets'], ['parlays', 'Parlays'], ['chance', 'Chance check'], ['sim', 'Simulation'], ['tests', 'Backtests']] });
   B.append(M.bar);
-  if (D.winrec && window.GGW && M.show('parlays')) B.append(GGW.record(D.winrec));   // the Parlays tab's slips (daywin.py)
+  if (D.winrec && window.GGW && M.show('parlays')) B.append(GGW.record(D.winrec, M.period, M.label));   // the Parlays tab's slips (daywin.py)
   const LV = M.rep;
   if (M.show('sim') && (M.view === 'sim' || (D.live && (D.live.sim || []).length))) B.append(renderSimRecord((D.live || {}).sim, { sport: 'nba', period: M.period, label: M.label }));
   if (window.GGAI && !M.period && M.view === 'all') B.append(GGAI.card(D.aiRecord, D.aiOn));   // AI read shadow record
