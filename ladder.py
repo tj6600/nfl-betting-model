@@ -24,7 +24,7 @@ State: odds_log/ladder/ladders.json {"leagues": {"NFL": {"ladders": [...]}, "NBA
 rung, with the time each pick was made). The single mixed ladder before the split moved to the league of its open rung.
 No Odds API credits.
 """
-import os, json, math, itertools, html
+import os, json, math, itertools, html, urllib.parse
 import datetime as dt
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -407,6 +407,32 @@ def _refresh_html(R, sport):
             f'<p class="rfmsg muted" aria-live="polite">Rechecks this rung\'s price at all three books, the injury report and the AI read ({cost}). Takes about 3 minutes.</p>')
 
 
+# Place bet (Thomas, 2026-12-27: "ladder should also have link to place the parlay"): the open rung's legs load in the named
+# book's betslip, from the ids each leg already carries (Fanatics fx / FanDuel fd from includeLinks, DraftKings sid). No credits.
+def _bet_url(book, legs):
+    """(url, legs linked) for a slip at one book, or (None, 0) when no leg carries that book's id."""
+    import books as B
+    if book == 'Fanatics':
+        xs = [L['fx'] for L in legs if L.get('fx')]; return (B.fanatics_url(xs) if xs else None), len(xs)
+    if book == 'FanDuel':
+        xs = [L['fd'] for L in legs if L.get('fd')]; return (B.fanduel_url(xs) if xs else None), len(xs)
+    xs = [L['sid'] for L in legs if isinstance(L.get('sid'), str) and L['sid']]
+    return ('https://sportsbook.draftkings.com/?outcomes=' + '+'.join(urllib.parse.quote(x, safe='') for x in xs) if xs else None), len(xs)
+
+
+def _bet_html(R, now):
+    e = html.escape
+    if any(_t(L['start']) and _t(L['start']) <= now for L in R['legs']):
+        return '<p class="betnote muted">A game in this rung has started, so the betslip link is off.</p>'
+    url, n = _bet_url(R['book'], R['legs'])
+    if not url: return f'<p class="betnote muted">No betslip link from {e(R["book"])} for this one: find it in the app by hand.</p>'
+    label = f'Place bet at {e(R["book"])}' if n == len(R['legs']) else f'Open {n} of {len(R["legs"])} legs at {e(R["book"])}'
+    tip = ('Opens the betslip with every leg loaded. Enter ' + _money(R['stake']) + ' and check the price matches before you bet.'
+           if n == len(R['legs']) else 'Add the other leg' + ('s' if len(R['legs']) - n > 1 else '') + ' by hand, then enter ' + _money(R['stake']) + '.')
+    return (f'<a class="betbtn" href="{e(url)}" target="_blank" rel="noopener">{label} <span aria-hidden="true">↗</span></a>'
+            f'<p class="betnote muted">{tip}</p>')
+
+
 def _was_html(R):
     w = R.get('was')
     if not w: return ''
@@ -517,6 +543,7 @@ def page1(S, now, sport):
                f'<p class="chkmsg muted" aria-live="polite"></p>') if chk else ''
         if st in ('ready', 'projected') and min(_t(x['start']) for x in R['legs']) > now:
             btn = _refresh_html(R, sport) + btn
+        if st == 'ready': btn = _bet_html(R, now) + btn
         card = (f'<section class="card"><div class="chead"><h2>Rung {R["n"]}</h2><span class="muted">{R["p"] * 100:.0f}% to hit · {R["ret"]:.2f}x</span></div>'
                 f'<div class="stages">{bar}</div>' + ''.join(_leg_html(L) for L in R['legs']) + _was_html(R) + _refreshed_html(R) + warn + btn + '</section>')
     else:
@@ -606,6 +633,8 @@ CSS = """
 .minibar span { height: 8px; border-radius: 2px; background: var(--line); } .minibar .w { background: var(--pos); } .minibar .l { background: var(--neg); } .minibar .n { background: var(--gold); }
 .rrow summary { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); cursor: pointer; padding: 4px 0; list-style: none; min-height: 28px; align-items: center; }
 .rrow summary::-webkit-details-marker { display: none; }
+.betbtn { align-self: stretch; display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 16px; border-radius: 999px; background: var(--pos); color: var(--bg); font: 700 16px var(--display); letter-spacing: .04em; text-transform: uppercase; text-decoration: none; }
+.betnote { margin: -4px 0 0; font-size: 12px; }
 .chkbtn { align-self: flex-start; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: 700 14px var(--display); letter-spacing: .04em; text-transform: uppercase; cursor: pointer; }
 .chkbtn[aria-busy="true"] { opacity: .6; } .chkbtn:disabled { cursor: default; } .chkbtn .ico { font-size: 16px; margin-right: 4px; }
 .rfbox { font-size: 13px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: var(--bg); }
