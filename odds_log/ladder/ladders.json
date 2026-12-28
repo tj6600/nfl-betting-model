@@ -1877,30 +1877,39 @@
       {
        "n": 1,
        "stake": 10.0,
-       "status": "projected",
-       "picked": "2026-12-28T19:40Z",
-       "book": "Fanatics",
-       "p": 0.6738,
-       "ret": 1.3846,
+       "status": "ready",
+       "picked": "2026-12-28T19:56Z",
+       "book": "DraftKings",
+       "p": 0.729,
+       "ret": 1.3891,
        "legs": [
         {
          "sport": "NBA",
-         "day": null,
-         "id": "proj-5144091-ast-4",
-         "label": "Jeremiah Fears 4+ assists",
-         "kind": "Alt assists",
-         "game": "NO @ TOR",
-         "start": "2026-12-29T00:30:00Z",
-         "price": -260,
-         "p": 0.6738,
-         "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 4.6 assists vs TOR",
-         "sid": null,
+         "day": "2026-12-28",
+         "id": "4432158-pts-alt12",
+         "label": "Evan Mobley 12+ points",
+         "kind": "Alt points",
+         "game": "CLE @ BOS",
+         "start": "2026-12-29T01:00:00Z",
+         "price": -257,
+         "p": 0.729,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA400394958#2418680945_13L42648Q12000308824Q20",
          "fx": null,
          "fd": null,
-         "offers": null,
-         "st": null
+         "offers": {
+          "DraftKings": -257,
+          "Fanatics": -340,
+          "FanDuel": -360
+         },
+         "st": {
+          "pk": "NBA|4432158",
+          "col": 3,
+          "line": 11.5,
+          "side": "Over"
+         }
         }
        ]
       }
@@ -2901,7 +2910,7 @@
        "n": 10,
        "stake": 212.71,
        "status": "projected",
-       "picked": "2026-12-28T19:40Z",
+       "picked": "2026-12-28T19:56Z",
        "book": "Fanatics",
        "p": 0.6733,
        "ret": 1.3846,
