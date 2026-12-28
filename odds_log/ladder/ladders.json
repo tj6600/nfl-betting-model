@@ -1779,13 +1779,13 @@
      "id": 9,
      "started": "2026-12-27T05:39Z",
      "status": "live",
-     "balance": 10.0,
+     "balance": 15.05,
      "cashed": 0.0,
      "rungs": [
       {
        "n": 1,
        "stake": 10.0,
-       "status": "placed",
+       "status": "won",
        "picked": "2026-12-27T19:58Z",
        "book": "FanDuel",
        "p": 0.7188,
@@ -1817,7 +1817,47 @@
           "line": 4.5,
           "side": "Over"
          },
-         "result": null
+         "result": "win"
+        }
+       ],
+       "paid": 1.5051,
+       "settled": "2026-12-28T01:26Z"
+      },
+      {
+       "n": 2,
+       "stake": 15.05,
+       "status": "ready",
+       "picked": "2026-12-28T01:26Z",
+       "book": "Fanatics",
+       "p": 0.6777,
+       "ret": 1.3922,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": "2026-12-27",
+         "id": "3907498-pts-alt5",
+         "label": "Matisse Thybulle 5+ points",
+         "kind": "Alt points",
+         "game": "MEM @ LAL",
+         "start": "2026-12-28T02:00:00Z",
+         "price": -255,
+         "p": 0.6777,
+         "book": "Fanatics",
+         "projected": false,
+         "note": null,
+         "sid": null,
+         "fx": "6355849:842030399:2065906773",
+         "fd": null,
+         "offers": {
+          "Fanatics": -255,
+          "FanDuel": -275
+         },
+         "st": {
+          "pk": "NBA|3907498",
+          "col": 3,
+          "line": 4.5,
+          "side": "Over"
+         }
         }
        ]
       }
@@ -2435,7 +2475,7 @@
      "id": 7,
      "started": "2026-12-17T13:18Z",
      "status": "live",
-     "balance": 151.05,
+     "balance": 212.71,
      "cashed": 10.0,
      "rungs": [
       {
@@ -2775,7 +2815,7 @@
       {
        "n": 9,
        "stake": 151.05,
-       "status": "placed",
+       "status": "won",
        "picked": "2026-12-27T21:16Z",
        "book": "DraftKings",
        "p": 0.7106,
@@ -2808,7 +2848,39 @@
           "line": 1.5,
           "side": "Over"
          },
-         "result": null
+         "result": "win"
+        }
+       ],
+       "paid": 1.4082,
+       "settled": "2026-12-28T01:26Z"
+      },
+      {
+       "n": 10,
+       "stake": 212.71,
+       "status": "projected",
+       "picked": "2026-12-28T01:26Z",
+       "book": "Fanatics",
+       "p": 0.6732,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": null,
+         "id": "proj-8475200-sog-1",
+         "label": "Dmitry Orlov 1+ shots",
+         "kind": "Alt shots",
+         "game": "SJS @ WPG",
+         "start": "2026-12-29T01:00:00Z",
+         "price": -260,
+         "p": 0.6732,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 1.2 shots vs WPG",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
         }
        ]
       }
