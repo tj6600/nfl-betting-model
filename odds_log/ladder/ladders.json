@@ -1778,8 +1778,8 @@
     {
      "id": 9,
      "started": "2026-12-27T05:39Z",
-     "status": "live",
-     "balance": 15.05,
+     "status": "busted",
+     "balance": 0.0,
      "cashed": 0.0,
      "rungs": [
       {
@@ -1826,7 +1826,7 @@
       {
        "n": 2,
        "stake": 15.05,
-       "status": "ready",
+       "status": "lost",
        "picked": "2026-12-28T01:26Z",
        "book": "Fanatics",
        "p": 0.6777,
@@ -1857,7 +1857,50 @@
           "col": 3,
           "line": 4.5,
           "side": "Over"
-         }
+         },
+         "result": "loss"
+        }
+       ],
+       "settled": "2026-12-28T13:16Z"
+      }
+     ],
+     "ended": "2026-12-28T13:16Z",
+     "lost": 15.05
+    },
+    {
+     "id": 10,
+     "started": "2026-12-28T13:16Z",
+     "status": "live",
+     "balance": 10.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "projected",
+       "picked": "2026-12-28T13:17Z",
+       "book": "Fanatics",
+       "p": 0.6738,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": null,
+         "id": "proj-5144091-ast-4",
+         "label": "Jeremiah Fears 4+ assists",
+         "kind": "Alt assists",
+         "game": "NO @ TOR",
+         "start": "2026-12-29T00:30:00Z",
+         "price": -260,
+         "p": 0.6738,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 4.6 assists vs TOR",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
         }
        ]
       }
@@ -2858,24 +2901,24 @@
        "n": 10,
        "stake": 212.71,
        "status": "projected",
-       "picked": "2026-12-28T01:26Z",
+       "picked": "2026-12-28T13:17Z",
        "book": "Fanatics",
-       "p": 0.6732,
+       "p": 0.6733,
        "ret": 1.3846,
        "legs": [
         {
          "sport": "NHL",
          "day": null,
-         "id": "proj-8475200-sog-1",
-         "label": "Dmitry Orlov 1+ shots",
+         "id": "proj-8484873-sog-2",
+         "label": "Cole Hutson 2+ shots",
          "kind": "Alt shots",
-         "game": "SJS @ WPG",
-         "start": "2026-12-29T01:00:00Z",
+         "game": "EDM @ WSH",
+         "start": "2026-12-29T00:00:00Z",
          "price": -260,
-         "p": 0.6732,
+         "p": 0.6733,
          "book": "Fanatics",
          "projected": true,
-         "note": "we expect 1.2 shots vs WPG",
+         "note": "we expect 2.5 shots vs EDM",
          "sid": null,
          "fx": null,
          "fd": null,
