@@ -2001,30 +2001,39 @@
       {
        "n": 3,
        "stake": 19.88,
-       "status": "projected",
-       "picked": "2026-12-29T19:40Z",
-       "book": "Fanatics",
-       "p": 0.6731,
-       "ret": 1.3846,
+       "status": "ready",
+       "picked": "2026-12-29T19:56Z",
+       "book": "DraftKings",
+       "p": 0.7075,
+       "ret": 1.4098,
        "legs": [
         {
          "sport": "NBA",
-         "day": null,
-         "id": "proj-4601025-ast-2",
-         "label": "Pelle Larsson 2+ assists",
-         "kind": "Alt assists",
-         "game": "MIA @ DAL",
-         "start": "2026-12-30T01:00:00Z",
-         "price": -260,
-         "p": 0.6731,
-         "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 2.2 assists vs DAL",
-         "sid": null,
+         "day": "2026-12-29",
+         "id": "4431736-pts-alt10",
+         "label": "Toumani Camara 10+ points",
+         "kind": "Alt points",
+         "game": "BKN @ POR",
+         "start": "2026-12-30T03:00:00Z",
+         "price": -244,
+         "p": 0.7075,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA400589696#2419703665_13L42648Q1243631508Q20",
          "fx": null,
          "fd": null,
-         "offers": null,
-         "st": null
+         "offers": {
+          "DraftKings": -244,
+          "Fanatics": -300,
+          "FanDuel": -310
+         },
+         "st": {
+          "pk": "NBA|4431736",
+          "col": 3,
+          "line": 9.5,
+          "side": "Over"
+         }
         }
        ]
       }
@@ -3104,7 +3113,7 @@
        "n": 1,
        "stake": 10.0,
        "status": "projected",
-       "picked": "2026-12-29T19:40Z",
+       "picked": "2026-12-29T19:56Z",
        "book": "Fanatics",
        "p": 0.6735,
        "ret": 1.3846,
