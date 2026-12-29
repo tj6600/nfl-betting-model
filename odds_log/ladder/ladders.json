@@ -1871,13 +1871,13 @@
      "id": 10,
      "started": "2026-12-28T13:16Z",
      "status": "live",
-     "balance": 10.0,
+     "balance": 13.89,
      "cashed": 0.0,
      "rungs": [
       {
        "n": 1,
        "stake": 10.0,
-       "status": "ready",
+       "status": "won",
        "picked": "2026-12-28T19:56Z",
        "book": "DraftKings",
        "p": 0.729,
@@ -1908,6 +1908,47 @@
           "pk": "NBA|4432158",
           "col": 3,
           "line": 11.5,
+          "side": "Over"
+         },
+         "result": "win"
+        }
+       ],
+       "paid": 1.3891,
+       "settled": "2026-12-29T03:24Z"
+      },
+      {
+       "n": 2,
+       "stake": 13.89,
+       "status": "ready",
+       "picked": "2026-12-29T03:24Z",
+       "book": "DraftKings",
+       "p": 0.6849,
+       "ret": 1.431,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": "2026-12-28",
+         "id": "4431767-pts-alt8",
+         "label": "Christian Braun 8+ points",
+         "kind": "Alt points",
+         "game": "MIN @ DEN",
+         "start": "2026-12-29T03:30:00Z",
+         "price": -232,
+         "p": 0.6849,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA400422691#2418838902_13L42648Q1258387513Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -232,
+          "Fanatics": -265
+         },
+         "st": {
+          "pk": "NBA|4431767",
+          "col": 3,
+          "line": 7.5,
           "side": "Over"
          }
         }
@@ -2526,8 +2567,8 @@
     {
      "id": 7,
      "started": "2026-12-17T13:18Z",
-     "status": "live",
-     "balance": 212.71,
+     "status": "busted",
+     "balance": 0.0,
      "cashed": 10.0,
      "rungs": [
       {
@@ -2909,7 +2950,7 @@
       {
        "n": 10,
        "stake": 212.71,
-       "status": "ready",
+       "status": "lost",
        "picked": "2026-12-28T21:17Z",
        "book": "DraftKings",
        "p": 0.7036,
@@ -2940,7 +2981,8 @@
           "col": 3,
           "line": 0.5,
           "side": "Over"
-         }
+         },
+         "result": "win"
         },
         {
          "sport": "NHL",
@@ -2967,7 +3009,50 @@
           "col": 3,
           "line": 0.5,
           "side": "Over"
-         }
+         },
+         "result": "loss"
+        }
+       ],
+       "settled": "2026-12-29T03:24Z"
+      }
+     ],
+     "ended": "2026-12-29T03:24Z",
+     "lost": 212.71
+    },
+    {
+     "id": 8,
+     "started": "2026-12-29T03:24Z",
+     "status": "live",
+     "balance": 10.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "projected",
+       "picked": "2026-12-29T03:24Z",
+       "book": "Fanatics",
+       "p": 0.6727,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": null,
+         "id": "proj-8476958-sog-1",
+         "label": "Jaccob Slavin 1+ shots",
+         "kind": "Alt shots",
+         "game": "CAR @ PIT",
+         "start": "2026-12-30T00:00:00Z",
+         "price": -260,
+         "p": 0.6727,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 1.2 shots vs PIT",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
         }
        ]
       }
