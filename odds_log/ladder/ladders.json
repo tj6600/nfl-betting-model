@@ -3119,30 +3119,67 @@
       {
        "n": 1,
        "stake": 10.0,
-       "status": "projected",
-       "picked": "2026-12-29T20:46Z",
-       "book": "Fanatics",
-       "p": 0.6735,
-       "ret": 1.3846,
+       "status": "ready",
+       "picked": "2026-12-29T21:17Z",
+       "book": "DraftKings",
+       "p": 0.7009,
+       "ret": 1.3968,
        "legs": [
         {
          "sport": "NHL",
-         "day": null,
-         "id": "proj-8480835-sog-1",
-         "label": "Jack Drury 1+ shots",
+         "day": "2026-12-29",
+         "id": "8477492-sog-alt2",
+         "label": "Nathan MacKinnon 2+ shots",
          "kind": "Alt shots",
-         "game": "NSH @ TBL",
-         "start": "2026-12-30T00:00:00Z",
-         "price": -260,
-         "p": 0.6735,
-         "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 1.2 shots vs TBL",
-         "sid": null,
+         "game": "STL @ COL",
+         "start": "2026-12-30T02:00:00Z",
+         "price": -700,
+         "p": 0.858,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA400517063#2419264116_13L42133Q1-2049213758Q20",
          "fx": null,
          "fd": null,
-         "offers": null,
-         "st": null
+         "offers": {
+          "DraftKings": -700,
+          "Fanatics": -950,
+          "FanDuel": -950
+         },
+         "st": {
+          "pk": "NHL|8477492",
+          "col": 3,
+          "line": 1.5,
+          "side": "Over"
+         }
+        },
+        {
+         "sport": "NHL",
+         "day": "2026-12-29",
+         "id": "8478975-sog-alt1",
+         "label": "Mason Marchment 1+ shots",
+         "kind": "Alt shots",
+         "game": "SJS @ CGY",
+         "start": "2026-12-30T01:00:00Z",
+         "price": -450,
+         "p": 0.8169,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA400504576#2419213060_13L42133Q1-1223955114Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -450,
+          "Fanatics": -525,
+          "FanDuel": -660
+         },
+         "st": {
+          "pk": "NHL|8478975",
+          "col": 3,
+          "line": 0.5,
+          "side": "Over"
+         }
         }
        ]
       }
