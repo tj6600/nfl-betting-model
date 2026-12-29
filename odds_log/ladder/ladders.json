@@ -763,9 +763,9 @@
        "stake": 32.58,
        "status": "ready",
        "picked": "2026-12-29T20:46Z",
-       "book": "Fanatics",
-       "p": 0.687,
-       "ret": 1.4545,
+       "book": "FanDuel",
+       "p": 0.6881,
+       "ret": 1.4444,
        "legs": [
         {
          "sport": "NFL",
@@ -775,17 +775,17 @@
          "kind": "Milestone",
          "game": "DET @ CHI",
          "start": "2027-01-03T21:25:00Z",
-         "price": -220,
-         "p": 0.687,
-         "book": "Fanatics",
+         "price": -225,
+         "p": 0.6881,
+         "book": "FanDuel",
          "projected": false,
          "note": null,
          "sid": null,
-         "fx": "6310105:844905997:2072733437",
-         "fd": null,
+         "fx": null,
+         "fd": "42.637489246:48335567",
          "offers": {
-          "Fanatics": -220,
-          "FanDuel": -225
+          "FanDuel": -225,
+          "Fanatics": -225
          },
          "st": {
           "pk": "NFL|00-0039918",
@@ -802,6 +802,30 @@
         "book": "Fanatics",
         "p": 0.6707,
         "picked": "2026-12-29T13:55Z"
+       },
+       "refresh": {
+        "at": "2026-12-29T23:36Z",
+        "was": {
+         "p": 0.687,
+         "ret": 1.4545,
+         "book": "Fanatics",
+         "prices": [
+          -220
+         ]
+        },
+        "legs": [
+         {
+          "who": "Caleb Williams",
+          "odds": "2 credits",
+          "p0": 0.687,
+          "p1": 0.6881,
+          "ai": "off (no AI key)"
+         }
+        ],
+        "credits": 2,
+        "ai_cost": "off (no AI key)",
+        "game_note": "",
+        "repicked": []
        }
       }
      ]
