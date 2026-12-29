@@ -553,7 +553,7 @@
      "id": 7,
      "started": "2026-12-25T13:56Z",
      "status": "live",
-     "balance": 22.44,
+     "balance": 32.58,
      "cashed": 0.0,
      "rungs": [
       {
@@ -681,7 +681,7 @@
       {
        "n": 3,
        "stake": 22.44,
-       "status": "placed",
+       "status": "won",
        "picked": "2026-12-27T06:32Z",
        "book": "DraftKings",
        "p": 0.6897,
@@ -743,7 +743,7 @@
           "line": 199.5,
           "side": "Over"
          },
-         "result": null
+         "result": "win"
         }
        ],
        "manual": true,
@@ -754,7 +754,48 @@
         "book": "Fanatics",
         "p": 0.7005,
         "picked": "2026-12-27T00:31Z"
-       }
+       },
+       "paid": 1.4519,
+       "settled": "2026-12-29T13:55Z"
+      },
+      {
+       "n": 4,
+       "stake": 32.58,
+       "status": "ready",
+       "picked": "2026-12-29T13:55Z",
+       "book": "Fanatics",
+       "p": 0.6707,
+       "ret": 1.4651,
+       "legs": [
+        {
+         "sport": "NFL",
+         "day": "2026_wk17",
+         "id": "t-00-0038134",
+         "label": "Kenneth Walker III anytime TD",
+         "kind": "TD",
+         "game": "KC @ LAC",
+         "start": "2027-01-03T01:00:00Z",
+         "price": -215,
+         "p": 0.6707,
+         "book": "Fanatics",
+         "projected": false,
+         "note": null,
+         "sid": null,
+         "fx": "6301236:843199509:2068747614",
+         "fd": null,
+         "offers": {
+          "Fanatics": -215,
+          "DraftKings": -225,
+          "FanDuel": -230
+         },
+         "st": {
+          "pk": "NFL|00-0038134",
+          "col": 7,
+          "line": 0.5,
+          "side": "Over"
+         }
+        }
+       ]
       }
      ]
     }
@@ -1961,7 +2002,7 @@
        "n": 3,
        "stake": 19.88,
        "status": "projected",
-       "picked": "2026-12-29T13:19Z",
+       "picked": "2026-12-29T13:55Z",
        "book": "Fanatics",
        "p": 0.6731,
        "ret": 1.3846,
@@ -3063,7 +3104,7 @@
        "n": 1,
        "stake": 10.0,
        "status": "projected",
-       "picked": "2026-12-29T13:19Z",
+       "picked": "2026-12-29T13:55Z",
        "book": "Fanatics",
        "p": 0.6735,
        "ret": 1.3846,
