@@ -1871,7 +1871,7 @@
      "id": 10,
      "started": "2026-12-28T13:16Z",
      "status": "live",
-     "balance": 13.89,
+     "balance": 19.88,
      "cashed": 0.0,
      "rungs": [
       {
@@ -1919,7 +1919,7 @@
       {
        "n": 2,
        "stake": 13.89,
-       "status": "ready",
+       "status": "won",
        "picked": "2026-12-29T03:24Z",
        "book": "DraftKings",
        "p": 0.6849,
@@ -1950,7 +1950,40 @@
           "col": 3,
           "line": 7.5,
           "side": "Over"
-         }
+         },
+         "result": "win"
+        }
+       ],
+       "paid": 1.431,
+       "settled": "2026-12-29T13:17Z"
+      },
+      {
+       "n": 3,
+       "stake": 19.88,
+       "status": "projected",
+       "picked": "2026-12-29T13:18Z",
+       "book": "Fanatics",
+       "p": 0.6731,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": null,
+         "id": "proj-4601025-ast-2",
+         "label": "Pelle Larsson 2+ assists",
+         "kind": "Alt assists",
+         "game": "MIA @ DAL",
+         "start": "2026-12-30T01:00:00Z",
+         "price": -260,
+         "p": 0.6731,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 2.2 assists vs DAL",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
         }
        ]
       }
@@ -3030,24 +3063,24 @@
        "n": 1,
        "stake": 10.0,
        "status": "projected",
-       "picked": "2026-12-29T03:24Z",
+       "picked": "2026-12-29T13:18Z",
        "book": "Fanatics",
-       "p": 0.6727,
+       "p": 0.6735,
        "ret": 1.3846,
        "legs": [
         {
          "sport": "NHL",
          "day": null,
-         "id": "proj-8476958-sog-1",
-         "label": "Jaccob Slavin 1+ shots",
+         "id": "proj-8480835-sog-1",
+         "label": "Jack Drury 1+ shots",
          "kind": "Alt shots",
-         "game": "CAR @ PIT",
+         "game": "NSH @ TBL",
          "start": "2026-12-30T00:00:00Z",
          "price": -260,
-         "p": 0.6727,
+         "p": 0.6735,
          "book": "Fanatics",
          "projected": true,
-         "note": "we expect 1.2 shots vs PIT",
+         "note": "we expect 1.2 shots vs TBL",
          "sid": null,
          "fx": null,
          "fd": null,
