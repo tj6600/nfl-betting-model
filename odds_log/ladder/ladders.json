@@ -762,40 +762,47 @@
        "n": 4,
        "stake": 32.58,
        "status": "ready",
-       "picked": "2026-12-29T13:55Z",
+       "picked": "2026-12-29T20:46Z",
        "book": "Fanatics",
-       "p": 0.6707,
-       "ret": 1.4651,
+       "p": 0.687,
+       "ret": 1.4545,
        "legs": [
         {
          "sport": "NFL",
          "day": "2026_wk17",
-         "id": "t-00-0038134",
-         "label": "Kenneth Walker III anytime TD",
-         "kind": "TD",
-         "game": "KC @ LAC",
-         "start": "2027-01-03T01:00:00Z",
-         "price": -215,
-         "p": 0.6707,
+         "id": "m-00-0039918-Pass-225",
+         "label": "Caleb Williams 225+ pass yds",
+         "kind": "Milestone",
+         "game": "DET @ CHI",
+         "start": "2027-01-03T21:25:00Z",
+         "price": -220,
+         "p": 0.687,
          "book": "Fanatics",
          "projected": false,
          "note": null,
          "sid": null,
-         "fx": "6301236:843199509:2068747614",
+         "fx": "6310105:844905997:2072733437",
          "fd": null,
          "offers": {
-          "Fanatics": -215,
-          "DraftKings": -225,
-          "FanDuel": -230
+          "Fanatics": -220,
+          "FanDuel": -225
          },
          "st": {
-          "pk": "NFL|00-0038134",
-          "col": 7,
-          "line": 0.5,
+          "pk": "NFL|00-0039918",
+          "col": 3,
+          "line": 224.5,
           "side": "Over"
          }
         }
-       ]
+       ],
+       "was": {
+        "labels": [
+         "Kenneth Walker III anytime TD"
+        ],
+        "book": "Fanatics",
+        "p": 0.6707,
+        "picked": "2026-12-29T13:55Z"
+       }
       }
      ]
     }
@@ -3113,7 +3120,7 @@
        "n": 1,
        "stake": 10.0,
        "status": "projected",
-       "picked": "2026-12-29T19:56Z",
+       "picked": "2026-12-29T20:46Z",
        "book": "Fanatics",
        "p": 0.6735,
        "ret": 1.3846,
