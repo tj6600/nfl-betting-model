@@ -615,7 +615,8 @@ CSS = """
 .chead { display: flex; justify-content: space-between; align-items: center; gap: 8px; } .chead .muted { font-size: 13px; }
 .stages { display: flex; gap: 6px; } .stg { flex: 1; text-align: center; padding: 6px 0; border-radius: 6px; background: var(--bg); color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
 .stg.on { background: var(--gold); color: var(--bg); } .stg.past { background: var(--turf-soft); color: var(--turf); }
-.leg { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; padding: 6px 0; border-top: 1px solid var(--line); }
+.leg { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; font-size: 14px; padding: 6px 0; border-top: 1px solid var(--line); }
+.lpnote { font-size: 11px; margin: -4px 0 0; } .lpnote:empty { display: none; }
 .lmeta, .lnote { font-size: 12px; color: var(--muted); } .lprice { font-weight: 600; white-space: nowrap; }
 .lw { color: var(--pos); font-weight: 700; } .ll { color: var(--neg); font-weight: 700; } .lp { color: var(--muted); font-size: 12px; }
 .wait { font-size: 13px; color: var(--gold); font-weight: 600; } .go { font-size: 13px; color: var(--pos); font-weight: 600; }
@@ -720,6 +721,30 @@ document.querySelectorAll('.league').forEach((sec) => {   // a wait started befo
   if (!st) return;
   if (Date.now() - st.t < GIVEUP_MS && rungSig(document, lg) === st.sig) ladWait(lg, st);
   else try { localStorage.removeItem(wKey(lg)); } catch (e) {}
+});
+// Live progress bars (Thomas, 2026-12-30: "a progress bar so the user knows how many shots they have"): once the open rung's
+// games start, each leg shows its stat so far against its line from ESPN (liveProgress / progHtml in head.html, free), and
+// keeps updating every minute while a game is on.
+async function ladProg(sec) {
+  const k = sec.querySelector('.chkbtn:not(.rfbtn)'); if (!k || typeof liveProgress !== 'function') return 0;
+  const card = k.closest('.card'), legs = JSON.parse(k.dataset.chk || '[]');
+  const todayET = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+  const due = legs.filter((l) => l[1] && l[1] <= todayET); if (!due.length) return 0;
+  let pr; try { pr = await liveProgress(k.dataset.sport, due); } catch (e) { return 120000; }
+  let on = false, any = false, soon = false;
+  due.forEach((l) => { const el = card.querySelector(`.leg[data-key="${CSS.escape(l[0])}"]`); if (!el) return;
+    const o = pr[l[0]], h = progHtml(l, o), old = el.querySelector('.lprog');
+    if (old) old.remove(); if (h) { el.insertAdjacentHTML('beforeend', h); any = true; }
+    if (o && o.state === 'in') on = true; if (o && o.state === 'pre') soon = true; });
+  let note = card.querySelector('.lpnote');
+  if (!note) { note = document.createElement('p'); note.className = 'lpnote muted'; const ref = [...card.querySelectorAll('.leg')].pop();
+    (ref || card.lastChild).insertAdjacentElement('afterend', note); }
+  note.textContent = any ? `Live from ESPN · ${new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}${on ? ' · updates every minute' : ''}` : '';
+  return on ? 60000 : soon ? 180000 : 0;   // live: every minute; starting later today: look again in 3 minutes
+}
+document.querySelectorAll('.league').forEach((sec) => {
+  const run = async () => { const ms = await ladProg(sec); if (ms) setTimeout(() => { if (document.hidden) document.addEventListener('visibilitychange', run, { once: true }); else run(); }, ms); };
+  run();
 });
 // Check results: grade the open rung's legs from ESPN right away (liveCheck in head.html, as the record pages' Refresh results)
 document.querySelectorAll('.chkbtn:not(.rfbtn)').forEach((b) => b.addEventListener('click', async () => {
