@@ -762,70 +762,45 @@
        "n": 4,
        "stake": 32.58,
        "status": "ready",
-       "picked": "2026-12-29T20:46Z",
-       "book": "FanDuel",
-       "p": 0.6881,
-       "ret": 1.4444,
+       "picked": "2026-12-30T20:14Z",
+       "book": "DraftKings",
+       "p": 0.7685,
+       "ret": 1.4608,
        "legs": [
         {
          "sport": "NFL",
          "day": "2026_wk17",
-         "id": "m-00-0039918-Pass-225",
-         "label": "Caleb Williams 225+ pass yds",
-         "kind": "Milestone",
-         "game": "DET @ CHI",
-         "start": "2027-01-03T21:25:00Z",
-         "price": -225,
-         "p": 0.6881,
-         "book": "FanDuel",
+         "id": "y-00-0036252-Recs-Over-0.5",
+         "label": "Michael Pittman Over 0.5 receptions",
+         "kind": "Recs",
+         "game": "PIT @ TEN",
+         "start": "2027-01-03T18:00:00Z",
+         "price": -217,
+         "p": 0.7685,
+         "book": "DraftKings",
          "projected": false,
          "note": null,
-         "sid": null,
+         "sid": "0QA400379219#2421156020_13L88808Q11748027846Q20",
          "fx": null,
-         "fd": "42.637489246:48335567",
+         "fd": null,
          "offers": {
-          "FanDuel": -225,
-          "Fanatics": -225
+          "DraftKings": -217
          },
          "st": {
-          "pk": "NFL|00-0039918",
-          "col": 3,
-          "line": 224.5,
+          "pk": "NFL|00-0036252",
+          "col": 5,
+          "line": 0.5,
           "side": "Over"
          }
         }
        ],
        "was": {
         "labels": [
-         "Kenneth Walker III anytime TD"
+         "Caleb Williams 225+ pass yds"
         ],
-        "book": "Fanatics",
-        "p": 0.6707,
-        "picked": "2026-12-29T13:55Z"
-       },
-       "refresh": {
-        "at": "2026-12-29T23:36Z",
-        "was": {
-         "p": 0.687,
-         "ret": 1.4545,
-         "book": "Fanatics",
-         "prices": [
-          -220
-         ]
-        },
-        "legs": [
-         {
-          "who": "Caleb Williams",
-          "odds": "2 credits",
-          "p0": 0.687,
-          "p1": 0.6881,
-          "ai": "off (no AI key)"
-         }
-        ],
-        "credits": 2,
-        "ai_cost": "off (no AI key)",
-        "game_note": "",
-        "repicked": []
+        "book": "FanDuel",
+        "p": 0.6881,
+        "picked": "2026-12-29T20:46Z"
        }
       }
      ]
@@ -3254,7 +3229,7 @@
        "n": 2,
        "stake": 15.4,
        "status": "projected",
-       "picked": "2026-12-30T19:57Z",
+       "picked": "2026-12-30T20:14Z",
        "book": "Fanatics",
        "p": 0.6739,
        "ret": 1.3846,
