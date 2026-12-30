@@ -2084,30 +2084,39 @@
       {
        "n": 1,
        "stake": 10.0,
-       "status": "projected",
-       "picked": "2026-12-30T19:40Z",
-       "book": "Fanatics",
-       "p": 0.6734,
-       "ret": 1.3846,
+       "status": "ready",
+       "picked": "2026-12-30T19:57Z",
+       "book": "DraftKings",
+       "p": 0.724,
+       "ret": 1.4049,
        "legs": [
         {
          "sport": "NBA",
-         "day": null,
-         "id": "proj-3078576-reb-4",
-         "label": "Derrick White 4+ rebounds",
-         "kind": "Alt rebounds",
+         "day": "2026-12-30",
+         "id": "2595516-pts-alt15",
+         "label": "Norman Powell 15+ points",
+         "kind": "Alt points",
          "game": "BOS @ CHI",
          "start": "2026-12-31T01:00:00Z",
-         "price": -260,
-         "p": 0.6734,
-         "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 4.5 rebounds vs CHI",
-         "sid": null,
+         "price": -247,
+         "p": 0.724,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA400734864#2420366026_13L42648Q11337895931Q20",
          "fx": null,
          "fd": null,
-         "offers": null,
-         "st": null
+         "offers": {
+          "DraftKings": -247,
+          "Fanatics": -330,
+          "FanDuel": -330
+         },
+         "st": {
+          "pk": "NBA|2595516",
+          "col": 3,
+          "line": 14.5,
+          "side": "Over"
+         }
         }
        ]
       }
@@ -3245,7 +3254,7 @@
        "n": 2,
        "stake": 15.4,
        "status": "projected",
-       "picked": "2026-12-30T19:40Z",
+       "picked": "2026-12-30T19:57Z",
        "book": "Fanatics",
        "p": 0.6739,
        "ret": 1.3846,
