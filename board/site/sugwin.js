@@ -41,18 +41,21 @@
       box.append(wrap); return;
     }
     if (cfg.live) wrap.append(el('p', 'sgnote sglive', cfg.live));   // windows re-picked after a Refresh odds (liveSug)
+    const act = active(cfg); if (act) wrap.append(act);
     const c = opts(S.combo);
     if (c) wrap.append(card(cfg, 'Best combo across windows', (S.combo.wins || []).map((k) => (WIN.find((w) => w[0] === k) || [k, k])[1]).join(' + '), c, 'combo', true));
     for (const [k, name] of WIN) {
       const gs = cfg.games.filter((g) => g.start && inWin(k, g.start)).map((g) => g.game);
       if (!gs.length) continue;
       const o = opts(S[k]);
+      if (!o && gs.every(started) && act && act._keys.includes(k)) continue;   // its slips are in Live now
       grid.append(card(cfg, name, when(gs), o || (gs.every(started) ? 'All games in this window have started.' : 'No legs fit yet. Props may not be posted for these games.'), k));
     }
     if (!grid.children.length && !c) grid.append(el('p', 'sgempty', 'No games left tonight.'));
     wrap.append(grid);
     wrap.append(el('p', 'sgnote', 'Built from the likeliest bets on the board that are still fairly priced, by tip-off time (Eastern). Options never share a leg, a player or a game winner. Every option is logged before its window\'s first tip and graded in the Model record.'));
     box.append(wrap);
+    if (act) poll(box, cfg.sport, cfg.active.look);
   }
 
   function card(cfg, title, sub, opts, key, best) {
@@ -94,7 +97,9 @@
       if (pg) live.push(pg);
       const g = (cfg.games || []).find((y) => y.game === L.game);
       lg.append(pg ? cfg.label(pg) : el('b', null, L.label), cfg.sub ? cfg.sub(L) : el('small', null, `${L.game}${g ? ' · ' + g.tip : ''}`));
-      li.append(lg, el('span', 'ch', pct(L.p)), el('span', 'pr', fo(L.price))); ul.append(li);
+      li.append(lg, el('span', 'ch', pct(L.p)), el('span', 'pr', fo(L.price)));
+      if (cfg.prog && L.k) { const sl = el('div', 'lpslot'); sl.dataset.k = L.k; sl.dataset.g = L.game || ''; if (PROG[L.k]) sl.innerHTML = PROG[L.k]; li.append(sl); }
+      ul.append(li);
     }
     c.append(ul);
     const d = x.legs.reduce((a, L) => a * dec(L.price), 1), sum = el('div', 'sgsum');
@@ -106,8 +111,74 @@
     const lk = live.length === x.legs.length && cfg.link ? cfg.link(live) : null;
     if (lk && lk.url && lk.n === live.length) { const a = el('a', null, `Open in ${cfg.book}`); a.href = lk.url; a.target = '_blank'; a.rel = 'noopener'; acts.append(a); }
     if (live.length === x.legs.length && cfg.edit) { const ed = el('button', null, 'Edit in builder'); ed.type = 'button'; ed.onclick = () => cfg.edit(x.legs.map((L) => L.id)); acts.append(ed); }
-    if (acts.children.length) c.append(acts);
+    if (acts.children.length && !cfg.prog) c.append(acts);
     return c;
+  }
+
+  // Live now (Thomas, 2026-12-30: "show active bets and their progress ... add it to the parlays tab"): once a window's games
+  // start, its slips leave the cards above, so the slips the record logged for it (still waiting on a result) come back here
+  // with each leg's count so far against its line from ESPN (head.html liveProgress / progHtml, free), updated every minute
+  // while a game is on. Over legs fill toward the number they need, Under legs toward the number that loses them.
+  // cfg.active: { slips (the record's logged slips), look(k) -> the leg's ESPN lookup row, started(game), names {key: title} }
+  const PROG = {};
+  let POLL = null;
+  function active(cfg) {
+    const A = cfg.active; if (!A || !A.slips) return null;
+    if (!A.look) { const m = new Map(((A.pending && A.pending.legs) || []).map((l) => [l[0], l])); A.look = (k) => m.get(k); }
+    if (!A.started) A.started = (g) => { const x = (cfg.games || []).find((y) => y.game === g); return !!(x && x.start && Date.parse(x.start) <= Date.now()); };
+    const et = (d) => d.toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+    const now = new Date(), today = et(now), yday = et(new Date(now - 864e5));
+    const early = +new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', hourCycle: 'h23' }).format(now) < 6;
+    const fresh = (x) => !x.day || x.day === today || (early && x.day === yday);   // NBA/NHL: tonight's slips (late games run past midnight)
+    const xs = A.slips.filter((x) => x.result === 'open' && fresh(x) && x.legs.some((L) => A.started(L.game)));
+    if (!xs.length) return null;
+    const by = {};
+    for (const x of xs) {
+      const o = ((by[x.key] ||= {})[x.n] ||= []);
+      o.push({ opt: x.opt || 1, p: x.p, legs: x.legs.map((L) => Object.assign({ id: String(L.k || '').split('|').slice(1).join('|') }, L)) });
+    }
+    const order = ['combo', 'td', ...WIN.map((w) => w[0]), ...((A.order || []))];
+    const keys = Object.keys(by).sort((a, b) => ((order.indexOf(a) + 1) || 99) - ((order.indexOf(b) + 1) || 99));
+    if (!A.names && cfg.sug && cfg.sug.names) A.names = cfg.sug.names;
+    const sec = el('div', 'sglivewrap'), h = el('div', 'sglivehead');
+    h.append(el('h3', null, 'Live now'), el('span', 'when', 'Slips whose games have started · live from ESPN'));
+    sec.append(h);
+    const cl = Object.assign({}, cfg, { prog: true, link: null, edit: null });
+    for (const k of keys) {
+      const opts = {};
+      for (const [n, l] of Object.entries(by[k])) opts[n] = l.sort((a, b) => a.opt - b.opt);
+      sec.append(card(cl, (A.names || {})[k] || (WIN.find((w) => w[0] === k) || [k, k])[1], 'In progress', opts, 'live-' + k, false));
+    }
+    sec.append(el('p', 'lpnote sgnote', ''));
+    sec._keys = keys;
+    return sec;
+  }
+  async function fill(box, sport, look) {
+    const slots = [...box.querySelectorAll('.lpslot')]; if (!slots.length || typeof liveProgress !== 'function') return 0;
+    const gm = Object.fromEntries(slots.map((s) => [s.dataset.k, s.dataset.g]));
+    const legs = [...new Set(slots.map((s) => s.dataset.k))].map(look).filter(Boolean);
+    if (!legs.length) return 0;
+    let pr; try { pr = await liveProgress(sport, legs); } catch (e) { return 120000; }
+    let on = false, soon = false;
+    for (const L of legs) { const o = pr[L[0]]; PROG[L[0]] = progHtml(L, o, gm[L[0]]); if (o && o.state === 'in') on = true; if (o && o.state === 'pre') soon = true; }
+    box.querySelectorAll('.lpslot').forEach((s) => { s.innerHTML = PROG[s.dataset.k] || ''; });
+    const n = box.querySelector('.sglivewrap .lpnote');
+    if (n) n.textContent = `Live from ESPN · ${new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}${on ? ' · updates every minute' : ''}. Every option is shown; the Model record grades them all.`;
+    return on ? 60000 : soon ? 180000 : 0;
+  }
+  function poll(box, sport, look) {   // one timer per page: a redraw starts it again; it stops once the live cards are gone
+    clearTimeout(POLL);
+    const run = async () => {
+      if (!box.querySelector('.lpslot')) return;
+      const ms = await fill(box, sport, look);
+      if (ms) POLL = setTimeout(() => { if (document.hidden) document.addEventListener('visibilitychange', run, { once: true }); else run(); }, ms);
+    };
+    run();
+  }
+  // for a page that draws its own window cards (NFL): the Live now block, with its bars, put at the top of box
+  function activeInto(box, cfg) {
+    const a = active(cfg); if (!a) return null;
+    box.prepend(a); poll(box, cfg.sport, cfg.active.look); return a;
   }
 
   // Model record section: every slip the Parlays tab showed, graded (daywin.report)
@@ -343,5 +414,5 @@
     return c;
   }
 
-  window.GGW = { parlays, record, past, emptyNote, waiting, forPeriod, live };
+  window.GGW = { parlays, record, past, emptyNote, waiting, forPeriod, live, activeInto };
 })();

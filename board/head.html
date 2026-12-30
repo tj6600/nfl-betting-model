@@ -486,6 +486,10 @@ table.res tr.hl td { background: var(--turf-soft); font-weight: 600; }
 .lpt { display: flex; justify-content: space-between; gap: 8px; } .lpt b { font-size: 14px; }
 .lps { font-weight: 700; white-space: nowrap; } .lprog.pw .lps, .lprog.pk .lps { color: var(--pos); } .lprog.pl .lps { color: var(--neg); } .lprog.pe .lps, .lprog.pg .lps { color: var(--gold); }
 .lpc { color: var(--muted); font-size: 11px; }
+.sglegs li .lpslot { grid-column: 1 / -1; } .sglegs li .lpslot:empty { display: none; }
+.sglivewrap { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+.sglivehead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; } .sglivehead h3 { font: 700 22px/1.1 var(--display); margin: 0; white-space: nowrap; text-transform: uppercase; color: var(--gold); } .sglivehead .when { color: var(--muted); font-size: 12px; text-align: right; }
+.sglivewrap .lpnote:empty { display: none; }
 </style>
 <script>
 // Model record: the Simulation tab's predicted final scores against the real finals (simscore.py rows; Thomas, 2026-11-24)
@@ -1016,7 +1020,7 @@ async function liveProgress(sport, legs) {
   }
   return out;
 }
-function progHtml(L, o) {
+function progHtml(L, o, game) {   // game: 'AWAY @ HOME', for the score on game-line legs
   if (!o || o.state === 'pre') return '';
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const [, m, stat, sd, ln] = L[2], clock = o.final ? 'Final' : (o.detail || 'Live');
@@ -1027,12 +1031,13 @@ function progHtml(L, o) {
     if (m === 'tot') {
       const need = Math.floor(ln) + 1, overS = sd === 'Over';
       const won = overS ? tot >= need : tot < need && o.final, lost = overS ? o.final && tot < need : tot >= need;
-      return row(tot / need, won ? 'pw' : lost ? 'pl' : overS ? 'pg' : tot >= need - 7 ? 'pe' : 'pk', `${tot} of ${ln} total`,
+      return row(tot / need, won ? 'pw' : lost ? 'pl' : overS ? 'pg' : tot >= need - 1 ? 'pe' : 'pk', overS ? `<b>${tot}</b> of ${need} total` : `<b>${tot}</b> total · loses at ${need}`,
         won ? '✓ Hit' : lost ? '✗ Missed' : overS ? `${need - tot} to go` : `${need - 1 - tot} pts of room`);
     }
     const mar = (sd === 'home' ? h - a : a - h) + (m === 'sp' ? ln : 0);
     const cls = mar > 0 ? (o.final ? 'pw' : 'pk') : mar < 0 ? (o.final ? 'pl' : 'pe') : 'pg';
-    return row(mar > 0 ? 1 : mar === 0 ? 0.5 : 0.15, cls, `Score ${a}-${h}`, mar > 0 ? (o.final ? '✓ Hit' : 'Covering') : mar < 0 ? (o.final ? '✗ Missed' : 'Behind') : 'Even');
+    const tm = String(game || '').split(' @ ');
+    return row(mar > 0 ? 1 : mar === 0 ? 0.5 : 0.15, cls, tm.length === 2 ? `${esc(tm[0])} <b>${a}</b> · ${esc(tm[1])} <b>${h}</b>` : `Score ${a}-${h}`, mar > 0 ? (o.final ? '✓ Hit' : 'Covering') : mar < 0 ? (o.final ? '✗ Missed' : 'Behind') : 'Even');
   }
   if (o.v === undefined) return `<div class="lprog"><div class="lpt"><span class="muted">${esc(o.why || 'No stats yet')}</span></div><div class="lpc">${esc(clock)}</div></div>`;
   const w = PROG_WORD[stat] || [stat, stat], word = (n) => n === 1 ? w[0] : w[1], v = o.v, need = Math.floor(ln) + 1;

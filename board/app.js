@@ -2035,6 +2035,10 @@ function renderSuggest() {
     if (LS) box.append(el('p', 'sgnote sglive', `Re-picked with the odds refreshed ${GGLive.ago(LS.at)}: ${LS.rep.join(', ')}, plus the touchdown parlay and best combo. Other windows are from the board built ${D.yardsTaken || D.taken}.`));
     const S = LS ? LS.sug : D.sug, opts = (m) => { const o = {}; for (const [n, ls] of Object.entries((m && m.slips) || {})) { const xs = ((m.opts && m.opts[n]) || [ls]).map((s) => s.map((L) => L.id)).filter(ok); if (xs.length) o[n] = xs; } return Object.keys(o).length ? o : null; };
     const WN = Object.fromEntries(SWIN.map(([k, name]) => [k, name]));
+    // Live now: slips logged for windows that have kicked off, each leg with its live progress bar (sugwin.js, Thomas 2026-12-30)
+    const RW = D.record && D.record.win;
+    const act = RW && window.GGW && GGW.activeInto ? GGW.activeInto(box, { sport: 'nfl', book: BOOK, leg: () => null, rerender: renderSuggest,
+      active: { slips: RW.slips, pending: D.record.pending, started, names: Object.assign({ td: 'Touchdown parlay', combo: 'Best combo across windows' }, WN, RW.names || {}) } }) : null;
     const c = opts(S.combo); if (c) box.append(sugCard('Best combo across windows', (S.combo.wins || []).map((k) => WN[k] || k).join(' + '), c, 'combo', true));
     const td = opts(S.td); if (td) box.append(sugCard('Touchdown parlay', 'Whole week · likeliest scorer from each game', td, 'td', true));
     for (const [k, name, f] of SWIN) {
@@ -2048,6 +2052,7 @@ function renderSuggest() {
         if (!props) return 'No legs fit yet. Props may not be posted for these games.';
         return `${n ? `Only ${n} bet${n === 1 ? '' : 's'}` : 'No bet'} in this window ${n === 1 ? 'clears' : 'clear'} the bar (55%+ to hit and fairly priced at ${BOOK}), not enough for a slip. The books price most of these props richer than the model does. Build your own has every leg.`;
       };
+      if (!o && gs.every(started) && act && act._keys.includes(k)) continue;   // its slips are in Live now
       grid.append(sugCard(name, whenOf(gs), o || why(), k));
     }
   } else {   // older page data: build in the browser with the same rules

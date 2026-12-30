@@ -272,6 +272,7 @@ function boardParlays() {
   $('foot').textContent = '';
   GGW.parlays($('board'), { sport: 'nba', sug: D.sug, games: D.games || [], leg: (L) => LEG[L.id] || null, label: (L) => legLabel(L), book: BK,
     link: (ls) => (window.slipLink ? window.slipLink(BK, ls) : null), rerender: render,
+    active: D.winrec ? { slips: D.winrec.slips, pending: D.live && D.live.pending, names: D.winrec.names } : null,   // Live now: started slips with progress bars
     edit: (ids) => { slip = ids.slice(); sugIdx = -1; saveSlip(); setTop('research'); state.tab = 'parlay'; render(); window.scrollTo({ top: 0 }); } });
 }
 

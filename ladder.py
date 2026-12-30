@@ -742,7 +742,7 @@ async function ladProg(sec) {
   let pr; try { pr = await liveProgress(k.dataset.sport, due); } catch (e) { return 120000; }
   let on = false, any = false, soon = false;
   due.forEach((l) => { const el = card.querySelector(`.leg[data-key="${CSS.escape(l[0])}"]`); if (!el) return;
-    const o = pr[l[0]], h = progHtml(l, o), old = el.querySelector('.lprog');
+    const o = pr[l[0]], h = progHtml(l, o, (el.querySelector('[data-tm]') || {}).textContent), old = el.querySelector('.lprog');
     if (old) old.remove(); if (h) { el.insertAdjacentHTML('beforeend', h); any = true; }
     if (o && o.state === 'in') on = true; if (o && o.state === 'pre') soon = true; });
   let note = card.querySelector('.lpnote');
