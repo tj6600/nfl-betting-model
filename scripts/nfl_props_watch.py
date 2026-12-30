@@ -9,7 +9,11 @@ This runs from GitHub Actions (.github/workflows/nfl-props-watch.yml) every 2 ho
   3. asks The Odds API for one market (Fanatics receiving yards) for each other game. While Fanatics hasn't posted, the
      answer is empty and costs 0 credits (tested 2026-12-09: x-requests-last 0). Once it has, it costs 1 credit;
   4. pulls every props market for just the newly posted games (nflmodel.odds.pull_games, about 9 credits a game), and the
-     workflow rebuilds the board and alerts phones that ticked "Props posted" on the bell page.
+     workflow rebuilds the board and alerts phones that ticked "Props posted" on the bell page;
+  5. goes back for alt lines (Thomas, 2026-12-29): a game already on the board whose newest saved alt receiving yards
+     have no Fanatics lines (books post alts later than main lines; Thursday BAL @ CIN had none from Monday's pull, so
+     the ladder couldn't use it) gets a free Fanatics alt-yards probe each run. Once posted (1 credit), only the alt
+     yards + alt receptions markets are pulled for it (nflmodel.odds.pull_alts, about 3 credits) and the board rebuilt.
 
 Budget (Thomas approved ~100-200 credits a week for this, 2026-12-09): about 10 credits per game, once a week. Hard stops:
 WEEKLY_CAP credits a week (Mon-Sun, ET), and nothing is pulled if the account is under MIN_LEFT credits.
@@ -36,6 +40,8 @@ DAYS = 8                            # games kicking off within this many days
 WEEKLY_CAP = int(os.environ.get('PROPS_WATCH_WEEKLY_CAP', '200'))
 MIN_LEFT = int(os.environ.get('PROPS_WATCH_MIN_LEFT', '1500'))
 PER_GAME = 9                        # nflmodel.odds.PULLS: 9 markets, 1 credit each per game
+ALT_PROBE = 'player_reception_yds_alternate'
+ALT_PER_GAME = 3                    # nflmodel.odds.ALT_PULLS: alt rush + rec yds, alt receptions
 ABBR = {}
 
 
@@ -90,6 +96,16 @@ def on_board():
     return {e['id'] for e in evs if any(b.get('key') == BOOK and b.get('markets') for b in e.get('bookmakers', []))}
 
 
+def alts_on_board():
+    """Event ids whose newest saved alt yards (odds_log/props/altyards_*.json) have the book's lines (free: reads the repo)."""
+    import glob
+    fs = sorted(glob.glob(os.path.join(PROPS, 'altyards_*.json')))
+    if not fs: return set()
+    try: evs = json.load(open(fs[-1]))
+    except Exception: return set()
+    return {e['id'] for e in evs if any(b.get('key') == BOOK and b.get('markets') for b in e.get('bookmakers', []))}
+
+
 def check():
     t = now(); et = t.astimezone(ET)
     if et.weekday() == 0 and et.hour < 18:
@@ -117,40 +133,73 @@ def check():
         if any(b.get('markets') for b in d.get('bookmakers', [])):
             s['games'][e['id']] = {'game': short(e), 'kickoff': e['commence_time'], 'status': 'pending', 'posted': iso(t)}
             new.append(e)
+    # games on the board without alt lines yet (step 5): probe again each run; "not yet" is free
+    alts, have_alts = [], alts_on_board()
+    for e in sorted(soon, key=lambda e: e['commence_time']):
+        g = s['games'].get(e['id'])
+        if not g or g.get('status') not in ('pulled', 'board') or e['id'] in have_alts or g.get('alts') in ('pending', 'pulled'):
+            continue
+        if s['spent'].get(wk, 0) + 1 + ALT_PER_GAME > WEEKLY_CAP: break
+        try:
+            d, used, left = get(f"/events/{e['id']}/odds", bookmakers=BOOK, markets=ALT_PROBE, oddsFormat='american')
+        except Exception as x:
+            print(f'props watch: {short(e)} alt-line check failed ({x})'); continue
+        probed += 1
+        if used: s['spent'][wk] = s['spent'].get(wk, 0) + used
+        if any(b.get('markets') for b in d.get('bookmakers', [])):
+            g.update(alts='pending', alts_posted=iso(t)); alts.append(e)
+    if left is not None and int(left) < MIN_LEFT and alts:
+        for e in alts: s['games'][e['id']]['alts'] = 'skipped-low-credits'
+        alts = []
     if left is not None and int(left) < MIN_LEFT and new:
         print(f'props watch: only {left} credits left (floor {MIN_LEFT}); not pulling. Scheduled runs keep theirs.')
         for e in new: s['games'][e['id']]['status'] = 'skipped-low-credits'
         new = []
     save(s)
     print(f"props watch: {len(soon)} games this week, {len(have & {e['id'] for e in soon})} already on the board, "
-          f"{probed} checked, {len(new)} newly posted{': ' + ', '.join(short(e) for e in new) if new else ''}. "
+          f"{probed} checked, {len(new)} newly posted{': ' + ', '.join(short(e) for e in new) if new else ''}, "
+          f"{len(alts)} with new alt lines{': ' + ', '.join(short(e) for e in alts) if alts else ''}. "
           f"Credits this week {s['spent'].get(wk, 0)} of {WEEKLY_CAP}" + (f', {left} left.' if left else '.'))
-    return 0 if pending(s) else 3   # a pull that failed last time is retried too
+    return 0 if pending(s) or alts_pending(s) else 3   # a pull that failed last time is retried too
 
 
 def pending(s):
     return [k for k, v in s['games'].items() if v.get('status') == 'pending']
 
 
+def alts_pending(s):
+    return [k for k, v in s['games'].items() if v.get('alts') == 'pending' and v.get('status') != 'pending']
+
+
 def pull():
-    s = load(); ids = pending(s)
-    if not ids: print('props watch: nothing pending'); return 3
+    s = load(); ids, aids = pending(s), alts_pending(s)
+    if not ids and not aids: print('props watch: nothing pending'); return 3
     sys.path.insert(0, ROOT)
     from nflmodel import odds as O
-    evs = [e for e in O.events() if e['id'] in ids]
-    if not evs: print('props watch: pending games no longer listed'); return 3
-    O.pull_games(evs)
+    listed = O.events()
+    evs = [e for e in listed if e['id'] in ids]
+    aevs = [e for e in listed if e['id'] in aids]
+    if not evs and not aevs: print('props watch: pending games no longer listed'); return 3
+    if evs: O.pull_games(evs)
+    if aevs: O.pull_alts(aevs)
     t = now(); wk = week_key(t)
     for e in evs:
         s['games'][e['id']].update(status='pulled', pulled=iso(t))
         s['spent'][wk] = s['spent'].get(wk, 0) + PER_GAME
+    for e in aevs:
+        s['games'][e['id']].update(alts='pulled', alts_pulled=iso(t))
+        s['spent'][wk] = s['spent'].get(wk, 0) + ALT_PER_GAME
     for k in ids:
         if s['games'][k]['status'] == 'pending': s['games'][k]['status'] = 'gone'
+    for k in aids:
+        if s['games'][k].get('alts') == 'pending': s['games'][k]['alts'] = 'gone'
     save(s)
-    names = [s['games'][e['id']]['game'] for e in evs]
+    names = [s['games'][e['id']]['game'] for e in evs] + [s['games'][e['id']]['game'] + ' alt lines' for e in aevs]
     label = ', '.join(names)
     brief = label if len(names) <= 3 else f"{', '.join(names[:3])} and {len(names) - 3} more"
-    with open(os.path.join(ROOT, 'odds_log', 'alerts', '.props_label'), 'w') as f: f.write(label + '\n' + brief + '\n')
+    # third line: 1 = only alt lines were added (no "Props posted" phone alert for those)
+    with open(os.path.join(ROOT, 'odds_log', 'alerts', '.props_label'), 'w') as f:
+        f.write(label + '\n' + brief + '\n' + ('1' if not evs else '0') + '\n')
     print(f'props watch: pulled {label}')
     return 0
 
@@ -164,7 +213,8 @@ def recent(hours):
 def status():
     s = load()
     for k, v in sorted(s['games'].items(), key=lambda kv: kv[1]['kickoff']):
-        print(f"{v['kickoff']}  {v['game']:<12} {v['status']:<8} {v.get('posted') or v.get('seen') or ''}")
+        print(f"{v['kickoff']}  {v['game']:<12} {v['status']:<8} {v.get('posted') or v.get('seen') or ''}"
+              + (f"  alts {v['alts']}" if v.get('alts') else ''))
     print('credits by week:', s['spent'])
     return 0
 
