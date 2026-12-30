@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="betting-model">
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
-<meta name="gg-built" content="2026-12-29T17:19:20Z">
+<meta name="gg-built" content="2026-12-30T14:06:29Z">
 <title>Friends parlay</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -492,6 +492,19 @@ table.res tr.hl td { background: var(--turf-soft); font-weight: 600; }
 .wxhist th, .wxhist td { text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--line); }
 .wxhist th:first-child, .wxhist td:first-child { text-align: left; }
 .wxhist th { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+/* live progress bars on open bets (progHtml) */
+.lprog { flex: 0 0 100%; display: flex; flex-direction: column; gap: 3px; font-size: 12px; margin-top: 2px; }
+.lpbar { height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.lpbar span { display: block; height: 100%; border-radius: 999px; background: var(--gold); transition: width .4s; }
+.lprog.pw .lpbar span, .lprog.pk .lpbar span { background: var(--pos); } .lprog.pl .lpbar span { background: var(--neg); }
+.lprog.pe .lpbar span { background: var(--gold); }
+.lpt { display: flex; justify-content: space-between; gap: 8px; } .lpt b { font-size: 14px; }
+.lps { font-weight: 700; white-space: nowrap; } .lprog.pw .lps, .lprog.pk .lps { color: var(--pos); } .lprog.pl .lps { color: var(--neg); } .lprog.pe .lps, .lprog.pg .lps { color: var(--gold); }
+.lpc { color: var(--muted); font-size: 11px; }
+.sglegs li .lpslot { grid-column: 1 / -1; } .sglegs li .lpslot:empty { display: none; }
+.sglivewrap { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+.sglivehead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; } .sglivehead h3 { font: 700 22px/1.1 var(--display); margin: 0; white-space: nowrap; text-transform: uppercase; color: var(--gold); } .sglivehead .when { color: var(--muted); font-size: 12px; text-align: right; }
+.sglivewrap .lpnote:empty { display: none; }
 </style>
 <script>
 // Model record: the Simulation tab's predicted final scores against the real finals (simscore.py rows; Thomas, 2026-11-24)
@@ -881,6 +894,67 @@ function liveSrc(sport, src) {
 }
 
 // ESPN box scores -> a result for each waiting leg whose game is final
+// ESPN pieces shared by liveCheck (grading) and liveProgress (the live bars on open bets)
+async function espnEvOf(sport, legs, get, base) {   // sets each leg's ESPN game id (L._ev); NFL legs carry [season, week, away, home]
+  if (sport !== 'nfl') { for (const L of legs) L._ev = L[2][0]; return; }
+  const evOf = new Map();
+  const weeks = [...new Set(legs.filter((L) => L[2][6]).map((L) => L[2][6].slice(0, 2).join('-')))];
+  for (const w of weeks) {
+    const [se, wk] = w.split('-');
+    const sb = await get(`${base}/scoreboard?seasontype=2&week=${wk}&dates=${se}`);
+    for (const e of sb.events || []) {
+      const c = e.competitions[0].competitors; const h = c.find((x) => x.homeAway === 'home').team.abbreviation, a = c.find((x) => x.homeAway === 'away').team.abbreviation;
+      evOf.set(`${w}|${a}|${h}`, e.id);
+    }
+  }
+  for (const L of legs) { if (!L[2][6]) continue; const [se, wk, a, h] = L[2][6]; L._ev = evOf.get(`${se}-${wk}|${NFL_ESPN_ABBR[a] || a}|${NFL_ESPN_ABBR[h] || h}`); }
+}
+function espnBox(sport, d) {   // one ESPN game summary -> score, game state and every player's stats
+  const comp = d.header.competitions[0];
+  const final = !!comp.status.type.completed, state = comp.status.type.state, detail = comp.status.type.shortDetail || comp.status.type.detail || '';
+  const sc = {}; comp.competitors.forEach((c) => { sc[c.homeAway] = Number(c.score); });
+  const byId = {}, byName = {}, byCat = {};
+  for (const t of (d.boxscore && d.boxscore.players) || []) {
+    let goalie = 0;
+    for (const cat of t.statistics || []) {
+      const keys = cat.keys || [];
+      for (const a of cat.athletes || []) {
+        const v = {}; keys.forEach((k, i) => { v[k] = a.stats ? a.stats[i] : undefined; });
+        const rec = byId[a.athlete.id] = byId[a.athlete.id] || { dnp: false, s: {} };
+        if (a.didNotPlay || !a.stats || !a.stats.length) rec.dnp = true;
+        const n = (x) => { const y = parseFloat(String(x).split(/[-/]/)[0]); return isNaN(y) ? 0 : y; };
+        if (sport === 'nba') Object.assign(rec.s, { min: n(v.minutes), pts: n(v.points), reb: n(v.rebounds), ast: n(v.assists), fg3m: n(v['threePointFieldGoalsMade-threePointFieldGoalsAttempted']) });
+        if (sport === 'nhl') { if (cat.name === 'goalies') { rec.s.saves = n(v.saves); rec.s.starter = goalie === 0; goalie += 1; } else rec.s.sog = n(v.shotsTotal); }
+        if (sport === 'nfl') {
+          if (cat.name === 'passing') rec.s.pass = n(v.passingYards);
+          if (cat.name === 'rushing') { rec.s.rush = n(v.rushingYards); rec.s.td = (rec.s.td || 0) + n(v.rushingTouchdowns); }
+          if (cat.name === 'receiving') { rec.s.rec = n(v.receivingYards); rec.s.recs = n(v.receptions); rec.s.td = (rec.s.td || 0) + n(v.receivingTouchdowns); }
+        }
+        if (sport === 'nhl') { const t = String(a.athlete.displayName).split(' '); (byCat[{ goalies: 'G', defenses: 'D' }[cat.name] || 'F'] ||= []).push({ f: recNorm(t[0]), l: recNorm(t.at(-1)), rec }); }
+        const nk = recNorm(a.athlete.displayName);   // two players with one name (VAN's two Elias Petterssons): leave the bet waiting
+        if (byName[nk] && byName[nk] !== rec) byName[nk] = 'twice'; else byName[nk] = rec;
+      }
+    }
+  }
+  return { sc, byId, byName, byCat, final, state, detail };
+}
+function boxPlayer(sport, L, b) {   // a prop leg's player in a box score: his record, 'twice' (two of that name) or undefined
+  const who = L[2][5];
+  let p = (sport === 'nba' ? b.byId[who] : null) || b.byName[recNorm(who)];
+  if (sport === 'nhl') {   // match within the player's group (forward, defenseman, goalie) by first and last name
+    const t = String(who).split(' '), f = recNorm(t[0]), l = recNorm(t.at(-1));
+    const c = L[2][6] ? (b.byCat[L[2][6]] || []).filter((x) => x.f === f && x.l === l) : [];
+    if (c.length) p = c.length === 1 ? c[0].rec : 'twice';
+  }
+  return p;
+}
+function boxVal(sport, L, p) {   // the leg's stat for that player (undefined: didn't play, or not his stat)
+  const stat = L[2][2];
+  let v = p && p !== 'twice' && !p.dnp ? (stat === 'pra' ? p.s.pts + p.s.reb + p.s.ast : p.s[stat]) : undefined;
+  if (sport === 'nba' && p && p !== 'twice' && !(p.s.min > 0)) v = undefined;
+  if (sport === 'nhl' && stat === 'saves' && p && p !== 'twice' && !p.s.starter) v = undefined;
+  return v;
+}
 async function liveCheck(sport, P, say, store, clinch) {   // store: localStorage name for the results (default: the sport's own)
   // clinch (the Ladder's Check results, Thomas 2026-12-13: Hubbard's anytime TD scored at halftime but the button said
   // nothing had finished): also read games still in progress and count a leg already won for sure (a TD scored, an Over
@@ -891,54 +965,15 @@ async function liveCheck(sport, P, say, store, clinch) {   // store: localStorag
   const todayET = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
   const want = P.legs.filter((L) => !res[L[0]] && L[1] && L[1] <= todayET);
   if (!want.length) { say('Nothing is waiting on a result right now.', 'ok'); return 0; }
-  // which ESPN games to read
-  const evOf = new Map();
-  if (sport === 'nfl') {
-    const weeks = [...new Set(want.map((L) => L[2][6].slice(0, 2).join('-')))];
-    for (const w of weeks) {
-      const [se, wk] = w.split('-');
-      const sb = await get(`${base}/scoreboard?seasontype=2&week=${wk}&dates=${se}`);
-      for (const e of sb.events || []) {
-        const c = e.competitions[0].competitors; const h = c.find((x) => x.homeAway === 'home').team.abbreviation, a = c.find((x) => x.homeAway === 'away').team.abbreviation;
-        evOf.set(`${w}|${a}|${h}`, e.id);
-      }
-    }
-    for (const L of want) { const [se, wk, a, h] = L[2][6]; L._ev = evOf.get(`${se}-${wk}|${NFL_ESPN_ABBR[a] || a}|${NFL_ESPN_ABBR[h] || h}`); }
-  } else for (const L of want) L._ev = L[2][0];
+  await espnEvOf(sport, want, get, base);   // which ESPN games to read
   const evs = [...new Set(want.map((L) => L._ev).filter(Boolean))];
   say(`Checking ${evs.length} game${evs.length === 1 ? '' : 's'} on ESPN…`);
   const box = {}; let failed = 0;
   await Promise.all(evs.map(async (id) => {
     try {
-      const d = await get(`${base}/summary?event=${id}`);
-      const comp = d.header.competitions[0];
-      const final = !!comp.status.type.completed;
-      if (!final && (!clinch || comp.status.type.state === 'pre')) return;
-      const sc = {}; comp.competitors.forEach((c) => { sc[c.homeAway] = Number(c.score); });
-      const byId = {}, byName = {}, byCat = {};
-      for (const t of (d.boxscore && d.boxscore.players) || []) {
-        let goalie = 0;
-        for (const cat of t.statistics || []) {
-          const keys = cat.keys || [];
-          for (const a of cat.athletes || []) {
-            const v = {}; keys.forEach((k, i) => { v[k] = a.stats ? a.stats[i] : undefined; });
-            const rec = byId[a.athlete.id] = byId[a.athlete.id] || { dnp: false, s: {} };
-            if (a.didNotPlay || !a.stats || !a.stats.length) rec.dnp = true;
-            const n = (x) => { const y = parseFloat(String(x).split(/[-/]/)[0]); return isNaN(y) ? 0 : y; };
-            if (sport === 'nba') Object.assign(rec.s, { min: n(v.minutes), pts: n(v.points), reb: n(v.rebounds), ast: n(v.assists), fg3m: n(v['threePointFieldGoalsMade-threePointFieldGoalsAttempted']) });
-            if (sport === 'nhl') { if (cat.name === 'goalies') { rec.s.saves = n(v.saves); rec.s.starter = goalie === 0; goalie += 1; } else rec.s.sog = n(v.shotsTotal); }
-            if (sport === 'nfl') {
-              if (cat.name === 'passing') rec.s.pass = n(v.passingYards);
-              if (cat.name === 'rushing') { rec.s.rush = n(v.rushingYards); rec.s.td = (rec.s.td || 0) + n(v.rushingTouchdowns); }
-              if (cat.name === 'receiving') { rec.s.rec = n(v.receivingYards); rec.s.recs = n(v.receptions); rec.s.td = (rec.s.td || 0) + n(v.receivingTouchdowns); }
-            }
-            if (sport === 'nhl') { const t = String(a.athlete.displayName).split(' '); (byCat[{ goalies: 'G', defenses: 'D' }[cat.name] || 'F'] ||= []).push({ f: recNorm(t[0]), l: recNorm(t.at(-1)), rec }); }
-            const nk = recNorm(a.athlete.displayName);   // two players with one name (VAN's two Elias Petterssons): leave the bet waiting
-            if (byName[nk] && byName[nk] !== rec) byName[nk] = 'twice'; else byName[nk] = rec;
-          }
-        }
-      }
-      box[id] = { sc, byId, byName, byCat, final };
+      const bx = espnBox(sport, await get(`${base}/summary?event=${id}`));
+      if (!bx.final && (!clinch || bx.state === 'pre')) return;
+      box[id] = bx;
     } catch (e) { failed += 1; /* this game's box score didn't load: it stays waiting */ }
   }));
   let n = 0;
@@ -951,17 +986,10 @@ async function liveCheck(sport, P, say, store, clinch) {   // store: localStorag
     else if (m === 'sp') x = (sd === 'home' ? hm : -hm) + ln;
     else if (m === 'tot') x = (b.sc.home + b.sc.away - ln) * (sd === 'Over' ? 1 : -1);
     else {
-      let p = (sport === 'nba' ? b.byId[who] : null) || b.byName[recNorm(who)];
-      if (sport === 'nhl') {   // match within the player's group (forward, defenseman, goalie) by first and last name
-        const t = String(who).split(' '), f = recNorm(t[0]), l = recNorm(t.at(-1));
-        const c = L[2][6] ? (b.byCat[L[2][6]] || []).filter((x) => x.f === f && x.l === l) : [];
-        if (c.length) p = c.length === 1 ? c[0].rec : 'twice';
-      }
+      const p = boxPlayer(sport, L, b);
       if (p === 'twice') continue;
       if (!p && sport !== 'nba') continue;   // name not in ESPN's box score: leave it for the grading run rather than guess void
-      let v = p && !p.dnp ? (stat === 'pra' ? p.s.pts + p.s.reb + p.s.ast : p.s[stat]) : undefined;
-      if (sport === 'nba' && p && !(p.s.min > 0)) v = undefined;
-      if (sport === 'nhl' && stat === 'saves' && p && !p.s.starter) v = undefined;
+      let v = boxVal(sport, L, p);
       if (stat === 'td' && p && v === undefined) v = 0;   // listed in the box score with no touches: an anytime TD loses
       if (v === undefined && sport === 'nfl') continue;   // no line for this stat in ESPN's box: leave it for the grading run
       if (v === undefined) { if (b.final) { res[L[0]] = 'void'; n += 1; } continue; }
@@ -976,6 +1004,65 @@ async function liveCheck(sport, P, say, store, clinch) {   // store: localStorag
   say(n ? `Graded ${n} bet${n === 1 ? '' : 's'}${fin ? ` from ${fin} finished game${fin === 1 ? '' : 's'}` : ''}${live ? ` (${live} still on: clinched only)` : ''}.${left ? ` ${left} still waiting for their games to finish or for the overnight grading.` : ''}`
     : fin ? 'No new results yet.' : live ? 'Nothing clinched yet. The game is still on; try again later.' : 'No games have finished yet. Try again after they end.', n ? 'ok' : '');
   return n;
+}
+// Live progress (Thomas, 2026-12-30: "show active bets and their progress ... a progress bar so the user knows how many shots
+// they have"): where each open leg stands right now, read from ESPN's box scores (free, no odds credits). liveProgress returns
+// { leg key: { state: 'pre'|'in'|'post', detail: clock text, final, sc: score, v: the leg's stat so far, why: no-stat reason } }
+// and progHtml draws one leg's bar: an Over fills toward the number it needs; an Under fills toward the number that loses it.
+const PROG_WORD = { sog: ['shot', 'shots'], saves: ['save', 'saves'], pts: ['point', 'points'], reb: ['rebound', 'rebounds'], ast: ['assist', 'assists'],
+  fg3m: ['three', 'threes'], pra: ['pt+reb+ast', 'pts+reb+ast'], pass: ['pass yd', 'pass yds'], rush: ['rush yd', 'rush yds'], rec: ['rec yd', 'rec yds'],
+  recs: ['catch', 'catches'], td: ['TD', 'TDs'], goals: ['goal', 'goals'] };
+async function liveProgress(sport, legs) {
+  const get = async (u) => { const r = await fetch(u, { cache: 'no-store' }); if (!r.ok) throw new Error(r.status); return r.json(); };
+  const base = ESPN + ESPN_SPORT[sport], want = legs.map((L) => L.slice());
+  await espnEvOf(sport, want, get, base);
+  const box = {};
+  await Promise.all([...new Set(want.map((L) => L._ev).filter(Boolean))].map(async (id) => {
+    try { box[id] = espnBox(sport, await get(`${base}/summary?event=${id}`)); } catch (e) { /* this game stays without a bar */ }
+  }));
+  const out = {};
+  for (const L of want) {
+    const b = box[L._ev]; if (!b) continue;
+    const o = out[L[0]] = { state: b.state, detail: b.detail, final: b.final, sc: b.sc };
+    if (b.state === 'pre' || ['ml', 'sp', 'tot'].includes(L[2][1])) continue;
+    const p = boxPlayer(sport, L, b);
+    if (p === 'twice') { o.why = 'Two players with this name in the box score'; continue; }
+    let v = boxVal(sport, L, p);
+    if (v === undefined && L[2][2] === 'td' && p) v = 0;
+    if (v === undefined && !p && sport !== 'nba') v = b.final ? undefined : 0;   // not in the box score yet: nothing so far
+    if (v === undefined) o.why = b.final ? 'Did not play' : p ? 'Has not played yet' : 'Not in the box score yet';
+    else o.v = v;
+  }
+  return out;
+}
+function progHtml(L, o, game) {   // game: 'AWAY @ HOME', for the score on game-line legs
+  if (!o || o.state === 'pre') return '';
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const [, m, stat, sd, ln] = L[2], clock = o.final ? 'Final' : (o.detail || 'Live');
+  const row = (fill, cls, left, right) => `<div class="lprog ${cls}"><div class="lpbar"><span style="width:${Math.round(Math.max(0, Math.min(1, fill)) * 100)}%"></span></div>`
+    + `<div class="lpt"><span>${left}</span><span class="lps">${right}</span></div><div class="lpc">${esc(clock)}</div></div>`;
+  if (m === 'ml' || m === 'sp' || m === 'tot') {
+    const a = o.sc.away, h = o.sc.home, tot = a + h;
+    if (m === 'tot') {
+      const need = Math.floor(ln) + 1, overS = sd === 'Over';
+      const won = overS ? tot >= need : tot < need && o.final, lost = overS ? o.final && tot < need : tot >= need;
+      return row(tot / need, won ? 'pw' : lost ? 'pl' : overS ? 'pg' : tot >= need - 1 ? 'pe' : 'pk', overS ? `<b>${tot}</b> of ${need} total` : `<b>${tot}</b> total · loses at ${need}`,
+        won ? '✓ Hit' : lost ? '✗ Missed' : overS ? `${need - tot} to go` : `${need - 1 - tot} pts of room`);
+    }
+    const mar = (sd === 'home' ? h - a : a - h) + (m === 'sp' ? ln : 0);
+    const cls = mar > 0 ? (o.final ? 'pw' : 'pk') : mar < 0 ? (o.final ? 'pl' : 'pe') : 'pg';
+    const tm = String(game || '').split(' @ ');
+    return row(mar > 0 ? 1 : mar === 0 ? 0.5 : 0.15, cls, tm.length === 2 ? `${esc(tm[0])} <b>${a}</b> · ${esc(tm[1])} <b>${h}</b>` : `Score ${a}-${h}`, mar > 0 ? (o.final ? '✓ Hit' : 'Covering') : mar < 0 ? (o.final ? '✗ Missed' : 'Behind') : 'Even');
+  }
+  if (o.v === undefined) return `<div class="lprog"><div class="lpt"><span class="muted">${esc(o.why || 'No stats yet')}</span></div><div class="lpc">${esc(clock)}</div></div>`;
+  const w = PROG_WORD[stat] || [stat, stat], word = (n) => n === 1 ? w[0] : w[1], v = o.v, need = Math.floor(ln) + 1;
+  if (sd === 'Under') {   // fills toward the number that loses it
+    const lost = v >= need, left = need - 1 - v;
+    return row(v / need, lost ? 'pl' : o.final ? 'pw' : left === 0 ? 'pe' : 'pk', `<b>${v}</b> ${word(v)} · loses at ${need}`,
+      lost ? '✗ Over the line' : o.final ? '✓ Stayed under' : left === 0 ? 'At the limit' : `${left} more allowed`);
+  }
+  const won = v >= need;
+  return row(v / need, won ? 'pw' : o.final ? 'pl' : 'pg', `<b>${v}</b> of ${need} ${word(need)}`, won ? '✓ Hit' : o.final ? '✗ Missed' : `${need - v} to go`);
 }
 
 function refreshButton(o, bar) {
