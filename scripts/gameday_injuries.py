@@ -12,7 +12,7 @@ Saturday's refresh. Steps:
 python scripts/gameday_injuries.py            # prints a summary for the run's final message
 python scripts/gameday_injuries.py --dry-run  # only report what changed
 """
-import sys, os, subprocess, argparse; sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
+import sys, os, json, subprocess, argparse; sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 import pandas as pd
 
 ROOT = os.path.join(os.path.dirname(__file__), '..')
@@ -32,8 +32,11 @@ def week_rows(df, season, week):
     return set(zip(d.team, d.player, d.status))
 
 
-def run(script):
-    r = subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', script)], cwd=ROOT, capture_output=True, text=True)
+def run(script, week=None):
+    """week=(season, week) makes the script work on that week (NFL_WEEK, nflmodel.model.current_week). The Monday night
+    run needs it: on Monday the scripts' own week has already moved on to next week, but tonight's game is this week's."""
+    env = dict(os.environ, NFL_WEEK=f'{week[0]},{week[1]}') if week else None
+    r = subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', script)], cwd=ROOT, capture_output=True, text=True, env=env)
     if r.returncode:
         raise SystemExit(f'{script} failed:\n{r.stdout[-2000:]}\n{r.stderr[-3000:]}')
     return r.stdout
@@ -43,13 +46,21 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--dry-run', action='store_true'); args = ap.parse_args()
     from nflmodel.model import G
     from nflmodel import record as REC
-    # same current week as nfl_injuries.py: the first regular-season week with games not yet final
-    today = pd.Timestamp.now(tz='UTC').tz_localize(None).normalize()
+    from nflmodel.model import current_week
+    # the week of today's games: the first regular-season week with games not yet final. On Monday that is still last
+    # weekend's week (tonight's game), while current_week() (nfl_injuries, td_picks, yards_picks) has moved on to next
+    # week, so those scripts are told this week (run(..., wk)). Without that, Monday compared this week's injury rows
+    # with themselves and always found 0 changes, since the new ESPN rows were written under next week.
+    today = pd.Timestamp.now(tz='America/New_York').tz_localize(None).normalize()
     up = G[(G.game_type == 'REG') & G.result.isna() & (pd.to_datetime(G.gameday) >= today - pd.Timedelta(days=1))]
     season = int(up.season.min()); week = int(up[up.season == season].week.min())
+    wk_ = (season, week)
+    monday = os.environ.get('NFL_WEEK') is None and current_week() != wk_
+    if monday:
+        print(f'Checking {season} week {week} (tonight\'s game); the weekly picks have moved on to week {current_week()[1]}.')
     raw = open(OV).read() if os.path.exists(OV) else None
     before = pd.read_csv(OV) if raw is not None else None
-    log = run('nfl_injuries.py').strip(); print(log)
+    log = run('nfl_injuries.py', wk_).strip(); print(log)
     q = log.split('Questionable skill players', 1)[-1] if 'Questionable skill players' in log else ''
     after = pd.read_csv(OV)
     if args.dry_run and raw is not None:
@@ -71,9 +82,13 @@ def main():
     games = {f'{r.away_team} @ {r.home_team}' for r in wk.itertuples() if r.home_team in teams or r.away_team in teams}
     started = {g for g in games if g in gone}
     games -= started
+    live = {t for g in games for t in g.split(' @ ')}
     print(f'\nGame-day injury changes ({season} week {week}): {len(changes)}')
     for c in changes:
-        print(f'  {c[1]} ({c[0]}): {c[2]}')
+        if c[0] in live:
+            print(f'  {c[1]} ({c[0]}): {c[2]}')
+    if len(changes) > sum(c[0] in live for c in changes):
+        print(f'  ({len(changes) - sum(c[0] in live for c in changes)} more for teams whose game has kicked off)')
     if started:
         print('Already kicked off, left as is:', ', '.join(sorted(started)))
     if not games:
@@ -87,7 +102,18 @@ def main():
     for k in GAME_FILES + list(BOOK_FILES):
         p = os.path.join(PICKS, f'{season}_wk{week:02d}_{k}.csv')
         old[k] = pd.read_csv(p) if os.path.exists(p) else None
-    run('td_picks.py'); run('yards_picks.py')
+    proj_p = os.path.join(PICKS, f'{season}_wk{week:02d}_proj.json')
+    proj_old = json.load(open(proj_p)) if os.path.exists(proj_p) else None
+    dist_p = os.path.join(PICKS, 'yard_dists.json')   # nflmodel.yards.DIST_FILE
+    dist_old = open(dist_p).read() if os.path.exists(dist_p) else None
+    run('td_picks.py', wk_); run('yards_picks.py', wk_)
+    # player projections (Refresh odds): new ones only for the re-priced games
+    if proj_old is not None and os.path.exists(proj_p):
+        pn = json.load(open(proj_p))
+        json.dump([r for r in proj_old if r.get('game') not in games] + [r for r in pn if r.get('game') in games],
+                  open(proj_p, 'w'), separators=(',', ':'))
+    if monday and dist_old is not None:
+        open(dist_p, 'w').write(dist_old)   # the shared yard distributions belong to next week's board: keep them
     new_pids = {}
     for k in GAME_FILES:
         p = os.path.join(PICKS, f'{season}_wk{week:02d}_{k}.csv')

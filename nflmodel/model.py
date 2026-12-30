@@ -58,7 +58,12 @@ def current_week(games=None, now=None):
 
     A week whose only unplayed games are today or earlier (ET date) is skipped, so a Monday afternoon run
     prices the coming week instead of re-pricing the week whose Monday night game hasn't kicked off yet.
-    Sunday evening the Monday game is still ahead, so the week stays. Returns None when nothing is left."""
+    Sunday evening the Monday game is still ahead, so the week stays. Returns None when nothing is left.
+    NFL_WEEK="2026,16" in the environment forces a week (the Monday night injury check re-prices tonight's week)."""
+    force = os.environ.get('NFL_WEEK', '').replace('_', ',').replace('wk', '')
+    if force:
+        s, w = (int(x) for x in force.split(','))
+        return s, w
     g = G if games is None else games
     now = pd.Timestamp.now(tz='America/New_York') if now is None else pd.Timestamp(now)
     today = (now.tz_convert('America/New_York') if now.tzinfo else now).tz_localize(None).normalize()
