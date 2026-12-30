@@ -607,6 +607,7 @@ function boardParlays() {
   GGW.parlays($('board'), { sport: 'nhl', sug: LS ? LS.sug : D.sug, games: D.games || [],
     live: LS ? `Re-picked with the odds refreshed ${GGLive.ago(LS.at)}: ${LS.rep.join(', ')}, plus the best combo. Other windows are from the last board update.` : null, leg: (L) => LEG[L.id] || null, label: (L) => legLabel(L), book: BK,
     link: (ls) => (window.slipLink ? window.slipLink(BK, ls) : null), rerender: render,
+    active: D.winrec ? { slips: D.winrec.slips, pending: D.live && D.live.pending, names: D.winrec.names } : null,   // Live now: started slips with progress bars
     edit: (ids) => { slip = ids.slice(); sugIdx = -1; saveSlip(); setTop('research'); state.tab = 'parlay'; render(); window.scrollTo({ top: 0 }); } });
 }
 
