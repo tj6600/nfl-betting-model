@@ -8,6 +8,29 @@ ROOT = os.path.join(os.path.dirname(__file__), '..')
 import numpy as np, pandas as pd
 from nflmodel import touchdowns as T
 
+
+def keep_graded(new, path, key):
+    """Add back rows already graded in an earlier run. The picks files can lose rows after a game is played (the
+    Saturday props refresh and the game-day injury re-price rewrite a week's file without games that already
+    started), so rebuilding only from the picks files would drop those graded picks. New rows win on the same key."""
+    if not os.path.exists(path):
+        return new
+    try:
+        old = pd.read_csv(path)
+    except Exception:
+        return new
+    if old.empty or not set(key) <= set(old.columns):
+        return new
+    if new is None or new.empty:
+        return old
+    gone = old.merge(new[key].drop_duplicates().assign(_in=True), on=key, how='left')
+    gone = gone[gone._in.isna()].drop(columns='_in')
+    if gone.empty:
+        return new
+    print(f'kept {len(gone)} earlier graded rows no longer in the picks files ({os.path.basename(path)})')
+    out = pd.concat([new, gone], ignore_index=True)
+    return out.sort_values(['season', 'week'], kind='stable').reset_index(drop=True)
+
 files = sorted(glob.glob(os.path.join(ROOT, 'odds_log', 'picks', '*_td_picks.csv')))
 if not files:
     raise SystemExit('no TD picks logged yet')
@@ -24,13 +47,16 @@ played = pd.DataFrame({'season': gids.str[:4].astype(int), 'week': gids.str[5:7]
                        'game': gids.str.split('_').str[2] + ' @ ' + gids.str.split('_').str[3]})
 P = P.merge(played.assign(done=True), on=['season', 'week', 'game'], how='left')
 P = P[P.done.fillna(False).astype(bool)].drop(columns='done')
-if P.empty:
-    print('no graded TD weeks yet (games not in the play-by-play)'); open(os.path.join(ROOT, 'odds_log', 'td_report.md'), 'w').write('')
-else:
+TD_KEY = ['season', 'week', 'game', 'pid']
+if not P.empty:
     P = P.merge(sc, on=['season', 'week', 'pid'], how='left')
     P['result'] = np.where(P.tds.fillna(0) > 0, 'Won', 'Lost')   # a player who did not touch the ball counts as a loss
     dec = np.where(P.best_price < 0, 1 + 100 / -P.best_price, 1 + P.best_price / 100)
     P['profit'] = np.where(P.result == 'Won', dec - 1, -1.0)
+P = keep_graded(P, os.path.join(ROOT, 'odds_log', 'td_graded.csv'), TD_KEY)
+if P.empty:
+    print('no graded TD weeks yet (games not in the play-by-play)'); open(os.path.join(ROOT, 'odds_log', 'td_report.md'), 'w').write('')
+else:
     P.to_csv(os.path.join(ROOT, 'odds_log', 'td_graded.csv'), index=False)
     g = P.groupby('category').agg(bets=('result', 'size'), won=('result', lambda r: (r == 'Won').sum()),
                                   avg_model=('model_prob', 'mean'), units=('profit', 'sum'))
@@ -76,6 +102,8 @@ if Ys:
         Yp['result'] = np.select([Yp.actual == Yp.line, (Yp.side == 'Over') == (Yp.actual > Yp.line)], ['Push', 'Won'], 'Lost')
         d2 = np.where(Yp.price < 0, 1 + 100 / -Yp.price, 1 + Yp.price / 100)
         Yp['profit'] = np.select([Yp.result == 'Won', Yp.result == 'Lost'], [d2 - 1, -1.0], 0.0)
+    Yp = keep_graded(Yp, os.path.join(ROOT, 'odds_log', 'yards_graded.csv'), ['season', 'week', 'game', 'pid', 'kind', 'side'])
+    if len(Yp):
         Yp.to_csv(os.path.join(ROOT, 'odds_log', 'yards_graded.csv'), index=False)
         gy = Yp.groupby('market').agg(bets=('result', 'size'), won=('result', lambda r: (r == 'Won').sum()), units=('profit', 'sum'))
         gy['hit'] = gy.won / gy.bets
@@ -106,8 +134,15 @@ try:
             A = A.merge(st, on=['season', 'week', 'pid'], how='left')
             A['actual'] = np.select([A.kind == 'rush', A.kind == 'rec'], [A.rush_yds, A.rec_yds], A.receptions)
             A = A[A.actual.notna() & (A.actual != A.line_)]
+            A['won'] = (A.side == 'Over') == (A.actual > A.line_)
+        # keep graded AI rows in their own file, so rows that drop out of a refreshed picks file stay in the record
+        A = keep_graded(A[['season', 'week', 'game', 'pid', 'kind', 'side', 'line_', 'p_', 'ai_prob', 'won']] if len(A) else A,
+                        os.path.join(ROOT, 'odds_log', 'ai_read', 'nfl_graded.csv'), ['season', 'week', 'game', 'pid', 'kind', 'side', 'line_'])
+        if len(A):
+            A[['season', 'week', 'game', 'pid', 'kind', 'side', 'line_', 'p_', 'ai_prob', 'won']].to_csv(
+                os.path.join(ROOT, 'odds_log', 'ai_read', 'nfl_graded.csv'), index=False)
             for x in A.itertuples():
-                d = dict(p=float(x.p_), ai_p=float(x.ai_prob), won=bool((x.side == 'Over') == (x.actual > x.line_)))
+                d = dict(p=float(x.p_), ai_p=float(x.ai_prob), won=bool(x.won))
                 by_day.setdefault(f'{x.season}_wk{x.week:02d}', []).append(d)
     allr = [d for v in by_day.values() for d in v]
     rec = AI.save_record('nfl', allr, by_day)
