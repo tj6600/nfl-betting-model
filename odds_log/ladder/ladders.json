@@ -1942,8 +1942,8 @@
     {
      "id": 10,
      "started": "2026-12-28T13:16Z",
-     "status": "live",
-     "balance": 19.88,
+     "status": "busted",
+     "balance": 0.0,
      "cashed": 0.0,
      "rungs": [
       {
@@ -2032,7 +2032,7 @@
       {
        "n": 3,
        "stake": 19.88,
-       "status": "placed",
+       "status": "lost",
        "picked": "2026-12-29T19:56Z",
        "book": "DraftKings",
        "p": 0.7075,
@@ -2065,7 +2065,49 @@
           "line": 9.5,
           "side": "Over"
          },
-         "result": null
+         "result": "loss"
+        }
+       ],
+       "settled": "2026-12-30T13:17Z"
+      }
+     ],
+     "ended": "2026-12-30T13:17Z",
+     "lost": 19.88
+    },
+    {
+     "id": 11,
+     "started": "2026-12-30T13:17Z",
+     "status": "live",
+     "balance": 10.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "projected",
+       "picked": "2026-12-30T13:18Z",
+       "book": "Fanatics",
+       "p": 0.6734,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": null,
+         "id": "proj-3078576-reb-4",
+         "label": "Derrick White 4+ rebounds",
+         "kind": "Alt rebounds",
+         "game": "BOS @ CHI",
+         "start": "2026-12-31T01:00:00Z",
+         "price": -260,
+         "p": 0.6734,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 4.5 rebounds vs CHI",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
         }
        ]
       }
@@ -3203,24 +3245,24 @@
        "n": 2,
        "stake": 15.4,
        "status": "projected",
-       "picked": "2026-12-30T10:34Z",
+       "picked": "2026-12-30T13:18Z",
        "book": "Fanatics",
-       "p": 0.6723,
+       "p": 0.6739,
        "ret": 1.3846,
        "legs": [
         {
          "sport": "NHL",
          "day": null,
-         "id": "proj-8477939-sog-2",
-         "label": "William Nylander 2+ shots",
+         "id": "proj-8481554-sog-1",
+         "label": "Kaapo Kakko 1+ shots",
          "kind": "Alt shots",
-         "game": "TOR @ LAK",
-         "start": "2026-12-31T03:00:00Z",
+         "game": "SEA @ VAN",
+         "start": "2026-12-31T02:30:00Z",
          "price": -260,
-         "p": 0.6723,
+         "p": 0.6739,
          "book": "Fanatics",
          "projected": true,
-         "note": "we expect 2.5 shots vs LAK",
+         "note": "we expect 1.2 shots vs VAN",
          "sid": null,
          "fx": null,
          "fd": null,
