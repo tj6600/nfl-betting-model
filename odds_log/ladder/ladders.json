@@ -3228,30 +3228,38 @@
       {
        "n": 2,
        "stake": 15.4,
-       "status": "projected",
-       "picked": "2026-12-30T20:14Z",
-       "book": "Fanatics",
-       "p": 0.6739,
-       "ret": 1.3846,
+       "status": "ready",
+       "picked": "2026-12-30T21:18Z",
+       "book": "DraftKings",
+       "p": 0.7083,
+       "ret": 1.3922,
        "legs": [
         {
          "sport": "NHL",
-         "day": null,
-         "id": "proj-8481554-sog-1",
-         "label": "Kaapo Kakko 1+ shots",
+         "day": "2026-12-30",
+         "id": "8477932-sog-alt1",
+         "label": "Aaron Ekblad 1+ shots",
          "kind": "Alt shots",
-         "game": "SEA @ VAN",
-         "start": "2026-12-31T02:30:00Z",
-         "price": -260,
-         "p": 0.6739,
-         "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 1.2 shots vs VAN",
-         "sid": null,
+         "game": "BUF @ FLA",
+         "start": "2026-12-31T00:00:00Z",
+         "price": -255,
+         "p": 0.7083,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA400727277#2420332417_13L42133Q1-1223955114Q20",
          "fx": null,
          "fd": null,
-         "offers": null,
-         "st": null
+         "offers": {
+          "DraftKings": -255,
+          "Fanatics": -260
+         },
+         "st": {
+          "pk": "NHL|8477932",
+          "col": 3,
+          "line": 0.5,
+          "side": "Over"
+         }
         }
        ]
       }
