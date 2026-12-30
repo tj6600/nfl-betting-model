@@ -3229,39 +3229,49 @@
        "n": 2,
        "stake": 15.4,
        "status": "ready",
-       "picked": "2026-12-30T21:18Z",
-       "book": "DraftKings",
-       "p": 0.7083,
-       "ret": 1.3922,
+       "picked": "2026-12-30T23:42Z",
+       "book": "Fanatics",
+       "p": 0.6621,
+       "ret": 1.5,
        "legs": [
         {
          "sport": "NHL",
          "day": "2026-12-30",
-         "id": "8477932-sog-alt1",
-         "label": "Aaron Ekblad 1+ shots",
-         "kind": "Alt shots",
-         "game": "BUF @ FLA",
-         "start": "2026-12-31T00:00:00Z",
-         "price": -255,
-         "p": 0.7083,
-         "book": "DraftKings",
+         "id": "8482730-sog-Under",
+         "label": "Brandt Clarke Under 2.5 shots",
+         "kind": "Shots",
+         "game": "TOR @ LAK",
+         "start": "2026-12-31T03:00:00Z",
+         "price": -200,
+         "p": 0.6621,
+         "book": "Fanatics",
          "projected": false,
          "note": null,
-         "sid": "0QA400727277#2420332417_13L42133Q1-1223955114Q20",
-         "fx": null,
+         "sid": null,
+         "fx": "6369809:845400034:2073911705",
          "fd": null,
          "offers": {
-          "DraftKings": -255,
-          "Fanatics": -260
+          "Fanatics": -200,
+          "DraftKings": -180
          },
          "st": {
-          "pk": "NHL|8477932",
+          "pk": "NHL|8482730",
           "col": 3,
-          "line": 0.5,
-          "side": "Over"
-         }
+          "line": 2.5,
+          "side": "Under"
+         },
+         "result": null
         }
-       ]
+       ],
+       "was": {
+        "labels": [
+         "Aaron Ekblad 1+ shots"
+        ],
+        "book": "DraftKings",
+        "p": 0.7083,
+        "picked": "2026-12-30T21:18Z"
+       },
+       "manual": true
       }
      ]
     }
