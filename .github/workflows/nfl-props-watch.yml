@@ -71,13 +71,14 @@ jobs:
             git checkout HEAD -- board/site/bank.html board/site/bank_old.html board/site/multi.html odds_log/ladder odds_log/bank odds_log/multi 2>/dev/null || true
           }
           build
-          LABEL=$(sed -n 1p odds_log/alerts/.props_label); BRIEF=$(sed -n 2p odds_log/alerts/.props_label); rm -f odds_log/alerts/.props_label
+          LABEL=$(sed -n 1p odds_log/alerts/.props_label); BRIEF=$(sed -n 2p odds_log/alerts/.props_label)
+          ALTS_ONLY=$(sed -n 3p odds_log/alerts/.props_label); rm -f odds_log/alerts/.props_label
           WEEK=$(python -c "import glob,os;f=sorted(glob.glob('odds_log/picks/*_wk*_td.csv'))[-1].split('/')[-1].split('_');print(f[0]+' week '+str(int(f[1][2:])))")
           MSG="Odds log: $WEEK props posted ($LABEL)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add odds_log board
-          git commit -q -m "$MSG" -m "NFL props watch: Fanatics posted props for $LABEL; pulled every props market for those games only (about 10 credits a game, approved 2026-12-09)."
+          git commit -q -m "$MSG" -m "NFL props watch: Fanatics posted props for $LABEL; pulled every props market for new games (about 10 credits a game, approved 2026-12-09), or only the alt yards + alt receptions markets for games that came in without them (about 3 credits, 2026-12-29)."
           bash scripts/publish_site.sh || echo "Cloudflare upload failed; Render still gets this update."
           # keep this run's pulls if another run pushed first and the rebuilt pages clash
           git diff --name-only HEAD~1 HEAD -- odds_log/props odds_log/alerts/props_posted.json | tar -cf /tmp/pulls.tar -T -
@@ -96,13 +97,14 @@ jobs:
           done
           [ $ok -eq 1 ] || exit 1
           echo "BRIEF=$BRIEF" >> "$GITHUB_ENV"
+          echo "ALTS_ONLY=${ALTS_ONLY:-0}" >> "$GITHUB_ENV"
       - name: Rebuild the Ladder and Multi-sport pages
         if: steps.check.outputs.new == '1'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/bank.yml/dispatches" -f ref=epa-model || echo "Could not start Bank Builder; it runs with the next board update."
       - name: Alert phones that ticked Props posted
-        if: steps.check.outputs.new == '1'
+        if: steps.check.outputs.new == '1' && env.ALTS_ONLY != '1'
         env:
           GG_PUSH: ${{ secrets.GG_PUSH }}
           PUSH_KEY: ${{ secrets.PUSH_KEY }}

@@ -89,12 +89,14 @@ def events():
         return json.loads(r.read())
 
 
-def props_snapshot(days=8, markets='player_anytime_td', prefix='anytime_td', only=None):
+def props_snapshot(days=8, markets='player_anytime_td', prefix='anytime_td', only=None, reuse=True):
     """Player prop odds for every game in the next `days` days (1 credit per market per game) -> odds_log/props/.
 
     only: a set of event ids to pull instead (an off-schedule game, Thomas 2026-11-25). The new file is the newest
     earlier pull of the same markets with those games replaced, so the board, which reads the newest file, keeps the
-    other games' props."""
+    other games' props.
+
+    reuse=False: always ask the API (the props watcher's alt-line refill, whose point is that the saved pull lacks them)."""
     key = os.environ.get('ODDS_API_KEY')
     if not key:
         raise SystemExit('ODDS_API_KEY is not set.')
@@ -108,7 +110,7 @@ def props_snapshot(days=8, markets='player_anytime_td', prefix='anytime_td', onl
     out, remaining = [], None
     from livecache import saved   # a Refresh odds pull from the last hour is reused, not pulled again (Thomas, 2026-12-01)
     d = os.path.join(os.path.dirname(SNAP_DIR), 'props')
-    fresh = watched(WATCH_REUSE_HOURS)
+    fresh = watched(WATCH_REUSE_HOURS) if reuse else set()
     last = {}
     if fresh:
         import glob
@@ -118,7 +120,7 @@ def props_snapshot(days=8, markets='player_anytime_td', prefix='anytime_td', onl
         if e['id'] in last:   # the props watcher pulled this game a few hours ago (Thomas, 2026-12-09): 0 credits
             print(f"  reused the props watcher's pull for {e['away_team']} @ {e['home_team']} ({markets}): 0 credits")
             out.append(last[e['id']]); continue
-        got = saved('nfl', e['id'], markets)
+        got = saved('nfl', e['id'], markets) if reuse else None
         if got:
             out.append(got); continue
         # includeSids + includeLinks: each outcome's sportsbook id and betslip link (both free), so the board can open a
@@ -183,6 +185,18 @@ def off_schedule(day=None):
                 continue
             out.append(e)
     return out
+
+
+# Alt receiving/rushing yards and alt receptions: the ladder and Most likely slips' main source of legs. Books often post
+# them a day or more after a game's main lines (Thursday BAL @ CIN, 2026-12-29), so the props watcher goes back for them.
+ALT_PULLS = [p for p in PULLS if p[2] in ('altyards', 'altrecs')]   # 3 markets, about 3 credits a game
+
+
+def pull_alts(evs):
+    """Only the alt yards + alt receptions markets for these games (about 3 credits a game), merged into the newest pulls."""
+    ids = {e['id'] for e in evs}
+    for _, markets, prefix in ALT_PULLS:
+        props_snapshot(markets=markets, prefix=prefix, only=ids, reuse=False)
 
 
 def pull_games(evs):
