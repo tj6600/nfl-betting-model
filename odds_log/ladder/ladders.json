@@ -3137,13 +3137,13 @@
      "id": 8,
      "started": "2026-12-29T03:24Z",
      "status": "live",
-     "balance": 10.0,
+     "balance": 15.4,
      "cashed": 0.0,
      "rungs": [
       {
        "n": 1,
        "stake": 10.0,
-       "status": "placed",
+       "status": "won",
        "picked": "2026-12-30T01:35Z",
        "book": "DraftKings",
        "p": 0.6972,
@@ -3175,7 +3175,7 @@
           "line": 1.5,
           "side": "Under"
          },
-         "result": null
+         "result": "win"
         }
        ],
        "was": {
@@ -3194,7 +3194,39 @@
         ],
         "at": "2026-12-30T01:35Z",
         "note": "DAL @ OTT was midway through the 2nd period (Kiviranta 0 shots so far). Earlier pick MacKinnon + Marchment: SJS @ CGY under way, neither leg decided."
-       }
+       },
+       "paid": 1.5405,
+       "settled": "2026-12-30T02:59Z"
+      },
+      {
+       "n": 2,
+       "stake": 15.4,
+       "status": "projected",
+       "picked": "2026-12-30T02:59Z",
+       "book": "Fanatics",
+       "p": 0.6723,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": null,
+         "id": "proj-8477939-sog-2",
+         "label": "William Nylander 2+ shots",
+         "kind": "Alt shots",
+         "game": "TOR @ LAK",
+         "start": "2026-12-31T03:00:00Z",
+         "price": -260,
+         "p": 0.6723,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 2.5 shots vs LAK",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
+        }
+       ]
       }
      ]
     }
