@@ -433,13 +433,22 @@ def _bet_html(R, now):
             f'<p class="betnote muted">{tip}</p>')
 
 
+def _late_html(R):
+    """Note on a rung switched by hand after one of its games had already started (kept on the record)."""
+    t = R.get('late')
+    if not t: return ''
+    e = html.escape
+    return (f'<div class="rfnote"><b>Switched after puck drop:</b> picked {_et(t["at"].replace("Z", ":00Z"), "%a %-I:%M %p")} ET, '
+            f'after {e(", ".join(t["games"]))} had started. {e(t.get("note") or "")}</div>')
+
+
 def _was_html(R):
     w = R.get('was')
-    if not w: return ''
+    if not w: return _late_html(R)
     e = html.escape
     when = _et(R["picked"].replace("Z", ":00Z"), "%a %-I:%M %p")
     if R.get('manual'):
-        return f'<div class="rfnote">Your pick: switched {when} ET from {e(" + ".join(w["labels"]))} ({e(w["book"])}, {w["p"] * 100:.0f}%). Newer prices won\'t change it.</div>'
+        return f'<div class="rfnote">Your pick: switched {when} ET from {e(" + ".join(w["labels"]))} ({e(w["book"])}, {w["p"] * 100:.0f}%). Newer prices won\'t change it.</div>' + _late_html(R)
     return (f'<div class="rfnote">Changed {when} ET from {e(" + ".join(w["labels"]))} '
             f'({e(w["book"])}, {w["p"] * 100:.0f}%) after newer prices. If you already bet that one, tell Claude so the ladder grades your bet.</div>')
 
@@ -563,7 +572,7 @@ def page1(S, now, sport):
         climb += (f'<p class="pasthint muted">Tap a climbed rung to see its bet.</p>' + ''.join(
             f'<section class="card pastrung" data-n="{n}" hidden><div class="chead"><h2>Rung {n} · won</h2>'
             f'<span class="muted">{r["p"] * 100:.0f}% to hit · {r["ret"]:.2f}x</span></div>'
-            + ''.join(_leg_html(L) for L in r['legs'])
+            + ''.join(_leg_html(L) for L in r['legs']) + _late_html(r)
             + f'<div class="go">Bet {_money(r["stake"])} at {e(r.get("book") or "")} · paid {_money(r["stake"] * r.get("paid", r["ret"]))}</div></section>'
             for n, r in sorted(past.items())))
     # record tab
