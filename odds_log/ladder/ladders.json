@@ -3321,7 +3321,7 @@
       {
        "n": 3,
        "stake": 23.1,
-       "status": "ready",
+       "status": "placed",
        "picked": "2026-12-31T21:17Z",
        "book": "DraftKings",
        "p": 0.6978,
@@ -3352,7 +3352,8 @@
           "col": 3,
           "line": 0.5,
           "side": "Over"
-         }
+         },
+         "result": null
         },
         {
          "sport": "NHL",
@@ -3380,7 +3381,8 @@
           "col": 3,
           "line": 0.5,
           "side": "Over"
-         }
+         },
+         "result": null
         }
        ]
       }
