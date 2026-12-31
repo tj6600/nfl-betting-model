@@ -1,0 +1,389 @@
+{
+ "games": {
+  "EDM @ BUF": {
+   "at": "2026-12-10T21:14",
+   "model": "claude-opus-5-5",
+   "note": "Buffalo's blue line is thin with Samuelsson on injured reserve, which pushes more ice time to Zellweger and Metsa. Josh Norris being ruled out frees up center minutes. Edmonton's lineup looks stable, so their baselines stand.",
+   "adj": [
+    {
+     "player": "Olen Zellweger",
+     "k": "olenzellweger",
+     "team": "BUF",
+     "stat": "toi",
+     "mult": 1.12,
+     "conf": "medium",
+     "eff": 1.07,
+     "reason": "With Samuelsson on injured reserve, Zellweger jumped to 20 minutes in the first game without him."
+    },
+    {
+     "player": "Zach Metsa",
+     "k": "zachmetsa",
+     "team": "BUF",
+     "stat": "toi",
+     "mult": 1.1,
+     "conf": "low",
+     "eff": 1.029,
+     "reason": "Samuelsson's absence keeps Metsa in the lineup with bigger minutes than his season baseline."
+    },
+    {
+     "player": "Ryan McLeod",
+     "k": "ryanmcleod",
+     "team": "BUF",
+     "stat": "toi",
+     "mult": 1.06,
+     "conf": "low",
+     "eff": 1.018,
+     "reason": "Norris is ruled out, so McLeod likely keeps the second-line center spot with Ostlund still injured."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-10T21:14",
+     "model": "claude-opus-5-5",
+     "in_tok": 7935,
+     "out_tok": 759,
+     "usd": 0.0469
+    }
+   ]
+  },
+  "ANA @ MTL": {
+   "at": "2026-12-10T21:15",
+   "model": "claude-opus-5-5",
+   "note": "Montreal gets veteran defenseman Mike Matheson back from long-term injury, replacing the ill David Reinbacher. That likely trims ice time for Montreal's lower-pair defensemen. Both starting goalies are confirmed.",
+   "adj": [
+    {
+     "player": "Arber Xhekaj",
+     "k": "arberxhekaj",
+     "team": "MTL",
+     "stat": "toi",
+     "mult": 0.93,
+     "conf": "low",
+     "eff": 0.978,
+     "reason": "Matheson returns and should play more than Reinbacher's 16 minutes, likely squeezing bottom-pair minutes."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-10T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 7256,
+     "out_tok": 784,
+     "usd": 0.0447
+    }
+   ]
+  },
+  "VGK @ OTT": {
+   "at": "2026-12-10T21:15",
+   "model": "claude-opus-5-5",
+   "note": "Both starting goalies are confirmed, and there is little new injury news. Mark Stone is back for Vegas, but he already played in Tuesday's game, so the model has mostly caught up on that change.",
+   "adj": [
+    {
+     "player": "Noah Hanifin",
+     "k": "noahhanifin",
+     "team": "VGK",
+     "stat": "toi",
+     "mult": 0.9,
+     "conf": "low",
+     "eff": 0.969,
+     "reason": "His first game after a month away was only 15 minutes, below his 19.9 baseline. He may still be easing back in."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-10T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 7105,
+     "out_tok": 613,
+     "usd": 0.0407
+    }
+   ]
+  },
+  "BOS @ TBL": {
+   "at": "2026-12-10T21:15",
+   "model": "claude-opus-5-5",
+   "note": "Tampa is without Kucherov, Cirelli and Hagel, so depth forwards and Point get extra ice time. Boston lost Pastrnak again, which slightly lowers its attack.",
+   "adj": [
+    {
+     "player": "Brayden Point",
+     "k": "braydenpoint",
+     "team": "TBL",
+     "stat": "toi",
+     "mult": 1.07,
+     "conf": "medium",
+     "eff": 1.041,
+     "reason": "With Kucherov, Cirelli and Hagel all out, Point is the top healthy center and should play heavy minutes."
+    },
+    {
+     "player": "Dominic James",
+     "k": "dominicjames",
+     "team": "TBL",
+     "stat": "toi",
+     "mult": 1.12,
+     "conf": "medium",
+     "eff": 1.07,
+     "reason": "Played 16-17 minutes in recent games while three top forwards were out. All three remain out tonight."
+    },
+    {
+     "player": "Ilya Mikheyev",
+     "k": "ilyamikheyev",
+     "team": "TBL",
+     "stat": "toi",
+     "mult": 1.07,
+     "conf": "medium",
+     "eff": 1.041,
+     "reason": "Pushed up the lineup with Kucherov, Hagel and Cirelli out. Played 17-19 minutes lately, above his baseline."
+    },
+    {
+     "player": "Zemgus Girgensons",
+     "k": "zemgusgirgensons",
+     "team": "TBL",
+     "stat": "toi",
+     "mult": 1.07,
+     "conf": "low",
+     "eff": 1.021,
+     "reason": "Getting extra minutes while three top Tampa forwards are injured, and all three are still out."
+    },
+    {
+     "player": "Gage Goncalves",
+     "k": "gagegoncalves",
+     "team": "TBL",
+     "stat": "toi",
+     "mult": 1.06,
+     "conf": "low",
+     "eff": 1.018,
+     "reason": "Forward injuries opened more ice time. He played 21 minutes last game."
+    },
+    {
+     "player": "Victor Hedman",
+     "k": "victorhedman",
+     "team": "TBL",
+     "stat": "toi",
+     "mult": 1.15,
+     "conf": "medium",
+     "eff": 1.087,
+     "reason": "His baseline is dragged down by a 4-minute game. He played 22 minutes in his latest game and is not on the injury report."
+    },
+    {
+     "player": "Morgan Geekie",
+     "k": "morgangeekie",
+     "team": "BOS",
+     "stat": "shots",
+     "mult": 1.04,
+     "conf": "low",
+     "eff": 1.012,
+     "reason": "Pastrnak went back on injured reserve, leaving more power-play shots for Geekie."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-10T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 7158,
+     "out_tok": 1786,
+     "usd": 0.0644
+    }
+   ]
+  },
+  "PIT @ FLA": {
+   "at": "2026-12-10T21:15",
+   "model": "claude-opus-5-5",
+   "note": "Both starting goalies are confirmed and nearly all injuries are long-standing, so the baselines look sound. The only new item is Florida center Lars Eller being ruled out, which slightly opens bottom-six ice time.",
+   "adj": [
+    {
+     "player": "Sandis Vilmanis",
+     "k": "sandisvilmanis",
+     "team": "FLA",
+     "stat": "toi",
+     "mult": 1.08,
+     "conf": "low",
+     "eff": 1.023,
+     "reason": "Lars Eller was newly ruled out, freeing some bottom-six minutes that Vilmanis could pick up."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-10T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 7547,
+     "out_tok": 384,
+     "usd": 0.0379
+    }
+   ]
+  },
+  "CGY @ NYI": {
+   "at": "2026-12-10T21:15",
+   "model": "claude-opus-5-5",
+   "note": "Few real role changes here: both starting goalies are confirmed and Huberdeau has no return date. Pulock's absence on the Islanders' blue line likely keeps Scott Mayfield in a regular third-pair role.",
+   "adj": [
+    {
+     "player": "Scott Mayfield",
+     "k": "scottmayfield",
+     "team": "NYI",
+     "stat": "toi",
+     "mult": 1.1,
+     "conf": "low",
+     "eff": 1.029,
+     "reason": "Pulock is ruled out, so Mayfield should stay in the lineup with steady minutes; his baseline includes an older light-minutes game."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-10T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 8000,
+     "out_tok": 474,
+     "usd": 0.0415
+    }
+   ]
+  },
+  "MIN @ CBJ": {
+   "at": "2026-12-10T21:15",
+   "model": "claude-opus-5-5",
+   "note": "Both starting goalies are confirmed. The main change is Minnesota defenseman Jonas Brodin being ruled out, which frees up blue-line minutes for the remaining defensemen.",
+   "adj": [
+    {
+     "player": "Matt Kiersted",
+     "k": "mattkiersted",
+     "team": "MIN",
+     "stat": "toi",
+     "mult": 1.08,
+     "conf": "low",
+     "eff": 1.023,
+     "reason": "Jonas Brodin is ruled out, so the remaining Minnesota defensemen should pick up extra ice time."
+    },
+    {
+     "player": "Jared Spurgeon",
+     "k": "jaredspurgeon",
+     "team": "MIN",
+     "stat": "toi",
+     "mult": 1.05,
+     "conf": "low",
+     "eff": 1.015,
+     "reason": "With Brodin out, Spurgeon likely absorbs some of his minutes on the blue line."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-10T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 7244,
+     "out_tok": 696,
+     "usd": 0.0429
+    }
+   ]
+  },
+  "CHI @ WPG": {
+   "at": "2026-12-10T21:16",
+   "model": "claude-opus-5-5",
+   "note": "Both goalies are confirmed starters, and Chicago's injuries (Bedard, Kane) have been out long enough that the model has mostly caught up. Winnipeg's Iafallo is out again, but none of the priced players' roles clearly change.",
+   "adj": [
+    {
+     "player": "Anton Frondell",
+     "k": "antonfrondell",
+     "team": "CHI",
+     "stat": "toi",
+     "mult": 1.05,
+     "conf": "low",
+     "eff": 1.015,
+     "reason": "Kane is out at least two more games; reports say Frondell keeps a top-six role, and his ice time has been above his baseline."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-10T21:16",
+     "model": "claude-opus-5-5",
+     "in_tok": 8388,
+     "out_tok": 709,
+     "usd": 0.0477
+    }
+   ]
+  },
+  "STL @ UTA": {
+   "at": "2026-12-10T21:16",
+   "model": "claude-opus-5-5",
+   "note": "Utah may get Nick Schmaltz back on the top line and John Marino on the blue line, which could shuffle forward and defense minutes. With Sergachev out, Simashev has been logging heavy top-pair minutes.",
+   "adj": [
+    {
+     "player": "Dmitri Simashev",
+     "k": "dmitrisimashev",
+     "team": "UTA",
+     "stat": "toi",
+     "mult": 1.07,
+     "conf": "medium",
+     "eff": 1.041,
+     "reason": "With Sergachev on injured reserve, Simashev has played 23-25 minutes in every game, above his 21-minute baseline."
+    },
+    {
+     "player": "Daniil But",
+     "k": "daniilbut",
+     "team": "UTA",
+     "stat": "toi",
+     "mult": 0.9,
+     "conf": "low",
+     "eff": 0.969,
+     "reason": "Schmaltz could return to the top line, likely pushing a depth forward like But down or out of the lineup."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-10T21:16",
+     "model": "claude-opus-5-5",
+     "in_tok": 8120,
+     "out_tok": 762,
+     "usd": 0.0477
+    }
+   ]
+  },
+  "NSH @ VAN": {
+   "at": "2026-12-10T21:16",
+   "model": "claude-opus-5-5",
+   "note": "Vancouver has been without Pettersson, Chytil and Buium for several games, so their absence is already reflected in recent numbers. Both starting goalies are confirmed, and there is no fresh lineup news that the model is missing.",
+   "adj": [],
+   "calls": [
+    {
+     "at": "2026-12-10T21:16",
+     "model": "claude-opus-5-5",
+     "in_tok": 7724,
+     "out_tok": 406,
+     "usd": 0.039
+    }
+   ]
+  },
+  "WSH @ SEA": {
+   "at": "2026-12-10T21:16",
+   "model": "claude-opus-5-5",
+   "note": "Both starting goalies are confirmed. Washington's Chychrun and Seattle's Samoskevich are both out, so expect small usage shifts, mainly on the power play.",
+   "adj": [
+    {
+     "player": "Cole Hutson",
+     "k": "colehutson",
+     "team": "WSH",
+     "stat": "shots",
+     "mult": 1.07,
+     "conf": "low",
+     "eff": 1.021,
+     "reason": "With Chychrun on injured reserve, the report says Hutson could get an extended look on the top power play, which means more shooting chances."
+    },
+    {
+     "player": "Matthew Wood",
+     "k": "matthewwood",
+     "team": "SEA",
+     "stat": "shots",
+     "mult": 1.05,
+     "conf": "low",
+     "eff": 1.015,
+     "reason": "Samoskevich was just placed on injured reserve, which frees up forward and power-play minutes Wood could pick up."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-10T21:16",
+     "model": "claude-opus-5-5",
+     "in_tok": 7652,
+     "out_tok": 608,
+     "usd": 0.0428
+    }
+   ]
+  }
+ }
+}

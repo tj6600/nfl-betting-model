@@ -1,0 +1,168 @@
+{
+ "games": {
+  "FLA @ PHI": {
+   "at": "2026-12-14T21:14",
+   "model": "claude-opus-5-5",
+   "note": "Matthew Tkachuk is out for Florida, opening a top-six spot and power-play time; Sandis Vilmanis is expected to move up the lineup. Both goalies are confirmed starters.",
+   "adj": [
+    {
+     "player": "Sandis Vilmanis",
+     "k": "sandisvilmanis",
+     "team": "FLA",
+     "stat": "toi",
+     "mult": 1.3,
+     "conf": "high",
+     "eff": 1.3,
+     "reason": "Team site says Vilmanis is poised for a top-six role with Matthew Tkachuk ruled out."
+    },
+    {
+     "player": "Sandis Vilmanis",
+     "k": "sandisvilmanis",
+     "team": "FLA",
+     "stat": "shots",
+     "mult": 1.25,
+     "conf": "medium",
+     "eff": 1.143,
+     "reason": "More ice time on a top-six line with better linemates should mean more shots than his fourth-line baseline."
+    },
+    {
+     "player": "Brad Marchand",
+     "k": "bradmarchand",
+     "team": "FLA",
+     "stat": "shots",
+     "mult": 1.05,
+     "conf": "low",
+     "eff": 1.015,
+     "reason": "Matthew Tkachuk's absence frees up power-play time and about two shots a game for other Florida forwards."
+    },
+    {
+     "player": "Brady Tkachuk",
+     "k": "bradytkachuk",
+     "team": "FLA",
+     "stat": "shots",
+     "mult": 1.04,
+     "conf": "low",
+     "eff": 1.012,
+     "reason": "With his brother Matthew out, Brady may see extra power-play and top-line shooting chances."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-14T21:14",
+     "model": "claude-opus-5-5",
+     "in_tok": 7330,
+     "out_tok": 727,
+     "usd": 0.0439
+    }
+   ]
+  },
+  "EDM @ MTL": {
+   "at": "2026-12-14T21:15",
+   "model": "claude-opus-5-5",
+   "note": "Few role changes here: both starting goalies are confirmed, and the Hyman and Kreider absences are already in recent games. Montreal's defense loses Kaiden Guhle again, so the depth defensemen pick up a bit more ice time.",
+   "adj": [
+    {
+     "player": "David Reinbacher",
+     "k": "davidreinbacher",
+     "team": "MTL",
+     "stat": "toi",
+     "mult": 1.08,
+     "conf": "medium",
+     "eff": 1.047,
+     "reason": "Guhle is on injured reserve and out at least two games; Reinbacher played 17 minutes in the first game without him."
+    },
+    {
+     "player": "Arber Xhekaj",
+     "k": "arberxhekaj",
+     "team": "MTL",
+     "stat": "toi",
+     "mult": 1.04,
+     "conf": "low",
+     "eff": 1.012,
+     "reason": "With Guhle out, the remaining Montreal defensemen share his roughly 20 minutes a night."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-14T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 7895,
+     "out_tok": 691,
+     "usd": 0.0454
+    }
+   ]
+  },
+  "UTA @ COL": {
+   "at": "2026-12-14T21:15",
+   "model": "claude-opus-5-5",
+   "note": "Both starting goalies are confirmed, and Nathan MacKinnon is still out for Colorado. Utah has played its recent games without Mikhail Sergachev, so the model already partly reflects his absence.",
+   "adj": [
+    {
+     "player": "Dmitri Simashev",
+     "k": "dmitrisimashev",
+     "team": "UTA",
+     "stat": "toi",
+     "mult": 1.05,
+     "conf": "low",
+     "eff": 1.015,
+     "reason": "With Sergachev on injured reserve, Simashev is projected as a top-pair defenseman. He has played 22-23 minutes lately, above his 21.2 baseline."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-14T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 7272,
+     "out_tok": 501,
+     "usd": 0.0391
+    }
+   ]
+  },
+  "VAN @ SJS": {
+   "at": "2026-12-14T21:15",
+   "model": "claude-opus-5-5",
+   "note": "San Jose is without Tyler Toffoli (illness), a regular shooter at about 1.8 shots a game. Adam Gaudette replaces him, so expect a small shift of shots and power-play time to the Sharks' top forwards. Vancouver's absences are already reflected in its recent games.",
+   "adj": [
+    {
+     "player": "Macklin Celebrini",
+     "k": "macklincelebrini",
+     "team": "SJS",
+     "stat": "shots",
+     "mult": 1.04,
+     "conf": "low",
+     "eff": 1.012,
+     "reason": "Toffoli is out sick, so some of his shots and power-play looks should go to the top-line center."
+    },
+    {
+     "player": "Will Smith",
+     "k": "willsmith",
+     "team": "SJS",
+     "stat": "shots",
+     "mult": 1.05,
+     "conf": "low",
+     "eff": 1.015,
+     "reason": "With Toffoli out, Smith likely picks up extra power-play time and shooting chances."
+    },
+    {
+     "player": "Alexander Wennberg",
+     "k": "alexanderwennberg",
+     "team": "SJS",
+     "stat": "toi",
+     "mult": 1.03,
+     "conf": "low",
+     "eff": 1.009,
+     "reason": "Toffoli's absence at forward leaves extra minutes, and Wennberg is the veteran center most likely to absorb them."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-14T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 7995,
+     "out_tok": 827,
+     "usd": 0.0485
+    }
+   ]
+  }
+ }
+}

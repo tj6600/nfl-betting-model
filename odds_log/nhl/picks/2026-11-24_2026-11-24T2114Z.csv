@@ -1,0 +1,79 @@
+id,gid,game,kind,market,side,line,pid,team,label,price,p,pm,pb,edge,ev,cat,alt,flagged,pick
+-401892780-ml-EDM,-401892780,VGK @ EDM,Moneyline,moneyline,EDM,,,,EDM to win,105,0.461,0.4545,0.4675,-2.7,-5.5,,False,False,False
+-401892780-ml-VGK,-401892780,VGK @ EDM,Moneyline,moneyline,VGK,,,,VGK to win,-125,0.539,0.5455,0.5325,-1.7,-3.0,,False,False,True
+-401892780-pl-EDM,-401892780,VGK @ EDM,Puck line,puckline,EDM,1.5,,,EDM +1.5,-258,0.6819,0.6552,0.6908,-3.9,-5.4,,False,False,False
+-401892780-pl-VGK,-401892780,VGK @ EDM,Puck line,puckline,VGK,-1.5,,,VGK -1.5,210,0.3181,0.3448,0.3092,-0.4,-1.4,,False,False,False
+-401892780-to-Over,-401892780,VGK @ EDM,Total,total,Over,6.5,,,Over 6.5 goals,105,0.4756,0.4997,0.4675,-1.2,-2.5,,False,False,False
+-401892780-to-Under,-401892780,VGK @ EDM,Total,total,Under,6.5,,,Under 6.5 goals,-125,0.5244,0.5003,0.5325,-3.1,-5.6,,False,False,False
+8477934-sog-Over,-401892780,VGK @ EDM,Shots on goal,sog,Over,3.5,8477934.0,EDM,Leon Draisaitl Over 3.5 shots,120,0.4012,0.3804,0.422,-5.3,-11.7,,False,False,False
+8477934-sog-Under,-401892780,VGK @ EDM,Shots on goal,sog,Under,3.5,8477934.0,EDM,Leon Draisaitl Under 3.5 shots,-165,0.5988,0.6196,0.578,-2.4,-3.8,,False,False,False
+8477934-sog-alt1,-401892780,VGK @ EDM,Alt shots,sog,Over,0.5,8477934.0,EDM,Leon Draisaitl 1+ shots,-3500,0.9304,0.9437,0.9172,-4.2,-4.3,,True,False,False
+8477934-sog-alt2,-401892780,VGK @ EDM,Alt shots,sog,Over,1.5,8477934.0,EDM,Leon Draisaitl 2+ shots,-575,0.7992,0.7947,0.8036,-5.3,-6.2,,True,False,False
+8477934-sog-alt3,-401892780,VGK @ EDM,Alt shots,sog,Over,2.5,8477934.0,EDM,Leon Draisaitl 3+ shots,-195,0.6049,0.5862,0.6236,-5.6,-8.5,,True,False,False
+8482703-sog-Over,-401892780,VGK @ EDM,Shots on goal,sog,Over,1.5,8482703.0,EDM,Colton Dach Over 1.5 shots,120,0.3731,0.3242,0.422,-8.1,-17.9,,False,False,False
+8482703-sog-Under,-401892780,VGK @ EDM,Shots on goal,sog,Under,1.5,8482703.0,EDM,Colton Dach Under 1.5 shots,-165,0.6269,0.6758,0.578,0.4,0.7,,False,False,False
+8482703-sog-alt1,-401892780,VGK @ EDM,Alt shots,sog,Over,0.5,8482703.0,EDM,Colton Dach 1+ shots,-340,0.7031,0.6772,0.729,-7.0,-9.0,,True,False,False
+8477953-sog-Over,-401892780,VGK @ EDM,Shots on goal,sog,Over,1.5,8477953.0,EDM,Kasperi Kapanen Over 1.5 shots,100,0.4144,0.3672,0.4615,-8.6,-17.1,,False,False,False
+8477953-sog-Under,-401892780,VGK @ EDM,Shots on goal,sog,Under,1.5,8477953.0,EDM,Kasperi Kapanen Under 1.5 shots,-140,0.5856,0.6328,0.5385,0.2,0.4,,False,False,False
+8477953-sog-alt1,-401892780,VGK @ EDM,Alt shots,sog,Over,0.5,8477953.0,EDM,Kasperi Kapanen 1+ shots,-400,0.7336,0.7126,0.7547,-6.6,-8.3,,True,False,False
+8481617-sog-Over,-401892780,VGK @ EDM,Shots on goal,sog,Over,1.5,8481617.0,EDM,Vasily Podkolzin Over 1.5 shots,-140,0.5215,0.5046,0.5385,-6.2,-10.6,,False,False,False
+8481617-sog-Under,-401892780,VGK @ EDM,Shots on goal,sog,Under,1.5,8481617.0,EDM,Vasily Podkolzin Under 1.5 shots,100,0.4785,0.4954,0.4615,-2.2,-4.3,,False,False,False
+8481617-sog-alt1,-401892780,VGK @ EDM,Alt shots,sog,Over,0.5,8481617.0,EDM,Vasily Podkolzin 1+ shots,-600,0.8078,0.807,0.8086,-4.9,-5.8,,True,False,False
+8481617-sog-alt2,-401892780,VGK @ EDM,Alt shots,sog,Over,1.5,8481617.0,EDM,Vasily Podkolzin 2+ shots,-140,0.5274,0.5046,0.5503,-5.6,-9.6,,True,False,False
+8478402-sog-Over,-401892780,VGK @ EDM,Shots on goal,sog,Over,2.5,8478402.0,EDM,Connor McDavid Over 2.5 shots,-135,0.5213,0.5079,0.5347,-5.3,-9.3,,False,False,False
+8478402-sog-Under,-401892780,VGK @ EDM,Shots on goal,sog,Under,2.5,8478402.0,EDM,Connor McDavid Under 2.5 shots,100,0.4787,0.4921,0.4653,-2.1,-4.3,,False,False,False
+8478402-sog-alt1,-401892780,VGK @ EDM,Alt shots,sog,Over,0.5,8478402.0,EDM,Connor McDavid 1+ shots,-2000,0.9105,0.9226,0.8985,-4.2,-4.4,,True,False,False
+8478402-sog-alt2,-401892780,VGK @ EDM,Alt shots,sog,Over,1.5,8478402.0,EDM,Connor McDavid 2+ shots,-380,0.7429,0.7389,0.7469,-4.9,-6.2,,True,False,False
+8478402-sog-alt3,-401892780,VGK @ EDM,Alt shots,sog,Over,2.5,8478402.0,EDM,Connor McDavid 3+ shots,-135,0.5249,0.5079,0.542,-5.0,-8.6,,True,False,False
+8480803-sog-Over,-401892780,VGK @ EDM,Shots on goal,sog,Over,2.5,8480803.0,EDM,Evan Bouchard Over 2.5 shots,110,0.419,0.3956,0.4425,-5.7,-12.0,,False,False,False
+8480803-sog-Under,-401892780,VGK @ EDM,Shots on goal,sog,Under,2.5,8480803.0,EDM,Evan Bouchard Under 2.5 shots,-150,0.581,0.6044,0.5575,-1.9,-3.2,,False,False,False
+8480803-sog-alt1,-401892780,VGK @ EDM,Alt shots,sog,Over,0.5,8480803.0,EDM,Evan Bouchard 1+ shots,-1200,0.8769,0.8829,0.8708,-4.6,-5.0,,True,False,False
+8480803-sog-alt2,-401892780,VGK @ EDM,Alt shots,sog,Over,1.5,8480803.0,EDM,Evan Bouchard 2+ shots,-255,0.6624,0.6471,0.6777,-5.6,-7.8,,True,False,False
+8475218-sog-Over,-401892780,VGK @ EDM,Shots on goal,sog,Over,1.5,8475218.0,EDM,Mattias Ekholm Over 1.5 shots,145,0.3642,0.3486,0.3797,-4.4,-10.8,,False,False,False
+8475218-sog-Under,-401892780,VGK @ EDM,Shots on goal,sog,Under,1.5,8475218.0,EDM,Mattias Ekholm Under 1.5 shots,-200,0.6358,0.6514,0.6203,-3.1,-4.6,,False,False,False
+8475218-sog-alt1,-401892780,VGK @ EDM,Alt shots,sog,Over,0.5,8475218.0,EDM,Mattias Ekholm 1+ shots,-285,0.698,0.6977,0.6984,-4.2,-5.7,,True,False,False
+8478403-sog-Over,-401892780,VGK @ EDM,Shots on goal,sog,Over,2.5,8478403.0,VGK,Jack Eichel Over 2.5 shots,-120,0.502,0.4992,0.5049,-4.3,-8.0,,False,False,False
+8478403-sog-Under,-401892780,VGK @ EDM,Shots on goal,sog,Under,2.5,8478403.0,VGK,Jack Eichel Under 2.5 shots,-115,0.498,0.5008,0.4951,-3.7,-6.9,,False,False,False
+8478403-sog-alt1,-401892780,VGK @ EDM,Alt shots,sog,Over,0.5,8478403.0,VGK,Jack Eichel 1+ shots,-1800,0.9069,0.92,0.8937,-4.1,-4.3,,True,False,False
+8478403-sog-alt2,-401892780,VGK @ EDM,Alt shots,sog,Over,1.5,8478403.0,VGK,Jack Eichel 2+ shots,-350,0.733,0.7323,0.7338,-4.5,-5.8,,True,False,False
+8478403-sog-alt3,-401892780,VGK @ EDM,Alt shots,sog,Over,2.5,8478403.0,VGK,Jack Eichel 3+ shots,-120,0.5069,0.4992,0.5146,-3.9,-7.1,,True,False,False
+8479353-sog-Over,-401892780,VGK @ EDM,Shots on goal,sog,Over,1.5,8479353.0,VGK,Brett Howden Over 1.5 shots,100,0.4305,0.3957,0.4653,-6.9,-13.9,,False,False,False
+8479353-sog-Under,-401892780,VGK @ EDM,Shots on goal,sog,Under,1.5,8479353.0,VGK,Brett Howden Under 1.5 shots,-135,0.5695,0.6043,0.5347,-0.5,-0.9,,False,False,False
+8479353-sog-alt1,-401892780,VGK @ EDM,Alt shots,sog,Over,0.5,8479353.0,VGK,Brett Howden 1+ shots,-400,0.7445,0.7343,0.7547,-5.5,-6.9,,True,False,False
+8484803-sog-Over,-401892780,VGK @ EDM,Shots on goal,sog,Over,2.5,8484803.0,VGK,Trevor Connelly Over 2.5 shots,140,0.3499,0.3111,0.3887,-6.7,-16.0,,False,False,False
+8484803-sog-Under,-401892780,VGK @ EDM,Shots on goal,sog,Under,2.5,8484803.0,VGK,Trevor Connelly Under 2.5 shots,-190,0.6501,0.6889,0.6113,-0.5,-0.8,,False,False,False
+8484803-sog-alt1,-401892780,VGK @ EDM,Alt shots,sog,Over,0.5,8484803.0,VGK,Trevor Connelly 1+ shots,-900,0.8457,0.8424,0.8491,-5.4,-6.0,,True,False,False
+8484803-sog-alt2,-401892780,VGK @ EDM,Alt shots,sog,Over,1.5,8484803.0,VGK,Trevor Connelly 2+ shots,-200,0.5978,0.5667,0.6289,-6.9,-10.3,,True,False,False
+8476881-sog-Over,-401892780,VGK @ EDM,Shots on goal,sog,Over,2.5,8476881.0,VGK,Tomas Hertl Over 2.5 shots,145,0.3848,0.3878,0.3818,-2.3,-5.7,,False,False,False
+8476881-sog-Under,-401892780,VGK @ EDM,Shots on goal,sog,Under,2.5,8476881.0,VGK,Tomas Hertl Under 2.5 shots,-195,0.6152,0.6122,0.6182,-4.6,-6.9,,False,False,False
+8476881-sog-alt1,-401892780,VGK @ EDM,Alt shots,sog,Over,0.5,8476881.0,VGK,Tomas Hertl 1+ shots,-900,0.8643,0.8796,0.8491,-3.6,-4.0,,True,False,False
+8476881-sog-alt2,-401892780,VGK @ EDM,Alt shots,sog,Over,1.5,8476881.0,VGK,Tomas Hertl 2+ shots,-200,0.6345,0.6401,0.6289,-3.2,-4.8,,True,False,False
+8477964-sog-Over,-401892780,VGK @ EDM,Shots on goal,sog,Over,0.5,8477964.0,VGK,Ivan Barbashev Over 0.5 shots,-230,0.6952,0.7374,0.653,-0.2,-0.3,,False,False,False
+8477964-sog-Under,-401892780,VGK @ EDM,Shots on goal,sog,Under,0.5,8477964.0,VGK,Ivan Barbashev Under 0.5 shots,170,0.3048,0.2626,0.347,-6.6,-17.7,,False,False,False
+8477964-sog-alt1,-401892780,VGK @ EDM,Alt shots,sog,Over,0.5,8477964.0,VGK,Ivan Barbashev 1+ shots,-240,0.7017,0.7374,0.6659,-0.4,-0.6,,True,False,False
+8475913-sog-Over,-401892780,VGK @ EDM,Shots on goal,sog,Over,1.5,8475913.0,VGK,Mark Stone Over 1.5 shots,-155,0.5488,0.5311,0.5665,-5.9,-9.7,,False,False,False
+8475913-sog-Under,-401892780,VGK @ EDM,Shots on goal,sog,Under,1.5,8475913.0,VGK,Mark Stone Under 1.5 shots,115,0.4512,0.4689,0.4335,-1.4,-3.0,,False,False,False
+8475913-sog-alt1,-401892780,VGK @ EDM,Alt shots,sog,Over,0.5,8475913.0,VGK,Mark Stone 1+ shots,-700,0.824,0.8226,0.8255,-5.1,-5.8,,True,False,False
+8475913-sog-alt2,-401892780,VGK @ EDM,Alt shots,sog,Over,1.5,8475913.0,VGK,Mark Stone 2+ shots,-155,0.5523,0.5311,0.5734,-5.6,-9.1,,True,False,False
+8476448-sog-Over,-401892780,VGK @ EDM,Shots on goal,sog,Over,1.5,8476448.0,VGK,William Karlsson Over 1.5 shots,-140,0.5508,0.557,0.5446,-3.3,-5.6,,False,False,False
+8476448-sog-Under,-401892780,VGK @ EDM,Shots on goal,sog,Under,1.5,8476448.0,VGK,William Karlsson Under 1.5 shots,105,0.4492,0.443,0.4554,-3.9,-7.9,,False,False,False
+8476448-sog-alt1,-401892780,VGK @ EDM,Alt shots,sog,Over,0.5,8476448.0,VGK,William Karlsson 1+ shots,-600,0.8229,0.8372,0.8086,-3.4,-4.0,,True,False,False
+8476448-sog-alt2,-401892780,VGK @ EDM,Alt shots,sog,Over,1.5,8476448.0,VGK,William Karlsson 2+ shots,-140,0.5537,0.557,0.5503,-3.0,-5.1,,True,False,False
+8478483-sog-Over,-401892780,VGK @ EDM,Shots on goal,sog,Over,2.5,8478483.0,VGK,Mitch Marner Over 2.5 shots,100,0.4557,0.4461,0.4653,-4.4,-8.9,,False,False,False
+8478483-sog-Under,-401892780,VGK @ EDM,Shots on goal,sog,Under,2.5,8478483.0,VGK,Mitch Marner Under 2.5 shots,-135,0.5443,0.5539,0.5347,-3.0,-5.3,,False,False,False
+8478483-sog-alt1,-401892780,VGK @ EDM,Alt shots,sog,Over,0.5,8478483.0,VGK,Mitch Marner 1+ shots,-1400,0.8914,0.9024,0.8805,-4.2,-4.5,,True,False,False
+8478483-sog-alt2,-401892780,VGK @ EDM,Alt shots,sog,Over,1.5,8478483.0,VGK,Mitch Marner 2+ shots,-270,0.6893,0.6903,0.6884,-4.0,-5.5,,True,False,False
+8478109-sog-Over,-401892780,VGK @ EDM,Shots on goal,sog,Over,1.5,8478109.0,VGK,Victor Olofsson Over 1.5 shots,-170,0.5522,0.5182,0.5862,-7.7,-12.3,,False,False,False
+8478109-sog-Under,-401892780,VGK @ EDM,Shots on goal,sog,Under,1.5,8478109.0,VGK,Victor Olofsson Under 1.5 shots,125,0.4478,0.4818,0.4138,0.3,0.8,,False,False,False
+8478109-sog-alt1,-401892780,VGK @ EDM,Alt shots,sog,Over,0.5,8478109.0,VGK,Victor Olofsson 1+ shots,-750,0.8238,0.8151,0.8324,-5.9,-6.6,,True,False,False
+8478109-sog-alt2,-401892780,VGK @ EDM,Alt shots,sog,Over,1.5,8478109.0,VGK,Victor Olofsson 2+ shots,-170,0.5561,0.5182,0.594,-7.4,-11.7,,True,False,False
+8478397-sog-Over,-401892780,VGK @ EDM,Shots on goal,sog,Over,1.5,8478397.0,VGK,Rasmus Andersson Over 1.5 shots,105,0.4584,0.465,0.4518,-2.9,-6.0,,False,False,False
+8478397-sog-Under,-401892780,VGK @ EDM,Shots on goal,sog,Under,1.5,8478397.0,VGK,Rasmus Andersson Under 1.5 shots,-145,0.5416,0.535,0.5482,-5.0,-8.5,,False,False,False
+8478397-sog-alt1,-401892780,VGK @ EDM,Alt shots,sog,Over,0.5,8478397.0,VGK,Rasmus Andersson 1+ shots,-400,0.7685,0.7823,0.7547,-3.1,-3.9,,True,False,False
+8477447-sog-Over,-401892780,VGK @ EDM,Shots on goal,sog,Over,1.5,8477447.0,VGK,Shea Theodore Over 1.5 shots,105,0.4583,0.4613,0.4554,-2.9,-6.0,,False,False,False
+8477447-sog-Under,-401892780,VGK @ EDM,Shots on goal,sog,Under,1.5,8477447.0,VGK,Shea Theodore Under 1.5 shots,-140,0.5417,0.5387,0.5446,-4.2,-7.1,,False,False,False
+8477447-sog-alt1,-401892780,VGK @ EDM,Alt shots,sog,Over,0.5,8477447.0,VGK,Shea Theodore 1+ shots,-425,0.7718,0.7799,0.7637,-3.8,-4.7,,True,False,False
+8482221-sv-Over,-401892780,VGK @ EDM,Saves,saves,Over,23.5,8482221.0,EDM,Devon Levi Over 23.5 saves,-105,0.4778,0.476,0.4797,-3.4,-6.7,,False,False,False
+8482221-sv-Under,-401892780,VGK @ EDM,Saves,saves,Under,23.5,8482221.0,EDM,Devon Levi Under 23.5 saves,-125,0.5222,0.524,0.5203,-3.3,-6.0,,False,False,False
+8482221-saves-alt20,-401892780,VGK @ EDM,Alt saves,saves,Over,19.5,8482221.0,EDM,Devon Levi 20+ saves,-380,0.7308,0.7147,0.7469,-6.1,-7.7,,True,False,False
+8482221-saves-alt22,-401892780,VGK @ EDM,Alt saves,saves,Over,21.5,8482221.0,EDM,Devon Levi 22+ saves,-195,0.6105,0.5973,0.6236,-5.1,-7.6,,True,False,False

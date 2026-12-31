@@ -1,0 +1,11 @@
+/* Multi-sport parlays (board/multi_app.js) */
+.mx-bar { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 12px; margin: 12px 0 14px; display: flex; flex-direction: column; gap: 10px; }
+.mx-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.mx-lab { font: 700 13px var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-right: 2px; }
+.mx-sel { display: inline-flex; max-width: 100%; min-width: 0; align-items: center; gap: 6px; }
+.mx-sel select { max-width: 100%; font: 600 14px var(--body); padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); min-height: 40px; }
+.mx-note { margin: 0; font-size: 13px; color: var(--muted); }
+.mx-odds { font: 700 15px var(--display); font-variant-numeric: tabular-nums; }
+.bk-leg .num small { display: block; color: var(--muted); font-size: 12px; }
+.logpanel td:nth-child(2) { white-space: nowrap; }
+.res tr.mx-sub td:first-child { padding-left: 22px; color: var(--muted); }

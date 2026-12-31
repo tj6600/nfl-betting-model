@@ -1,0 +1,293 @@
+{
+ "seasons": "2018-2025",
+ "totals": [
+  {
+   "label": "Indoors (dome or closed roof)",
+   "n": 659,
+   "under": 48.7,
+   "vs_total": 1.7,
+   "pts": 48.2
+  },
+  {
+   "label": "Outdoors, all",
+   "n": 1546,
+   "under": 52.4,
+   "vs_total": 0.1,
+   "pts": 44.9
+  },
+  {
+   "label": "Wind 0-9 mph",
+   "n": 900,
+   "under": 47.8,
+   "vs_total": 1.1,
+   "pts": 46.3
+  },
+  {
+   "label": "Wind 10-14 mph",
+   "n": 320,
+   "under": 59.7,
+   "vs_total": -1.5,
+   "pts": 42.9
+  },
+  {
+   "label": "Wind 15-19 mph",
+   "n": 126,
+   "under": 59.5,
+   "vs_total": -2.4,
+   "pts": 41.9
+  },
+  {
+   "label": "Wind 20+ mph",
+   "n": 33,
+   "under": 48.5,
+   "vs_total": 0.2,
+   "pts": 43.8
+  },
+  {
+   "label": "Below 20\u00b0F",
+   "n": 24,
+   "under": 58.3,
+   "vs_total": -3.2,
+   "pts": 40.9
+  },
+  {
+   "label": "20-31\u00b0F",
+   "n": 57,
+   "under": 42.1,
+   "vs_total": 1.5,
+   "pts": 45.7
+  },
+  {
+   "label": "32-39\u00b0F",
+   "n": 165,
+   "under": 51.5,
+   "vs_total": 0.8,
+   "pts": 45.0
+  },
+  {
+   "label": "40\u00b0F and up",
+   "n": 1133,
+   "under": 52.0,
+   "vs_total": 0.1,
+   "pts": 45.1
+  },
+  {
+   "label": "Rain (1+ mm in the first 3 hours)",
+   "n": 156,
+   "under": 60.9,
+   "vs_total": -3.0,
+   "pts": 40.6
+  },
+  {
+   "label": "Dry",
+   "n": 1315,
+   "under": 51.4,
+   "vs_total": 0.4,
+   "pts": 45.3
+  }
+ ],
+ "props": {
+  "pass": {
+   "cold <35F": {
+    "n": 73,
+    "ratio": 1.005
+   },
+   "indoor": {
+    "n": 621,
+    "ratio": 1.013
+   },
+   "outdoor fair": {
+    "n": 817,
+    "ratio": 1.01
+   },
+   "rain": {
+    "n": 130,
+    "ratio": 0.945
+   },
+   "wind 10-15": {
+    "n": 207,
+    "ratio": 0.95
+   },
+   "wind 15+": {
+    "n": 43,
+    "ratio": 0.971
+   }
+  },
+  "rec": {
+   "cold <35F": {
+    "n": 541,
+    "ratio": 1.014
+   },
+   "indoor": {
+    "n": 4245,
+    "ratio": 1.04
+   },
+   "outdoor fair": {
+    "n": 5849,
+    "ratio": 1.014
+   },
+   "rain": {
+    "n": 930,
+    "ratio": 0.939
+   },
+   "wind 10-15": {
+    "n": 1463,
+    "ratio": 0.954
+   },
+   "wind 15+": {
+    "n": 305,
+    "ratio": 0.958
+   }
+  },
+  "recs": {
+   "cold <35F": {
+    "n": 541,
+    "ratio": 0.989
+   },
+   "indoor": {
+    "n": 4245,
+    "ratio": 1.022
+   },
+   "outdoor fair": {
+    "n": 5849,
+    "ratio": 1.003
+   },
+   "rain": {
+    "n": 930,
+    "ratio": 0.967
+   },
+   "wind 10-15": {
+    "n": 1463,
+    "ratio": 0.983
+   },
+   "wind 15+": {
+    "n": 305,
+    "ratio": 0.946
+   }
+  },
+  "rush": {
+   "cold <35F": {
+    "n": 184,
+    "ratio": 1.038
+   },
+   "indoor": {
+    "n": 1371,
+    "ratio": 0.997
+   },
+   "outdoor fair": {
+    "n": 1888,
+    "ratio": 0.987
+   },
+   "rain": {
+    "n": 311,
+    "ratio": 0.933
+   },
+   "wind 10-15": {
+    "n": 479,
+    "ratio": 0.967
+   },
+   "wind 15+": {
+    "n": 103,
+    "ratio": 1.018
+   }
+  },
+  "td": {
+   "cold <35F": {
+    "n": 741,
+    "ratio": 1.058
+   },
+   "indoor": {
+    "n": 5703,
+    "ratio": 1.027
+   },
+   "outdoor fair": {
+    "n": 7737,
+    "ratio": 1.061
+   },
+   "rain": {
+    "n": 1242,
+    "ratio": 0.872
+   },
+   "wind 10-15": {
+    "n": 1971,
+    "ratio": 0.98
+   },
+   "wind 15+": {
+    "n": 412,
+    "ratio": 0.998
+   }
+  }
+ },
+ "coefs": {
+  "pass": {
+   "wind12": {
+    "est": -0.0483,
+    "use": false
+   },
+   "rain": {
+    "est": -0.066,
+    "use": true
+   },
+   "cold": {
+    "est": -0.0426,
+    "use": true
+   }
+  },
+  "rec": {
+   "wind12": {
+    "est": -0.0724,
+    "use": false
+   },
+   "rain": {
+    "est": -0.0776,
+    "use": true
+   },
+   "cold": {
+    "est": -0.0429,
+    "use": true
+   }
+  },
+  "recs": {
+   "wind12": {
+    "est": -0.0621,
+    "use": true
+   },
+   "rain": {
+    "est": -0.0426,
+    "use": false
+   },
+   "cold": {
+    "est": -0.0301,
+    "use": false
+   }
+  },
+  "rush": {
+   "wind12": {
+    "est": -0.0011,
+    "use": false
+   },
+   "rain": {
+    "est": -0.0714,
+    "use": false
+   },
+   "cold": {
+    "est": 0.0562,
+    "use": true
+   }
+  },
+  "td": {
+   "wind12": {
+    "est": -0.0387,
+    "use": false
+   },
+   "rain": {
+    "est": -0.1678,
+    "use": true
+   },
+   "cold": {
+    "est": -0.0051,
+    "use": false
+   }
+  }
+ }
+}

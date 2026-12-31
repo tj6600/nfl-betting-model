@@ -1,0 +1,315 @@
+{
+ "games": {
+  "ANA @ BUF": {
+   "at": "2026-12-12T21:15",
+   "model": "claude-opus-5-5",
+   "note": "Ryan McLeod was traded to the Rangers, so he won't play for Buffalo, which further thins a center group already missing Noah Ostlund. Anaheim's lineup looks stable, and both starting goalies are confirmed.",
+   "adj": [
+    {
+     "player": "Ryan McLeod",
+     "k": "ryanmcleod",
+     "team": "BUF",
+     "stat": "shots",
+     "mult": 0.6,
+     "conf": "high",
+     "eff": 0.6,
+     "reason": "Traded to the Rangers on 12-11, so he will not play for Buffalo. 0.6 is the lowest allowed value."
+    },
+    {
+     "player": "Ryan McLeod",
+     "k": "ryanmcleod",
+     "team": "BUF",
+     "stat": "toi",
+     "mult": 0.6,
+     "conf": "high",
+     "eff": 0.6,
+     "reason": "Traded to the Rangers on 12-11, so he will get no Buffalo ice time. 0.6 is the lowest allowed value."
+    },
+    {
+     "player": "Konsta Helenius",
+     "k": "konstahelenius",
+     "team": "BUF",
+     "stat": "toi",
+     "mult": 1.08,
+     "conf": "low",
+     "eff": 1.023,
+     "reason": "With McLeod traded and Ostlund out, Buffalo is short at center, so a depth center should see more minutes."
+    },
+    {
+     "player": "Jiri Kulich",
+     "k": "jirikulich",
+     "team": "BUF",
+     "stat": "toi",
+     "mult": 1.04,
+     "conf": "low",
+     "eff": 1.012,
+     "reason": "Losing McLeod on top of Ostlund leaves more middle-six minutes for Kulich to pick up."
+    },
+    {
+     "player": "Louis Crevier",
+     "k": "louiscrevier",
+     "team": "BUF",
+     "stat": "toi",
+     "mult": 0.9,
+     "conf": "low",
+     "eff": 0.969,
+     "reason": "Defenseman Braden Schneider came over in the McLeod trade and could take some of this depth defenseman's minutes."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-12T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 6965,
+     "out_tok": 921,
+     "usd": 0.0463
+    }
+   ]
+  },
+  "VGK @ TOR": {
+   "at": "2026-12-12T21:15",
+   "model": "claude-opus-5-5",
+   "note": "Both starting goalies are confirmed, and no priced skater has a clear role change. Watch Toronto defenseman Oliver Ekman-Larsson (day-to-day): if he sits, Raddysh and Rielly could get a bit more ice time.",
+   "adj": [],
+   "calls": [
+    {
+     "at": "2026-12-12T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 7537,
+     "out_tok": 502,
+     "usd": 0.0402
+    }
+   ]
+  },
+  "EDM @ OTT": {
+   "at": "2026-12-12T21:15",
+   "model": "claude-opus-5-5",
+   "note": "Both goalies are confirmed starters and both teams are healthy apart from long-term injured players already absent from recent games, so there is no fresh role change to price. Baselines look reasonable across the board.",
+   "adj": [],
+   "calls": [
+    {
+     "at": "2026-12-12T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 7824,
+     "out_tok": 80,
+     "usd": 0.0329
+    }
+   ]
+  },
+  "FLA @ DET": {
+   "at": "2026-12-12T21:15",
+   "model": "claude-opus-5-5",
+   "note": "Both starting goalies are confirmed. Detroit's lineup shifted with Simon Edvinsson back, which has cut ice time for its depth defensemen.",
+   "adj": [
+    {
+     "player": "William Wallinder",
+     "k": "williamwallinder",
+     "team": "DET",
+     "stat": "toi",
+     "mult": 0.65,
+     "conf": "medium",
+     "eff": 0.772,
+     "reason": "Since Edvinsson returned, Wallinder has played only 10 and 8 minutes, well below his 15.6-minute baseline."
+    },
+    {
+     "player": "Anton Johansson",
+     "k": "antonjohansson",
+     "team": "DET",
+     "stat": "toi",
+     "mult": 0.75,
+     "conf": "low",
+     "eff": 0.917,
+     "reason": "His minutes fell to 10 and 5 after Edvinsson returned to the defense group."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-12T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 7813,
+     "out_tok": 727,
+     "usd": 0.0458
+    }
+   ]
+  },
+  "UTA @ CHI": {
+   "at": "2026-12-12T21:15",
+   "model": "claude-opus-5-5",
+   "note": "Chicago is thin on defense with Korchinski and Byram out, pushing more ice time to Rinzel and Kaiser. Utah's Simashev keeps a top-pair role while Sergachev is out. Bertuzzi is a game-time decision.",
+   "adj": [
+    {
+     "player": "Dmitri Simashev",
+     "k": "dmitrisimashev",
+     "team": "UTA",
+     "stat": "shots",
+     "mult": 1.15,
+     "conf": "medium",
+     "eff": 1.087,
+     "reason": "With Sergachev on injured reserve, Simashev is projected as a top-two defenseman and has played 22-23 minutes lately."
+    },
+    {
+     "player": "Sam Rinzel",
+     "k": "samrinzel",
+     "team": "CHI",
+     "stat": "toi",
+     "mult": 1.08,
+     "conf": "medium",
+     "eff": 1.047,
+     "reason": "Korchinski just went on injured reserve and Byram remains out, so Rinzel's ice time has climbed to 24-28 minutes."
+    },
+    {
+     "player": "Wyatt Kaiser",
+     "k": "wyattkaiser",
+     "team": "CHI",
+     "stat": "toi",
+     "mult": 1.08,
+     "conf": "medium",
+     "eff": 1.047,
+     "reason": "Chicago's blue line is short with Korchinski and Byram out; Kaiser has logged 24-25 minutes in recent games."
+    },
+    {
+     "player": "Anton Frondell",
+     "k": "antonfrondell",
+     "team": "CHI",
+     "stat": "toi",
+     "mult": 1.07,
+     "conf": "medium",
+     "eff": 1.041,
+     "reason": "With Kane and Bedard out, Frondell is filling a top-six role and has played 18-20 minutes recently."
+    },
+    {
+     "player": "Tyler Bertuzzi",
+     "k": "tylerbertuzzi",
+     "team": "CHI",
+     "stat": "toi",
+     "mult": 0.92,
+     "conf": "low",
+     "eff": 0.975,
+     "reason": "Game-time decision after leaving Thursday's game and skipping the morning skate; he could be limited or scratched."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-12T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 7519,
+     "out_tok": 1228,
+     "usd": 0.0546
+    }
+   ]
+  },
+  "STL @ DAL": {
+   "at": "2026-12-12T21:15",
+   "model": "claude-opus-5-5",
+   "note": "Blues top center Robert Thomas is ruled out, so his ice time and power-play role move to the other centers, mainly Mason McTavish.",
+   "adj": [
+    {
+     "player": "Mason McTavish",
+     "k": "masonmctavish",
+     "team": "STL",
+     "stat": "toi",
+     "mult": 1.12,
+     "conf": "medium",
+     "eff": 1.07,
+     "reason": "Robert Thomas is ruled out; McTavish should move up the lineup. He played 20 minutes after Thomas left Thursday's game."
+    },
+    {
+     "player": "Mason McTavish",
+     "k": "masonmctavish",
+     "team": "STL",
+     "stat": "shots",
+     "mult": 1.05,
+     "conf": "low",
+     "eff": 1.015,
+     "reason": "Likely takes Thomas's top power-play spot, adding shooting chances beyond the extra ice time."
+    },
+    {
+     "player": "Pius Suter",
+     "k": "piussuter",
+     "team": "STL",
+     "stat": "toi",
+     "mult": 1.05,
+     "conf": "low",
+     "eff": 1.015,
+     "reason": "With Thomas out, the remaining centers like Suter should pick up some of his roughly 20 minutes."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-12T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 7969,
+     "out_tok": 663,
+     "usd": 0.0451
+    }
+   ]
+  },
+  "WSH @ COL": {
+   "at": "2026-12-12T21:15",
+   "model": "claude-opus-5-5",
+   "note": "Both starting goalies are confirmed, and the key absences (MacKinnon, Chychrun, Kyrou) have lasted long enough that the model's recent games already reflect them. Cole Hutson's larger power-play role without Chychrun is the one small edge.",
+   "adj": [
+    {
+     "player": "Cole Hutson",
+     "k": "colehutson",
+     "team": "WSH",
+     "stat": "shots",
+     "mult": 1.07,
+     "conf": "low",
+     "eff": 1.021,
+     "reason": "With Chychrun on injured reserve, Hutson is expected to get an extended look on the top power-play unit."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-12T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 8217,
+     "out_tok": 475,
+     "usd": 0.0424
+    }
+   ]
+  },
+  "VAN @ LAK": {
+   "at": "2026-12-12T21:16",
+   "model": "claude-opus-5-5",
+   "note": "Vancouver's injuries (Pettersson, DeBrusk, Chytil, Demko) are long-standing and already reflected in recent games, and both goalies are confirmed. Watch Quinton Byfield's day-to-day status for LA; if he sits, LA's top forwards could see slightly more ice time.",
+   "adj": [],
+   "calls": [
+    {
+     "at": "2026-12-12T21:16",
+     "model": "claude-opus-5-5",
+     "in_tok": 7751,
+     "out_tok": 289,
+     "usd": 0.0368
+    }
+   ]
+  },
+  "NSH @ SEA": {
+   "at": "2026-12-12T21:16",
+   "model": "claude-opus-5-5",
+   "note": "Few role changes here: both starting goalies are confirmed and Nashville has no injuries. Seattle's newest absence, Mackie Samoskevich on injured reserve, mainly opens a depth forward spot.",
+   "adj": [
+    {
+     "player": "Oscar Fisker Molgaard",
+     "k": "oscarfiskermolgaard",
+     "team": "SEA",
+     "stat": "toi",
+     "mult": 1.15,
+     "conf": "low",
+     "eff": 1.043,
+     "reason": "Back in the lineup as Samoskevich went on injured reserve; played 12 minutes last game, above his older 9.8-minute baseline."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-12T21:16",
+     "model": "claude-opus-5-5",
+     "in_tok": 7207,
+     "out_tok": 522,
+     "usd": 0.0393
+    }
+   ]
+  }
+ }
+}

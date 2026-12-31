@@ -1,0 +1,76 @@
+{
+ "games": {
+  "BOS @ DET": {
+   "at": "2026-12-05T19:48",
+   "model": "claude-opus-5-5",
+   "note": "Detroit is again without Cade Cunningham and Jalen Duren, so Daniss Jenkins, Isaiah Joe and the John Collins/Paul Reed frontcourt carry the load. Boston has no injuries listed.",
+   "adj": [
+    {
+     "player": "Isaiah Joe",
+     "k": "isaiahjoe",
+     "team": "DET",
+     "stat": "minutes",
+     "mult": 1.12,
+     "conf": "medium",
+     "eff": 1.07,
+     "reason": "Starting with Cunningham out for a sixth straight game; he has played 31-36 minutes in each recent game, well above his baseline."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-05T19:48",
+     "model": "claude-opus-5-5",
+     "in_tok": 5391,
+     "out_tok": 493,
+     "usd": 0.0314
+    }
+   ]
+  },
+  "MEM @ POR": {
+   "at": "2026-12-05T19:48",
+   "model": "claude-opus-5-5",
+   "note": "Memphis is missing Boozer, Grant and Jackson, so Kris Murray has been starting and playing 30+ minutes. Portland's Jrue Holiday is questionable with a sore shoulder, which could shift guard minutes to Scoot Henderson and Sidy Cissoko.",
+   "adj": [
+    {
+     "player": "Kris Murray",
+     "k": "krismurray",
+     "team": "MEM",
+     "stat": "minutes",
+     "mult": 1.15,
+     "conf": "medium",
+     "eff": 1.087,
+     "reason": "Starting with Grant, Boozer and Jackson out; played 30-33 minutes in each of his last three games, well above the baseline."
+    },
+    {
+     "player": "Jrue Holiday",
+     "k": "jrueholiday",
+     "team": "POR",
+     "stat": "minutes",
+     "mult": 0.92,
+     "conf": "low",
+     "eff": 0.975,
+     "reason": "Questionable with left shoulder inflammation; his minutes could be limited even if he plays."
+    },
+    {
+     "player": "Scoot Henderson",
+     "k": "scoothenderson",
+     "team": "POR",
+     "stat": "minutes",
+     "mult": 1.04,
+     "conf": "low",
+     "eff": 1.012,
+     "reason": "Named as the player who would get extra minutes if Holiday's shoulder keeps him out or limits him."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-05T19:48",
+     "model": "claude-opus-5-5",
+     "in_tok": 6822,
+     "out_tok": 727,
+     "usd": 0.0418
+    }
+   ]
+  }
+ }
+}

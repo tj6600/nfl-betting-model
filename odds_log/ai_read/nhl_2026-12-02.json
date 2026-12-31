@@ -1,0 +1,122 @@
+{
+ "games": {
+  "TBL @ MTL": {
+   "at": "2026-12-03T00:07",
+   "model": "claude-opus-5-5",
+   "note": "Tampa is thin up front with Kucherov and Hagel out, and Cirelli is a game-time decision; Montreal is again without Guhle and Matheson on defense.",
+   "adj": [
+    {
+     "player": "Anthony Cirelli",
+     "k": "anthonycirelli",
+     "team": "TBL",
+     "stat": "shots",
+     "mult": 0.8,
+     "conf": "medium",
+     "eff": 0.875,
+     "reason": "Game-time decision with an undisclosed injury; Abruzzese was called up to replace him if he sits."
+    },
+    {
+     "player": "David Reinbacher",
+     "k": "davidreinbacher",
+     "team": "MTL",
+     "stat": "toi",
+     "mult": 1.08,
+     "conf": "low",
+     "eff": 1.023,
+     "reason": "Guhle and Matheson are both out, so Reinbacher plays a third straight game with more minutes than his season baseline suggests."
+    },
+    {
+     "player": "J.J. Moser",
+     "k": "jjmoser",
+     "team": "TBL",
+     "stat": "toi",
+     "mult": 1.05,
+     "conf": "low",
+     "eff": 1.015,
+     "reason": "Hedman is out again, and Moser played 25 minutes in the last game without him."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-03T00:07",
+     "model": "claude-opus-5-5",
+     "in_tok": 7768,
+     "out_tok": 761,
+     "usd": 0.0463
+    }
+   ]
+  },
+  "PIT @ STL": {
+   "at": "2026-12-03T00:08",
+   "model": "claude-opus-5-5",
+   "note": "Both goalies are confirmed, so save props are straightforward. The main uncertainty is St. Louis winger Pavel Buchnevich, listed day-to-day, who could miss the game or play less.",
+   "adj": [
+    {
+     "player": "Pavel Buchnevich",
+     "k": "pavelbuchnevich",
+     "team": "STL",
+     "stat": "shots",
+     "mult": 0.85,
+     "conf": "low",
+     "eff": 0.952,
+     "reason": "Listed day-to-day on today's injury report, so there is some risk he sits or plays limited minutes."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-03T00:08",
+     "model": "claude-opus-5-5",
+     "in_tok": 7574,
+     "out_tok": 344,
+     "usd": 0.0372
+    }
+   ]
+  },
+  "WPG @ UTA": {
+   "at": "2026-12-03T00:08",
+   "model": "claude-opus-5-5",
+   "note": "Utah is without top defenseman Mikhail Sergachev, so Dmitri Simashev and Nick DeSimone move into bigger roles on the left side of the blue line. Winnipeg's injuries are older and already show up in recent games.",
+   "adj": [
+    {
+     "player": "Dmitri Simashev",
+     "k": "dmitrisimashev",
+     "team": "UTA",
+     "stat": "toi",
+     "mult": 1.12,
+     "conf": "high",
+     "eff": 1.12,
+     "reason": "Sergachev is on injured reserve and Simashev is projected as Utah's top left-shot defenseman. He has played 23-27 minutes recently."
+    },
+    {
+     "player": "Nick DeSimone",
+     "k": "nickdesimone",
+     "team": "UTA",
+     "stat": "toi",
+     "mult": 1.15,
+     "conf": "medium",
+     "eff": 1.087,
+     "reason": "With Sergachev out, DeSimone is projected as a top-two left-shot defenseman. His ice time jumped to 16 minutes last game."
+    },
+    {
+     "player": "Zac Jones",
+     "k": "zacjones",
+     "team": "UTA",
+     "stat": "shots",
+     "mult": 1.06,
+     "conf": "low",
+     "eff": 1.018,
+     "reason": "Sergachev's absence frees up power-play and offensive minutes on defense. Jones is the likeliest defenseman to pick up some of them."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-03T00:08",
+     "model": "claude-opus-5-5",
+     "in_tok": 8004,
+     "out_tok": 750,
+     "usd": 0.047
+    }
+   ]
+  }
+ }
+}

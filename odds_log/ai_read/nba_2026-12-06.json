@@ -1,0 +1,82 @@
+{
+ "games": {
+  "LAC @ MIN": {
+   "at": "2026-12-06T23:32",
+   "model": "claude-opus-5-5",
+   "note": "Minnesota is missing McDaniels, Ball and Edwards, so its guards and forwards keep big roles. For the Clippers, Niederhauser is out, which leaves Isaiah Jackson as the only backup center.",
+   "adj": [
+    {
+     "player": "Isaiah Jackson",
+     "k": "isaiahjackson",
+     "team": "LAC",
+     "stat": "minutes",
+     "mult": 1.12,
+     "conf": "medium",
+     "eff": 1.07,
+     "reason": "Niederhauser won't travel (toe, illness), so Jackson has the backup center minutes behind Lopez to himself."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-06T23:32",
+     "model": "claude-opus-5-5",
+     "in_tok": 5919,
+     "out_tok": 556,
+     "usd": 0.0348
+    }
+   ]
+  },
+  "LAL @ OKC": {
+   "at": "2026-12-06T23:32",
+   "model": "claude-opus-5-5",
+   "note": "No new injuries on either side. OKC remains without Holmgren, Jalen Williams, Wallace and Jaylin Williams, which the model already accounts for, so most baselines look fair.",
+   "adj": [
+    {
+     "player": "Alex Caruso",
+     "k": "alexcaruso",
+     "team": "OKC",
+     "stat": "minutes",
+     "mult": 1.07,
+     "conf": "low",
+     "eff": 1.021,
+     "reason": "Reports say Caruso is in line for more minutes with Jaylin Williams out. He has played 24-27 minutes lately, above his 22.5 baseline."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-06T23:32",
+     "model": "claude-opus-5-5",
+     "in_tok": 5338,
+     "out_tok": 459,
+     "usd": 0.0305
+    }
+   ]
+  },
+  "SAC @ DEN": {
+   "at": "2026-12-06T23:32",
+   "model": "claude-opus-5-5",
+   "note": "Sacramento has a new interim coach in Mike Woodson after Doug Christie was fired, so the Kings' rotation could shift with little warning. With LaVine out, Sacramento's guard minutes are already spread to Sharp, Vincent and Achiuwa.",
+   "adj": [
+    {
+     "player": "Maxime Raynaud",
+     "k": "maximeraynaud",
+     "team": "SAC",
+     "stat": "minutes",
+     "mult": 0.75,
+     "conf": "low",
+     "eff": 0.917,
+     "reason": "His high baseline leans on last April's games; he came off the bench for just 11 minutes in his only recent game."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-06T23:32",
+     "model": "claude-opus-5-5",
+     "in_tok": 5779,
+     "out_tok": 547,
+     "usd": 0.0341
+    }
+   ]
+  }
+ }
+}

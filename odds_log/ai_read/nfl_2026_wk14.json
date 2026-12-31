@@ -1,0 +1,1510 @@
+{
+ "games": {
+  "MIN @ NE": {
+   "at": "2026-12-09T18:33",
+   "model": "claude-opus-5-5",
+   "note": "Kirk Cousins is funneling targets to Justin Jefferson, and Addison's return squeezes Minnesota's depth receivers. Rhamondre Stevenson is New England's clear lead back with Tommy DeVito starting for the injured Drake Maye.",
+   "adj": [
+    {
+     "player": "Justin Jefferson",
+     "k": "justinjefferson",
+     "team": "MIN",
+     "stat": "targets",
+     "mult": 1.15,
+     "conf": "medium",
+     "eff": 1.087,
+     "reason": "Since Cousins returned at quarterback, Jefferson has seen 13 and 19 targets in the last two games; the baseline lags this new usage."
+    },
+    {
+     "player": "Gavin Bartholomew",
+     "k": "gavinbartholomew",
+     "team": "MIN",
+     "stat": "targets",
+     "mult": 0.65,
+     "conf": "medium",
+     "eff": 0.772,
+     "reason": "Beat writer expects a blocking-only role behind Hockenson and Yurosek; his Week 10 targets came with Hockenson out."
+    },
+    {
+     "player": "Tai Felton",
+     "k": "taifelton",
+     "team": "MIN",
+     "stat": "targets",
+     "mult": 0.85,
+     "conf": "low",
+     "eff": 0.952,
+     "reason": "His 12-target game came with Addison out. Addison is back with a full practice, so Felton returns to the WR3 role."
+    },
+    {
+     "player": "Myles Price",
+     "k": "mylesprice",
+     "team": "MIN",
+     "stat": "targets",
+     "mult": 0.8,
+     "conf": "low",
+     "eff": 0.935,
+     "reason": "Groin injury kept him out of Monday's practice, and his recent targets came while Addison was out."
+    },
+    {
+     "player": "Rhamondre Stevenson",
+     "k": "rhamondrestevenson",
+     "team": "NE",
+     "stat": "carries",
+     "mult": 1.12,
+     "conf": "medium",
+     "eff": 1.07,
+     "reason": "Clear lead back with 84% of snaps last game and 17-18 carries in two straight games; Kiner is only a backup."
+    },
+    {
+     "player": "Rhamondre Stevenson",
+     "k": "rhamondrestevenson",
+     "team": "NE",
+     "stat": "targets",
+     "mult": 1.15,
+     "conf": "low",
+     "eff": 1.043,
+     "reason": "Had five targets in each of the last two games with a heavy snap share as the lead back."
+    },
+    {
+     "player": "Efton Chism III",
+     "k": "eftonchism",
+     "team": "NE",
+     "stat": "targets",
+     "mult": 0.6,
+     "conf": "medium",
+     "eff": 0.736,
+     "reason": "Zero targets across his last two appearances in a limited role, with Doubs and Hollins now ahead of him."
+    },
+    {
+     "player": "Romeo Doubs",
+     "k": "romeodoubs",
+     "team": "NE",
+     "stat": "targets",
+     "mult": 0.85,
+     "conf": "low",
+     "eff": 0.952,
+     "reason": "Just back from a five-game injury absence and played only 27% of snaps in his return."
+    },
+    {
+     "player": "DeMario Douglas",
+     "k": "demariodouglas",
+     "team": "NE",
+     "stat": "targets",
+     "mult": 0.9,
+     "conf": "low",
+     "eff": 0.969,
+     "reason": "Ankle injury limited him in practice on a short week, so his snaps could be reduced if he plays."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-07T20:09",
+     "model": "claude-opus-5-5",
+     "in_tok": 10152,
+     "out_tok": 1275,
+     "usd": 0.0661
+    },
+    {
+     "at": "2026-12-09T18:33",
+     "model": "claude-opus-5-5",
+     "in_tok": 9717,
+     "out_tok": 1800,
+     "usd": 0.0749
+    }
+   ]
+  },
+  "TB @ BAL": {
+   "at": "2026-12-13T17:01",
+   "model": "claude-opus-5-5",
+   "note": "Chris Godwin is inactive, so Tampa Bay's passing targets shift to Emeka Egbuka, Ted Hurst, Jalen McMillan and Cade Otton. With Kenny Gainwell on injured reserve, Bucky Irving should carry a heavy rushing load.",
+   "adj": [
+    {
+     "player": "Emeka Egbuka",
+     "k": "emekaegbuka",
+     "team": "TB",
+     "stat": "targets",
+     "mult": 1.08,
+     "conf": "high",
+     "eff": 1.08,
+     "reason": "Chris Godwin is inactive; Egbuka is the clear top receiver and should absorb some of Godwin's looks."
+    },
+    {
+     "player": "Ted Hurst III",
+     "k": "tedhurst",
+     "team": "TB",
+     "stat": "targets",
+     "mult": 1.1,
+     "conf": "medium",
+     "eff": 1.059,
+     "reason": "Godwin is out, so Hurst should keep heavy snaps as a top-two receiver."
+    },
+    {
+     "player": "Jalen McMillan",
+     "k": "jalenmcmillan",
+     "team": "TB",
+     "stat": "targets",
+     "mult": 1.1,
+     "conf": "medium",
+     "eff": 1.059,
+     "reason": "He was the fourth receiver on 22 snaps; Godwin's absence moves him up and adds playing time."
+    },
+    {
+     "player": "Cade Otton",
+     "k": "cadeotton",
+     "team": "TB",
+     "stat": "targets",
+     "mult": 1.05,
+     "conf": "medium",
+     "eff": 1.03,
+     "reason": "His receiving role is already growing, and Godwin's missing targets need a home."
+    },
+    {
+     "player": "Bucky Irving",
+     "k": "buckyirving",
+     "team": "TB",
+     "stat": "carries",
+     "mult": 1.08,
+     "conf": "medium",
+     "eff": 1.047,
+     "reason": "Gainwell is on injured reserve; Irving got 30 carries without him, and the backup barely played."
+    },
+    {
+     "player": "Sean Tucker",
+     "k": "seantucker",
+     "team": "TB",
+     "stat": "carries",
+     "mult": 0.7,
+     "conf": "medium",
+     "eff": 0.807,
+     "reason": "He played only special teams in four of five games; Josh Williams is the No. 2 back despite coach's talk."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-07T20:09",
+     "model": "claude-opus-5-5",
+     "in_tok": 8955,
+     "out_tok": 931,
+     "usd": 0.0544
+    },
+    {
+     "at": "2026-12-12T19:26",
+     "model": "claude-opus-5-5",
+     "in_tok": 9950,
+     "out_tok": 912,
+     "usd": 0.058
+    },
+    {
+     "at": "2026-12-13T17:01",
+     "model": "claude-opus-5-5",
+     "in_tok": 9401,
+     "out_tok": 1188,
+     "usd": 0.0614
+    }
+   ]
+  },
+  "NO @ CAR": {
+   "at": "2026-12-13T17:02",
+   "model": "claude-opus-5-5",
+   "note": "Saints are on backup QB Spencer Rattler and leaned hard on Etienne and Estime last week, while Alvin Kamara has fallen out of the rotation. Carolina loses TE Darren Waller, pushing more looks to Tommy Tremble and Mitchell Evans, and wants to lean on Chuba Hubbard as a home favorite.",
+   "adj": [
+    {
+     "player": "Bryce Lance",
+     "k": "brycelance",
+     "team": "NO",
+     "stat": "targets",
+     "mult": 0.6,
+     "conf": "high",
+     "eff": 0.6,
+     "reason": "Ruled inactive for Sunday's game."
+    },
+    {
+     "player": "Alvin Kamara",
+     "k": "alvinkamara",
+     "team": "NO",
+     "stat": "carries",
+     "mult": 0.6,
+     "conf": "high",
+     "eff": 0.6,
+     "reason": "Two or fewer touches three straight weeks and only six snaps last game; Etienne and Estime have taken over."
+    },
+    {
+     "player": "Alvin Kamara",
+     "k": "alvinkamara",
+     "team": "NO",
+     "stat": "targets",
+     "mult": 0.6,
+     "conf": "medium",
+     "eff": 0.736,
+     "reason": "Barely on the field lately, with one or two targets a game; the model still expects 3.5."
+    },
+    {
+     "player": "Audric Estim\u00e9",
+     "k": "audricestime",
+     "team": "NO",
+     "stat": "carries",
+     "mult": 1.2,
+     "conf": "medium",
+     "eff": 1.116,
+     "reason": "Got 19 carries in Rattler's first start as the Saints went run-heavy; Kamara's lost work flows to him."
+    },
+    {
+     "player": "Travis Etienne",
+     "k": "travisetienne",
+     "team": "NO",
+     "stat": "carries",
+     "mult": 1.05,
+     "conf": "low",
+     "eff": 1.015,
+     "reason": "Listed as the starting running back, and the run-heavy plan with a backup quarterback should keep his workload steady."
+    },
+    {
+     "player": "Darren Waller",
+     "k": "darrenwaller",
+     "team": "CAR",
+     "stat": "targets",
+     "mult": 0.6,
+     "conf": "high",
+     "eff": 0.6,
+     "reason": "Ruled inactive with a knee injury, his first missed game this season."
+    },
+    {
+     "player": "Tommy Tremble",
+     "k": "tommytremble",
+     "team": "CAR",
+     "stat": "targets",
+     "mult": 1.25,
+     "conf": "high",
+     "eff": 1.25,
+     "reason": "With Waller out, Tremble and Evans are expected to split the tight end snaps, and Tremble already plays the most."
+    },
+    {
+     "player": "Mitchell Evans",
+     "k": "mitchellevans",
+     "team": "CAR",
+     "stat": "targets",
+     "mult": 1.3,
+     "conf": "high",
+     "eff": 1.3,
+     "reason": "Waller is out, so Evans moves into a bigger tight end role alongside Tremble."
+    },
+    {
+     "player": "Trevor Etienne",
+     "k": "trevoretienne",
+     "team": "CAR",
+     "stat": "carries",
+     "mult": 0.6,
+     "conf": "medium",
+     "eff": 0.736,
+     "reason": "Played zero offensive snaps last week after Jonathon Brooks returned as the backup running back."
+    },
+    {
+     "player": "Anthony Tyus III",
+     "k": "anthonytyus",
+     "team": "CAR",
+     "stat": "carries",
+     "mult": 0.6,
+     "conf": "medium",
+     "eff": 0.736,
+     "reason": "Brooks is healthy again, pushing Tyus further down the depth chart with essentially no offensive role."
+    },
+    {
+     "player": "Chuba Hubbard",
+     "k": "chubahubbard",
+     "team": "CAR",
+     "stat": "carries",
+     "mult": 1.1,
+     "conf": "medium",
+     "eff": 1.059,
+     "reason": "Panthers say they plan to run the ball against the Saints and are favored by 5.5, setting up a run-heavy game."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-07T20:09",
+     "model": "claude-opus-5-5",
+     "in_tok": 10934,
+     "out_tok": 1473,
+     "usd": 0.0732
+    },
+    {
+     "at": "2026-12-12T19:27",
+     "model": "claude-opus-5-5",
+     "in_tok": 10139,
+     "out_tok": 1433,
+     "usd": 0.0692
+    },
+    {
+     "at": "2026-12-13T17:02",
+     "model": "claude-opus-5-5",
+     "in_tok": 9737,
+     "out_tok": 1616,
+     "usd": 0.0713
+    }
+   ]
+  },
+  "KC @ CIN": {
+   "at": "2026-12-13T17:02",
+   "model": "claude-opus-5-5",
+   "note": "Tee Higgins is back for Cincinnati, which should pull targets from Ja'Marr Chase's 23-target game and from Andrei Iosivas. In Kansas City, Kenneth Walker's return shrinks Emmett Johnson's rushing role, and Andy Reid says Josh Downs will keep getting more involved.",
+   "adj": [
+    {
+     "player": "Mitchell Tinsley",
+     "k": "mitchelltinsley",
+     "team": "CIN",
+     "stat": "targets",
+     "mult": 0.6,
+     "conf": "high",
+     "eff": 0.6,
+     "reason": "Listed inactive for this game."
+    },
+    {
+     "player": "Andrei Iosivas",
+     "k": "andreiiosivas",
+     "team": "CIN",
+     "stat": "targets",
+     "mult": 0.8,
+     "conf": "high",
+     "eff": 0.8,
+     "reason": "Was the No. 2 receiver only while Higgins was out; Higgins is confirmed back, so his role shrinks."
+    },
+    {
+     "player": "Ja'Marr Chase",
+     "k": "jamarrchase",
+     "team": "CIN",
+     "stat": "targets",
+     "mult": 0.92,
+     "conf": "medium",
+     "eff": 0.951,
+     "reason": "His 23-target game came without Higgins; Higgins' return spreads targets back out."
+    },
+    {
+     "player": "Colbie Young",
+     "k": "colbieyoung",
+     "team": "CIN",
+     "stat": "targets",
+     "mult": 0.85,
+     "conf": "low",
+     "eff": 0.952,
+     "reason": "Picked up extra snaps with Higgins out; likely loses some playing time now."
+    },
+    {
+     "player": "Dohnte Meyers",
+     "k": "dohntemeyers",
+     "team": "CIN",
+     "stat": "targets",
+     "mult": 0.85,
+     "conf": "low",
+     "eff": 0.952,
+     "reason": "His 26 offensive snaps came in Higgins' absence; expect fewer with Higgins back."
+    },
+    {
+     "player": "Samaje Perine",
+     "k": "samajeperine",
+     "team": "CIN",
+     "stat": "carries",
+     "mult": 1.12,
+     "conf": "medium",
+     "eff": 1.07,
+     "reason": "Beat writers say Perine has swapped roles with Chase Brown and become the lead rusher."
+    },
+    {
+     "player": "Chase Brown",
+     "k": "chasebrown",
+     "team": "CIN",
+     "stat": "carries",
+     "mult": 0.88,
+     "conf": "medium",
+     "eff": 0.926,
+     "reason": "Has been out-carried by Perine lately, as reports describe a role swap."
+    },
+    {
+     "player": "Tahj Brooks",
+     "k": "tahjbrooks",
+     "team": "CIN",
+     "stat": "carries",
+     "mult": 0.75,
+     "conf": "low",
+     "eff": 0.917,
+     "reason": "His recent carries came only in late blowout time; he is not a real part of the offense."
+    },
+    {
+     "player": "Emmett Johnson",
+     "k": "emmettjohnson",
+     "team": "KC",
+     "stat": "carries",
+     "mult": 0.6,
+     "conf": "high",
+     "eff": 0.6,
+     "reason": "His big carry totals came while Walker was hurt; Walker is back and Johnson got one carry."
+    },
+    {
+     "player": "Jaydn Ott",
+     "k": "jaydnott",
+     "team": "KC",
+     "stat": "carries",
+     "mult": 0.6,
+     "conf": "high",
+     "eff": 0.6,
+     "reason": "Reports say he has no offensive role unless Walker or Johnson misses time."
+    },
+    {
+     "player": "Kenneth Walker III",
+     "k": "kennethwalker",
+     "team": "KC",
+     "stat": "carries",
+     "mult": 1.07,
+     "conf": "medium",
+     "eff": 1.041,
+     "reason": "Healthy lead back again; the carries the model gives Johnson and Ott should go to him."
+    },
+    {
+     "player": "Josh Downs",
+     "k": "joshdowns",
+     "team": "KC",
+     "stat": "targets",
+     "mult": 1.1,
+     "conf": "medium",
+     "eff": 1.059,
+     "reason": "Reid said Downs will keep getting more involved; his playing time is rising."
+    },
+    {
+     "player": "Cyrus Allen",
+     "k": "cyrusallen",
+     "team": "KC",
+     "stat": "targets",
+     "mult": 0.9,
+     "conf": "low",
+     "eff": 0.969,
+     "reason": "Downs' growing role is squeezing Allen, who was fourth among the team's receivers in snaps."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-07T20:09",
+     "model": "claude-opus-5-5",
+     "in_tok": 10992,
+     "out_tok": 1161,
+     "usd": 0.0672
+    },
+    {
+     "at": "2026-12-12T19:27",
+     "model": "claude-opus-5-5",
+     "in_tok": 10886,
+     "out_tok": 1522,
+     "usd": 0.074
+    },
+    {
+     "at": "2026-12-13T17:02",
+     "model": "claude-opus-5-5",
+     "in_tok": 9984,
+     "out_tok": 1739,
+     "usd": 0.0747
+    }
+   ]
+  },
+  "ATL @ CLE": {
+   "at": "2026-12-13T17:02",
+   "model": "claude-opus-5-5",
+   "note": "Cleveland's lead back Quinshon Judkins is out, and the coach says Dylan Sampson and Raheim Sanders will get a 'heavy dose' of carries. In Atlanta, Andy Dalton starts at quarterback and Jahan Dotson returns, which squeezes the depth receivers.",
+   "adj": [
+    {
+     "player": "Dylan Sampson",
+     "k": "dylansampson",
+     "team": "CLE",
+     "stat": "carries",
+     "mult": 1.5,
+     "conf": "high",
+     "eff": 1.5,
+     "reason": "Judkins is ruled out; the coach says Sampson and Sanders get a heavy dose, with Sampson expected to start."
+    },
+    {
+     "player": "Raheim Sanders",
+     "k": "raheimsanders",
+     "team": "CLE",
+     "stat": "carries",
+     "mult": 1.5,
+     "conf": "high",
+     "eff": 1.5,
+     "reason": "With Judkins out, the coach named Sanders as part of a heavy two-back split, likely including early-down work."
+    },
+    {
+     "player": "Khalil Herbert",
+     "k": "khalilherbert",
+     "team": "ATL",
+     "stat": "carries",
+     "mult": 0.6,
+     "conf": "medium",
+     "eff": 0.736,
+     "reason": "Hasn't touched the ball on offense in nearly a month and has been passed by Jam Miller."
+    },
+    {
+     "player": "Khalil Herbert",
+     "k": "khalilherbert",
+     "team": "ATL",
+     "stat": "targets",
+     "mult": 0.7,
+     "conf": "medium",
+     "eff": 0.807,
+     "reason": "Barely plays on offense now, mostly returning kicks, so his receiving work should shrink too."
+    },
+    {
+     "player": "Zachariah Branch",
+     "k": "zachariahbranch",
+     "team": "ATL",
+     "stat": "targets",
+     "mult": 0.85,
+     "conf": "low",
+     "eff": 0.952,
+     "reason": "Jahan Dotson returns from his hamstring injury, which likely cuts Branch's playing time and targets."
+    },
+    {
+     "player": "Denzel Boston",
+     "k": "denzelboston",
+     "team": "CLE",
+     "stat": "targets",
+     "mult": 1.1,
+     "conf": "low",
+     "eff": 1.029,
+     "reason": "Fully healthy, and the coach won't limit his snaps after the quad injury held down his recent targets."
+    },
+    {
+     "player": "Jerry Jeudy",
+     "k": "jerryjeudy",
+     "team": "CLE",
+     "stat": "targets",
+     "mult": 0.9,
+     "conf": "low",
+     "eff": 0.969,
+     "reason": "With Boston healthy, Jeudy likely goes back to a third-receiver role after extra playing time recently."
+    },
+    {
+     "player": "Tylan Wallace",
+     "k": "tylanwallace",
+     "team": "CLE",
+     "stat": "targets",
+     "mult": 0.85,
+     "conf": "low",
+     "eff": 0.952,
+     "reason": "His snaps fell sharply once Boston returned, and the whole receiver group is healthy now."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-07T20:10",
+     "model": "claude-opus-5-5",
+     "in_tok": 9702,
+     "out_tok": 1154,
+     "usd": 0.0619
+    },
+    {
+     "at": "2026-12-12T19:27",
+     "model": "claude-opus-5-5",
+     "in_tok": 9603,
+     "out_tok": 1891,
+     "usd": 0.0762
+    },
+    {
+     "at": "2026-12-13T17:02",
+     "model": "claude-opus-5-5",
+     "in_tok": 9502,
+     "out_tok": 1405,
+     "usd": 0.0661
+    }
+   ]
+  },
+  "TEN @ DET": {
+   "at": "2026-12-13T17:02",
+   "model": "claude-opus-5-5",
+   "note": "Jahmyr Gibbs is out, so Sione Vaki starts for Detroit, though Isiah Pacheco is back and may split work. For Tennessee, Xavier Restrepo has taken over the slot with two receivers out for the season.",
+   "adj": [
+    {
+     "player": "Sione Vaki",
+     "k": "sionevaki",
+     "team": "DET",
+     "stat": "carries",
+     "mult": 1.5,
+     "conf": "high",
+     "eff": 1.5,
+     "reason": "Expected to start with Gibbs inactive, though returning Pacheco may share carries if he has the hot hand."
+    },
+    {
+     "player": "Sione Vaki",
+     "k": "sionevaki",
+     "team": "DET",
+     "stat": "targets",
+     "mult": 1.4,
+     "conf": "medium",
+     "eff": 1.224,
+     "reason": "Gibbs drew about five targets a game; as the starter, Vaki should pick up some of those passing-down looks."
+    },
+    {
+     "player": "Xavier Restrepo",
+     "k": "xavierrestrepo",
+     "team": "TEN",
+     "stat": "targets",
+     "mult": 1.3,
+     "conf": "medium",
+     "eff": 1.17,
+     "reason": "Took over the slot role after Robinson and Dike were lost for the season; his snaps doubled last game."
+    },
+    {
+     "player": "Calvin Ridley",
+     "k": "calvinridley",
+     "team": "TEN",
+     "stat": "targets",
+     "mult": 0.85,
+     "conf": "low",
+     "eff": 0.952,
+     "reason": "Played only 24 snaps with no catches last week while younger receivers took the complementary roles."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-07T20:10",
+     "model": "claude-opus-5-5",
+     "in_tok": 9434,
+     "out_tok": 772,
+     "usd": 0.0532
+    },
+    {
+     "at": "2026-12-12T19:27",
+     "model": "claude-opus-5-5",
+     "in_tok": 9937,
+     "out_tok": 800,
+     "usd": 0.0557
+    },
+    {
+     "at": "2026-12-13T17:02",
+     "model": "claude-opus-5-5",
+     "in_tok": 9726,
+     "out_tok": 947,
+     "usd": 0.0578
+    }
+   ]
+  },
+  "CHI @ MIA": {
+   "at": "2026-12-13T17:03",
+   "model": "claude-opus-5-5",
+   "note": "Both teams lose their lead running back: Swift is out for Chicago, so Monangai leads with Ahmed as the backup, and Gordon is out for Miami, which will use a committee led by Allen and Wright. As heavy favorites, the Bears should run plenty late in the game.",
+   "adj": [
+    {
+     "player": "Kyle Monangai",
+     "k": "kylemonangai",
+     "team": "CHI",
+     "stat": "carries",
+     "mult": 1.35,
+     "conf": "high",
+     "eff": 1.35,
+     "reason": "Swift is ruled out, and reports name Monangai the starter and lead back as Chicago is a heavy favorite."
+    },
+    {
+     "player": "Kyle Monangai",
+     "k": "kylemonangai",
+     "team": "CHI",
+     "stat": "targets",
+     "mult": 1.25,
+     "conf": "medium",
+     "eff": 1.143,
+     "reason": "With Swift out, Monangai should play more snaps, including some of Swift's passing-down work."
+    },
+    {
+     "player": "Salvon Ahmed",
+     "k": "salvonahmed",
+     "team": "CHI",
+     "stat": "carries",
+     "mult": 1.5,
+     "conf": "high",
+     "eff": 1.5,
+     "reason": "Reports say Ahmed gets an expanded No. 2 role with Swift out. He was already getting a few carries as the third back."
+    },
+    {
+     "player": "Salvon Ahmed",
+     "k": "salvonahmed",
+     "team": "CHI",
+     "stat": "targets",
+     "mult": 1.3,
+     "conf": "medium",
+     "eff": 1.17,
+     "reason": "As the backup to Monangai, Ahmed should see more snaps and some of Swift's catches out of the backfield."
+    },
+    {
+     "player": "Kaytron Allen",
+     "k": "kaytronallen",
+     "team": "MIA",
+     "stat": "carries",
+     "mult": 1.5,
+     "conf": "high",
+     "eff": 1.5,
+     "reason": "Gordon is out, and the coordinator said Allen and Wright lead a committee. His baseline reflects earlier games with a smaller role."
+    },
+    {
+     "player": "Jaylen Wright",
+     "k": "jaylenwright",
+     "team": "MIA",
+     "stat": "carries",
+     "mult": 1.25,
+     "conf": "medium",
+     "eff": 1.143,
+     "reason": "Gordon is out and Wright co-leads the committee, but he shares with Allen and Washington. Miami trailing could also limit runs."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-07T20:10",
+     "model": "claude-opus-5-5",
+     "in_tok": 9585,
+     "out_tok": 971,
+     "usd": 0.0578
+    },
+    {
+     "at": "2026-12-12T19:28",
+     "model": "claude-opus-5-5",
+     "in_tok": 10303,
+     "out_tok": 1499,
+     "usd": 0.0712
+    },
+    {
+     "at": "2026-12-13T17:03",
+     "model": "claude-opus-5-5",
+     "in_tok": 10185,
+     "out_tok": 1168,
+     "usd": 0.0641
+    }
+   ]
+  },
+  "DEN @ NYJ": {
+   "at": "2026-12-13T17:03",
+   "model": "claude-opus-5-5",
+   "note": "Pat Bryant looks to have passed Courtland Sutton as Denver's No. 2 receiver. Omar Cooper Jr.'s return pushes Isaiah Williams back into a small role for the Jets.",
+   "adj": [
+    {
+     "player": "Pat Bryant",
+     "k": "patbryant",
+     "team": "DEN",
+     "stat": "targets",
+     "mult": 1.15,
+     "conf": "medium",
+     "eff": 1.087,
+     "reason": "Led Denver with 8 targets last week; reports say he may have passed Sutton as the No. 2 receiver."
+    },
+    {
+     "player": "Courtland Sutton",
+     "k": "courtlandsutton",
+     "team": "DEN",
+     "stat": "targets",
+     "mult": 0.8,
+     "conf": "medium",
+     "eff": 0.875,
+     "reason": "Caught 1 of 12 targets over three games, had zero targets last week, and is now listed last on the depth chart."
+    },
+    {
+     "player": "Isaiah Williams",
+     "k": "isaiahwilliams",
+     "team": "NYJ",
+     "stat": "targets",
+     "mult": 0.7,
+     "conf": "high",
+     "eff": 0.7,
+     "reason": "His bigger role came only while Cooper was out; Cooper practiced fully all week and is cleared to play."
+    },
+    {
+     "player": "Adonai Mitchell",
+     "k": "adonaimitchell",
+     "team": "NYJ",
+     "stat": "targets",
+     "mult": 0.93,
+     "conf": "low",
+     "eff": 0.978,
+     "reason": "Cooper's return as a regular in three-receiver sets takes away some targets Mitchell got over the last two games."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-07T20:10",
+     "model": "claude-opus-5-5",
+     "in_tok": 9054,
+     "out_tok": 890,
+     "usd": 0.054
+    },
+    {
+     "at": "2026-12-12T19:28",
+     "model": "claude-opus-5-5",
+     "in_tok": 10715,
+     "out_tok": 1113,
+     "usd": 0.0651
+    },
+    {
+     "at": "2026-12-13T17:03",
+     "model": "claude-opus-5-5",
+     "in_tok": 10473,
+     "out_tok": 1223,
+     "usd": 0.0664
+    }
+   ]
+  },
+  "IND @ PHI": {
+   "at": "2026-12-13T17:03",
+   "model": "claude-opus-5-5",
+   "note": "With Seth McGowan out, Jonathan Taylor should get nearly all the Colts' running back work, as he did in Week 12. Tank Bigsby's return muddies the Eagles' backup running back role, and Goedert being out helps Eli Stowers.",
+   "adj": [
+    {
+     "player": "Jonathan Taylor",
+     "k": "jonathantaylor",
+     "team": "IND",
+     "stat": "carries",
+     "mult": 1.12,
+     "conf": "high",
+     "eff": 1.12,
+     "reason": "McGowan ruled out again; last time he sat, Taylor played 57 of 64 snaps and got 21 carries."
+    },
+    {
+     "player": "DJ Giddens",
+     "k": "djgiddens",
+     "team": "IND",
+     "stat": "carries",
+     "mult": 0.65,
+     "conf": "medium",
+     "eff": 0.772,
+     "reason": "With McGowan out last game, Giddens played only six snaps and got one carry. Booth is also elevated for depth."
+    },
+    {
+     "player": "Tyler Warren",
+     "k": "tylerwarren",
+     "team": "IND",
+     "stat": "targets",
+     "mult": 1.1,
+     "conf": "medium",
+     "eff": 1.059,
+     "reason": "He is Richardson's clear top option (9 targets in his first start). Backup tight end Mallory is out."
+    },
+    {
+     "player": "Will Shipley",
+     "k": "willshipley",
+     "team": "PHI",
+     "stat": "carries",
+     "mult": 0.85,
+     "conf": "low",
+     "eff": 0.952,
+     "reason": "Tank Bigsby returns from injured reserve and is listed ahead of Shipley on the depth chart, which could cut his backup work."
+    },
+    {
+     "player": "Eli Stowers",
+     "k": "elistowers",
+     "team": "PHI",
+     "stat": "targets",
+     "mult": 1.15,
+     "conf": "medium",
+     "eff": 1.087,
+     "reason": "Dallas Goedert is inactive. Stowers had 4 targets last game and is the next pass-catching tight end on the depth chart."
+    },
+    {
+     "player": "Johnny Mundt",
+     "k": "johnnymundt",
+     "team": "PHI",
+     "stat": "targets",
+     "mult": 0.6,
+     "conf": "medium",
+     "eff": 0.736,
+     "reason": "No targets in six straight games; the beat writer says he will mainly block."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-07T20:10",
+     "model": "claude-opus-5-5",
+     "in_tok": 8299,
+     "out_tok": 712,
+     "usd": 0.0474
+    },
+    {
+     "at": "2026-12-12T19:28",
+     "model": "claude-opus-5-5",
+     "in_tok": 8629,
+     "out_tok": 2031,
+     "usd": 0.0751
+    },
+    {
+     "at": "2026-12-13T17:03",
+     "model": "claude-opus-5-5",
+     "in_tok": 7889,
+     "out_tok": 1106,
+     "usd": 0.0537
+    }
+   ]
+  },
+  "HOU @ WAS": {
+   "at": "2026-12-13T17:03",
+   "model": "claude-opus-5-5",
+   "note": "David Montgomery's season-ending injury makes Woody Marks Houston's clear lead back. In Washington, Rachaad White has been squeezed out of the offense, and Dyami Brown's return from injured reserve cuts into Van Jefferson's role.",
+   "adj": [
+    {
+     "player": "Woody Marks",
+     "k": "woodymarks",
+     "team": "HOU",
+     "stat": "carries",
+     "mult": 1.25,
+     "conf": "high",
+     "eff": 1.25,
+     "reason": "Montgomery is on injured reserve for the season. Marks averaged about 17 touches a game the last time Montgomery missed time."
+    },
+    {
+     "player": "Woody Marks",
+     "k": "woodymarks",
+     "team": "HOU",
+     "stat": "targets",
+     "mult": 1.1,
+     "conf": "medium",
+     "eff": 1.059,
+     "reason": "As the lead back with Montgomery out, he should be on the field more often for passing downs."
+    },
+    {
+     "player": "Rachaad White",
+     "k": "rachaadwhite",
+     "team": "WAS",
+     "stat": "carries",
+     "mult": 0.6,
+     "conf": "medium",
+     "eff": 0.736,
+     "reason": "His only touches the last two weeks were kick returns. Ekeler is now the preferred backup to Croskey-Merritt."
+    },
+    {
+     "player": "Rachaad White",
+     "k": "rachaadwhite",
+     "team": "WAS",
+     "stat": "targets",
+     "mult": 0.6,
+     "conf": "medium",
+     "eff": 0.736,
+     "reason": "He played only five offensive snaps last game and is basically out of the offensive game plan."
+    },
+    {
+     "player": "Austin Ekeler",
+     "k": "austinekeler",
+     "team": "WAS",
+     "stat": "carries",
+     "mult": 1.1,
+     "conf": "low",
+     "eff": 1.029,
+     "reason": "He is the established backup running back and picks up the work White's baseline still assumes."
+    },
+    {
+     "player": "Dyami Brown",
+     "k": "dyamibrown",
+     "team": "WAS",
+     "stat": "targets",
+     "mult": 1.2,
+     "conf": "medium",
+     "eff": 1.116,
+     "reason": "Back from injured reserve, he played 66% of snaps last game as the No. 3 receiver while Antonio Williams is out."
+    },
+    {
+     "player": "Van Jefferson",
+     "k": "vanjefferson",
+     "team": "WAS",
+     "stat": "targets",
+     "mult": 0.8,
+     "conf": "medium",
+     "eff": 0.875,
+     "reason": "Brown's return dropped him to fourth among the receivers, playing just 25% of snaps last game."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-07T20:10",
+     "model": "claude-opus-5-5",
+     "in_tok": 10563,
+     "out_tok": 1291,
+     "usd": 0.0681
+    },
+    {
+     "at": "2026-12-12T19:28",
+     "model": "claude-opus-5-5",
+     "in_tok": 11508,
+     "out_tok": 1180,
+     "usd": 0.0696
+    },
+    {
+     "at": "2026-12-13T17:03",
+     "model": "claude-opus-5-5",
+     "in_tok": 10540,
+     "out_tok": 1149,
+     "usd": 0.0651
+    }
+   ]
+  },
+  "LAC @ LV": {
+   "at": "2026-12-13T17:03",
+   "model": "claude-opus-5-5",
+   "note": "Brock Bowers is expected back for Las Vegas, which should cut into Michael Mayer's recent target bump. The Chargers waived Theo Wease, and Jaleel McLaughlin is only a possible depth option behind Hampton and Mitchell.",
+   "adj": [
+    {
+     "player": "Michael Mayer",
+     "k": "michaelmayer",
+     "team": "LV",
+     "stat": "targets",
+     "mult": 0.75,
+     "conf": "high",
+     "eff": 0.75,
+     "reason": "Bowers is expected to return, so Mayer drops back to the No. 2 tight end after leading the team in targets while Bowers was out."
+    },
+    {
+     "player": "Brock Bowers",
+     "k": "brockbowers",
+     "team": "LV",
+     "stat": "targets",
+     "mult": 1.05,
+     "conf": "low",
+     "eff": 1.015,
+     "reason": "Expected back as the top tight end. His baseline includes a week 10 game where he played little; limited practices keep this bump small."
+    },
+    {
+     "player": "Theo Wease Jr.",
+     "k": "theowease",
+     "team": "LAC",
+     "stat": "targets",
+     "mult": 0.6,
+     "conf": "high",
+     "eff": 0.6,
+     "reason": "Chargers waived Wease on Saturday, so he will not play for them Sunday."
+    },
+    {
+     "player": "Jaleel McLaughlin",
+     "k": "jaleelmclaughlin",
+     "team": "LAC",
+     "stat": "carries",
+     "mult": 0.7,
+     "conf": "medium",
+     "eff": 0.807,
+     "reason": "Not on the depth chart. Notes call him only a possible reserve behind Hampton and Mitchell, so his baseline carries look too high."
+    },
+    {
+     "player": "Oronde Gadsden II",
+     "k": "orondegadsden",
+     "team": "LAC",
+     "stat": "targets",
+     "mult": 0.8,
+     "conf": "low",
+     "eff": 0.935,
+     "reason": "Played only six offensive snaps last week as the third tight end, behind Njoku and Kolar."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-07T20:11",
+     "model": "claude-opus-5-5",
+     "in_tok": 8692,
+     "out_tok": 1071,
+     "usd": 0.0562
+    },
+    {
+     "at": "2026-12-12T19:29",
+     "model": "claude-opus-5-5",
+     "in_tok": 10233,
+     "out_tok": 1033,
+     "usd": 0.0616
+    },
+    {
+     "at": "2026-12-13T17:03",
+     "model": "claude-opus-5-5",
+     "in_tok": 10390,
+     "out_tok": 1126,
+     "usd": 0.0641
+    }
+   ]
+  },
+  "NYG @ SEA": {
+   "at": "2026-12-13T17:04",
+   "model": "claude-opus-5-5",
+   "note": "Seattle is a 9-point home favorite and leaned heavily on the run last week, with Charbonnet the clear lead back now that Jadarian Price is out for the season. For the Giants, Cam Skattebo returns to lead the backfield, and Greg Desrosiers was waived.",
+   "adj": [
+    {
+     "player": "Gregory Desrosiers",
+     "k": "gregorydesrosiers",
+     "team": "NYG",
+     "stat": "carries",
+     "mult": 0.6,
+     "conf": "high",
+     "eff": 0.6,
+     "reason": "Waived by the Giants on Saturday, so he won't play for them Sunday."
+    },
+    {
+     "player": "Devin Singletary",
+     "k": "devinsingletary",
+     "team": "NYG",
+     "stat": "carries",
+     "mult": 0.9,
+     "conf": "low",
+     "eff": 0.969,
+     "reason": "Skattebo is confirmed to play and should take back most of the work, and Tracy may also return."
+    },
+    {
+     "player": "Zach Charbonnet",
+     "k": "zachcharbonnet",
+     "team": "SEA",
+     "stat": "carries",
+     "mult": 1.12,
+     "conf": "medium",
+     "eff": 1.07,
+     "reason": "Price is out for the season, leaving Charbonnet the clear lead back. Seattle is a big favorite likely to run a lot."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-07T20:11",
+     "model": "claude-opus-5-5",
+     "in_tok": 10298,
+     "out_tok": 1281,
+     "usd": 0.0668
+    },
+    {
+     "at": "2026-12-12T19:29",
+     "model": "claude-opus-5-5",
+     "in_tok": 10339,
+     "out_tok": 1383,
+     "usd": 0.069
+    },
+    {
+     "at": "2026-12-13T17:04",
+     "model": "claude-opus-5-5",
+     "in_tok": 9861,
+     "out_tok": 1116,
+     "usd": 0.0618
+    }
+   ]
+  },
+  "LA @ SF": {
+   "at": "2026-12-13T17:04",
+   "model": "claude-opus-5-5",
+   "note": "Blake Corum has clearly taken over the Rams backfield from a banged-up Kyren Williams, and Konata Mumpfield is the Rams' top wideout with Adams and Nacua out. For the 49ers, Deebo Samuel's expected return could squeeze Jordan Watkins.",
+   "adj": [
+    {
+     "player": "Blake Corum",
+     "k": "blakecorum",
+     "team": "LA",
+     "stat": "carries",
+     "mult": 1.25,
+     "conf": "high",
+     "eff": 1.25,
+     "reason": "Reports say Corum has clearly taken the lead-back job, with double-digit carries in six straight games and 19-plus recently."
+    },
+    {
+     "player": "Kyren Williams",
+     "k": "kyrenwilliams",
+     "team": "LA",
+     "stat": "carries",
+     "mult": 0.7,
+     "conf": "medium",
+     "eff": 0.807,
+     "reason": "Williams lost the lead role to Corum and is playing through a toe bone bruise; he had just four carries last week."
+    },
+    {
+     "player": "Ronnie Rivers",
+     "k": "ronnierivers",
+     "team": "LA",
+     "stat": "carries",
+     "mult": 0.7,
+     "conf": "medium",
+     "eff": 0.807,
+     "reason": "Third on the depth chart behind two healthy backs, and he missed last game, so his carry baseline looks too high."
+    },
+    {
+     "player": "Konata Mumpfield",
+     "k": "konatamumpfield",
+     "team": "LA",
+     "stat": "targets",
+     "mult": 1.2,
+     "conf": "high",
+     "eff": 1.2,
+     "reason": "Confirmed top Rams receiver with Adams and Nacua on injured reserve; he plays over 90% of snaps."
+    },
+    {
+     "player": "Jordan Watkins",
+     "k": "jordanwatkins",
+     "team": "SF",
+     "stat": "targets",
+     "mult": 0.85,
+     "conf": "low",
+     "eff": 0.952,
+     "reason": "Deebo Samuel is expected back, which likely pushes Watkins down from the No. 3 receiver role he filled last week."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-07T20:11",
+     "model": "claude-opus-5-5",
+     "in_tok": 10795,
+     "out_tok": 1120,
+     "usd": 0.0656
+    },
+    {
+     "at": "2026-12-12T19:29",
+     "model": "claude-opus-5-5",
+     "in_tok": 10404,
+     "out_tok": 1394,
+     "usd": 0.0695
+    },
+    {
+     "at": "2026-12-13T17:04",
+     "model": "claude-opus-5-5",
+     "in_tok": 10436,
+     "out_tok": 916,
+     "usd": 0.0601
+    }
+   ]
+  },
+  "BUF @ GB": {
+   "at": "2026-12-13T17:04",
+   "model": "claude-opus-5-5",
+   "note": "Josh Jacobs is expected to play and should dominate Green Bay's backfield, as he did last week, which squeezes Kaleb Johnson and MarShawn Lloyd. For Buffalo, Keon Coleman's return pushes Tyrell Shavers back to a minor role.",
+   "adj": [
+    {
+     "player": "Josh Jacobs",
+     "k": "joshjacobs",
+     "team": "GB",
+     "stat": "carries",
+     "mult": 1.2,
+     "conf": "medium",
+     "eff": 1.116,
+     "reason": "Reported good to go. He took 18 carries in his return last week; his baseline is dragged down by a low-carry game and missed games."
+    },
+    {
+     "player": "Kaleb Johnson",
+     "k": "kalebjohnson",
+     "team": "GB",
+     "stat": "carries",
+     "mult": 0.8,
+     "conf": "medium",
+     "eff": 0.875,
+     "reason": "With Jacobs back last week, Johnson got just five carries and fewer snaps than Chris Brooks."
+    },
+    {
+     "player": "MarShawn Lloyd",
+     "k": "marshawnlloyd",
+     "team": "GB",
+     "stat": "carries",
+     "mult": 0.6,
+     "conf": "medium",
+     "eff": 0.736,
+     "reason": "Healthy scratch last week, and reports don't list him in the backfield mix behind Jacobs."
+    },
+    {
+     "player": "MarShawn Lloyd",
+     "k": "marshawnlloyd",
+     "team": "GB",
+     "stat": "targets",
+     "mult": 0.6,
+     "conf": "medium",
+     "eff": 0.736,
+     "reason": "Healthy scratch last week and likely inactive or buried behind Jacobs, Brooks and Johnson."
+    },
+    {
+     "player": "Tyrell Shavers",
+     "k": "tyrellshavers",
+     "team": "BUF",
+     "stat": "targets",
+     "mult": 0.7,
+     "conf": "medium",
+     "eff": 0.807,
+     "reason": "His extra snaps came only because Keon Coleman sat. Coleman is confirmed back, so Shavers likely returns to a minimal role."
+    },
+    {
+     "player": "Ray Davis",
+     "k": "raydavis",
+     "team": "BUF",
+     "stat": "carries",
+     "mult": 0.65,
+     "conf": "medium",
+     "eff": 0.772,
+     "reason": "Played only two snaps last week; Ty Johnson is now the clear backup behind James Cook."
+    },
+    {
+     "player": "Greg Dortch",
+     "k": "gregdortch",
+     "team": "BUF",
+     "stat": "targets",
+     "mult": 0.6,
+     "conf": "medium",
+     "eff": 0.736,
+     "reason": "Has played zero or single-digit offensive snaps every game and is mainly a kick and punt returner."
+    },
+    {
+     "player": "Keleki Latu",
+     "k": "kelekilatu",
+     "team": "BUF",
+     "stat": "targets",
+     "mult": 0.6,
+     "conf": "medium",
+     "eff": 0.736,
+     "reason": "His bigger role came only while Dalton Kincaid was hurt. Kincaid is healthy, so Latu is back to a depth role."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-07T20:11",
+     "model": "claude-opus-5-5",
+     "in_tok": 9937,
+     "out_tok": 735,
+     "usd": 0.0544
+    },
+    {
+     "at": "2026-12-12T19:29",
+     "model": "claude-opus-5-5",
+     "in_tok": 10345,
+     "out_tok": 1438,
+     "usd": 0.0701
+    },
+    {
+     "at": "2026-12-13T17:04",
+     "model": "claude-opus-5-5",
+     "in_tok": 10479,
+     "out_tok": 1420,
+     "usd": 0.0703
+    }
+   ]
+  },
+  "PIT @ JAX": {
+   "at": "2026-12-13T17:04",
+   "model": "claude-opus-5-5",
+   "note": "Jacksonville's backfield is the big unknown: Tuten is questionable and Dobbins is new to the team, while Meyers and Cameron keep the top receiver roles with Parker Washington out again. Pittsburgh leans on Warren, especially if Dowdle's illness limits him.",
+   "adj": [
+    {
+     "player": "Rico Dowdle",
+     "k": "ricodowdle",
+     "team": "PIT",
+     "stat": "carries",
+     "mult": 0.8,
+     "conf": "low",
+     "eff": 0.935,
+     "reason": "Questionable after missing Saturday practice with illness; his status for Monday is uncertain."
+    },
+    {
+     "player": "Jaylen Warren",
+     "k": "jaylenwarren",
+     "team": "PIT",
+     "stat": "carries",
+     "mult": 1.1,
+     "conf": "low",
+     "eff": 1.029,
+     "reason": "Starter is healthy and had 18-20 carries in recent games; Dowdle's illness could push even more work his way."
+    },
+    {
+     "player": "Max Hurleman",
+     "k": "maxhurleman",
+     "team": "PIT",
+     "stat": "targets",
+     "mult": 0.7,
+     "conf": "medium",
+     "eff": 0.807,
+     "reason": "He is the No. 4 receiver, playing about 11 offensive snaps a game, which doesn't support nearly five targets."
+    },
+    {
+     "player": "Robert Tonyan",
+     "k": "roberttonyan",
+     "team": "PIT",
+     "stat": "targets",
+     "mult": 0.7,
+     "conf": "medium",
+     "eff": 0.807,
+     "reason": "With Freiermuth and Washington both healthy, the report says he'll be limited to a handful of offensive snaps."
+    },
+    {
+     "player": "Jakobi Meyers",
+     "k": "jakobimeyers",
+     "team": "JAX",
+     "stat": "targets",
+     "mult": 1.2,
+     "conf": "medium",
+     "eff": 1.116,
+     "reason": "Parker Washington is out again; Meyers drew 23 targets over the two games without him."
+    },
+    {
+     "player": "Josh Cameron",
+     "k": "joshcameron",
+     "team": "JAX",
+     "stat": "targets",
+     "mult": 1.15,
+     "conf": "medium",
+     "eff": 1.087,
+     "reason": "He played 94% of snaps last game with Washington out and has drawn six or seven targets in recent games."
+    },
+    {
+     "player": "Tanner Koziol",
+     "k": "tannerkoziol",
+     "team": "JAX",
+     "stat": "targets",
+     "mult": 0.7,
+     "conf": "medium",
+     "eff": 0.807,
+     "reason": "Starting tight end Brenton Strange is back from his concussion, shrinking the rookie's fill-in role."
+    },
+    {
+     "player": "Nate Boerkircher",
+     "k": "nateboerkircher",
+     "team": "JAX",
+     "stat": "targets",
+     "mult": 0.85,
+     "conf": "low",
+     "eff": 0.952,
+     "reason": "His snaps went up while Strange was out; Strange has now cleared the concussion protocol and returns."
+    },
+    {
+     "player": "Quintin Morris",
+     "k": "quintinmorris",
+     "team": "JAX",
+     "stat": "targets",
+     "mult": 0.6,
+     "conf": "medium",
+     "eff": 0.736,
+     "reason": "The report calls him a long shot for a target, with Strange back and both rookie tight ends available."
+    },
+    {
+     "player": "J.K. Dobbins",
+     "k": "jkdobbins",
+     "team": "JAX",
+     "stat": "carries",
+     "mult": 0.6,
+     "conf": "medium",
+     "eff": 0.736,
+     "reason": "He just joined the team this week; the coach says how much he'll be used remains to be seen."
+    },
+    {
+     "player": "Bhayshul Tuten",
+     "k": "bhayshultuten",
+     "team": "JAX",
+     "stat": "carries",
+     "mult": 0.8,
+     "conf": "low",
+     "eff": 0.935,
+     "reason": "Questionable after missing two games with ankle and foot injuries; he could be out or limited."
+    },
+    {
+     "player": "Ameer Abdullah",
+     "k": "ameerabdullah",
+     "team": "JAX",
+     "stat": "carries",
+     "mult": 1.25,
+     "conf": "medium",
+     "eff": 1.143,
+     "reason": "He led the backfield with 12 carries last game, and Tuten's questionable status keeps him involved."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-07T20:11",
+     "model": "claude-opus-5-5",
+     "in_tok": 9795,
+     "out_tok": 1489,
+     "usd": 0.069
+    },
+    {
+     "at": "2026-12-13T17:04",
+     "model": "claude-opus-5-5",
+     "in_tok": 11292,
+     "out_tok": 1823,
+     "usd": 0.0816
+    }
+   ]
+  }
+ }
+}

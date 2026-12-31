@@ -1,0 +1,437 @@
+{
+ "games": {
+  "FLA @ BOS": {
+   "at": "2026-12-15T21:15",
+   "model": "claude-opus-5-5",
+   "note": "Florida is without Matthew Tkachuk, which pushes Sandis Vilmanis into a top-six role and frees up some power-play shots. Boston's blue line is thin with Hampus Lindholm and Zadorov out, so Aspirot and Brunet should see steady, bigger minutes.",
+   "adj": [
+    {
+     "player": "Sandis Vilmanis",
+     "k": "sandisvilmanis",
+     "team": "FLA",
+     "stat": "toi",
+     "mult": 1.25,
+     "conf": "high",
+     "eff": 1.25,
+     "reason": "Team reports say he moves into a top-six role with Matthew Tkachuk ruled out; he played 14 minutes last game."
+    },
+    {
+     "player": "Sandis Vilmanis",
+     "k": "sandisvilmanis",
+     "team": "FLA",
+     "stat": "shots",
+     "mult": 1.25,
+     "conf": "medium",
+     "eff": 1.143,
+     "reason": "Bigger top-six minutes with better linemates should bring more shots than his depth-role average."
+    },
+    {
+     "player": "Brady Tkachuk",
+     "k": "bradytkachuk",
+     "team": "FLA",
+     "stat": "shots",
+     "mult": 1.05,
+     "conf": "low",
+     "eff": 1.015,
+     "reason": "Matthew Tkachuk's power-play shots get spread around, and Brady is a top shooter on that unit."
+    },
+    {
+     "player": "Sam Reinhart",
+     "k": "samreinhart",
+     "team": "FLA",
+     "stat": "shots",
+     "mult": 1.05,
+     "conf": "low",
+     "eff": 1.015,
+     "reason": "With Matthew Tkachuk out, Reinhart should take a few more power-play shots."
+    },
+    {
+     "player": "Jonathan Aspirot",
+     "k": "jonathanaspirot",
+     "team": "BOS",
+     "stat": "toi",
+     "mult": 1.12,
+     "conf": "medium",
+     "eff": 1.07,
+     "reason": "Hampus Lindholm is out for weeks, and Aspirot is expected to be the regular second-pair defenseman; he played 20 minutes last game."
+    },
+    {
+     "player": "Frederic Brunet",
+     "k": "fredericbrunet",
+     "team": "BOS",
+     "stat": "toi",
+     "mult": 1.08,
+     "conf": "medium",
+     "eff": 1.047,
+     "reason": "Zadorov is out until February, opening a regular spot; Brunet has logged 18-20 minutes lately."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-15T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 8226,
+     "out_tok": 1121,
+     "usd": 0.0553
+    }
+   ]
+  },
+  "CGY @ BUF": {
+   "at": "2026-12-15T21:15",
+   "model": "claude-opus-5-5",
+   "note": "Jonathan Huberdeau makes his season debut for Calgary, which should squeeze some forward minutes. Buffalo traded center Ryan McLeod with Noah Ostlund still out, opening more middle-six minutes for Josh Norris.",
+   "adj": [
+    {
+     "player": "Josh Norris",
+     "k": "joshnorris",
+     "team": "BUF",
+     "stat": "toi",
+     "mult": 1.1,
+     "conf": "medium",
+     "eff": 1.059,
+     "reason": "McLeod was traded and Ostlund is out until January, so Norris is in line for second-line minutes; his ice time is rising."
+    },
+    {
+     "player": "Alex Nylander",
+     "k": "alexnylander",
+     "team": "CGY",
+     "stat": "toi",
+     "mult": 0.85,
+     "conf": "low",
+     "eff": 0.952,
+     "reason": "Huberdeau returns from hip surgery, and Nylander, a fringe forward with gaps in his recent games, may lose minutes or sit."
+    },
+    {
+     "player": "Rory Kerins",
+     "k": "rorykerins",
+     "team": "CGY",
+     "stat": "toi",
+     "mult": 0.93,
+     "conf": "low",
+     "eff": 0.978,
+     "reason": "Huberdeau's return adds another forward, likely trimming depth-forward minutes and power-play time."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-15T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 7568,
+     "out_tok": 793,
+     "usd": 0.0461
+    }
+   ]
+  },
+  "NYR @ NJD": {
+   "at": "2026-12-15T21:15",
+   "model": "claude-opus-5-5",
+   "note": "The Rangers are missing many wingers, with Tolvanen now out for months, and Korpisalo is starting against a Devils team on a 10-game win streak. Pesce's long-term absence keeps Dillon in New Jersey's regular defense rotation.",
+   "adj": [
+    {
+     "player": "Brenden Dillon",
+     "k": "brendendillon",
+     "team": "NJD",
+     "stat": "toi",
+     "mult": 1.1,
+     "conf": "low",
+     "eff": 1.029,
+     "reason": "Pesce is on long-term injured reserve, and Dillon has played more since he went down. His baseline may still include games when he barely played."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-15T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 8723,
+     "out_tok": 681,
+     "usd": 0.0485
+    }
+   ]
+  },
+  "TBL @ PIT": {
+   "at": "2026-12-15T21:15",
+   "model": "claude-opus-5-5",
+   "note": "Tampa Bay is badly short at forward, with Kucherov and Hagel out and Cirelli a game-time decision. Whether Cirelli plays decides if Victor Hedman stays at forward or moves back to defense, which shifts Tampa Bay's ice time.",
+   "adj": [
+    {
+     "player": "Victor Hedman",
+     "k": "victorhedman",
+     "team": "TBL",
+     "stat": "toi",
+     "mult": 1.07,
+     "conf": "low",
+     "eff": 1.021,
+     "reason": "If Cirelli returns, Hedman likely moves back to defense, where he usually plays more minutes than his recent games at forward."
+    },
+    {
+     "player": "Spencer Stastney",
+     "k": "spencerstastney",
+     "team": "PIT",
+     "stat": "toi",
+     "mult": 1.05,
+     "conf": "low",
+     "eff": 1.015,
+     "reason": "Defenseman Trevor van Riemsdyk just went on injured reserve, so the remaining defensemen should pick up some of his minutes."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-15T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 8047,
+     "out_tok": 807,
+     "usd": 0.0483
+    }
+   ]
+  },
+  "CAR @ CBJ": {
+   "at": "2026-12-15T21:15",
+   "model": "claude-opus-5-5",
+   "note": "No injuries or lineup changes reported for either team, and both starting goalies are confirmed, so the model's baselines stand. Carolina is a heavy favorite and tends to outshoot opponents, which already shows up in Greaves' high recent save totals.",
+   "adj": [],
+   "calls": [
+    {
+     "at": "2026-12-15T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 6812,
+     "out_tok": 337,
+     "usd": 0.034
+    }
+   ]
+  },
+  "LAK @ DET": {
+   "at": "2026-12-15T21:16",
+   "model": "claude-opus-5-5",
+   "note": "Michal Postava starts in goal for Detroit with John Gibson out, and the model already prices him. No lineup or role news changes the skater shot outlooks for either team.",
+   "adj": [],
+   "calls": [
+    {
+     "at": "2026-12-15T21:16",
+     "model": "claude-opus-5-5",
+     "in_tok": 7630,
+     "out_tok": 300,
+     "usd": 0.0365
+    }
+   ]
+  },
+  "WPG @ STL": {
+   "at": "2026-12-15T21:16",
+   "model": "claude-opus-5-5",
+   "note": "St. Louis is without top center Robert Thomas, so his ice time and power-play work should go to McTavish and the other Blues centers. Winnipeg's lineup looks unchanged.",
+   "adj": [
+    {
+     "player": "Mason McTavish",
+     "k": "masonmctavish",
+     "team": "STL",
+     "stat": "toi",
+     "mult": 1.1,
+     "conf": "medium",
+     "eff": 1.059,
+     "reason": "Robert Thomas is out, so McTavish likely moves up to top-line center with more power-play time."
+    },
+    {
+     "player": "Mason McTavish",
+     "k": "masonmctavish",
+     "team": "STL",
+     "stat": "shots",
+     "mult": 1.05,
+     "conf": "low",
+     "eff": 1.015,
+     "reason": "More ice time and power-play work with Thomas out should add a few extra shot chances."
+    },
+    {
+     "player": "Pius Suter",
+     "k": "piussuter",
+     "team": "STL",
+     "stat": "toi",
+     "mult": 1.06,
+     "conf": "low",
+     "eff": 1.018,
+     "reason": "With Thomas out, the remaining centers like Suter should pick up extra shifts."
+    },
+    {
+     "player": "Connor McMichael",
+     "k": "connormcmichael",
+     "team": "STL",
+     "stat": "toi",
+     "mult": 1.06,
+     "conf": "low",
+     "eff": 1.018,
+     "reason": "Thomas being out frees up minutes at center and possibly on the power play for McMichael."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-15T21:16",
+     "model": "claude-opus-5-5",
+     "in_tok": 7816,
+     "out_tok": 767,
+     "usd": 0.0466
+    }
+   ]
+  },
+  "SEA @ NSH": {
+   "at": "2026-12-15T21:16",
+   "model": "claude-opus-5-5",
+   "note": "Both goalies are confirmed, and Seattle's injuries to Catton, McCann and Samoskevich are already reflected in recent games. No new line or role news justifies changing the baselines.",
+   "adj": [],
+   "calls": [
+    {
+     "at": "2026-12-15T21:16",
+     "model": "claude-opus-5-5",
+     "in_tok": 6986,
+     "out_tok": 278,
+     "usd": 0.0335
+    }
+   ]
+  },
+  "TOR @ MIN": {
+   "at": "2026-12-15T21:16",
+   "model": "claude-opus-5-5",
+   "note": "Minnesota is without Kirill Kaprizov, its top scorer, so his ice time and power-play shots shift to Boldy, Coleman and the other top-six forwards. Toronto's lineup is unchanged from recent games.",
+   "adj": [
+    {
+     "player": "Blake Coleman",
+     "k": "blakecoleman",
+     "team": "MIN",
+     "stat": "toi",
+     "mult": 1.12,
+     "conf": "medium",
+     "eff": 1.07,
+     "reason": "Report says Kaprizov's absence may push Coleman up the lineup; he played 21 minutes in the first game without him."
+    },
+    {
+     "player": "Blake Coleman",
+     "k": "blakecoleman",
+     "team": "MIN",
+     "stat": "shots",
+     "mult": 1.1,
+     "conf": "medium",
+     "eff": 1.059,
+     "reason": "More ice time in a top-six role with Kaprizov out should mean more shots."
+    },
+    {
+     "player": "Matt Boldy",
+     "k": "mattboldy",
+     "team": "MIN",
+     "stat": "shots",
+     "mult": 1.07,
+     "conf": "medium",
+     "eff": 1.041,
+     "reason": "With Kaprizov out, Boldy becomes the main shooter on the top line and power play."
+    },
+    {
+     "player": "Maxim Shabanov",
+     "k": "maximshabanov",
+     "team": "MIN",
+     "stat": "shots",
+     "mult": 1.05,
+     "conf": "low",
+     "eff": 1.015,
+     "reason": "Likely picks up some of Kaprizov's top-six and power-play time; played 18 minutes in the first game without him."
+    },
+    {
+     "player": "Tyler Pitlick",
+     "k": "tylerpitlick",
+     "team": "MIN",
+     "stat": "toi",
+     "mult": 1.08,
+     "conf": "low",
+     "eff": 1.023,
+     "reason": "Trenin is out 10-12 weeks, and the report says Pitlick may play regularly in his place."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-15T21:16",
+     "model": "claude-opus-5-5",
+     "in_tok": 7847,
+     "out_tok": 895,
+     "usd": 0.0493
+    }
+   ]
+  },
+  "NYI @ UTA": {
+   "at": "2026-12-15T21:16",
+   "model": "claude-opus-5-5",
+   "note": "No new lineup shocks here: both goalies are confirmed, and the key injuries (Duclair, Palmieri, Sergachev) are already a couple of weeks old. The main edges are small depth-role tweaks.",
+   "adj": [
+    {
+     "player": "Dmitri Simashev",
+     "k": "dmitrisimashev",
+     "team": "UTA",
+     "stat": "toi",
+     "mult": 1.05,
+     "conf": "low",
+     "eff": 1.015,
+     "reason": "With Sergachev on injured reserve, Simashev is a top-pair defenseman and has played 22-24 minutes lately, above his baseline."
+    },
+    {
+     "player": "Pierre Engvall",
+     "k": "pierreengvall",
+     "team": "NYI",
+     "stat": "shots",
+     "mult": 0.85,
+     "conf": "low",
+     "eff": 0.952,
+     "reason": "His baseline leans on an old game. Since his recall he has played 11-12 minutes with no shots and is competing with Chaffee for playing time."
+    },
+    {
+     "player": "Scott Mayfield",
+     "k": "scottmayfield",
+     "team": "NYI",
+     "stat": "toi",
+     "mult": 0.92,
+     "conf": "low",
+     "eff": 0.975,
+     "reason": "The beat writer expects Mayfield and Kessel to rotate in the third-pair spot during the road trip, so his minutes may be limited."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-15T21:16",
+     "model": "claude-opus-5-5",
+     "in_tok": 7523,
+     "out_tok": 849,
+     "usd": 0.0471
+    }
+   ]
+  },
+  "WSH @ DAL": {
+   "at": "2026-12-15T21:16",
+   "model": "claude-opus-5-5",
+   "note": "Both goalies are confirmed starters, and long-term injuries on both teams (Chychrun, Kyrou, Faksa) already show up in recent games. The one fresh change is Dallas losing defenseman Tyler Myers, which frees up minutes for the remaining Dallas defensemen.",
+   "adj": [
+    {
+     "player": "Kyle Burroughs",
+     "k": "kyleburroughs",
+     "team": "DAL",
+     "stat": "toi",
+     "mult": 1.15,
+     "conf": "medium",
+     "eff": 1.087,
+     "reason": "Myers is out at least a week, so Burroughs should keep playing around 15 minutes, well above his 11-minute baseline."
+    },
+    {
+     "player": "Nils Lundkvist",
+     "k": "nilslundkvist",
+     "team": "DAL",
+     "stat": "toi",
+     "mult": 1.05,
+     "conf": "low",
+     "eff": 1.015,
+     "reason": "With Myers out, some of his defensive minutes likely shift to Lundkvist."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-15T21:16",
+     "model": "claude-opus-5-5",
+     "in_tok": 7423,
+     "out_tok": 636,
+     "usd": 0.0424
+    }
+   ]
+  }
+ }
+}

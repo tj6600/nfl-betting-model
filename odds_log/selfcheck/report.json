@@ -1,0 +1,704 @@
+{
+ "made": "2026-12-29T21:53Z",
+ "sports": {
+  "nhl": {
+   "n": 18835,
+   "days": [
+    "2026-11-12",
+    "2026-12-28"
+   ],
+   "groups": [
+    {
+     "group": "Alt shots",
+     "n": 7088,
+     "hit": 0.7484,
+     "said": 0.7332,
+     "breakeven": 0.7793,
+     "roi": -0.0411,
+     "z": 2.89,
+     "halves": [
+      0.0039,
+      0.0282
+     ],
+     "flag": "",
+     "losing": false
+    },
+    {
+     "group": "Shots on goal Under",
+     "n": 4280,
+     "hit": 0.514,
+     "said": 0.5203,
+     "breakeven": 0.5422,
+     "roi": -0.0519,
+     "z": -0.82,
+     "halves": [
+      0.016,
+      -0.0289
+     ],
+     "flag": "",
+     "losing": false
+    },
+    {
+     "group": "Shots on goal Over",
+     "n": 3868,
+     "hit": 0.4835,
+     "said": 0.4829,
+     "breakeven": 0.5278,
+     "roi": -0.0844,
+     "z": 0.07,
+     "halves": [
+      -0.016,
+      0.0214
+     ],
+     "flag": "",
+     "losing": false
+    },
+    {
+     "group": "Moneyline pick",
+     "n": 544,
+     "hit": 0.5,
+     "said": 0.5,
+     "breakeven": 0.5221,
+     "roi": -0.0327,
+     "z": 0.0,
+     "halves": [
+      0.0,
+      0.0
+     ],
+     "flag": "",
+     "losing": false
+    },
+    {
+     "group": "Puck line pick",
+     "n": 538,
+     "hit": 0.5,
+     "said": 0.5,
+     "breakeven": 0.5233,
+     "roi": -0.059,
+     "z": 0.0,
+     "halves": [
+      0.0,
+      0.0
+     ],
+     "flag": "",
+     "losing": false
+    },
+    {
+     "group": "Alt saves",
+     "n": 430,
+     "hit": 0.6884,
+     "said": 0.6584,
+     "breakeven": 0.7358,
+     "roi": -0.0674,
+     "z": 1.31,
+     "halves": [
+      0.0353,
+      0.0218
+     ],
+     "flag": "",
+     "losing": false
+    },
+    {
+     "group": "Total Over",
+     "n": 272,
+     "hit": 0.5331,
+     "said": 0.5047,
+     "breakeven": 0.5201,
+     "roi": 0.0216,
+     "z": 0.94,
+     "halves": [
+      0.0192,
+      0.0381
+     ],
+     "flag": "",
+     "losing": false
+    },
+    {
+     "group": "Total Under",
+     "n": 272,
+     "hit": 0.4669,
+     "said": 0.4953,
+     "breakeven": 0.5259,
+     "roi": -0.1159,
+     "z": -0.94,
+     "halves": [
+      -0.0192,
+      -0.0381
+     ],
+     "flag": "",
+     "losing": true
+    },
+    {
+     "group": "Saves Over",
+     "n": 191,
+     "hit": 0.4607,
+     "said": 0.4727,
+     "breakeven": 0.5371,
+     "roi": -0.1438,
+     "z": -0.33,
+     "halves": [
+      0.004,
+      -0.0331
+     ],
+     "flag": "",
+     "losing": false
+    },
+    {
+     "group": "Saves Under",
+     "n": 191,
+     "hit": 0.5393,
+     "said": 0.5273,
+     "breakeven": 0.5389,
+     "roi": -0.0016,
+     "z": 0.33,
+     "halves": [
+      -0.004,
+      0.0331
+     ],
+     "flag": "",
+     "losing": false
+    }
+   ],
+   "trust": {
+    "n": 17658,
+    "board": 0.6145,
+    "best_w": 0.3,
+    "best": 0.6142,
+    "by_w": {
+     "0.0": 0.6148,
+     "0.1": 0.6145,
+     "0.2": 0.6143,
+     "0.3": 0.6142,
+     "0.4": 0.6142,
+     "0.5": 0.6144,
+     "0.6": 0.6146,
+     "0.7": 0.6149,
+     "0.8": 0.6154,
+     "0.9": 0.6159,
+     "1.0": 0.6166
+    },
+    "halves": [
+     0.0002,
+     -0.0008
+    ],
+    "suggest": false
+   },
+   "weekly": [
+    {
+     "week": "2026-11-10",
+     "n": 1982,
+     "hit": 0.5933,
+     "said": 0.5755
+    },
+    {
+     "week": "2026-11-17",
+     "n": 3714,
+     "hit": 0.5999,
+     "said": 0.6017
+    },
+    {
+     "week": "2026-11-24",
+     "n": 1800,
+     "hit": 0.6072,
+     "said": 0.5997
+    },
+    {
+     "week": "2026-12-01",
+     "n": 2994,
+     "hit": 0.5982,
+     "said": 0.6004
+    },
+    {
+     "week": "2026-12-08",
+     "n": 2615,
+     "hit": 0.6046,
+     "said": 0.6017
+    },
+    {
+     "week": "2026-12-15",
+     "n": 2666,
+     "hit": 0.6208,
+     "said": 0.6021
+    },
+    {
+     "week": "2026-12-22",
+     "n": 1903,
+     "hit": 0.6048,
+     "said": 0.6033
+    }
+   ],
+   "trust_by": {}
+  },
+  "nba": {
+   "n": 43369,
+   "days": [
+    "2026-11-11",
+    "2026-12-28"
+   ],
+   "groups": [
+    {
+     "group": "Alt points",
+     "n": 19514,
+     "hit": 0.7343,
+     "said": 0.7289,
+     "breakeven": 0.7738,
+     "roi": -0.0532,
+     "z": 1.68,
+     "halves": [
+      0.0092,
+      0.003
+     ],
+     "flag": "",
+     "losing": false
+    },
+    {
+     "group": "Alt rebounds",
+     "n": 8256,
+     "hit": 0.742,
+     "said": 0.7308,
+     "breakeven": 0.777,
+     "roi": -0.0474,
+     "z": 2.3,
+     "halves": [
+      0.0228,
+      0.0036
+     ],
+     "flag": "",
+     "losing": false
+    },
+    {
+     "group": "Alt assists",
+     "n": 4789,
+     "hit": 0.7331,
+     "said": 0.7129,
+     "breakeven": 0.7578,
+     "roi": -0.0325,
+     "z": 3.1,
+     "halves": [
+      0.0261,
+      0.0163
+     ],
+     "flag": "",
+     "losing": false
+    },
+    {
+     "group": "Alt threes",
+     "n": 1588,
+     "hit": 0.75,
+     "said": 0.7207,
+     "breakeven": 0.7691,
+     "roi": -0.0276,
+     "z": 2.6,
+     "halves": [
+      0.0383,
+      0.0225
+     ],
+     "flag": "",
+     "losing": false
+    },
+    {
+     "group": "Points Over",
+     "n": 555,
+     "hit": 0.5063,
+     "said": 0.487,
+     "breakeven": 0.529,
+     "roi": -0.0446,
+     "z": 0.91,
+     "halves": [
+      0.0224,
+      0.0166
+     ],
+     "flag": "",
+     "losing": false
+    },
+    {
+     "group": "Points Under",
+     "n": 555,
+     "hit": 0.4937,
+     "said": 0.513,
+     "breakeven": 0.5315,
+     "roi": -0.0727,
+     "z": -0.91,
+     "halves": [
+      -0.0224,
+      -0.0166
+     ],
+     "flag": "",
+     "losing": false
+    },
+    {
+     "group": "Moneyline pick",
+     "n": 532,
+     "hit": 0.5,
+     "said": 0.5,
+     "breakeven": 0.5222,
+     "roi": -0.0151,
+     "z": 0.0,
+     "halves": [
+      0.0,
+      0.0
+     ],
+     "flag": "",
+     "losing": false
+    },
+    {
+     "group": "Spread pick",
+     "n": 532,
+     "hit": 0.5,
+     "said": 0.5,
+     "breakeven": 0.5238,
+     "roi": -0.0462,
+     "z": 0.0,
+     "halves": [
+      0.0,
+      0.0
+     ],
+     "flag": "",
+     "losing": false
+    },
+    {
+     "group": "Rebounds Over",
+     "n": 516,
+     "hit": 0.5019,
+     "said": 0.4807,
+     "breakeven": 0.5255,
+     "roi": -0.043,
+     "z": 0.97,
+     "halves": [
+      -0.0192,
+      0.0559
+     ],
+     "flag": "",
+     "losing": false
+    },
+    {
+     "group": "Rebounds Under",
+     "n": 516,
+     "hit": 0.4981,
+     "said": 0.5193,
+     "breakeven": 0.5425,
+     "roi": -0.0809,
+     "z": -0.97,
+     "halves": [
+      0.0192,
+      -0.0559
+     ],
+     "flag": "",
+     "losing": false
+    },
+    {
+     "group": "Threes Over",
+     "n": 450,
+     "hit": 0.5089,
+     "said": 0.4748,
+     "breakeven": 0.5173,
+     "roi": -0.0048,
+     "z": 1.45,
+     "halves": [
+      0.0659,
+      0.006
+     ],
+     "flag": "",
+     "losing": false
+    },
+    {
+     "group": "Threes Under",
+     "n": 450,
+     "hit": 0.4911,
+     "said": 0.5252,
+     "breakeven": 0.5499,
+     "roi": -0.0972,
+     "z": -1.45,
+     "halves": [
+      -0.0659,
+      -0.006
+     ],
+     "flag": "",
+     "losing": true
+    },
+    {
+     "group": "Pts+Reb+Ast Over",
+     "n": 431,
+     "hit": 0.4942,
+     "said": 0.4847,
+     "breakeven": 0.534,
+     "roi": -0.0735,
+     "z": 0.4,
+     "halves": [
+      0.0058,
+      0.0128
+     ],
+     "flag": "",
+     "losing": false
+    },
+    {
+     "group": "Pts+Reb+Ast Under",
+     "n": 431,
+     "hit": 0.5058,
+     "said": 0.5153,
+     "breakeven": 0.5344,
+     "roi": -0.0527,
+     "z": -0.4,
+     "halves": [
+      -0.0058,
+      -0.0128
+     ],
+     "flag": "",
+     "losing": false
+    },
+    {
+     "group": "Assists Over",
+     "n": 407,
+     "hit": 0.5356,
+     "said": 0.4843,
+     "breakeven": 0.53,
+     "roi": 0.0139,
+     "z": 2.07,
+     "halves": [
+      0.0578,
+      0.0456
+     ],
+     "flag": "under",
+     "losing": false
+    },
+    {
+     "group": "Assists Under",
+     "n": 407,
+     "hit": 0.4644,
+     "said": 0.5157,
+     "breakeven": 0.5378,
+     "roi": -0.135,
+     "z": -2.07,
+     "halves": [
+      -0.0578,
+      -0.0456
+     ],
+     "flag": "over",
+     "losing": true
+    },
+    {
+     "group": "Total Over",
+     "n": 266,
+     "hit": 0.5038,
+     "said": 0.4979,
+     "breakeven": 0.5239,
+     "roi": -0.0391,
+     "z": 0.19,
+     "halves": [
+      0.0082,
+      0.0038
+     ],
+     "flag": "",
+     "losing": false
+    },
+    {
+     "group": "Total Under",
+     "n": 266,
+     "hit": 0.4962,
+     "said": 0.5021,
+     "breakeven": 0.5237,
+     "roi": -0.053,
+     "z": -0.19,
+     "halves": [
+      -0.0082,
+      -0.0038
+     ],
+     "flag": "",
+     "losing": false
+    }
+   ],
+   "trust": {
+    "n": 40443,
+    "board": 0.5552,
+    "best_w": 0.0,
+    "best": 0.5552,
+    "by_w": {
+     "0.0": 0.5552,
+     "0.1": 0.556,
+     "0.2": 0.5571,
+     "0.3": 0.5586,
+     "0.4": 0.5605,
+     "0.5": 0.5627,
+     "0.6": 0.5652,
+     "0.7": 0.5681,
+     "0.8": 0.5714,
+     "0.9": 0.5751,
+     "1.0": 0.5796
+    },
+    "halves": [
+     0.0,
+     0.0
+    ],
+    "suggest": false
+   },
+   "weekly": [
+    {
+     "week": "2026-11-10",
+     "n": 6414,
+     "hit": 0.5659,
+     "said": 0.5564
+    },
+    {
+     "week": "2026-11-17",
+     "n": 1062,
+     "hit": 0.6064,
+     "said": 0.5964
+    },
+    {
+     "week": "2026-11-24",
+     "n": 5657,
+     "hit": 0.7357,
+     "said": 0.7209
+    },
+    {
+     "week": "2026-12-01",
+     "n": 5035,
+     "hit": 0.7285,
+     "said": 0.7187
+    },
+    {
+     "week": "2026-12-08",
+     "n": 6464,
+     "hit": 0.7164,
+     "said": 0.7205
+    },
+    {
+     "week": "2026-12-15",
+     "n": 8654,
+     "hit": 0.736,
+     "said": 0.7218
+    },
+    {
+     "week": "2026-12-22",
+     "n": 7175,
+     "hit": 0.7261,
+     "said": 0.7206
+    }
+   ],
+   "trust_by": {}
+  },
+  "nfl": {
+   "n": 285,
+   "days": [
+    "2026_wk10",
+    "2026_wk16"
+   ],
+   "groups": [
+    {
+     "group": "Anytime TD TD value",
+     "n": 93,
+     "hit": 0.2366,
+     "said": 0.3005,
+     "breakeven": 0.2758,
+     "roi": -0.2996,
+     "z": -1.34,
+     "halves": [
+      -0.0613,
+      -0.0669
+     ],
+     "flag": "",
+     "losing": false
+    },
+    {
+     "group": "Anytime TD Most likely",
+     "n": 90,
+     "hit": 0.5556,
+     "said": 0.549,
+     "breakeven": 0.5764,
+     "roi": 0.0109,
+     "z": 0.12,
+     "halves": [
+      0.0826,
+      -0.063
+     ],
+     "flag": "",
+     "losing": false
+    },
+    {
+     "group": "Receptions Under",
+     "n": 60,
+     "hit": 0.6667,
+     "said": 0.6292,
+     "breakeven": 0.5807,
+     "roi": 0.1447,
+     "z": 0.6,
+     "halves": [
+      0.1236,
+      -0.0199
+     ],
+     "flag": "",
+     "losing": false
+    }
+   ],
+   "trust": {
+    "n": 285,
+    "board": 0.5845,
+    "best_w": 0.5,
+    "best": 0.5855,
+    "by_w": {
+     "0.0": 0.5928,
+     "0.1": 0.5901,
+     "0.2": 0.5881,
+     "0.3": 0.5866,
+     "0.4": 0.5858,
+     "0.5": 0.5855,
+     "0.6": 0.5859,
+     "0.7": 0.5869,
+     "0.8": 0.5885,
+     "0.9": 0.5909,
+     "1.0": 0.594
+    },
+    "halves": [
+     0.0007,
+     0.0013
+    ],
+    "suggest": false
+   },
+   "weekly": [
+    {
+     "week": "2026_wk10",
+     "n": 47,
+     "hit": 0.4468,
+     "said": 0.4347
+    },
+    {
+     "week": "2026_wk11",
+     "n": 38,
+     "hit": 0.5263,
+     "said": 0.489
+    },
+    {
+     "week": "2026_wk12",
+     "n": 52,
+     "hit": 0.5192,
+     "said": 0.5053
+    },
+    {
+     "week": "2026_wk13",
+     "n": 28,
+     "hit": 0.3929,
+     "said": 0.5044
+    },
+    {
+     "week": "2026_wk14",
+     "n": 37,
+     "hit": 0.4865,
+     "said": 0.4791
+    },
+    {
+     "week": "2026_wk15",
+     "n": 42,
+     "hit": 0.4286,
+     "said": 0.5017
+    },
+    {
+     "week": "2026_wk16",
+     "n": 41,
+     "hit": 0.5366,
+     "said": 0.5488
+    }
+   ],
+   "trust_by": {}
+  }
+ }
+}

@@ -1,0 +1,540 @@
+{
+ "games": {
+  "TOR @ CHA": {
+   "at": "2026-12-14T19:51",
+   "model": "claude-opus-5-5",
+   "note": "Toronto is on the second night of a back-to-back without RJ Barrett, and Collin Murray-Boyles is questionable, so Toronto's bench forward minutes are the main uncertainty. Charlotte's rotation looks stable.",
+   "adj": [
+    {
+     "player": "Collin Murray-Boyles",
+     "k": "collinmurrayboyles",
+     "team": "TOR",
+     "stat": "minutes",
+     "mult": 0.85,
+     "conf": "low",
+     "eff": 0.952,
+     "reason": "Listed questionable and did not play Sunday, so there is a real chance he sits. If he plays, Barrett's absence could add minutes."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-14T19:51",
+     "model": "claude-opus-5-5",
+     "in_tok": 5205,
+     "out_tok": 505,
+     "usd": 0.0309
+    }
+   ]
+  },
+  "BKN @ DET": {
+   "at": "2026-12-14T19:51",
+   "model": "claude-opus-5-5",
+   "note": "Detroit is without both Jalen Duren and Paul Reed, so Tolu Smith and John Collins should keep handling the center minutes, as they did the last two games. Brooklyn loses Trey Murphy on the second night of a back-to-back, though the model already shifts his minutes to teammates.",
+   "adj": [
+    {
+     "player": "Tolu Smith",
+     "k": "tolusmith",
+     "team": "DET",
+     "stat": "minutes",
+     "mult": 1.5,
+     "conf": "high",
+     "eff": 1.5,
+     "reason": "Duren and Reed are both out again. Smith played 24 and 21 minutes the last two games without them."
+    },
+    {
+     "player": "John Collins",
+     "k": "johncollins",
+     "team": "DET",
+     "stat": "minutes",
+     "mult": 1.1,
+     "conf": "medium",
+     "eff": 1.059,
+     "reason": "Reports say Collins keeps a heavy frontcourt load with Duren out. He played 33 minutes last game."
+    },
+    {
+     "player": "Elijah Harkless",
+     "k": "elijahharkless",
+     "team": "DET",
+     "stat": "minutes",
+     "mult": 0.7,
+     "conf": "low",
+     "eff": 0.899,
+     "reason": "He did not appear in the last two games despite Javonte Green being out, so he may have fallen out of the rotation."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-14T19:51",
+     "model": "claude-opus-5-5",
+     "in_tok": 5661,
+     "out_tok": 952,
+     "usd": 0.0417
+    }
+   ]
+  },
+  "PHI @ ORL": {
+   "at": "2026-12-14T19:51",
+   "model": "claude-opus-5-5",
+   "note": "Orlando is without Franz Wagner and Paolo Banchero, but the model already shifts their minutes to Anthony Black and Tristan da Silva. Embiid's late hip soreness is a small risk to his minutes.",
+   "adj": [
+    {
+     "player": "Joel Embiid",
+     "k": "joelembiid",
+     "team": "PHI",
+     "stat": "minutes",
+     "mult": 0.95,
+     "conf": "low",
+     "eff": 0.985,
+     "reason": "Late addition to the injury report with left hip soreness; listed probable, so slight risk of reduced minutes."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-14T19:51",
+     "model": "claude-opus-5-5",
+     "in_tok": 6080,
+     "out_tok": 601,
+     "usd": 0.0363
+    }
+   ]
+  },
+  "WSH @ BOS": {
+   "at": "2026-12-14T19:52",
+   "model": "claude-opus-5-5",
+   "note": "Boston is resting Tatum, Robinson and Pritchard on a back-to-back, which the model already accounts for. Washington's Kyshawn George is questionable with a wrist bruise, so his minutes are at risk.",
+   "adj": [
+    {
+     "player": "Kyshawn George",
+     "k": "kyshawngeorge",
+     "team": "WSH",
+     "stat": "minutes",
+     "mult": 0.85,
+     "conf": "low",
+     "eff": 0.952,
+     "reason": "Questionable with a left wrist bruise; he may sit or play limited minutes."
+    },
+    {
+     "player": "Bilal Coulibaly",
+     "k": "bilalcoulibaly",
+     "team": "WSH",
+     "stat": "minutes",
+     "mult": 1.07,
+     "conf": "low",
+     "eff": 1.021,
+     "reason": "Named as a likely beneficiary if George sits or is limited."
+    },
+    {
+     "player": "Khris Middleton",
+     "k": "khrismiddleton",
+     "team": "WSH",
+     "stat": "minutes",
+     "mult": 1.1,
+     "conf": "low",
+     "eff": 1.029,
+     "reason": "Report says Middleton could see more minutes if George can't go."
+    },
+    {
+     "player": "Will Riley",
+     "k": "willriley",
+     "team": "WSH",
+     "stat": "minutes",
+     "mult": 1.08,
+     "conf": "low",
+     "eff": 1.023,
+     "reason": "Listed as a candidate for extra minutes if George misses the game."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-14T19:52",
+     "model": "claude-opus-5-5",
+     "in_tok": 5445,
+     "out_tok": 834,
+     "usd": 0.0385
+    }
+   ]
+  },
+  "MIA @ CHI": {
+   "at": "2026-12-14T19:52",
+   "model": "claude-opus-5-5",
+   "note": "Both teams are mostly healthy; Giannis and Klay Thompson have played the last two games after their injury scares. Chicago's Leonard Miller is doubtful, which frees a few frontcourt minutes.",
+   "adj": [
+    {
+     "player": "Matas Buzelis",
+     "k": "matasbuzelis",
+     "team": "CHI",
+     "stat": "minutes",
+     "mult": 1.04,
+     "conf": "low",
+     "eff": 1.012,
+     "reason": "Leonard Miller is doubtful with illness, and the report names Buzelis as likely to pick up extra frontcourt minutes."
+    },
+    {
+     "player": "Jalen Smith",
+     "k": "jalensmith",
+     "team": "CHI",
+     "stat": "minutes",
+     "mult": 1.04,
+     "conf": "low",
+     "eff": 1.012,
+     "reason": "Miller is doubtful and the report names Smith for added frontcourt minutes, though Miller plays only about 13 minutes a game."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-14T19:52",
+     "model": "claude-opus-5-5",
+     "in_tok": 5291,
+     "out_tok": 625,
+     "usd": 0.0337
+    }
+   ]
+  },
+  "MIL @ DAL": {
+   "at": "2026-12-14T19:52",
+   "model": "claude-opus-5-5",
+   "note": "Kyrie Irving is doubtful with a fractured thumb, but the model still gives him full minutes. Max Christie and Walter Clayton should absorb his guard minutes, and Cooper Flagg should do more of the playmaking.",
+   "adj": [
+    {
+     "player": "Kyrie Irving",
+     "k": "kyrieirving",
+     "team": "DAL",
+     "stat": "minutes",
+     "mult": 0.6,
+     "conf": "high",
+     "eff": 0.6,
+     "reason": "Listed doubtful with a fractured left thumb; report says his chances of playing Monday look slim."
+    },
+    {
+     "player": "Max Christie",
+     "k": "maxchristie",
+     "team": "DAL",
+     "stat": "minutes",
+     "mult": 1.35,
+     "conf": "medium",
+     "eff": 1.197,
+     "reason": "Report names Christie first in line for more minutes if Irving sits."
+    },
+    {
+     "player": "Walter Clayton Jr.",
+     "k": "walterclayton",
+     "team": "DAL",
+     "stat": "minutes",
+     "mult": 1.3,
+     "conf": "medium",
+     "eff": 1.17,
+     "reason": "Report names Clayton as in line for more minutes with Irving likely out."
+    },
+    {
+     "player": "Cooper Flagg",
+     "k": "cooperflagg",
+     "team": "DAL",
+     "stat": "minutes",
+     "mult": 1.03,
+     "conf": "low",
+     "eff": 1.009,
+     "reason": "Expected to handle more playmaking without Irving; his minutes are already high, so only a small bump."
+    },
+    {
+     "player": "Cormac Ryan",
+     "k": "cormacryan",
+     "team": "MIL",
+     "stat": "minutes",
+     "mult": 0.75,
+     "conf": "low",
+     "eff": 0.917,
+     "reason": "Baseline leans on big games from last April; he played only 5 bench minutes in his one recent game."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-14T19:52",
+     "model": "claude-opus-5-5",
+     "in_tok": 5769,
+     "out_tok": 853,
+     "usd": 0.0401
+    }
+   ]
+  },
+  "GS @ MEM": {
+   "at": "2026-12-14T19:52",
+   "model": "claude-opus-5-5",
+   "note": "Draymond Green is questionable after missing two straight games with a shoulder issue; if he sits again, Charles Bassey and Al Horford absorb the center minutes. Stephen Curry has been near 30 minutes in his three games back from injury.",
+   "adj": [
+    {
+     "player": "Draymond Green",
+     "k": "draymondgreen",
+     "team": "GS",
+     "stat": "minutes",
+     "mult": 0.75,
+     "conf": "medium",
+     "eff": 0.841,
+     "reason": "Questionable with a shoulder injury after missing two straight games; a real chance he sits again."
+    },
+    {
+     "player": "Charles Bassey",
+     "k": "charlesbassey",
+     "team": "GS",
+     "stat": "minutes",
+     "mult": 1.07,
+     "conf": "low",
+     "eff": 1.021,
+     "reason": "Beat writer says Bassey handles center minutes if Green sits again; he started the last game."
+    },
+    {
+     "player": "Al Horford",
+     "k": "alhorford",
+     "team": "GS",
+     "stat": "minutes",
+     "mult": 1.08,
+     "conf": "low",
+     "eff": 1.023,
+     "reason": "Named as Green's fill-in at center; played 21-22 minutes in the two games Green missed."
+    },
+    {
+     "player": "Gary Payton II",
+     "k": "garypayton",
+     "team": "GS",
+     "stat": "minutes",
+     "mult": 0.85,
+     "conf": "low",
+     "eff": 0.952,
+     "reason": "Questionable with left knee swelling, and he played only 10 minutes last game."
+    },
+    {
+     "player": "Stephen Curry",
+     "k": "stephencurry",
+     "team": "GS",
+     "stat": "minutes",
+     "mult": 1.06,
+     "conf": "low",
+     "eff": 1.018,
+     "reason": "Played 27-31 minutes in three games back from injury; the baseline looks held down by his time away."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-14T19:52",
+     "model": "claude-opus-5-5",
+     "in_tok": 7062,
+     "out_tok": 894,
+     "usd": 0.0461
+    }
+   ]
+  },
+  "NY @ HOU": {
+   "at": "2026-12-14T19:52",
+   "model": "claude-opus-5-5",
+   "note": "Brunson (wrist), Sengun (illness) and Drummond (illness) are all questionable, so wait for final status before betting. Houston is on a back-to-back without VanVleet, which opens backcourt minutes for Reed Sheppard.",
+   "adj": [
+    {
+     "player": "Tyler Kolek",
+     "k": "tylerkolek",
+     "team": "NY",
+     "stat": "minutes",
+     "mult": 1.2,
+     "conf": "medium",
+     "eff": 1.116,
+     "reason": "McBride is out again; Kolek played 17 minutes in the last game without him, well above his 11.7 baseline."
+    },
+    {
+     "player": "Reed Sheppard",
+     "k": "reedsheppard",
+     "team": "HOU",
+     "stat": "minutes",
+     "mult": 1.1,
+     "conf": "low",
+     "eff": 1.029,
+     "reason": "VanVleet is out, and the beat writer expects Sheppard to get more minutes and ball-handling duties."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-14T19:52",
+     "model": "claude-opus-5-5",
+     "in_tok": 5499,
+     "out_tok": 836,
+     "usd": 0.0387
+    }
+   ]
+  },
+  "ATL @ PHX": {
+   "at": "2026-12-14T19:52",
+   "model": "claude-opus-5-5",
+   "note": "Jalen Johnson is out for Atlanta, so Aaron Wiggins likely starts and picks up extra minutes. For Phoenix, Khaman Maluach is questionable with an ankle sprain, and Dejounte Murray has played only about 20 minutes a night since joining the team.",
+   "adj": [
+    {
+     "player": "Aaron Wiggins",
+     "k": "aaronwiggins",
+     "team": "ATL",
+     "stat": "minutes",
+     "mult": 1.1,
+     "conf": "medium",
+     "eff": 1.059,
+     "reason": "Likely starts with Jalen Johnson out; he played 31-35 minutes in recent games."
+    },
+    {
+     "player": "Corey Kispert",
+     "k": "coreykispert",
+     "team": "ATL",
+     "stat": "minutes",
+     "mult": 1.06,
+     "conf": "low",
+     "eff": 1.018,
+     "reason": "Beat writer expects him to share Jalen Johnson's vacated minutes with Wiggins."
+    },
+    {
+     "player": "Dejounte Murray",
+     "k": "dejountemurray",
+     "team": "PHX",
+     "stat": "minutes",
+     "mult": 0.85,
+     "conf": "medium",
+     "eff": 0.907,
+     "reason": "Played only 18 and 20 minutes in his first two Suns games; the baseline looks too high."
+    },
+    {
+     "player": "Khaman Maluach",
+     "k": "khamanmaluach",
+     "team": "PHX",
+     "stat": "minutes",
+     "mult": 0.9,
+     "conf": "low",
+     "eff": 0.969,
+     "reason": "Questionable with a sprained ankle; he could sit or be limited."
+    },
+    {
+     "player": "Oso Ighodaro",
+     "k": "osoighodaro",
+     "team": "PHX",
+     "stat": "minutes",
+     "mult": 1.08,
+     "conf": "low",
+     "eff": 1.023,
+     "reason": "Would likely start at center if Maluach's ankle keeps him out."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-14T19:52",
+     "model": "claude-opus-5-5",
+     "in_tok": 5800,
+     "out_tok": 860,
+     "usd": 0.0404
+    }
+   ]
+  },
+  "MIN @ UTAH": {
+   "at": "2026-12-14T19:53",
+   "model": "claude-opus-5-5",
+   "note": "Minnesota is thin at guard with Shannon, Clark and Edwards out, so Pullin and Hyland should keep big roles. LaMelo Ball's status is the main risk: he is listed out, but a report says he was trending toward playing.",
+   "adj": [
+    {
+     "player": "Zyon Pullin",
+     "k": "zyonpullin",
+     "team": "MIN",
+     "stat": "minutes",
+     "mult": 1.2,
+     "conf": "medium",
+     "eff": 1.116,
+     "reason": "Shannon and Clark are both out again. Pullin played 25 minutes in the last game with that same setup.]"
+    },
+    {
+     "player": "Bones Hyland",
+     "k": "boneshyland",
+     "team": "MIN",
+     "stat": "minutes",
+     "mult": 1.1,
+     "conf": "low",
+     "eff": 1.029,
+     "reason": "Started and played 34 minutes with the guards out. Ball's possible return is the risk to this role."
+    },
+    {
+     "player": "Joan Beringer",
+     "k": "joanberinger",
+     "team": "MIN",
+     "stat": "minutes",
+     "mult": 0.8,
+     "conf": "low",
+     "eff": 0.935,
+     "reason": "Questionable with a knee injury after missing two games. He may sit or play limited minutes."
+    },
+    {
+     "player": "Trey Lyles",
+     "k": "treylyles",
+     "team": "MIN",
+     "stat": "minutes",
+     "mult": 1.05,
+     "conf": "low",
+     "eff": 1.015,
+     "reason": "Report says Lyles gets more minutes if Beringer cannot play."
+    },
+    {
+     "player": "Mo Bamba",
+     "k": "mobamba",
+     "team": "UTAH",
+     "stat": "minutes",
+     "mult": 0.65,
+     "conf": "low",
+     "eff": 0.879,
+     "reason": "Deep reserve playing 3-5 minutes lately. The Jazz named other big men to fill in for Jackson."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-14T19:53",
+     "model": "claude-opus-5-5",
+     "in_tok": 6030,
+     "out_tok": 1184,
+     "usd": 0.0478
+    }
+   ]
+  },
+  "NO @ LAL": {
+   "at": "2026-12-14T19:53",
+   "model": "claude-opus-5-5",
+   "note": "Luka Doncic is out again, so Austin Reaves runs the offense and the guards Grimes and Sexton pick up extra time. For New Orleans, Michael Porter Jr.'s arrival squeezes the bench forwards, and the Pelicans are playing their second game in two nights.",
+   "adj": [
+    {
+     "player": "Collin Sexton",
+     "k": "collinsexton",
+     "team": "LAL",
+     "stat": "minutes",
+     "mult": 1.12,
+     "conf": "medium",
+     "eff": 1.07,
+     "reason": "Report says Sexton gets more time with Doncic out; he played 20 minutes in the last game Doncic missed."
+    },
+    {
+     "player": "Quentin Grimes",
+     "k": "quentingrimes",
+     "team": "LAL",
+     "stat": "minutes",
+     "mult": 1.06,
+     "conf": "low",
+     "eff": 1.018,
+     "reason": "Named as getting more time without Doncic; he played 39 minutes in the last game Doncic missed."
+    },
+    {
+     "player": "Saddiq Bey",
+     "k": "saddiqbey",
+     "team": "NO",
+     "stat": "minutes",
+     "mult": 0.85,
+     "conf": "low",
+     "eff": 0.952,
+     "reason": "Newly acquired Porter Jr. starts at forward; Bey fell to 16 minutes in Porter's debut."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-14T19:53",
+     "model": "claude-opus-5-5",
+     "in_tok": 5097,
+     "out_tok": 973,
+     "usd": 0.0398
+    }
+   ]
+  }
+ }
+}

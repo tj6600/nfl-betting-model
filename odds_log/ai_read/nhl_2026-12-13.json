@@ -1,0 +1,91 @@
+{
+ "games": {
+  "CBJ @ NYR": {
+   "at": "2026-12-13T21:15",
+   "model": "claude-opus-5-5",
+   "note": "Both starting goalies are confirmed. The Rangers are thin on the wing with Tolvanen out for months, but he already missed their last game, so the model mostly reflects that. Trading defenseman Braden Schneider away may give the depth defensemen a bit more ice time.",
+   "adj": [
+    {
+     "player": "Matthew Robertson",
+     "k": "matthewrobertson",
+     "team": "NYR",
+     "stat": "toi",
+     "mult": 1.05,
+     "conf": "low",
+     "eff": 1.015,
+     "reason": "Defenseman Braden Schneider was traded away, which may leave a few more minutes for depth defensemen like Robertson."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-13T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 8490,
+     "out_tok": 607,
+     "usd": 0.0461
+    }
+   ]
+  },
+  "ANA @ TOR": {
+   "at": "2026-12-13T21:15",
+   "model": "claude-opus-5-5",
+   "note": "Both starting goalies are confirmed. The key absences (Terry for Anaheim; Ekman-Larsson and Tanev for Toronto) already show up in the recent games, so no clear role change needs a correction.",
+   "adj": [],
+   "calls": [
+    {
+     "at": "2026-12-13T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 7777,
+     "out_tok": 509,
+     "usd": 0.0413
+    }
+   ]
+  },
+  "TBL @ STL": {
+   "at": "2026-12-13T21:15",
+   "model": "claude-opus-5-5",
+   "note": "Tampa Bay is still missing six forwards, including Kucherov, Cirelli and Hagel, with nobody returning, so their healthy forwards keep getting extra ice time. Victor Hedman has moved from defense to right wing to fill the gap.",
+   "adj": [
+    {
+     "player": "Gage Goncalves",
+     "k": "gagegoncalves",
+     "team": "TBL",
+     "stat": "toi",
+     "mult": 1.12,
+     "conf": "medium",
+     "eff": 1.07,
+     "reason": "With Kucherov, Cirelli and Hagel all out again, he keeps a bigger role, playing 19-23 minutes lately versus a 16.5-minute baseline."
+    },
+    {
+     "player": "Victor Hedman",
+     "k": "victorhedman",
+     "team": "TBL",
+     "stat": "shots",
+     "mult": 1.1,
+     "conf": "low",
+     "eff": 1.029,
+     "reason": "He moved to right wing because of the injuries and has put 3 shots on goal in each of his last two games."
+    },
+    {
+     "player": "Jakob Pelletier",
+     "k": "jakobpelletier",
+     "team": "TBL",
+     "stat": "toi",
+     "mult": 1.1,
+     "conf": "low",
+     "eff": 1.029,
+     "reason": "With six forwards hurt and none returning, depth forwards like him are playing more than the 11.8-minute baseline."
+    }
+   ],
+   "calls": [
+    {
+     "at": "2026-12-13T21:15",
+     "model": "claude-opus-5-5",
+     "in_tok": 8461,
+     "out_tok": 940,
+     "usd": 0.0526
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,3355 @@
+{
+ "leagues": {
+  "NFL": {
+   "ladders": [
+    {
+     "id": 1,
+     "started": "2026-12-04T16:08Z",
+     "status": "busted",
+     "balance": 0.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "won",
+       "picked": "2026-12-04T16:08Z",
+       "book": "DraftKings",
+       "p": 0.6977,
+       "ret": 1.4167,
+       "legs": [
+        {
+         "sport": "NFL",
+         "day": "2026_wk13",
+         "id": "t-00-0033280",
+         "label": "Christian McCaffrey anytime TD",
+         "kind": "TD",
+         "game": "SF @ NYG",
+         "start": "2026-12-06T18:00:00Z",
+         "price": -240,
+         "p": 0.6977,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA393915666#2387558321_13L88808Q1-1377627368Q20",
+         "fx": null,
+         "result": "win"
+        }
+       ],
+       "paid": 1.4167,
+       "settled": "2026-12-06T20:19Z"
+      },
+      {
+       "n": 2,
+       "stake": 14.17,
+       "status": "won",
+       "picked": "2026-12-06T20:43Z",
+       "book": "DraftKings",
+       "p": 0.728,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NFL",
+         "day": "2026_wk13",
+         "id": "m-00-0037261-Rec-25",
+         "label": "Khalil Shakir 25+ rec yds",
+         "kind": "Milestone",
+         "game": "BUF @ NE",
+         "start": "2026-12-06T21:25:00Z",
+         "price": -260,
+         "p": 0.728,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA394064263#2388284258_13L88808Q144673524Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -260,
+          "Fanatics": -300,
+          "FanDuel": -310
+         },
+         "st": {
+          "pk": "NFL|00-0037261",
+          "col": 6,
+          "line": 24.5,
+          "side": "Over"
+         },
+         "result": "win"
+        }
+       ],
+       "paid": 1.3846,
+       "settled": "2026-12-06T21:49Z"
+      },
+      {
+       "n": 3,
+       "stake": 19.62,
+       "status": "won",
+       "picked": "2026-12-06T21:49Z",
+       "book": "FanDuel",
+       "p": 0.6775,
+       "ret": 1.4255,
+       "legs": [
+        {
+         "sport": "NFL",
+         "day": "2026_wk13",
+         "id": "m-00-0035640-Rec-20",
+         "label": "DK Metcalf 20+ rec yds",
+         "kind": "Milestone",
+         "game": "HOU @ PIT",
+         "start": "2026-12-07T01:20:00Z",
+         "price": -235,
+         "p": 0.6775,
+         "book": "FanDuel",
+         "projected": false,
+         "note": null,
+         "sid": null,
+         "fx": null,
+         "fd": "42.630395559:87740440",
+         "offers": {
+          "FanDuel": -235,
+          "DraftKings": -242,
+          "Fanatics": -255
+         },
+         "st": {
+          "pk": "NFL|00-0035640",
+          "col": 6,
+          "line": 19.5,
+          "side": "Over"
+         },
+         "result": "win"
+        }
+       ],
+       "paid": 1.4255,
+       "settled": "2026-12-07T02:39Z"
+      },
+      {
+       "n": 4,
+       "stake": 27.97,
+       "status": "lost",
+       "picked": "2026-12-07T02:39Z",
+       "book": "Fanatics",
+       "p": 0.6774,
+       "ret": 1.5405,
+       "legs": [
+        {
+         "sport": "NFL",
+         "day": "2026_wk13",
+         "id": "m-00-0034869-Pass-225",
+         "label": "Sam Darnold 225+ pass yds",
+         "kind": "Milestone",
+         "game": "DAL @ SEA",
+         "start": "2026-12-08T01:15:00Z",
+         "price": -185,
+         "p": 0.6774,
+         "book": "Fanatics",
+         "projected": false,
+         "note": null,
+         "sid": null,
+         "fx": "6046027:805644639:1981109082",
+         "fd": null,
+         "offers": {
+          "Fanatics": -185,
+          "FanDuel": -200
+         },
+         "st": {
+          "pk": "NFL|00-0034869",
+          "col": 3,
+          "line": 224.5,
+          "side": "Over"
+         },
+         "result": "loss"
+        }
+       ],
+       "settled": "2026-12-08T04:13Z"
+      }
+     ],
+     "ended": "2026-12-08T04:13Z",
+     "lost": 27.97
+    },
+    {
+     "id": 2,
+     "started": "2026-12-08T04:13Z",
+     "status": "busted",
+     "balance": 0.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "won",
+       "picked": "2026-12-09T06:56Z",
+       "book": "Fanatics",
+       "p": 0.6629,
+       "ret": 1.5128,
+       "legs": [
+        {
+         "sport": "NFL",
+         "day": "2026_wk14",
+         "id": "t-00-0036555",
+         "label": "Chuba Hubbard anytime TD",
+         "kind": "TD",
+         "game": "NO @ CAR",
+         "start": "2026-12-13T18:00:00Z",
+         "price": -195,
+         "p": 0.6629,
+         "book": "Fanatics",
+         "projected": false,
+         "note": null,
+         "sid": null,
+         "fx": "6103924:812810893:1998295044",
+         "fd": null,
+         "offers": {
+          "Fanatics": -195
+         },
+         "st": {
+          "pk": "NFL|00-0036555",
+          "col": 7,
+          "line": 0.5,
+          "side": "Over"
+         },
+         "result": "win"
+        }
+       ],
+       "paid": 1.5128,
+       "settled": "2026-12-13T19:38Z"
+      },
+      {
+       "n": 2,
+       "stake": 15.13,
+       "status": "lost",
+       "picked": "2026-12-13T19:54Z",
+       "book": "DraftKings",
+       "p": 0.671,
+       "ret": 1.4545,
+       "legs": [
+        {
+         "sport": "NFL",
+         "day": "2026_wk14",
+         "id": "m-00-0041042-Rec-20",
+         "label": "Malachi Fields 20+ rec yds",
+         "kind": "Milestone",
+         "game": "NYG @ SEA",
+         "start": "2026-12-13T21:25:00Z",
+         "price": -220,
+         "p": 0.671,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA395949406#2396821995_13L88808Q11649361331Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -220,
+          "FanDuel": -270,
+          "Fanatics": -275
+         },
+         "st": {
+          "pk": "NFL|00-0041042",
+          "col": 6,
+          "line": 19.5,
+          "side": "Over"
+         },
+         "result": "loss"
+        }
+       ],
+       "settled": "2026-12-14T00:54Z"
+      }
+     ],
+     "ended": "2026-12-14T00:54Z",
+     "lost": 15.13
+    },
+    {
+     "id": 3,
+     "started": "2026-12-14T00:54Z",
+     "status": "busted",
+     "balance": 0.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "won",
+       "picked": "2026-12-14T00:54Z",
+       "book": "DraftKings",
+       "p": 0.6576,
+       "ret": 1.495,
+       "legs": [
+        {
+         "sport": "NFL",
+         "day": "2026_wk14",
+         "id": "m-00-0034857-Pass-200",
+         "label": "Josh Allen 200+ pass yds",
+         "kind": "Milestone",
+         "game": "BUF @ GB",
+         "start": "2026-12-14T01:20:00Z",
+         "price": -202,
+         "p": 0.6576,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA396098235#2397577067_13L88808Q11625228795Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -202,
+          "Fanatics": -215,
+          "FanDuel": -215
+         },
+         "st": {
+          "pk": "NFL|00-0034857",
+          "col": 3,
+          "line": 199.5,
+          "side": "Over"
+         },
+         "result": "win"
+        }
+       ],
+       "paid": 1.495,
+       "settled": "2026-12-14T13:19Z"
+      },
+      {
+       "n": 2,
+       "stake": 14.95,
+       "status": "won",
+       "picked": "2026-12-14T13:19Z",
+       "book": "DraftKings",
+       "p": 0.603,
+       "ret": 1.4651,
+       "legs": [
+        {
+         "sport": "NFL",
+         "day": "2026_wk14",
+         "id": "m-00-0035640-Rec-30",
+         "label": "DK Metcalf 30+ rec yds",
+         "kind": "Milestone",
+         "game": "PIT @ JAX",
+         "start": "2026-12-15T01:15:00Z",
+         "price": -215,
+         "p": 0.603,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA396155370#2397809852_13L88808Q1628754404Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -215,
+          "Fanatics": -230,
+          "FanDuel": -230
+         },
+         "st": {
+          "pk": "NFL|00-0035640",
+          "col": 6,
+          "line": 29.5,
+          "side": "Over"
+         },
+         "result": "win"
+        }
+       ],
+       "paid": 1.4651,
+       "settled": "2026-12-15T13:19Z"
+      },
+      {
+       "n": 3,
+       "stake": 21.9,
+       "status": "lost",
+       "picked": "2026-12-15T13:19Z",
+       "book": "Fanatics",
+       "p": 0.6624,
+       "ret": 1.4878,
+       "legs": [
+        {
+         "sport": "NFL",
+         "day": "2026_wk15",
+         "id": "t-00-0036223",
+         "label": "Jonathan Taylor anytime TD",
+         "kind": "TD",
+         "game": "IND @ TEN",
+         "start": "2026-12-20T18:00:00Z",
+         "price": -205,
+         "p": 0.6624,
+         "book": "Fanatics",
+         "projected": false,
+         "note": null,
+         "sid": null,
+         "fx": "6175035:823760969:2023683787",
+         "fd": null,
+         "offers": {
+          "Fanatics": -205,
+          "DraftKings": -205
+         },
+         "st": {
+          "pk": "NFL|00-0036223",
+          "col": 7,
+          "line": 0.5,
+          "side": "Over"
+         },
+         "result": "loss"
+        }
+       ],
+       "settled": "2026-12-20T21:12Z"
+      }
+     ],
+     "ended": "2026-12-20T21:12Z",
+     "lost": 21.9
+    },
+    {
+     "id": 4,
+     "started": "2026-12-20T21:12Z",
+     "status": "busted",
+     "balance": 0.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "lost",
+       "picked": "2026-12-20T21:12Z",
+       "book": "DraftKings",
+       "p": 0.7411,
+       "ret": 1.4695,
+       "legs": [
+        {
+         "sport": "NFL",
+         "day": "2026_wk15",
+         "id": "m-00-0034348-Recs-2",
+         "label": "Courtland Sutton 2+ receptions",
+         "kind": "Milestone",
+         "game": "DEN @ LV",
+         "start": "2026-12-20T21:25:00Z",
+         "price": -213,
+         "p": 0.7411,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA397719897#2405064487_13L88808Q1-78964909Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -213,
+          "FanDuel": -260,
+          "Fanatics": -265
+         },
+         "st": {
+          "pk": "NFL|00-0034348",
+          "col": 5,
+          "line": 1.5,
+          "side": "Over"
+         },
+         "result": "loss"
+        }
+       ],
+       "settled": "2026-12-21T01:17Z"
+      }
+     ],
+     "ended": "2026-12-21T01:17Z",
+     "lost": 10.0
+    },
+    {
+     "id": 5,
+     "started": "2026-12-21T01:17Z",
+     "status": "busted",
+     "balance": 0.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "lost",
+       "picked": "2026-12-21T01:17Z",
+       "book": "DraftKings",
+       "p": 0.6823,
+       "ret": 1.4673,
+       "legs": [
+        {
+         "sport": "NFL",
+         "day": "2026_wk15",
+         "id": "m-00-0033873-Pass-200",
+         "label": "Patrick Mahomes 200+ pass yds",
+         "kind": "Milestone",
+         "game": "NE @ KC",
+         "start": "2026-12-22T01:15:00Z",
+         "price": -214,
+         "p": 0.6823,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA397615014#2404436752_13L88808Q11625228795Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -214,
+          "FanDuel": -245,
+          "Fanatics": -255
+         },
+         "st": {
+          "pk": "NFL|00-0033873",
+          "col": 3,
+          "line": 199.5,
+          "side": "Over"
+         },
+         "result": "loss"
+        }
+       ],
+       "settled": "2026-12-22T12:26Z"
+      }
+     ],
+     "ended": "2026-12-22T12:26Z",
+     "lost": 10.0
+    },
+    {
+     "id": 6,
+     "started": "2026-12-22T12:26Z",
+     "status": "busted",
+     "balance": 0.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "lost",
+       "picked": "2026-12-22T12:26Z",
+       "book": "DraftKings",
+       "p": 0.6429,
+       "ret": 1.5236,
+       "legs": [
+        {
+         "sport": "NFL",
+         "day": "2026_wk16",
+         "id": "m-00-0039163-Pass-200",
+         "label": "C.J. Stroud 200+ pass yds",
+         "kind": "Milestone",
+         "game": "HOU @ PHI",
+         "start": "2026-12-25T01:15:00Z",
+         "price": -191,
+         "p": 0.6429,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA399215210#2412507160_13L88808Q11625228795Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -191,
+          "FanDuel": -245
+         },
+         "st": {
+          "pk": "NFL|00-0039163",
+          "col": 3,
+          "line": 199.5,
+          "side": "Over"
+         },
+         "result": "loss"
+        }
+       ],
+       "settled": "2026-12-25T13:56Z"
+      }
+     ],
+     "ended": "2026-12-25T13:56Z",
+     "lost": 10.0
+    },
+    {
+     "id": 7,
+     "started": "2026-12-25T13:56Z",
+     "status": "live",
+     "balance": 32.58,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "won",
+       "picked": "2026-12-25T16:59Z",
+       "book": "FanDuel",
+       "p": 0.6621,
+       "ret": 1.543,
+       "legs": [
+        {
+         "sport": "NFL",
+         "day": "2026_wk16",
+         "id": "m-00-0034857-Pass-175",
+         "label": "Josh Allen 175+ pass yds",
+         "kind": "Milestone",
+         "game": "BUF @ DEN",
+         "start": "2026-12-25T21:30:00Z",
+         "price": -600,
+         "p": 0.8637,
+         "book": "FanDuel",
+         "projected": false,
+         "note": null,
+         "sid": null,
+         "fx": null,
+         "fd": "42.635984237:64189256",
+         "offers": {
+          "FanDuel": -600,
+          "Fanatics": -750
+         },
+         "st": {
+          "pk": "NFL|00-0034857",
+          "col": 3,
+          "line": 174.5,
+          "side": "Over"
+         },
+         "result": "win"
+        },
+        {
+         "sport": "NFL",
+         "day": "2026_wk16",
+         "id": "m-00-0039793-Recs-2",
+         "label": "AJ Barner 2+ receptions",
+         "kind": "Milestone",
+         "game": "LA @ SEA",
+         "start": "2026-12-26T01:15:00Z",
+         "price": -310,
+         "p": 0.7666,
+         "book": "FanDuel",
+         "projected": false,
+         "note": null,
+         "sid": null,
+         "fx": null,
+         "fd": "42.636007561:75834766",
+         "offers": {
+          "DraftKings": -279,
+          "FanDuel": -310,
+          "Fanatics": -320
+         },
+         "st": {
+          "pk": "NFL|00-0039793",
+          "col": 5,
+          "line": 1.5,
+          "side": "Over"
+         },
+         "result": "win"
+        }
+       ],
+       "manual": true,
+       "was": {
+        "labels": [
+         "Anthony Richardson 175+ pass yds"
+        ],
+        "book": "Fanatics",
+        "p": 0.7208,
+        "picked": "2026-12-25T13:56Z"
+       },
+       "paid": 1.543,
+       "settled": "2026-12-26T07:41Z"
+      },
+      {
+       "n": 2,
+       "stake": 15.43,
+       "status": "won",
+       "picked": "2026-12-26T07:41Z",
+       "book": "Fanatics",
+       "p": 0.7191,
+       "ret": 1.4545,
+       "legs": [
+        {
+         "sport": "NFL",
+         "day": "2026_wk16",
+         "id": "m-00-0039164-Pass-175",
+         "label": "Anthony Richardson 175+ pass yds",
+         "kind": "Milestone",
+         "game": "CIN @ IND",
+         "start": "2026-12-26T21:30:00Z",
+         "price": -220,
+         "p": 0.7191,
+         "book": "Fanatics",
+         "projected": false,
+         "note": null,
+         "sid": null,
+         "fx": "6255289:836839486:2053946959",
+         "fd": null,
+         "offers": {
+          "Fanatics": -220,
+          "FanDuel": -225
+         },
+         "st": {
+          "pk": "NFL|00-0039164",
+          "col": 3,
+          "line": 174.5,
+          "side": "Over"
+         },
+         "result": "win"
+        }
+       ],
+       "manual": true,
+       "paid": 1.4545,
+       "settled": "2026-12-27T00:35Z",
+       "note": "Restored by hand 2026-12-26: a 3:28 PM ET auto-switch moved this rung to Chase Brown (Questionable, then inactive); Thomas had Richardson."
+      },
+      {
+       "n": 3,
+       "stake": 22.44,
+       "status": "won",
+       "picked": "2026-12-27T06:32Z",
+       "book": "DraftKings",
+       "p": 0.6897,
+       "ret": 1.4519,
+       "legs": [
+        {
+         "sport": "NFL",
+         "day": "2026_wk16",
+         "id": "m-00-0040870-Rec-10",
+         "label": "Ja'Kobi Lane 10+ rec yds",
+         "kind": "Milestone",
+         "game": "CLE @ BAL",
+         "start": "2026-12-27T18:00:00Z",
+         "price": -551,
+         "p": 0.8438,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA399339313#2413211275_13L88808Q1-563917321Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -551,
+          "FanDuel": -750,
+          "Fanatics": -950
+         },
+         "st": {
+          "pk": "NFL|00-0040870",
+          "col": 6,
+          "line": 9.5,
+          "side": "Over"
+         },
+         "result": "win"
+        },
+        {
+         "sport": "NFL",
+         "day": "2026_wk16",
+         "id": "m-00-0033106-Pass-200",
+         "label": "Jared Goff 200+ pass yds",
+         "kind": "Milestone",
+         "game": "NYG @ DET",
+         "start": "2026-12-29T01:15:00Z",
+         "price": -437,
+         "p": 0.8174,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA399475628#2414046075_13L88808Q11625228795Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -437,
+          "FanDuel": -500,
+          "Fanatics": -650
+         },
+         "st": {
+          "pk": "NFL|00-0033106",
+          "col": 3,
+          "line": 199.5,
+          "side": "Over"
+         },
+         "result": "win"
+        }
+       ],
+       "manual": true,
+       "was": {
+        "labels": [
+         "Ladd McConkey Under 5.5 receptions"
+        ],
+        "book": "Fanatics",
+        "p": 0.7005,
+        "picked": "2026-12-27T00:31Z"
+       },
+       "paid": 1.4519,
+       "settled": "2026-12-29T13:55Z"
+      },
+      {
+       "n": 4,
+       "stake": 32.58,
+       "status": "ready",
+       "picked": "2026-12-30T20:14Z",
+       "book": "DraftKings",
+       "p": 0.7685,
+       "ret": 1.4608,
+       "legs": [
+        {
+         "sport": "NFL",
+         "day": "2026_wk17",
+         "id": "y-00-0036252-Recs-Over-0.5",
+         "label": "Michael Pittman Over 0.5 receptions",
+         "kind": "Recs",
+         "game": "PIT @ TEN",
+         "start": "2027-01-03T18:00:00Z",
+         "price": -217,
+         "p": 0.7685,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA400379219#2421156020_13L88808Q11748027846Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -217
+         },
+         "st": {
+          "pk": "NFL|00-0036252",
+          "col": 5,
+          "line": 0.5,
+          "side": "Over"
+         }
+        }
+       ],
+       "was": {
+        "labels": [
+         "Caleb Williams 225+ pass yds"
+        ],
+        "book": "FanDuel",
+        "p": 0.6881,
+        "picked": "2026-12-29T20:46Z"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "NBA": {
+   "ladders": [
+    {
+     "id": 1,
+     "started": "2026-12-06T20:43Z",
+     "status": "busted",
+     "balance": 0.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "lost",
+       "picked": "2026-12-06T20:43Z",
+       "book": "DraftKings",
+       "p": 0.7121,
+       "ret": 1.4045,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": "2026-12-06",
+         "id": "3908809-pts-alt18",
+         "label": "Donovan Mitchell 18+ points",
+         "kind": "Alt points",
+         "game": "ORL @ CLE",
+         "start": "2026-12-06T23:00:00Z",
+         "price": -553,
+         "p": 0.8491,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA395569479#2394852488_13L42648Q1-1088221744Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -553,
+          "Fanatics": -900
+         },
+         "st": {
+          "pk": "NBA|3908809",
+          "col": 3,
+          "line": 17.5,
+          "side": "Over"
+         },
+         "result": "win"
+        },
+        {
+         "sport": "NBA",
+         "day": "2026-12-06",
+         "id": "4432174-pts-alt8",
+         "label": "Cam Thomas 8+ points",
+         "kind": "Alt points",
+         "game": "MIL @ UTAH",
+         "start": "2026-12-06T22:00:00Z",
+         "price": -528,
+         "p": 0.8386,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA395684413#2395524790_13L42648Q1258387513Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -528,
+          "FanDuel": -600,
+          "Fanatics": -800
+         },
+         "st": {
+          "pk": "NBA|4432174",
+          "col": 3,
+          "line": 7.5,
+          "side": "Over"
+         },
+         "result": "loss"
+        }
+       ],
+       "settled": "2026-12-07T02:53Z"
+      }
+     ],
+     "ended": "2026-12-07T02:53Z",
+     "lost": 10.0
+    },
+    {
+     "id": 2,
+     "started": "2026-12-07T02:53Z",
+     "status": "busted",
+     "balance": 0.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "won",
+       "picked": "2026-12-07T19:53Z",
+       "book": "DraftKings",
+       "p": 0.729,
+       "ret": 1.4082,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": "2026-12-07",
+         "id": "5175737-ast-alt3",
+         "label": "Yaxel Lendeborg 3+ assists",
+         "kind": "Alt assists",
+         "game": "GS @ NO",
+         "start": "2026-12-08T01:00:00Z",
+         "price": -245,
+         "p": 0.729,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA395947484#2396812731_13L42648Q1-1776130718Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -245,
+          "FanDuel": -280,
+          "Fanatics": -340
+         },
+         "st": {
+          "pk": "NBA|5175737",
+          "col": 5,
+          "line": 2.5,
+          "side": "Over"
+         },
+         "result": "win"
+        }
+       ],
+       "paid": 1.4082,
+       "settled": "2026-12-08T04:13Z"
+      },
+      {
+       "n": 2,
+       "stake": 14.08,
+       "status": "lost",
+       "picked": "2026-12-08T19:51Z",
+       "book": "DraftKings",
+       "p": 0.7075,
+       "ret": 1.3891,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": "2026-12-08",
+         "id": "5149077-pts-alt6",
+         "label": "Kingston Flemings 6+ points",
+         "kind": "Alt points",
+         "game": "BOS @ ATL",
+         "start": "2026-12-09T00:00:00Z",
+         "price": -257,
+         "p": 0.7075,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA395984107#2397057018_13L42648Q1-1665381124Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -257,
+          "FanDuel": -270,
+          "Fanatics": -300
+         },
+         "st": {
+          "pk": "NBA|5149077",
+          "col": 3,
+          "line": 5.5,
+          "side": "Over"
+         },
+         "result": "loss"
+        }
+       ],
+       "settled": "2026-12-09T02:38Z"
+      }
+     ],
+     "ended": "2026-12-09T02:38Z",
+     "lost": 14.08
+    },
+    {
+     "id": 3,
+     "started": "2026-12-09T02:38Z",
+     "status": "busted",
+     "balance": 0.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "lost",
+       "picked": "2026-12-10T19:55Z",
+       "book": "DraftKings",
+       "p": 0.724,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": "2026-12-10",
+         "id": "4395712-ast-alt5",
+         "label": "Andrew Nembhard 5+ assists",
+         "kind": "Alt assists",
+         "game": "IND @ WSH",
+         "start": "2026-12-11T00:00:00Z",
+         "price": -260,
+         "p": 0.724,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA396492999#2399287222_13L42648Q1-1511404617Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -260,
+          "FanDuel": -310,
+          "Fanatics": -330
+         },
+         "st": {
+          "pk": "NBA|4395712",
+          "col": 5,
+          "line": 4.5,
+          "side": "Over"
+         },
+         "result": "loss"
+        }
+       ],
+       "settled": "2026-12-11T02:50Z"
+      }
+     ],
+     "ended": "2026-12-11T02:50Z",
+     "lost": 10.0
+    },
+    {
+     "id": 4,
+     "started": "2026-12-11T02:50Z",
+     "status": "busted",
+     "balance": 0.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "won",
+       "picked": "2026-12-11T02:50Z",
+       "book": "FanDuel",
+       "p": 0.7188,
+       "ret": 1.4,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": "2026-12-10",
+         "id": "4397002-pts-alt15",
+         "label": "Ayo Dosunmu 15+ points",
+         "kind": "Alt points",
+         "game": "MIN @ SAC",
+         "start": "2026-12-11T03:00:00Z",
+         "price": -250,
+         "p": 0.7188,
+         "book": "FanDuel",
+         "projected": false,
+         "note": null,
+         "sid": null,
+         "fx": null,
+         "fd": "42.632711723:26799196",
+         "offers": {
+          "FanDuel": -250,
+          "DraftKings": -263,
+          "Fanatics": -320
+         },
+         "st": {
+          "pk": "NBA|4397002",
+          "col": 3,
+          "line": 14.5,
+          "side": "Over"
+         },
+         "result": "win"
+        }
+       ],
+       "paid": 1.4,
+       "settled": "2026-12-11T13:16Z"
+      },
+      {
+       "n": 2,
+       "stake": 14.0,
+       "status": "won",
+       "picked": "2026-12-11T19:54Z",
+       "book": "FanDuel",
+       "p": 0.6849,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": "2026-12-11",
+         "id": "3078576-pts-alt10",
+         "label": "Derrick White 10+ points",
+         "kind": "Alt points",
+         "game": "SA @ BOS",
+         "start": "2026-12-12T01:00:00Z",
+         "price": -260,
+         "p": 0.6849,
+         "book": "FanDuel",
+         "projected": false,
+         "note": null,
+         "sid": null,
+         "fx": null,
+         "fd": "42.632987094:23197538",
+         "offers": {
+          "FanDuel": -260,
+          "Fanatics": -265,
+          "DraftKings": -271
+         },
+         "st": {
+          "pk": "NBA|3078576",
+          "col": 3,
+          "line": 9.5,
+          "side": "Over"
+         },
+         "result": "win"
+        }
+       ],
+       "paid": 1.3846,
+       "settled": "2026-12-12T04:02Z"
+      },
+      {
+       "n": 3,
+       "stake": 19.38,
+       "status": "lost",
+       "picked": "2026-12-12T19:59Z",
+       "book": "DraftKings",
+       "p": 0.7075,
+       "ret": 1.3802,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": "2026-12-12",
+         "id": "3062679-ast-alt4",
+         "label": "Josh Hart 4+ assists",
+         "kind": "Alt assists",
+         "game": "NY @ MIA",
+         "start": "2026-12-13T01:30:00Z",
+         "price": -263,
+         "p": 0.7075,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA397137109#2402057519_13L42648Q11039188610Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -263,
+          "FanDuel": -265,
+          "Fanatics": -300
+         },
+         "st": {
+          "pk": "NBA|3062679",
+          "col": 5,
+          "line": 3.5,
+          "side": "Over"
+         },
+         "result": "loss"
+        }
+       ],
+       "settled": "2026-12-13T13:15Z"
+      }
+     ],
+     "ended": "2026-12-13T13:15Z",
+     "lost": 19.38
+    },
+    {
+     "id": 5,
+     "started": "2026-12-13T13:15Z",
+     "status": "busted",
+     "balance": 0.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "won",
+       "picked": "2026-12-13T19:56Z",
+       "book": "FanDuel",
+       "p": 0.729,
+       "ret": 1.4167,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": "2026-12-13",
+         "id": "5174983-reb-alt8",
+         "label": "Aday Mara 8+ rebounds",
+         "kind": "Alt rebounds",
+         "game": "TOR @ OKC",
+         "start": "2026-12-13T20:30:00Z",
+         "price": -240,
+         "p": 0.729,
+         "book": "FanDuel",
+         "projected": false,
+         "note": null,
+         "sid": null,
+         "fx": null,
+         "fd": "42.633559066:94480205",
+         "offers": {
+          "FanDuel": -240,
+          "Fanatics": -340,
+          "DraftKings": -362
+         },
+         "st": {
+          "pk": "NBA|5174983",
+          "col": 4,
+          "line": 7.5,
+          "side": "Over"
+         },
+         "result": "win"
+        }
+       ],
+       "paid": 1.4167,
+       "settled": "2026-12-14T00:54Z"
+      },
+      {
+       "n": 2,
+       "stake": 14.17,
+       "status": "won",
+       "picked": "2026-12-14T00:54Z",
+       "book": "DraftKings",
+       "p": 0.6849,
+       "ret": 1.3817,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": "2026-12-13",
+         "id": "4395628-ast-alt3",
+         "label": "Zion Williamson 3+ assists",
+         "kind": "Alt assists",
+         "game": "NO @ SAC",
+         "start": "2026-12-14T02:00:00Z",
+         "price": -262,
+         "p": 0.6849,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA397423670#2403540784_13L42648Q1-1776130718Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -262,
+          "Fanatics": -265
+         },
+         "st": {
+          "pk": "NBA|4395628",
+          "col": 5,
+          "line": 2.5,
+          "side": "Over"
+         },
+         "result": "win"
+        }
+       ],
+       "paid": 1.3817,
+       "settled": "2026-12-14T13:15Z"
+      },
+      {
+       "n": 3,
+       "stake": 19.58,
+       "status": "won",
+       "picked": "2026-12-14T19:56Z",
+       "book": "DraftKings",
+       "p": 0.7075,
+       "ret": 1.3831,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": "2026-12-14",
+         "id": "4433287-pts-alt15",
+         "label": "Brandon Miller 15+ points",
+         "kind": "Alt points",
+         "game": "TOR @ CHA",
+         "start": "2026-12-15T00:00:00Z",
+         "price": -261,
+         "p": 0.7075,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA397636401#2404576996_13L42648Q11337895931Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -261,
+          "Fanatics": -300,
+          "FanDuel": -310
+         },
+         "st": {
+          "pk": "NBA|4433287",
+          "col": 3,
+          "line": 14.5,
+          "side": "Over"
+         },
+         "result": "win"
+        }
+       ],
+       "paid": 1.3831,
+       "settled": "2026-12-15T13:16Z"
+      },
+      {
+       "n": 4,
+       "stake": 27.08,
+       "status": "won",
+       "picked": "2026-12-15T19:59Z",
+       "book": "FanDuel",
+       "p": 0.6849,
+       "ret": 1.4,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": "2026-12-15",
+         "id": "4683021-ast-alt6",
+         "label": "Deni Avdija 6+ assists",
+         "kind": "Alt assists",
+         "game": "DEN @ POR",
+         "start": "2026-12-16T04:00:00Z",
+         "price": -250,
+         "p": 0.6849,
+         "book": "FanDuel",
+         "projected": false,
+         "note": null,
+         "sid": null,
+         "fx": null,
+         "fd": "42.634044662:27001685",
+         "offers": {
+          "FanDuel": -250,
+          "Fanatics": -265,
+          "DraftKings": -282
+         },
+         "st": {
+          "pk": "NBA|4683021",
+          "col": 5,
+          "line": 5.5,
+          "side": "Over"
+         },
+         "result": "win"
+        }
+       ],
+       "paid": 1.4,
+       "settled": "2026-12-16T13:15Z"
+      },
+      {
+       "n": 5,
+       "stake": 37.91,
+       "status": "lost",
+       "picked": "2026-12-16T19:56Z",
+       "book": "DraftKings",
+       "p": 0.7075,
+       "ret": 1.3953,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": "2026-12-16",
+         "id": "4871145-pts-alt10",
+         "label": "Josh Giddey 10+ points",
+         "kind": "Alt points",
+         "game": "UTAH @ CHI",
+         "start": "2026-12-17T01:00:00Z",
+         "price": -253,
+         "p": 0.7075,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA398040426#2406634309_13L42648Q1243631508Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -253,
+          "FanDuel": -260,
+          "Fanatics": -300
+         },
+         "st": {
+          "pk": "NBA|4871145",
+          "col": 3,
+          "line": 9.5,
+          "side": "Over"
+         },
+         "result": "loss"
+        }
+       ],
+       "settled": "2026-12-17T13:16Z"
+      }
+     ],
+     "ended": "2026-12-17T13:16Z",
+     "lost": 37.91
+    },
+    {
+     "id": 6,
+     "started": "2026-12-17T13:16Z",
+     "status": "busted",
+     "balance": 0.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "won",
+       "picked": "2026-12-17T19:55Z",
+       "book": "DraftKings",
+       "p": 0.7075,
+       "ret": 1.3876,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": "2026-12-17",
+         "id": "4278049-pts-alt10",
+         "label": "Daniel Gafford 10+ points",
+         "kind": "Alt points",
+         "game": "DAL @ PHI",
+         "start": "2026-12-18T00:00:00Z",
+         "price": -258,
+         "p": 0.7075,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA398316964#2407948587_13L42648Q1243631508Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -258,
+          "Fanatics": -300,
+          "FanDuel": -310
+         },
+         "st": {
+          "pk": "NBA|4278049",
+          "col": 3,
+          "line": 9.5,
+          "side": "Over"
+         },
+         "result": "win"
+        }
+       ],
+       "paid": 1.3876,
+       "settled": "2026-12-18T13:16Z"
+      },
+      {
+       "n": 2,
+       "stake": 13.88,
+       "status": "lost",
+       "picked": "2026-12-18T19:55Z",
+       "book": "DraftKings",
+       "p": 0.7075,
+       "ret": 1.495,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": "2026-12-18",
+         "id": "4397014-pts-alt10",
+         "label": "Quentin Grimes 10+ points",
+         "kind": "Alt points",
+         "game": "LAL @ MIN",
+         "start": "2026-12-19T01:00:00Z",
+         "price": -202,
+         "p": 0.7075,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA398534120#2408945101_13L42648Q1243631508Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -202,
+          "Fanatics": -300
+         },
+         "st": {
+          "pk": "NBA|4397014",
+          "col": 3,
+          "line": 9.5,
+          "side": "Over"
+         },
+         "result": "loss"
+        }
+       ],
+       "settled": "2026-12-19T13:16Z"
+      }
+     ],
+     "ended": "2026-12-19T13:16Z",
+     "lost": 13.88
+    },
+    {
+     "id": 7,
+     "started": "2026-12-19T13:16Z",
+     "status": "busted",
+     "balance": 0.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "won",
+       "picked": "2026-12-19T19:55Z",
+       "book": "DraftKings",
+       "p": 0.7075,
+       "ret": 1.3861,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": "2026-12-19",
+         "id": "4279888-ast-alt5",
+         "label": "Ja Morant 5+ assists",
+         "kind": "Alt assists",
+         "game": "POR @ CHA",
+         "start": "2026-12-19T23:00:00Z",
+         "price": -259,
+         "p": 0.7075,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA398754838#2410038544_13L42648Q1-1511404617Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -259,
+          "Fanatics": -300
+         },
+         "st": {
+          "pk": "NBA|4279888",
+          "col": 5,
+          "line": 4.5,
+          "side": "Over"
+         },
+         "result": "win"
+        }
+       ],
+       "paid": 1.3861,
+       "settled": "2026-12-20T13:16Z"
+      },
+      {
+       "n": 2,
+       "stake": 13.86,
+       "status": "won",
+       "picked": "2026-12-20T19:56Z",
+       "book": "DraftKings",
+       "p": 0.7075,
+       "ret": 1.3802,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": "2026-12-20",
+         "id": "4251-reb-alt4",
+         "label": "Paul George 4+ rebounds",
+         "kind": "Alt rebounds",
+         "game": "DET @ BOS",
+         "start": "2026-12-21T01:00:00Z",
+         "price": -263,
+         "p": 0.7075,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA398993134#2411302555_13L42648Q1-229357969Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -263,
+          "FanDuel": -295,
+          "Fanatics": -300
+         },
+         "st": {
+          "pk": "NBA|4251",
+          "col": 4,
+          "line": 3.5,
+          "side": "Over"
+         },
+         "result": "win"
+        }
+       ],
+       "paid": 1.3802,
+       "settled": "2026-12-21T13:16Z"
+      },
+      {
+       "n": 3,
+       "stake": 19.13,
+       "status": "lost",
+       "picked": "2026-12-21T19:56Z",
+       "book": "DraftKings",
+       "p": 0.7157,
+       "ret": 1.387,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": "2026-12-21",
+         "id": "5142620-pts-alt15",
+         "label": "Darius Acuff Jr. 15+ points",
+         "kind": "Alt points",
+         "game": "SAC @ ORL",
+         "start": "2026-12-22T00:00:00Z",
+         "price": -597,
+         "p": 0.8535,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA399281374#2412941543_13L42648Q11337895931Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -597,
+          "Fanatics": -950,
+          "FanDuel": -1000
+         },
+         "st": {
+          "pk": "NBA|5142620",
+          "col": 3,
+          "line": 14.5,
+          "side": "Over"
+         },
+         "result": "win"
+        },
+        {
+         "sport": "NBA",
+         "day": "2026-12-21",
+         "id": "4433247-pts-alt10",
+         "label": "Jonathan Kuminga 10+ points",
+         "kind": "Alt points",
+         "game": "PHX @ MIN",
+         "start": "2026-12-22T01:00:00Z",
+         "price": -532,
+         "p": 0.8386,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA399266679#2412861058_13L42648Q1243631508Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -532,
+          "Fanatics": -800,
+          "FanDuel": -950
+         },
+         "st": {
+          "pk": "NBA|4433247",
+          "col": 3,
+          "line": 9.5,
+          "side": "Over"
+         },
+         "result": "loss"
+        }
+       ],
+       "settled": "2026-12-22T12:26Z"
+      }
+     ],
+     "ended": "2026-12-22T12:26Z",
+     "lost": 19.13
+    },
+    {
+     "id": 8,
+     "started": "2026-12-22T12:26Z",
+     "status": "busted",
+     "balance": 0.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "won",
+       "picked": "2026-12-22T20:07Z",
+       "book": "FanDuel",
+       "p": 0.6951,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": "2026-12-22",
+         "id": "4997536-ast-alt2",
+         "label": "Gui Santos 2+ assists",
+         "kind": "Alt assists",
+         "game": "DAL @ GS",
+         "start": "2026-12-23T03:30:00Z",
+         "price": -260,
+         "p": 0.6951,
+         "book": "FanDuel",
+         "projected": false,
+         "note": null,
+         "sid": null,
+         "fx": null,
+         "fd": "42.636189757:59384323",
+         "offers": {
+          "FanDuel": -260,
+          "Fanatics": -280
+         },
+         "st": {
+          "pk": "NBA|4997536",
+          "col": 5,
+          "line": 1.5,
+          "side": "Over"
+         },
+         "result": "win"
+        }
+       ],
+       "paid": 1.3846,
+       "settled": "2026-12-23T11:51Z"
+      },
+      {
+       "n": 2,
+       "stake": 13.85,
+       "status": "won",
+       "picked": "2026-12-23T19:55Z",
+       "book": "DraftKings",
+       "p": 0.7075,
+       "ret": 1.4695,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": "2026-12-23",
+         "id": "3062679-pts-alt8",
+         "label": "Josh Hart 8+ points",
+         "kind": "Alt points",
+         "game": "UTAH @ NY",
+         "start": "2026-12-24T00:30:00Z",
+         "price": -213,
+         "p": 0.7075,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA399616247#2414762810_13L42648Q1258387513Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -213,
+          "Fanatics": -300
+         },
+         "st": {
+          "pk": "NBA|3062679",
+          "col": 3,
+          "line": 7.5,
+          "side": "Over"
+         },
+         "result": "win"
+        }
+       ],
+       "paid": 1.4695,
+       "settled": "2026-12-24T13:17Z"
+      },
+      {
+       "n": 3,
+       "stake": 20.35,
+       "status": "won",
+       "picked": "2026-12-25T19:55Z",
+       "book": "DraftKings",
+       "p": 0.6918,
+       "ret": 1.3906,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": "2026-12-25",
+         "id": "4397014-pts-alt15",
+         "label": "Quentin Grimes 15+ points",
+         "kind": "Alt points",
+         "game": "PHI @ LAL",
+         "start": "2026-12-25T22:00:00Z",
+         "price": -256,
+         "p": 0.6918,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA361457455#2251125983_13L42648Q11337895931Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -256,
+          "FanDuel": -265,
+          "Fanatics": -275
+         },
+         "st": {
+          "pk": "NBA|4397014",
+          "col": 3,
+          "line": 14.5,
+          "side": "Over"
+         },
+         "result": "win"
+        }
+       ],
+       "paid": 1.3906,
+       "settled": "2026-12-26T07:41Z"
+      },
+      {
+       "n": 4,
+       "stake": 28.3,
+       "status": "lost",
+       "picked": "2026-12-26T19:57Z",
+       "book": "DraftKings",
+       "p": 0.7075,
+       "ret": 1.4115,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": "2026-12-26",
+         "id": "4397140-pts-alt8",
+         "label": "Kevin Porter Jr. 8+ points",
+         "kind": "Alt points",
+         "game": "TOR @ ORL",
+         "start": "2026-12-27T00:00:00Z",
+         "price": -243,
+         "p": 0.7075,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA400034067#2416861687_13L42648Q1258387513Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -243,
+          "Fanatics": -300
+         },
+         "st": {
+          "pk": "NBA|4397140",
+          "col": 3,
+          "line": 7.5,
+          "side": "Over"
+         },
+         "result": "loss"
+        }
+       ],
+       "settled": "2026-12-27T05:39Z"
+      }
+     ],
+     "ended": "2026-12-27T05:39Z",
+     "lost": 28.3
+    },
+    {
+     "id": 9,
+     "started": "2026-12-27T05:39Z",
+     "status": "busted",
+     "balance": 0.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "won",
+       "picked": "2026-12-27T19:58Z",
+       "book": "FanDuel",
+       "p": 0.7188,
+       "ret": 1.5051,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": "2026-12-27",
+         "id": "5107157-pts-alt5",
+         "label": "Ryan Conwell 5+ points",
+         "kind": "Alt points",
+         "game": "CHA @ MIA",
+         "start": "2026-12-27T23:00:00Z",
+         "price": -198,
+         "p": 0.7188,
+         "book": "FanDuel",
+         "projected": false,
+         "note": null,
+         "sid": null,
+         "fx": null,
+         "fd": "42.637101094:66026808",
+         "offers": {
+          "FanDuel": -198,
+          "Fanatics": -320
+         },
+         "st": {
+          "pk": "NBA|5107157",
+          "col": 3,
+          "line": 4.5,
+          "side": "Over"
+         },
+         "result": "win"
+        }
+       ],
+       "paid": 1.5051,
+       "settled": "2026-12-28T01:26Z"
+      },
+      {
+       "n": 2,
+       "stake": 15.05,
+       "status": "lost",
+       "picked": "2026-12-28T01:26Z",
+       "book": "Fanatics",
+       "p": 0.6777,
+       "ret": 1.3922,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": "2026-12-27",
+         "id": "3907498-pts-alt5",
+         "label": "Matisse Thybulle 5+ points",
+         "kind": "Alt points",
+         "game": "MEM @ LAL",
+         "start": "2026-12-28T02:00:00Z",
+         "price": -255,
+         "p": 0.6777,
+         "book": "Fanatics",
+         "projected": false,
+         "note": null,
+         "sid": null,
+         "fx": "6355849:842030399:2065906773",
+         "fd": null,
+         "offers": {
+          "Fanatics": -255,
+          "FanDuel": -275
+         },
+         "st": {
+          "pk": "NBA|3907498",
+          "col": 3,
+          "line": 4.5,
+          "side": "Over"
+         },
+         "result": "loss"
+        }
+       ],
+       "settled": "2026-12-28T13:16Z"
+      }
+     ],
+     "ended": "2026-12-28T13:16Z",
+     "lost": 15.05
+    },
+    {
+     "id": 10,
+     "started": "2026-12-28T13:16Z",
+     "status": "busted",
+     "balance": 0.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "won",
+       "picked": "2026-12-28T19:56Z",
+       "book": "DraftKings",
+       "p": 0.729,
+       "ret": 1.3891,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": "2026-12-28",
+         "id": "4432158-pts-alt12",
+         "label": "Evan Mobley 12+ points",
+         "kind": "Alt points",
+         "game": "CLE @ BOS",
+         "start": "2026-12-29T01:00:00Z",
+         "price": -257,
+         "p": 0.729,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA400394958#2418680945_13L42648Q12000308824Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -257,
+          "Fanatics": -340,
+          "FanDuel": -360
+         },
+         "st": {
+          "pk": "NBA|4432158",
+          "col": 3,
+          "line": 11.5,
+          "side": "Over"
+         },
+         "result": "win"
+        }
+       ],
+       "paid": 1.3891,
+       "settled": "2026-12-29T03:24Z"
+      },
+      {
+       "n": 2,
+       "stake": 13.89,
+       "status": "won",
+       "picked": "2026-12-29T03:24Z",
+       "book": "DraftKings",
+       "p": 0.6849,
+       "ret": 1.431,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": "2026-12-28",
+         "id": "4431767-pts-alt8",
+         "label": "Christian Braun 8+ points",
+         "kind": "Alt points",
+         "game": "MIN @ DEN",
+         "start": "2026-12-29T03:30:00Z",
+         "price": -232,
+         "p": 0.6849,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA400422691#2418838902_13L42648Q1258387513Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -232,
+          "Fanatics": -265
+         },
+         "st": {
+          "pk": "NBA|4431767",
+          "col": 3,
+          "line": 7.5,
+          "side": "Over"
+         },
+         "result": "win"
+        }
+       ],
+       "paid": 1.431,
+       "settled": "2026-12-29T13:17Z"
+      },
+      {
+       "n": 3,
+       "stake": 19.88,
+       "status": "lost",
+       "picked": "2026-12-29T19:56Z",
+       "book": "DraftKings",
+       "p": 0.7075,
+       "ret": 1.4098,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": "2026-12-29",
+         "id": "4431736-pts-alt10",
+         "label": "Toumani Camara 10+ points",
+         "kind": "Alt points",
+         "game": "BKN @ POR",
+         "start": "2026-12-30T03:00:00Z",
+         "price": -244,
+         "p": 0.7075,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA400589696#2419703665_13L42648Q1243631508Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -244,
+          "Fanatics": -300,
+          "FanDuel": -310
+         },
+         "st": {
+          "pk": "NBA|4431736",
+          "col": 3,
+          "line": 9.5,
+          "side": "Over"
+         },
+         "result": "loss"
+        }
+       ],
+       "settled": "2026-12-30T13:17Z"
+      }
+     ],
+     "ended": "2026-12-30T13:17Z",
+     "lost": 19.88
+    },
+    {
+     "id": 11,
+     "started": "2026-12-30T13:17Z",
+     "status": "live",
+     "balance": 14.05,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "won",
+       "picked": "2026-12-30T19:57Z",
+       "book": "DraftKings",
+       "p": 0.724,
+       "ret": 1.4049,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": "2026-12-30",
+         "id": "2595516-pts-alt15",
+         "label": "Norman Powell 15+ points",
+         "kind": "Alt points",
+         "game": "BOS @ CHI",
+         "start": "2026-12-31T01:00:00Z",
+         "price": -247,
+         "p": 0.724,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA400734864#2420366026_13L42648Q11337895931Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -247,
+          "Fanatics": -330,
+          "FanDuel": -330
+         },
+         "st": {
+          "pk": "NBA|2595516",
+          "col": 3,
+          "line": 14.5,
+          "side": "Over"
+         },
+         "result": "win"
+        }
+       ],
+       "paid": 1.4049,
+       "settled": "2026-12-31T13:17Z"
+      },
+      {
+       "n": 2,
+       "stake": 14.05,
+       "status": "ready",
+       "picked": "2026-12-31T19:57Z",
+       "book": "FanDuel",
+       "p": 0.7075,
+       "ret": 1.4,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": "2026-12-31",
+         "id": "3032976-pts-alt10",
+         "label": "Rudy Gobert 10+ points",
+         "kind": "Alt points",
+         "game": "DEN @ MIN",
+         "start": "2026-12-31T21:00:00Z",
+         "price": -250,
+         "p": 0.7075,
+         "book": "FanDuel",
+         "projected": false,
+         "note": null,
+         "sid": null,
+         "fx": null,
+         "fd": "42.637800511:7582840",
+         "offers": {
+          "FanDuel": -250,
+          "DraftKings": -272,
+          "Fanatics": -300
+         },
+         "st": {
+          "pk": "NBA|3032976",
+          "col": 3,
+          "line": 9.5,
+          "side": "Over"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "NHL": {
+   "ladders": [
+    {
+     "id": 1,
+     "started": "2026-12-06T20:33Z",
+     "status": "busted",
+     "balance": 0.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "lost",
+       "picked": "2026-12-06T21:16Z",
+       "book": "DraftKings",
+       "p": 0.6998,
+       "ret": 1.4082,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": "2026-12-06",
+         "id": "8482077-sog-alt2",
+         "label": "Dylan Holloway 2+ shots",
+         "kind": "Alt shots",
+         "game": "NSH @ STL",
+         "start": "2026-12-06T22:00:00Z",
+         "price": -245,
+         "p": 0.6998,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA395559832#2394816234_13L42133Q1-2049213758Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -245,
+          "Fanatics": -275,
+          "FanDuel": -280
+         },
+         "st": {
+          "pk": "NHL|8482077",
+          "col": 3,
+          "line": 1.5,
+          "side": "Over"
+         },
+         "result": "loss"
+        }
+       ],
+       "settled": "2026-12-07T02:53Z"
+      }
+     ],
+     "ended": "2026-12-07T02:53Z",
+     "lost": 10.0
+    },
+    {
+     "id": 2,
+     "started": "2026-12-07T02:53Z",
+     "status": "busted",
+     "balance": 0.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "won",
+       "picked": "2026-12-07T21:17Z",
+       "book": "DraftKings",
+       "p": 0.6823,
+       "ret": 1.3835,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": "2026-12-07",
+         "id": "8482146-sog-alt1",
+         "label": "Luke Evangelista 1+ shots",
+         "kind": "Alt shots",
+         "game": "NJD @ NYR",
+         "start": "2026-12-08T00:00:00Z",
+         "price": -700,
+         "p": 0.8394,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA395854496#2396234681_13L42133Q1-1223955114Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -700,
+          "Fanatics": -800
+         },
+         "st": {
+          "pk": "NHL|8482146",
+          "col": 3,
+          "line": 0.5,
+          "side": "Over"
+         },
+         "result": "win"
+        },
+        {
+         "sport": "NHL",
+         "day": "2026-12-07",
+         "id": "8478440-sog-alt1",
+         "label": "Dylan Strome 1+ shots",
+         "kind": "Alt shots",
+         "game": "WSH @ VAN",
+         "start": "2026-12-08T02:00:00Z",
+         "price": -475,
+         "p": 0.8128,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA395856947#2396244581_13L42133Q1-1223955114Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -475,
+          "Fanatics": -525,
+          "FanDuel": -700
+         },
+         "st": {
+          "pk": "NHL|8478440",
+          "col": 3,
+          "line": 0.5,
+          "side": "Over"
+         },
+         "result": "win"
+        }
+       ],
+       "paid": 1.3835,
+       "settled": "2026-12-08T04:13Z"
+      },
+      {
+       "n": 2,
+       "stake": 13.83,
+       "status": "won",
+       "picked": "2026-12-08T21:17Z",
+       "book": "DraftKings",
+       "p": 0.7095,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": "2026-12-08",
+         "id": "8480039-sog-alt2",
+         "label": "Martin Necas 2+ shots",
+         "kind": "Alt shots",
+         "game": "COL @ STL",
+         "start": "2026-12-09T01:00:00Z",
+         "price": -260,
+         "p": 0.7095,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA396115219#2397649448_13L42133Q1-2049213758Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -260,
+          "Fanatics": -275,
+          "FanDuel": -310
+         },
+         "st": {
+          "pk": "NHL|8480039",
+          "col": 3,
+          "line": 1.5,
+          "side": "Over"
+         },
+         "result": "win"
+        }
+       ],
+       "paid": 1.3846,
+       "settled": "2026-12-09T04:04Z"
+      },
+      {
+       "n": 3,
+       "stake": 19.15,
+       "status": "won",
+       "picked": "2026-12-09T21:16Z",
+       "book": "DraftKings",
+       "p": 0.6923,
+       "ret": 1.3922,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": "2026-12-09",
+         "id": "8478420-sog-alt2",
+         "label": "Mikko Rantanen 2+ shots",
+         "kind": "Alt shots",
+         "game": "TOR @ DAL",
+         "start": "2026-12-10T00:30:00Z",
+         "price": -255,
+         "p": 0.6923,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA396322933#2398548596_13L42133Q1-2049213758Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -255,
+          "Fanatics": -275,
+          "FanDuel": -280
+         },
+         "st": {
+          "pk": "NHL|8478420",
+          "col": 3,
+          "line": 1.5,
+          "side": "Over"
+         },
+         "result": "win"
+        }
+       ],
+       "paid": 1.3922,
+       "settled": "2026-12-10T05:05Z"
+      },
+      {
+       "n": 4,
+       "stake": 26.66,
+       "status": "won",
+       "picked": "2026-12-10T21:18Z",
+       "book": "Fanatics",
+       "p": 0.7564,
+       "ret": 1.5263,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": "2026-12-10",
+         "id": "8480802-sog-Under",
+         "label": "Ryan McLeod Under 2.5 shots",
+         "kind": "Shots on goal",
+         "game": "EDM @ BUF",
+         "start": "2026-12-11T00:00:00Z",
+         "price": -190,
+         "p": 0.7564,
+         "book": "Fanatics",
+         "projected": false,
+         "note": null,
+         "sid": null,
+         "fx": "6190072:818075707:2010550596",
+         "fd": null,
+         "offers": {
+          "Fanatics": -190
+         },
+         "st": {
+          "pk": "NHL|8480802",
+          "col": 3,
+          "line": 2.5,
+          "side": "Under"
+         },
+         "result": "win"
+        }
+       ],
+       "paid": 1.5263,
+       "settled": "2026-12-11T02:50Z"
+      },
+      {
+       "n": 5,
+       "stake": 40.69,
+       "status": "lost",
+       "picked": "2026-12-11T21:16Z",
+       "book": "Fanatics",
+       "p": 0.6967,
+       "ret": 1.5263,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": "2026-12-11",
+         "id": "8480797-sog-Under",
+         "label": "Joel Farabee Under 2.5 shots",
+         "kind": "Shots on goal",
+         "game": "CGY @ PHI",
+         "start": "2026-12-12T00:00:00Z",
+         "price": -190,
+         "p": 0.6967,
+         "book": "Fanatics",
+         "projected": false,
+         "note": null,
+         "sid": null,
+         "fx": "6200636:818703295:2011983536",
+         "fd": null,
+         "offers": {
+          "Fanatics": -190,
+          "DraftKings": -190,
+          "FanDuel": -196
+         },
+         "st": {
+          "pk": "NHL|8480797",
+          "col": 3,
+          "line": 2.5,
+          "side": "Under"
+         },
+         "result": "loss"
+        }
+       ],
+       "settled": "2026-12-12T04:02Z"
+      }
+     ],
+     "ended": "2026-12-12T04:02Z",
+     "lost": 40.69
+    },
+    {
+     "id": 3,
+     "started": "2026-12-12T04:02Z",
+     "status": "busted",
+     "balance": 0.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "lost",
+       "picked": "2026-12-12T21:17Z",
+       "book": "DraftKings",
+       "p": 0.7098,
+       "ret": 1.3968,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": "2026-12-12",
+         "id": "8477935-sog-alt1",
+         "label": "Sam Bennett 1+ shots",
+         "kind": "Alt shots",
+         "game": "FLA @ DET",
+         "start": "2026-12-13T00:00:00Z",
+         "price": -700,
+         "p": 0.8623,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA397170783#2402251259_13L42133Q1-1223955114Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -700,
+          "Fanatics": -950,
+          "FanDuel": -1050
+         },
+         "st": {
+          "pk": "NHL|8477935",
+          "col": 3,
+          "line": 0.5,
+          "side": "Over"
+         },
+         "result": "loss"
+        },
+        {
+         "sport": "NHL",
+         "day": "2026-12-12",
+         "id": "8471214-sog-alt1",
+         "label": "Alex Ovechkin 1+ shots",
+         "kind": "Alt shots",
+         "game": "WSH @ COL",
+         "start": "2026-12-13T02:00:00Z",
+         "price": -450,
+         "p": 0.8231,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA397141963#2402089512_13L42133Q1-1223955114Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -450,
+          "Fanatics": -525
+         },
+         "st": {
+          "pk": "NHL|8471214",
+          "col": 3,
+          "line": 0.5,
+          "side": "Over"
+         },
+         "result": null
+        }
+       ],
+       "settled": "2026-12-13T03:00Z"
+      }
+     ],
+     "ended": "2026-12-13T03:00Z",
+     "lost": 10.0
+    },
+    {
+     "id": 4,
+     "started": "2026-12-13T03:00Z",
+     "status": "busted",
+     "balance": 0.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "lost",
+       "picked": "2026-12-13T21:16Z",
+       "book": "DraftKings",
+       "p": 0.6869,
+       "ret": 1.4762,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": "2026-12-13",
+         "id": "8484166-sog-alt2",
+         "label": "Adam Fantilli 2+ shots",
+         "kind": "Alt shots",
+         "game": "CBJ @ NYR",
+         "start": "2026-12-13T23:00:00Z",
+         "price": -210,
+         "p": 0.6869,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA397295189#2402824616_13L42133Q1-2049213758Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -210,
+          "Fanatics": -235,
+          "FanDuel": -235
+         },
+         "st": {
+          "pk": "NHL|8484166",
+          "col": 3,
+          "line": 1.5,
+          "side": "Over"
+         },
+         "result": "loss"
+        }
+       ],
+       "settled": "2026-12-14T13:16Z"
+      }
+     ],
+     "ended": "2026-12-14T13:16Z",
+     "lost": 10.0
+    },
+    {
+     "id": 5,
+     "started": "2026-12-14T13:16Z",
+     "status": "busted",
+     "balance": 0.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "lost",
+       "picked": "2026-12-14T21:17Z",
+       "book": "DraftKings",
+       "p": 0.7023,
+       "ret": 1.3922,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": "2026-12-14",
+         "id": "8475172-sog-alt2",
+         "label": "Nazem Kadri 2+ shots",
+         "kind": "Alt shots",
+         "game": "UTA @ COL",
+         "start": "2026-12-15T02:00:00Z",
+         "price": -255,
+         "p": 0.7023,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA397587368#2404279408_13L42133Q1-2049213758Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -255,
+          "FanDuel": -280,
+          "Fanatics": -285
+         },
+         "st": {
+          "pk": "NHL|8475172",
+          "col": 3,
+          "line": 1.5,
+          "side": "Over"
+         },
+         "result": "loss"
+        }
+       ],
+       "settled": "2026-12-15T13:14Z"
+      }
+     ],
+     "ended": "2026-12-15T13:14Z",
+     "lost": 10.0
+    },
+    {
+     "id": 6,
+     "started": "2026-12-15T13:14Z",
+     "status": "busted",
+     "balance": 0.0,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "won",
+       "picked": "2026-12-15T21:18Z",
+       "book": "DraftKings",
+       "p": 0.7269,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": "2026-12-15",
+         "id": "8477942-sog-alt1",
+         "label": "Kevin Fiala 1+ shots",
+         "kind": "Alt shots",
+         "game": "LAK @ DET",
+         "start": "2026-12-16T00:30:00Z",
+         "price": -650,
+         "p": 0.8575,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA397837579#2405675349_13L42133Q1-1223955114Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -650,
+          "FanDuel": -780,
+          "Fanatics": -800
+         },
+         "st": {
+          "pk": "NHL|8477942",
+          "col": 3,
+          "line": 0.5,
+          "side": "Over"
+         },
+         "result": "win"
+        },
+        {
+         "sport": "NHL",
+         "day": "2026-12-15",
+         "id": "8481559-sog-alt2",
+         "label": "Jack Hughes 2+ shots",
+         "kind": "Alt shots",
+         "game": "NYR @ NJD",
+         "start": "2026-12-16T00:00:00Z",
+         "price": -500,
+         "p": 0.8477,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA397831385#2405648958_13L42133Q1-2049213758Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -500,
+          "Fanatics": -800,
+          "FanDuel": -900
+         },
+         "st": {
+          "pk": "NHL|8481559",
+          "col": 3,
+          "line": 1.5,
+          "side": "Over"
+         },
+         "result": "win"
+        }
+       ],
+       "paid": 1.3846,
+       "settled": "2026-12-16T04:51Z"
+      },
+      {
+       "n": 2,
+       "stake": 13.85,
+       "status": "lost",
+       "picked": "2026-12-16T21:17Z",
+       "book": "Fanatics",
+       "p": 0.7095,
+       "ret": 1.4348,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": "2026-12-16",
+         "id": "8475200-sog-Under",
+         "label": "Dmitry Orlov Under 1.5 shots",
+         "kind": "Shots on goal",
+         "game": "SJS @ VGK",
+         "start": "2026-12-17T03:00:00Z",
+         "price": -230,
+         "p": 0.7095,
+         "book": "Fanatics",
+         "projected": false,
+         "note": null,
+         "sid": null,
+         "fx": "6253355:826601263:2030312465",
+         "fd": null,
+         "offers": {
+          "Fanatics": -230,
+          "DraftKings": -235
+         },
+         "st": {
+          "pk": "NHL|8475200",
+          "col": 3,
+          "line": 1.5,
+          "side": "Under"
+         },
+         "result": "loss"
+        }
+       ],
+       "settled": "2026-12-17T13:18Z"
+      }
+     ],
+     "ended": "2026-12-17T13:18Z",
+     "lost": 13.85
+    },
+    {
+     "id": 7,
+     "started": "2026-12-17T13:18Z",
+     "status": "busted",
+     "balance": 0.0,
+     "cashed": 10.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "won",
+       "picked": "2026-12-17T21:17Z",
+       "book": "Fanatics",
+       "p": 0.7101,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": "2026-12-17",
+         "id": "8484166-sog-alt2",
+         "label": "Adam Fantilli 2+ shots",
+         "kind": "Alt shots",
+         "game": "SEA @ CBJ",
+         "start": "2026-12-18T00:00:00Z",
+         "price": -260,
+         "p": 0.7101,
+         "book": "Fanatics",
+         "projected": false,
+         "note": null,
+         "sid": null,
+         "fx": "6260988:828222105:2034048848",
+         "fd": null,
+         "offers": {
+          "Fanatics": -260,
+          "DraftKings": -270,
+          "FanDuel": -280
+         },
+         "st": {
+          "pk": "NHL|8484166",
+          "col": 3,
+          "line": 1.5,
+          "side": "Over"
+         },
+         "result": "win"
+        }
+       ],
+       "paid": 1.3846,
+       "settled": "2026-12-18T13:17Z"
+      },
+      {
+       "n": 2,
+       "stake": 13.85,
+       "status": "won",
+       "picked": "2026-12-18T21:17Z",
+       "book": "DraftKings",
+       "p": 0.7147,
+       "ret": 1.3922,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": "2026-12-18",
+         "id": "8478483-sog-alt2",
+         "label": "Mitch Marner 2+ shots",
+         "kind": "Alt shots",
+         "game": "NYI @ VGK",
+         "start": "2026-12-19T03:00:00Z",
+         "price": -255,
+         "p": 0.7147,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA398476437#2408706243_13L42133Q1-2049213758Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -255,
+          "Fanatics": -275,
+          "FanDuel": -310
+         },
+         "st": {
+          "pk": "NHL|8478483",
+          "col": 3,
+          "line": 1.5,
+          "side": "Over"
+         },
+         "result": "win"
+        }
+       ],
+       "paid": 1.3922,
+       "settled": "2026-12-19T13:17Z"
+      },
+      {
+       "n": 3,
+       "stake": 19.28,
+       "status": "won",
+       "picked": "2026-12-19T21:16Z",
+       "book": "DraftKings",
+       "p": 0.6988,
+       "ret": 1.4167,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": "2026-12-19",
+         "id": "8484166-sog-alt2",
+         "label": "Adam Fantilli 2+ shots",
+         "kind": "Alt shots",
+         "game": "LAK @ CBJ",
+         "start": "2026-12-20T00:00:00Z",
+         "price": -240,
+         "p": 0.6988,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA398740327#2409942318_13L42133Q1-2049213758Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -240,
+          "Fanatics": -275,
+          "FanDuel": -290
+         },
+         "st": {
+          "pk": "NHL|8484166",
+          "col": 3,
+          "line": 1.5,
+          "side": "Over"
+         },
+         "result": "win"
+        }
+       ],
+       "paid": 1.4167,
+       "settled": "2026-12-20T13:17Z"
+      },
+      {
+       "n": 4,
+       "stake": 27.31,
+       "status": "won",
+       "picked": "2026-12-20T21:16Z",
+       "book": "DraftKings",
+       "p": 0.7314,
+       "ret": 1.4082,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": "2026-12-20",
+         "id": "8477960-sog-alt2",
+         "label": "Adrian Kempe 2+ shots",
+         "kind": "Alt shots",
+         "game": "LAK @ BUF",
+         "start": "2026-12-20T23:00:00Z",
+         "price": -245,
+         "p": 0.7314,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA398901458#2410791693_13L42133Q1-2049213758Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -245,
+          "FanDuel": -280,
+          "Fanatics": -300
+         },
+         "st": {
+          "pk": "NHL|8477960",
+          "col": 3,
+          "line": 1.5,
+          "side": "Over"
+         },
+         "result": "win"
+        }
+       ],
+       "paid": 1.4082,
+       "settled": "2026-12-21T13:17Z"
+      },
+      {
+       "n": 5,
+       "stake": 38.46,
+       "status": "won",
+       "picked": "2026-12-21T21:17Z",
+       "book": "DraftKings",
+       "p": 0.6978,
+       "ret": 1.5405,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": "2026-12-21",
+         "id": "8484803-sog-Under",
+         "label": "Trevor Connelly Under 2.5 shots",
+         "kind": "Shots on goal",
+         "game": "CAR @ VGK",
+         "start": "2026-12-22T03:00:00Z",
+         "price": -185,
+         "p": 0.6978,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA399273410#2412898807_15L42133Q11542364575Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -185,
+          "Fanatics": -190
+         },
+         "st": {
+          "pk": "NHL|8484803",
+          "col": 3,
+          "line": 2.5,
+          "side": "Under"
+         },
+         "result": "win"
+        }
+       ],
+       "paid": 1.5405,
+       "settled": "2026-12-22T12:26Z",
+       "cash_out": 10.0
+      },
+      {
+       "n": 6,
+       "stake": 49.25,
+       "status": "won",
+       "picked": "2026-12-22T21:17Z",
+       "book": "DraftKings",
+       "p": 0.7077,
+       "ret": 1.4,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": "2026-12-22",
+         "id": "8479705-sog-alt1",
+         "label": "Jeffrey Viel 1+ shots",
+         "kind": "Alt shots",
+         "game": "STL @ TBL",
+         "start": "2026-12-23T00:00:00Z",
+         "price": -250,
+         "p": 0.7077,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA399449177#2413887745_13L42133Q1-1223955114Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -250,
+          "Fanatics": -300
+         },
+         "st": {
+          "pk": "NHL|8479705",
+          "col": 3,
+          "line": 0.5,
+          "side": "Over"
+         },
+         "result": "win"
+        }
+       ],
+       "paid": 1.4,
+       "settled": "2026-12-23T01:18Z"
+      },
+      {
+       "n": 7,
+       "stake": 68.95,
+       "status": "won",
+       "picked": "2026-12-23T01:18Z",
+       "book": "Fanatics",
+       "p": 0.6835,
+       "ret": 1.4082,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": "2026-12-22",
+         "id": "8484227-sog-alt2",
+         "label": "Will Smith 2+ shots",
+         "kind": "Alt shots",
+         "game": "SJS @ SEA",
+         "start": "2026-12-23T02:40:00Z",
+         "price": -245,
+         "p": 0.6835,
+         "book": "Fanatics",
+         "projected": false,
+         "note": null,
+         "sid": null,
+         "fx": "6307794:835950345:2051864323",
+         "fd": null,
+         "offers": {
+          "Fanatics": -245,
+          "DraftKings": -250,
+          "FanDuel": -255
+         },
+         "st": {
+          "pk": "NHL|8484227",
+          "col": 3,
+          "line": 1.5,
+          "side": "Over"
+         },
+         "result": "win"
+        }
+       ],
+       "paid": 1.4082,
+       "settled": "2026-12-23T11:51Z"
+      },
+      {
+       "n": 8,
+       "stake": 97.1,
+       "status": "won",
+       "picked": "2026-12-26T21:18Z",
+       "book": "DraftKings",
+       "p": 0.706,
+       "ret": 1.5556,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": "2026-12-26",
+         "id": "8475745-sog-Under",
+         "label": "Charlie Coyle Under 2.5 shots",
+         "kind": "Shots on goal",
+         "game": "CBJ @ WSH",
+         "start": "2026-12-27T01:00:00Z",
+         "price": -180,
+         "p": 0.706,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA399843028#2416500284_15L42133Q11542364575Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -180,
+          "Fanatics": -200
+         },
+         "st": {
+          "pk": "NHL|8475745",
+          "col": 3,
+          "line": 2.5,
+          "side": "Under"
+         },
+         "result": "win"
+        }
+       ],
+       "paid": 1.5556,
+       "settled": "2026-12-27T05:39Z"
+      },
+      {
+       "n": 9,
+       "stake": 151.05,
+       "status": "won",
+       "picked": "2026-12-27T21:16Z",
+       "book": "DraftKings",
+       "p": 0.7106,
+       "ret": 1.4082,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": "2026-12-27",
+         "id": "8481604-sog-alt2",
+         "label": "Pavel Dorofeyev 2+ shots",
+         "kind": "Alt shots",
+         "game": "NYR @ STL",
+         "start": "2026-12-27T22:00:00Z",
+         "price": -245,
+         "p": 0.7106,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA400132564#2417273465_13L42133Q1-2049213758Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -245,
+          "Fanatics": -260,
+          "FanDuel": -260
+         },
+         "st": {
+          "pk": "NHL|8481604",
+          "col": 3,
+          "line": 1.5,
+          "side": "Over"
+         },
+         "result": "win"
+        }
+       ],
+       "paid": 1.4082,
+       "settled": "2026-12-28T01:26Z"
+      },
+      {
+       "n": 10,
+       "stake": 212.71,
+       "status": "lost",
+       "picked": "2026-12-28T21:17Z",
+       "book": "DraftKings",
+       "p": 0.7036,
+       "ret": 1.3835,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": "2026-12-28",
+         "id": "8471214-sog-alt1",
+         "label": "Alex Ovechkin 1+ shots",
+         "kind": "Alt shots",
+         "game": "EDM @ WSH",
+         "start": "2026-12-29T00:00:00Z",
+         "price": -700,
+         "p": 0.8565,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA400318473#2418264882_13L42133Q1-1223955114Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -700,
+          "Fanatics": -800
+         },
+         "st": {
+          "pk": "NHL|8471214",
+          "col": 3,
+          "line": 0.5,
+          "side": "Over"
+         },
+         "result": "win"
+        },
+        {
+         "sport": "NHL",
+         "day": "2026-12-28",
+         "id": "8480748-sog-alt1",
+         "label": "Kiefer Sherwood 1+ shots",
+         "kind": "Alt shots",
+         "game": "SJS @ WPG",
+         "start": "2026-12-29T01:00:00Z",
+         "price": -475,
+         "p": 0.8215,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA400319741#2418268193_13L42133Q1-1223955114Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -475,
+          "Fanatics": -525
+         },
+         "st": {
+          "pk": "NHL|8480748",
+          "col": 3,
+          "line": 0.5,
+          "side": "Over"
+         },
+         "result": "loss"
+        }
+       ],
+       "settled": "2026-12-29T03:24Z"
+      }
+     ],
+     "ended": "2026-12-29T03:24Z",
+     "lost": 212.71
+    },
+    {
+     "id": 8,
+     "started": "2026-12-29T03:24Z",
+     "status": "live",
+     "balance": 23.1,
+     "cashed": 0.0,
+     "rungs": [
+      {
+       "n": 1,
+       "stake": 10.0,
+       "status": "won",
+       "picked": "2026-12-30T01:35Z",
+       "book": "DraftKings",
+       "p": 0.6972,
+       "ret": 1.5405,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": "2026-12-29",
+         "id": "8481641-sog-Under",
+         "label": "Joel Kiviranta Under 1.5 shots",
+         "kind": "Shots",
+         "game": "DAL @ OTT",
+         "start": "2026-12-30T00:00:00Z",
+         "price": -185,
+         "p": 0.6972,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA400516089#2420149867_15L42133Q11425790173Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -185,
+          "Fanatics": -185
+         },
+         "st": {
+          "pk": "NHL|8481641",
+          "col": 3,
+          "line": 1.5,
+          "side": "Under"
+         },
+         "result": "win"
+        }
+       ],
+       "was": {
+        "labels": [
+         "Nathan MacKinnon 2+ shots",
+         "Mason Marchment 1+ shots"
+        ],
+        "book": "DraftKings",
+        "p": 0.7009,
+        "picked": "2026-12-29T21:17Z"
+       },
+       "manual": true,
+       "late": {
+        "games": [
+         "DAL @ OTT"
+        ],
+        "at": "2026-12-30T01:35Z",
+        "note": "DAL @ OTT was midway through the 2nd period (Kiviranta 0 shots so far). Earlier pick MacKinnon + Marchment: SJS @ CGY under way, neither leg decided."
+       },
+       "paid": 1.5405,
+       "settled": "2026-12-30T02:59Z"
+      },
+      {
+       "n": 2,
+       "stake": 15.4,
+       "status": "won",
+       "picked": "2026-12-30T23:42Z",
+       "book": "Fanatics",
+       "p": 0.6621,
+       "ret": 1.5,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": "2026-12-30",
+         "id": "8482730-sog-Under",
+         "label": "Brandt Clarke Under 2.5 shots",
+         "kind": "Shots",
+         "game": "TOR @ LAK",
+         "start": "2026-12-31T03:00:00Z",
+         "price": -200,
+         "p": 0.6621,
+         "book": "Fanatics",
+         "projected": false,
+         "note": null,
+         "sid": null,
+         "fx": "6369809:845400034:2073911705",
+         "fd": null,
+         "offers": {
+          "Fanatics": -200,
+          "DraftKings": -180
+         },
+         "st": {
+          "pk": "NHL|8482730",
+          "col": 3,
+          "line": 2.5,
+          "side": "Under"
+         },
+         "result": "win"
+        }
+       ],
+       "was": {
+        "labels": [
+         "Aaron Ekblad 1+ shots"
+        ],
+        "book": "DraftKings",
+        "p": 0.7083,
+        "picked": "2026-12-30T21:18Z"
+       },
+       "manual": true,
+       "paid": 1.5,
+       "settled": "2026-12-31T13:18Z"
+      },
+      {
+       "n": 3,
+       "stake": 23.1,
+       "status": "projected",
+       "picked": "2026-12-31T19:57Z",
+       "book": "Fanatics",
+       "p": 0.6729,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": null,
+         "id": "proj-8478401-sog-1",
+         "label": "Pavel Zacha 1+ shots",
+         "kind": "Alt shots",
+         "game": "BOS @ CHI",
+         "start": "2027-01-01T20:00:00Z",
+         "price": -260,
+         "p": 0.6729,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 1.2 shots vs CHI",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
