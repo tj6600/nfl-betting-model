@@ -2101,7 +2101,7 @@
       {
        "n": 2,
        "stake": 14.05,
-       "status": "ready",
+       "status": "placed",
        "picked": "2026-12-31T19:57Z",
        "book": "FanDuel",
        "p": 0.7075,
@@ -2133,7 +2133,8 @@
           "col": 3,
           "line": 9.5,
           "side": "Over"
-         }
+         },
+         "result": null
         }
        ]
       }
@@ -3320,30 +3321,66 @@
       {
        "n": 3,
        "stake": 23.1,
-       "status": "projected",
-       "picked": "2026-12-31T19:57Z",
-       "book": "Fanatics",
-       "p": 0.6729,
+       "status": "ready",
+       "picked": "2026-12-31T21:17Z",
+       "book": "DraftKings",
+       "p": 0.6978,
        "ret": 1.3846,
        "legs": [
         {
          "sport": "NHL",
-         "day": null,
-         "id": "proj-8478401-sog-1",
-         "label": "Pavel Zacha 1+ shots",
+         "day": "2026-12-31",
+         "id": "8481068-sog-alt1",
+         "label": "Yegor Sharangovich 1+ shots",
          "kind": "Alt shots",
-         "game": "BOS @ CHI",
-         "start": "2027-01-01T20:00:00Z",
-         "price": -260,
-         "p": 0.6729,
-         "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 1.2 shots vs CHI",
-         "sid": null,
+         "game": "WPG @ CGY",
+         "start": "2027-01-01T01:00:00Z",
+         "price": -650,
+         "p": 0.843,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA400945056#2421538113_13L42133Q1-1223955114Q20",
          "fx": null,
          "fd": null,
-         "offers": null,
-         "st": null
+         "offers": {
+          "DraftKings": -650,
+          "Fanatics": -700
+         },
+         "st": {
+          "pk": "NHL|8481068",
+          "col": 3,
+          "line": 0.5,
+          "side": "Over"
+         }
+        },
+        {
+         "sport": "NHL",
+         "day": "2026-12-31",
+         "id": "8486171-sog-alt1",
+         "label": "T.J. Hughes 1+ shots",
+         "kind": "Alt shots",
+         "game": "COL @ UTA",
+         "start": "2026-12-31T23:00:00Z",
+         "price": -500,
+         "p": 0.8278,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA400944223#2421534486_13L42133Q1-1223955114Q20",
+         "fx": null,
+         "fd": null,
+         "offers": {
+          "DraftKings": -500,
+          "FanDuel": -580,
+          "Fanatics": -600
+         },
+         "st": {
+          "pk": "NHL|8486171",
+          "col": 3,
+          "line": 0.5,
+          "side": "Over"
+         }
         }
        ]
       }
