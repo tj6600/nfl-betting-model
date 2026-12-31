@@ -2053,13 +2053,13 @@
      "id": 11,
      "started": "2026-12-30T13:17Z",
      "status": "live",
-     "balance": 10.0,
+     "balance": 14.05,
      "cashed": 0.0,
      "rungs": [
       {
        "n": 1,
        "stake": 10.0,
-       "status": "ready",
+       "status": "won",
        "picked": "2026-12-30T19:57Z",
        "book": "DraftKings",
        "p": 0.724,
@@ -2091,7 +2091,40 @@
           "col": 3,
           "line": 14.5,
           "side": "Over"
-         }
+         },
+         "result": "win"
+        }
+       ],
+       "paid": 1.4049,
+       "settled": "2026-12-31T13:17Z"
+      },
+      {
+       "n": 2,
+       "stake": 14.05,
+       "status": "projected",
+       "picked": "2026-12-31T13:18Z",
+       "book": "Fanatics",
+       "p": 0.6737,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": null,
+         "id": "proj-4576087-pts-10",
+         "label": "Peyton Watson 10+ points",
+         "kind": "Alt points",
+         "game": "LAC @ CLE",
+         "start": "2026-12-31T20:00:00Z",
+         "price": -260,
+         "p": 0.6737,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 11.8 points vs LAC",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
         }
        ]
       }
@@ -3164,7 +3197,7 @@
      "id": 8,
      "started": "2026-12-29T03:24Z",
      "status": "live",
-     "balance": 15.4,
+     "balance": 23.1,
      "cashed": 0.0,
      "rungs": [
       {
@@ -3228,7 +3261,7 @@
       {
        "n": 2,
        "stake": 15.4,
-       "status": "ready",
+       "status": "won",
        "picked": "2026-12-30T23:42Z",
        "book": "Fanatics",
        "p": 0.6621,
@@ -3260,7 +3293,7 @@
           "line": 2.5,
           "side": "Under"
          },
-         "result": null
+         "result": "win"
         }
        ],
        "was": {
@@ -3271,7 +3304,39 @@
         "p": 0.7083,
         "picked": "2026-12-30T21:18Z"
        },
-       "manual": true
+       "manual": true,
+       "paid": 1.5,
+       "settled": "2026-12-31T13:18Z"
+      },
+      {
+       "n": 3,
+       "stake": 23.1,
+       "status": "projected",
+       "picked": "2026-12-31T13:18Z",
+       "book": "Fanatics",
+       "p": 0.6729,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": null,
+         "id": "proj-8478401-sog-1",
+         "label": "Pavel Zacha 1+ shots",
+         "kind": "Alt shots",
+         "game": "BOS @ CHI",
+         "start": "2027-01-01T20:00:00Z",
+         "price": -260,
+         "p": 0.6729,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 1.2 shots vs CHI",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
+        }
+       ]
       }
      ]
     }

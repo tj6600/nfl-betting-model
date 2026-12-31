@@ -41,48 +41,49 @@
   "2026-12-26",
   "2026-12-27",
   "2026-12-28",
-  "2026-12-29"
+  "2026-12-29",
+  "2026-12-30"
  ],
  "groups": [
   {
    "group": "Board winner picks",
-   "bets": 283,
-   "won": 163,
+   "bets": 287,
+   "won": 167,
    "lost": 120,
-   "hit": 0.5759717314487632,
-   "exp_hit": 0.5825303886925796,
-   "units": -16.18,
-   "roi": -0.05718130425602061
+   "hit": 0.5818815331010453,
+   "exp_hit": 0.5823797909407666,
+   "units": -13.38,
+   "roi": -0.04663158899739677
   },
   {
    "group": "Value legs",
-   "bets": 249,
-   "won": 140,
-   "lost": 109,
-   "hit": 0.5622489959839357,
-   "exp_hit": 0.5796200803212852,
-   "units": 6.68,
-   "roi": 0.026821054762143963
+   "bets": 256,
+   "won": 145,
+   "lost": 111,
+   "hit": 0.56640625,
+   "exp_hit": 0.5806703125,
+   "units": 8.02,
+   "roi": 0.0313203895521521
   },
   {
    "group": "Prop leans with an edge (shots + saves)",
-   "bets": 1024,
-   "won": 522,
-   "lost": 502,
-   "hit": 0.509765625,
-   "exp_hit": 0.5451373046875,
-   "units": -24.75,
-   "roi": -0.024165419251222335
+   "bets": 1041,
+   "won": 531,
+   "lost": 510,
+   "hit": 0.5100864553314121,
+   "exp_hit": 0.5455818443804036,
+   "units": -25.6,
+   "roi": -0.02459150011298172
   },
   {
    "group": "Shots on goal leans with an edge",
-   "bets": 951,
-   "won": 484,
-   "lost": 467,
-   "hit": 0.508937960042061,
-   "exp_hit": 0.5438709779179811,
-   "units": -21.81,
-   "roi": -0.022928636290353216
+   "bets": 968,
+   "won": 493,
+   "lost": 475,
+   "hit": 0.5092975206611571,
+   "exp_hit": 0.5443712809917356,
+   "units": -22.66,
+   "roi": -0.023408569645132445
   },
   {
    "group": "Saves leans with an edge",
@@ -96,13 +97,13 @@
   },
   {
    "group": "Puck line leans with an edge",
-   "bets": 11,
+   "bets": 12,
    "won": 4,
-   "lost": 7,
-   "hit": 0.36363636363636365,
-   "exp_hit": 0.38896363636363634,
-   "units": -1.33,
-   "roi": -0.12121212121212123
+   "lost": 8,
+   "hit": 0.3333333333333333,
+   "exp_hit": 0.391575,
+   "units": -2.33,
+   "roi": -0.19444444444444445
   },
   {
    "group": "Total leans with an edge",
@@ -116,13 +117,13 @@
   },
   {
    "group": "Tracked only: away underdog +1.5 (moneyline +100 to +140)",
-   "bets": 97,
-   "won": 67,
+   "bets": 98,
+   "won": 68,
    "lost": 30,
-   "hit": 0.6907216494845361,
-   "exp_hit": 0.6506917525773197,
-   "units": 1.34,
-   "roi": 0.013810352248445543
+   "hit": 0.6938775510204082,
+   "exp_hit": 0.6499673469387757,
+   "units": 1.88,
+   "roi": 0.0191851500881608
   },
   {
    "group": "Tracked only: Under when the home team played yesterday",
@@ -136,117 +137,117 @@
   },
   {
    "group": "Tracked: big-underdog shooters, main shots Unders",
-   "bets": 849,
-   "won": 452,
-   "lost": 397,
-   "hit": 0.5323910482921084,
-   "exp_hit": 0.533789281507656,
-   "units": -6.1,
-   "roi": -0.007182118839380146
+   "bets": 862,
+   "won": 457,
+   "lost": 405,
+   "hit": 0.5301624129930395,
+   "exp_hit": 0.5346414153132251,
+   "units": -10.92,
+   "roi": -0.012669619452699316
   },
   {
    "group": "Tracked: big-underdog shooters, shots Overs (kept out of suggestions)",
-   "bets": 2294,
-   "won": 1445,
-   "lost": 849,
-   "hit": 0.6299040976460332,
-   "exp_hit": 0.62602925021796,
-   "units": -209.24,
-   "roi": -0.0912104428530001
+   "bets": 2332,
+   "won": 1471,
+   "lost": 861,
+   "hit": 0.6307890222984562,
+   "exp_hit": 0.6257505145797598,
+   "units": -208.46,
+   "roi": -0.08939296009559113
   }
  ],
  "latest_day": {
-  "day": "2026-12-29",
-  "props_won": 15,
-  "props_lost": 15,
-  "picks_won": 7,
-  "picks_lost": 4
+  "day": "2026-12-30",
+  "props_won": 9,
+  "props_lost": 8,
+  "picks_won": 4,
+  "picks_lost": 0
  },
  "calibration": [
   {
    "bucket": "0-45%",
-   "n": 3180,
-   "said": 0.4028863836477987,
-   "hit": 0.4059748427672956
+   "n": 3228,
+   "said": 0.4027178128872367,
+   "hit": 0.40582403965303593
   },
   {
    "bucket": "45-50%",
-   "n": 2304,
-   "said": 0.47534548611111105,
-   "hit": 0.4674479166666667
+   "n": 2331,
+   "said": 0.47536572286572293,
+   "hit": 0.4671814671814672
   },
   {
    "bucket": "50-55%",
-   "n": 3237,
-   "said": 0.5244916280506642,
-   "hit": 0.535681186283596
+   "n": 3275,
+   "said": 0.5244918778625954,
+   "hit": 0.5361832061068702
   },
   {
    "bucket": "55-60%",
-   "n": 2777,
-   "said": 0.5739137918617213,
-   "hit": 0.583723442563918
+   "n": 2816,
+   "said": 0.5739361150568182,
+   "hit": 0.5838068181818182
   },
   {
    "bucket": "60-65%",
-   "n": 1836,
-   "said": 0.6220830610021787,
-   "hit": 0.6149237472766884
+   "n": 1869,
+   "said": 0.6221103263777422,
+   "hit": 0.6142322097378277
   },
   {
    "bucket": "65-70%",
-   "n": 956,
-   "said": 0.6735033472803347,
-   "hit": 0.6767782426778243
+   "n": 970,
+   "said": 0.6735003092783505,
+   "hit": 0.6752577319587629
   },
   {
    "bucket": "70-80%",
-   "n": 2270,
-   "said": 0.754519691629956,
-   "hit": 0.7757709251101321
+   "n": 2298,
+   "said": 0.7545825500435162,
+   "hit": 0.7767624020887729
   },
   {
    "bucket": "80-90%",
-   "n": 2600,
-   "said": 0.8469053461538462,
-   "hit": 0.8665384615384616
+   "n": 2639,
+   "said": 0.8468436528988253,
+   "hit": 0.8654793482379689
   },
   {
    "bucket": "90-100%",
-   "n": 405,
-   "said": 0.9178022222222222,
-   "hit": 0.9432098765432099
+   "n": 409,
+   "said": 0.9177601466992665,
+   "hit": 0.9437652811735942
   }
  ],
  "cal_sections": [
   {
    "name": "Moneyline picks",
    "note": "The team the board gave the better chance to win, every game (overtime and shootouts count).",
-   "n": 283,
-   "won": 163,
+   "n": 287,
+   "won": 167,
    "lost": 120,
-   "said": 0.5825,
-   "hit": 0.576,
-   "units": -16.18,
-   "roi": -0.0572,
+   "said": 0.5824,
+   "hit": 0.5819,
+   "units": -13.38,
+   "roi": -0.0466,
    "buckets": [
     {
      "label": "50\u201360%",
-     "n": 191,
-     "won": 102,
+     "n": 194,
+     "won": 105,
      "lost": 89,
-     "said": 0.5492,
-     "hit": 0.534,
-     "units": -12.8
+     "said": 0.5491,
+     "hit": 0.5412,
+     "units": -10.61
     },
     {
      "label": "60\u201370%",
-     "n": 78,
-     "won": 52,
+     "n": 79,
+     "won": 53,
      "lost": 26,
-     "said": 0.638,
-     "hit": 0.6667,
-     "units": -1.02
+     "said": 0.6381,
+     "hit": 0.6709,
+     "units": -0.41
     },
     {
      "label": "70\u201380%",
@@ -262,93 +263,93 @@
   {
    "name": "Puck lines",
    "note": "The side the board favored on each DraftKings puck line.",
-   "n": 280,
-   "won": 180,
-   "lost": 100,
-   "said": 0.6286,
-   "hit": 0.6429,
-   "units": -6.58,
-   "roi": -0.0235,
+   "n": 284,
+   "won": 183,
+   "lost": 101,
+   "said": 0.6287,
+   "hit": 0.6444,
+   "units": -6.05,
+   "roi": -0.0213,
    "buckets": [
     {
      "label": "50\u201360%",
-     "n": 76,
-     "won": 39,
+     "n": 77,
+     "won": 40,
      "lost": 37,
-     "said": 0.5546,
-     "hit": 0.5132,
-     "units": -8.87
+     "said": 0.5549,
+     "hit": 0.5195,
+     "units": -8.33
     },
     {
      "label": "60\u201370%",
-     "n": 190,
-     "won": 131,
-     "lost": 59,
-     "said": 0.6523,
-     "hit": 0.6895,
-     "units": 2.61
+     "n": 192,
+     "won": 132,
+     "lost": 60,
+     "said": 0.6521,
+     "hit": 0.6875,
+     "units": 2.24
     },
     {
      "label": "70\u201380%",
-     "n": 14,
-     "won": 10,
+     "n": 15,
+     "won": 11,
      "lost": 4,
-     "said": 0.7084,
-     "hit": 0.7143,
-     "units": -0.32
+     "said": 0.7086,
+     "hit": 0.7333,
+     "units": 0.05
     }
    ]
   },
   {
    "name": "Totals",
    "note": "Over or Under, whichever the board favored.",
-   "n": 283,
-   "won": 159,
-   "lost": 124,
-   "said": 0.5293,
-   "hit": 0.5618,
-   "units": 4.71,
-   "roi": 0.0167,
+   "n": 287,
+   "won": 162,
+   "lost": 125,
+   "said": 0.5291,
+   "hit": 0.5645,
+   "units": 6.26,
+   "roi": 0.0218,
    "buckets": [
     {
      "label": "50\u201360%",
-     "n": 283,
-     "won": 159,
-     "lost": 124,
-     "said": 0.5293,
-     "hit": 0.5618,
-     "units": 4.71
+     "n": 287,
+     "won": 162,
+     "lost": 125,
+     "said": 0.5291,
+     "hit": 0.5645,
+     "units": 6.26
     }
    ]
   },
   {
    "name": "Shots on goal",
    "note": "Over or Under on the main DraftKings line, whichever the board favored.",
-   "n": 4447,
-   "won": 2513,
-   "lost": 1934,
-   "said": 0.5654,
-   "hit": 0.5651,
-   "units": -217.17,
-   "roi": -0.0488,
+   "n": 4510,
+   "won": 2547,
+   "lost": 1963,
+   "said": 0.5656,
+   "hit": 0.5647,
+   "units": -224.03,
+   "roi": -0.0497,
    "buckets": [
     {
      "label": "50\u201360%",
-     "n": 3457,
-     "won": 1923,
-     "lost": 1534,
+     "n": 3499,
+     "won": 1946,
+     "lost": 1553,
      "said": 0.5485,
-     "hit": 0.5563,
-     "units": -152.94
+     "hit": 0.5562,
+     "units": -156.09
     },
     {
      "label": "60\u201370%",
-     "n": 985,
-     "won": 587,
-     "lost": 398,
-     "said": 0.6238,
-     "hit": 0.5959,
-     "units": -63.77
+     "n": 1006,
+     "won": 598,
+     "lost": 408,
+     "said": 0.624,
+     "hit": 0.5944,
+     "units": -67.48
     },
     {
      "label": "70\u201380%",
@@ -395,58 +396,58 @@
   {
    "name": "Alt lines",
    "note": "Every alt-line rung offered as a parlay leg (overs only, so chances run the full range).",
-   "n": 8597,
-   "won": 6411,
-   "lost": 2186,
+   "n": 8717,
+   "won": 6498,
+   "lost": 2219,
    "said": 0.7277,
-   "hit": 0.7457,
-   "units": -372.54,
-   "roi": -0.0433,
+   "hit": 0.7454,
+   "units": -380.21,
+   "roi": -0.0436,
    "buckets": [
     {
      "label": "50\u201360%",
-     "n": 1824,
-     "won": 1036,
-     "lost": 788,
-     "said": 0.5486,
-     "hit": 0.568,
-     "units": -91.12
+     "n": 1851,
+     "won": 1051,
+     "lost": 800,
+     "said": 0.5487,
+     "hit": 0.5678,
+     "units": -93.05
     },
     {
      "label": "60\u201370%",
-     "n": 1531,
-     "won": 1001,
-     "lost": 530,
-     "said": 0.6486,
-     "hit": 0.6538,
-     "units": -103.86
+     "n": 1554,
+     "won": 1015,
+     "lost": 539,
+     "said": 0.6485,
+     "hit": 0.6532,
+     "units": -106.74
     },
     {
      "label": "70\u201380%",
-     "n": 2237,
-     "won": 1739,
-     "lost": 498,
-     "said": 0.755,
-     "hit": 0.7774,
-     "units": -90.83
+     "n": 2264,
+     "won": 1762,
+     "lost": 502,
+     "said": 0.7551,
+     "hit": 0.7783,
+     "units": -89.54
     },
     {
      "label": "80\u201390%",
-     "n": 2600,
-     "won": 2253,
-     "lost": 347,
-     "said": 0.8469,
-     "hit": 0.8665,
-     "units": -79.76
+     "n": 2639,
+     "won": 2284,
+     "lost": 355,
+     "said": 0.8468,
+     "hit": 0.8655,
+     "units": -84.1
     },
     {
      "label": "90\u2013100%",
-     "n": 405,
-     "won": 382,
+     "n": 409,
+     "won": 386,
      "lost": 23,
      "said": 0.9178,
-     "hit": 0.9432,
-     "units": -6.96
+     "hit": 0.9438,
+     "units": -6.77
     }
    ]
   }
@@ -500,43 +501,43 @@
   "groups": [
    {
     "group": "Best value: \u2605 suggestion",
-    "bets": 40,
-    "won": 14,
+    "bets": 41,
+    "won": 15,
     "lost": 26,
-    "hit": 0.35,
-    "exp_hit": 0.339942770306,
-    "units": 9.24,
-    "roi": 0.23096569549139803
+    "hit": 0.36585365853658536,
+    "exp_hit": 0.33850514176195123,
+    "units": 12.43,
+    "roi": 0.3031756746087325
    },
    {
     "group": "Best value: straight (all suggestions)",
-    "bets": 188,
-    "won": 98,
-    "lost": 90,
-    "hit": 0.5212765957446809,
-    "exp_hit": 0.5771622340425532,
-    "units": -7.1,
-    "roi": -0.03777624667768054
+    "bets": 194,
+    "won": 103,
+    "lost": 91,
+    "hit": 0.5309278350515464,
+    "exp_hit": 0.57895,
+    "units": -4.76,
+    "roi": -0.024548233432097173
    },
    {
     "group": "Best value: 2-leg (all suggestions)",
-    "bets": 132,
-    "won": 43,
+    "bets": 135,
+    "won": 46,
     "lost": 89,
-    "hit": 0.32575757575757575,
-    "exp_hit": 0.33897318416666666,
-    "units": 11.44,
-    "roi": 0.08669374611137885
+    "hit": 0.34074074074074073,
+    "exp_hit": 0.34039081711111113,
+    "units": 16.68,
+    "roi": 0.12358310698337818
    },
    {
     "group": "Best value: 3-leg (all suggestions)",
-    "bets": 88,
-    "won": 18,
+    "bets": 90,
+    "won": 20,
     "lost": 70,
-    "hit": 0.20454545454545456,
-    "exp_hit": 0.19861752355936363,
-    "units": 22.73,
-    "roi": 0.2582646549487045
+    "hit": 0.2222222222222222,
+    "exp_hit": 0.19992713414693333,
+    "units": 29.85,
+    "roi": 0.33163817670399487
    },
    {
     "group": "Best value: 4-leg (all suggestions)",
@@ -570,43 +571,43 @@
    },
    {
     "group": "Most likely to hit: \u2605 suggestion",
-    "bets": 42,
+    "bets": 43,
     "won": 27,
-    "lost": 15,
-    "hit": 0.6428571428571429,
-    "exp_hit": 0.5985834028788614,
-    "units": 6.66,
-    "roi": 0.15847427934008793
+    "lost": 16,
+    "hit": 0.627906976744186,
+    "exp_hit": 0.6004326260677251,
+    "units": 5.66,
+    "roi": 0.13153301702985332
    },
    {
     "group": "Most likely to hit: straight (all suggestions)",
-    "bets": 243,
-    "won": 153,
-    "lost": 90,
-    "hit": 0.6296296296296297,
-    "exp_hit": 0.6442888888888888,
-    "units": -4.55,
-    "roi": -0.018740904279812082
+    "bets": 249,
+    "won": 157,
+    "lost": 92,
+    "hit": 0.6305220883534136,
+    "exp_hit": 0.6446369477911646,
+    "units": -4.3,
+    "roi": -0.017255676082168863
    },
    {
     "group": "Most likely to hit: 2-leg (all suggestions)",
-    "bets": 235,
-    "won": 100,
-    "lost": 135,
-    "hit": 0.425531914893617,
-    "exp_hit": 0.3874556459148936,
-    "units": 19.41,
-    "roi": 0.08259391507743066
+    "bets": 241,
+    "won": 102,
+    "lost": 139,
+    "hit": 0.42323651452282157,
+    "exp_hit": 0.3882326837759336,
+    "units": 18.33,
+    "roi": 0.07604702573066781
    },
    {
     "group": "Most likely to hit: 3-leg (all suggestions)",
-    "bets": 225,
-    "won": 53,
-    "lost": 172,
-    "hit": 0.23555555555555555,
-    "exp_hit": 0.2454774325837511,
-    "units": -14.3,
-    "roi": -0.06357518829631807
+    "bets": 231,
+    "won": 54,
+    "lost": 177,
+    "hit": 0.23376623376623376,
+    "exp_hit": 0.24590702307941126,
+    "units": -16.52,
+    "roi": -0.07150975128453234
    },
    {
     "group": "Most likely to hit: 4-leg (all suggestions)",
@@ -650,69 +651,73 @@
    },
    {
     "group": "High hit: \u2605 suggestion",
-    "bets": 25,
-    "won": 20,
+    "bets": 26,
+    "won": 21,
     "lost": 5,
-    "hit": 0.8,
-    "exp_hit": 0.767764,
-    "units": 0.29,
-    "roi": 0.011527897645544672
+    "hit": 0.8076923076923077,
+    "exp_hit": 0.7684961538461538,
+    "units": 0.54,
+    "roi": 0.02069990158225449
    },
    {
     "group": "High hit: straight (all suggestions)",
-    "bets": 99,
-    "won": 78,
+    "bets": 102,
+    "won": 81,
     "lost": 21,
-    "hit": 0.7878787878787878,
-    "exp_hit": 0.7612747474747475,
-    "units": -0.13,
-    "roi": -0.001353786009945158
+    "hit": 0.7941176470588235,
+    "exp_hit": 0.7614676470588236,
+    "units": 0.63,
+    "roi": 0.00620237109492251
    },
    {
     "group": "High hit: 2-leg (all suggestions)",
-    "bets": 47,
-    "won": 32,
+    "bets": 48,
+    "won": 33,
     "lost": 15,
-    "hit": 0.6808510638297872,
-    "exp_hit": 0.5798744680851065,
-    "units": 4.56,
-    "roi": 0.09706186196173673
+    "hit": 0.6875,
+    "exp_hit": 0.5801770833333334,
+    "units": 5.12,
+    "roi": 0.10675848983753389
    },
    {
     "group": "High hit: 3-leg (all suggestions)",
-    "bets": 26,
-    "won": 14,
+    "bets": 27,
+    "won": 15,
     "lost": 12,
-    "hit": 0.5384615384615384,
-    "exp_hit": 0.44216923076923076,
-    "units": 2.7,
-    "roi": 0.10376257933243219
+    "hit": 0.5555555555555556,
+    "exp_hit": 0.44258148148148146,
+    "units": 3.68,
+    "roi": 0.13618495293740385
    },
    {
     "group": "2-leg mix: \u2605 suggestion",
-    "bets": 29,
+    "bets": 30,
     "won": 17,
-    "lost": 12,
-    "hit": 0.5862068965517241,
-    "exp_hit": 0.40500689655172417,
-    "units": 13.37,
-    "roi": 0.4609346246559147
+    "lost": 13,
+    "hit": 0.5666666666666667,
+    "exp_hit": 0.40615,
+    "units": 12.37,
+    "roi": 0.4122368038340509
    },
    {
     "group": "2-leg mix: 2-leg (all suggestions)",
-    "bets": 169,
-    "won": 71,
-    "lost": 98,
-    "hit": 0.42011834319526625,
-    "exp_hit": 0.3660278106508876,
-    "units": 27.45,
-    "roi": 0.16242093141308422
+    "bets": 175,
+    "won": 74,
+    "lost": 101,
+    "hit": 0.4228571428571429,
+    "exp_hit": 0.36748,
+    "units": 29.55,
+    "roi": 0.16884200968300297
    }
   ]
  },
  "by_period": {
   "menu": {
    "day": [
+    {
+     "key": "d:2026-12-30",
+     "label": "Wed Dec 30"
+    },
     {
      "key": "d:2026-12-29",
      "label": "Tue Dec 29"
@@ -832,10 +837,6 @@
     {
      "key": "d:2026-11-25",
      "label": "Wed Nov 25"
-    },
-    {
-     "key": "d:2026-11-24",
-     "label": "Tue Nov 24"
     }
    ],
    "week": [
@@ -884,6 +885,431 @@
    ]
   },
   "reports": {
+   "d:2026-12-30": {
+    "days": [
+     "2026-12-30"
+    ],
+    "groups": [
+     {
+      "group": "Board winner picks",
+      "bets": 4,
+      "won": 4,
+      "lost": 0,
+      "hit": 1.0,
+      "exp_hit": 0.571725,
+      "units": 2.8,
+      "roi": 0.6997607655502392
+     },
+     {
+      "group": "Value legs",
+      "bets": 7,
+      "won": 5,
+      "lost": 2,
+      "hit": 0.7142857142857143,
+      "exp_hit": 0.6180285714285715,
+      "units": 1.34,
+      "roi": 0.19136815565386994
+     },
+     {
+      "group": "Prop leans with an edge (shots + saves)",
+      "bets": 17,
+      "won": 9,
+      "lost": 8,
+      "hit": 0.5294117647058824,
+      "exp_hit": 0.5723588235294117,
+      "units": -0.85,
+      "roi": -0.05025660613895909
+     },
+     {
+      "group": "Shots on goal leans with an edge",
+      "bets": 17,
+      "won": 9,
+      "lost": 8,
+      "hit": 0.5294117647058824,
+      "exp_hit": 0.5723588235294117,
+      "units": -0.85,
+      "roi": -0.05025660613895909
+     },
+     {
+      "group": "Puck line leans with an edge",
+      "bets": 1,
+      "won": 0,
+      "lost": 1,
+      "hit": 0.0,
+      "exp_hit": 0.4203,
+      "units": -1.0,
+      "roi": -1.0
+     },
+     {
+      "group": "Tracked only: away underdog +1.5 (moneyline +100 to +140)",
+      "bets": 1,
+      "won": 1,
+      "lost": 0,
+      "hit": 1.0,
+      "exp_hit": 0.5797,
+      "units": 0.54,
+      "roi": 0.5405405405405406
+     },
+     {
+      "group": "Tracked: big-underdog shooters, main shots Unders",
+      "bets": 13,
+      "won": 5,
+      "lost": 8,
+      "hit": 0.38461538461538464,
+      "exp_hit": 0.5902923076923077,
+      "units": -4.82,
+      "roi": -0.37104562104562105
+     },
+     {
+      "group": "Tracked: big-underdog shooters, shots Overs (kept out of suggestions)",
+      "bets": 38,
+      "won": 26,
+      "lost": 12,
+      "hit": 0.6842105263157895,
+      "exp_hit": 0.6089236842105263,
+      "units": 0.77,
+      "roi": 0.02032560425957087
+     }
+    ],
+    "latest_day": {
+     "day": "2026-12-30",
+     "props_won": 9,
+     "props_lost": 8,
+     "picks_won": 4,
+     "picks_lost": 0
+    },
+    "cal_sections": [
+     {
+      "name": "Moneyline picks",
+      "note": "The team the board gave the better chance to win, every game (overtime and shootouts count).",
+      "n": 4,
+      "won": 4,
+      "lost": 0,
+      "said": 0.5717,
+      "hit": 1.0,
+      "units": 2.8,
+      "roi": 0.6998,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 3,
+        "won": 3,
+        "lost": 0,
+        "said": 0.5464,
+        "hit": 1.0,
+        "units": 2.19
+       },
+       {
+        "label": "60\u201370%",
+        "n": 1,
+        "won": 1,
+        "lost": 0,
+        "said": 0.6478,
+        "hit": 1.0,
+        "units": 0.61
+       }
+      ]
+     },
+     {
+      "name": "Puck lines",
+      "note": "The side the board favored on each DraftKings puck line.",
+      "n": 4,
+      "won": 3,
+      "lost": 1,
+      "said": 0.6408,
+      "hit": 0.75,
+      "units": 0.54,
+      "roi": 0.134,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 1,
+        "won": 1,
+        "lost": 0,
+        "said": 0.5797,
+        "hit": 1.0,
+        "units": 0.54
+       },
+       {
+        "label": "60\u201370%",
+        "n": 2,
+        "won": 1,
+        "lost": 1,
+        "said": 0.6361,
+        "hit": 0.5,
+        "units": -0.38
+       },
+       {
+        "label": "70\u201380%",
+        "n": 1,
+        "won": 1,
+        "lost": 0,
+        "said": 0.7112,
+        "hit": 1.0,
+        "units": 0.37
+       }
+      ]
+     },
+     {
+      "name": "Totals",
+      "note": "Over or Under, whichever the board favored.",
+      "n": 4,
+      "won": 3,
+      "lost": 1,
+      "said": 0.5141,
+      "hit": 0.75,
+      "units": 1.54,
+      "roi": 0.3856,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 4,
+        "won": 3,
+        "lost": 1,
+        "said": 0.5141,
+        "hit": 0.75,
+        "units": 1.54
+       }
+      ]
+     },
+     {
+      "name": "Shots on goal",
+      "note": "Over or Under on the main DraftKings line, whichever the board favored.",
+      "n": 63,
+      "won": 34,
+      "lost": 29,
+      "said": 0.5781,
+      "hit": 0.5397,
+      "units": -6.86,
+      "roi": -0.1089,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 42,
+        "won": 23,
+        "lost": 19,
+        "said": 0.5495,
+        "hit": 0.5476,
+        "units": -3.15
+       },
+       {
+        "label": "60\u201370%",
+        "n": 21,
+        "won": 11,
+        "lost": 10,
+        "said": 0.6352,
+        "hit": 0.5238,
+        "units": -3.71
+       }
+      ]
+     },
+     {
+      "name": "Alt lines",
+      "note": "Every alt-line rung offered as a parlay leg (overs only, so chances run the full range).",
+      "n": 120,
+      "won": 87,
+      "lost": 33,
+      "said": 0.7238,
+      "hit": 0.725,
+      "units": -7.67,
+      "roi": -0.0639,
+      "buckets": [
+       {
+        "label": "50\u201360%",
+        "n": 27,
+        "won": 15,
+        "lost": 12,
+        "said": 0.5564,
+        "hit": 0.5556,
+        "units": -1.93
+       },
+       {
+        "label": "60\u201370%",
+        "n": 23,
+        "won": 14,
+        "lost": 9,
+        "said": 0.6411,
+        "hit": 0.6087,
+        "units": -2.88
+       },
+       {
+        "label": "70\u201380%",
+        "n": 27,
+        "won": 23,
+        "lost": 4,
+        "said": 0.7615,
+        "hit": 0.8519,
+        "units": 1.29
+       },
+       {
+        "label": "80\u201390%",
+        "n": 39,
+        "won": 31,
+        "lost": 8,
+        "said": 0.8427,
+        "hit": 0.7949,
+        "units": -4.34
+       },
+       {
+        "label": "90\u2013100%",
+        "n": 4,
+        "won": 4,
+        "lost": 0,
+        "said": 0.9135,
+        "hit": 1.0,
+        "units": 0.2
+       }
+      ]
+     }
+    ],
+    "parlays": {
+     "days": [
+      "2026-12-30"
+     ],
+     "groups": [
+      {
+       "group": "Best value: \u2605 suggestion",
+       "bets": 1,
+       "won": 1,
+       "lost": 0,
+       "hit": 1.0,
+       "exp_hit": 0.281,
+       "units": 3.19,
+       "roi": 3.1915748393021115
+      },
+      {
+       "group": "Best value: straight (all suggestions)",
+       "bets": 6,
+       "won": 5,
+       "lost": 1,
+       "hit": 0.8333333333333334,
+       "exp_hit": 0.6349666666666667,
+       "units": 2.34,
+       "roi": 0.38992951492951494
+      },
+      {
+       "group": "Best value: 2-leg (all suggestions)",
+       "bets": 3,
+       "won": 3,
+       "lost": 0,
+       "hit": 1.0,
+       "exp_hit": 0.40276666666666666,
+       "units": 5.24,
+       "roi": 1.746714985351349
+      },
+      {
+       "group": "Best value: 3-leg (all suggestions)",
+       "bets": 2,
+       "won": 2,
+       "lost": 0,
+       "hit": 1.0,
+       "exp_hit": 0.25755,
+       "units": 7.12,
+       "roi": 3.56007313393677
+      },
+      {
+       "group": "Most likely to hit: \u2605 suggestion",
+       "bets": 1,
+       "won": 0,
+       "lost": 1,
+       "hit": 0.0,
+       "exp_hit": 0.6781,
+       "units": -1.0,
+       "roi": -1.0
+      },
+      {
+       "group": "Most likely to hit: straight (all suggestions)",
+       "bets": 6,
+       "won": 4,
+       "lost": 2,
+       "hit": 0.6666666666666666,
+       "exp_hit": 0.6587333333333333,
+       "units": 0.26,
+       "roi": 0.042896065922381675
+      },
+      {
+       "group": "Most likely to hit: 2-leg (all suggestions)",
+       "bets": 6,
+       "won": 2,
+       "lost": 4,
+       "hit": 0.3333333333333333,
+       "exp_hit": 0.4186666666666667,
+       "units": -1.08,
+       "roi": -0.18037280701754388
+      },
+      {
+       "group": "Most likely to hit: 3-leg (all suggestions)",
+       "bets": 6,
+       "won": 1,
+       "lost": 5,
+       "hit": 0.16666666666666666,
+       "exp_hit": 0.2620166666666666,
+       "units": -2.21,
+       "roi": -0.36905586334256707
+      },
+      {
+       "group": "High hit: \u2605 suggestion",
+       "bets": 1,
+       "won": 1,
+       "lost": 0,
+       "hit": 1.0,
+       "exp_hit": 0.7868,
+       "units": 0.25,
+       "roi": 0.25
+      },
+      {
+       "group": "High hit: straight (all suggestions)",
+       "bets": 3,
+       "won": 3,
+       "lost": 0,
+       "hit": 1.0,
+       "exp_hit": 0.7678333333333334,
+       "units": 0.77,
+       "roi": 0.25555555555555554
+      },
+      {
+       "group": "High hit: 2-leg (all suggestions)",
+       "bets": 1,
+       "won": 1,
+       "lost": 0,
+       "hit": 1.0,
+       "exp_hit": 0.5944,
+       "units": 0.56,
+       "roi": 0.5625
+      },
+      {
+       "group": "High hit: 3-leg (all suggestions)",
+       "bets": 1,
+       "won": 1,
+       "lost": 0,
+       "hit": 1.0,
+       "exp_hit": 0.4533,
+       "units": 0.98,
+       "roi": 0.9791666666666665
+      },
+      {
+       "group": "2-leg mix: \u2605 suggestion",
+       "bets": 1,
+       "won": 0,
+       "lost": 1,
+       "hit": 0.0,
+       "exp_hit": 0.4393,
+       "units": -1.0,
+       "roi": -1.0
+      },
+      {
+       "group": "2-leg mix: 2-leg (all suggestions)",
+       "bets": 6,
+       "won": 3,
+       "lost": 3,
+       "hit": 0.5,
+       "exp_hit": 0.4083833333333333,
+       "units": 2.1,
+       "roi": 0.349702380952381
+      }
+     ]
+    }
+   },
    "d:2026-12-29": {
     "days": [
      "2026-12-29"
@@ -13115,321 +13541,62 @@
      ]
     }
    },
-   "d:2026-11-24": {
-    "days": [
-     "2026-11-24"
-    ],
-    "groups": [
-     {
-      "group": "Board winner picks",
-      "bets": 1,
-      "won": 1,
-      "lost": 0,
-      "hit": 1.0,
-      "exp_hit": 0.539,
-      "units": 0.8,
-      "roi": 0.8
-     },
-     {
-      "group": "Prop leans with an edge (shots + saves)",
-      "bets": 3,
-      "won": 2,
-      "lost": 1,
-      "hit": 0.6666666666666666,
-      "exp_hit": 0.5534333333333333,
-      "units": 0.96,
-      "roi": 0.32142857142857145
-     },
-     {
-      "group": "Shots on goal leans with an edge",
-      "bets": 3,
-      "won": 2,
-      "lost": 1,
-      "hit": 0.6666666666666666,
-      "exp_hit": 0.5534333333333333,
-      "units": 0.96,
-      "roi": 0.32142857142857145
-     }
-    ],
-    "latest_day": {
-     "day": "2026-11-24",
-     "props_won": 2,
-     "props_lost": 1,
-     "picks_won": 1,
-     "picks_lost": 0
-    },
-    "cal_sections": [
-     {
-      "name": "Moneyline picks",
-      "note": "The team the board gave the better chance to win, every game (overtime and shootouts count).",
-      "n": 1,
-      "won": 1,
-      "lost": 0,
-      "said": 0.539,
-      "hit": 1.0,
-      "units": 0.8,
-      "roi": 0.8,
-      "buckets": [
-       {
-        "label": "50\u201360%",
-        "n": 1,
-        "won": 1,
-        "lost": 0,
-        "said": 0.539,
-        "hit": 1.0,
-        "units": 0.8
-       }
-      ]
-     },
-     {
-      "name": "Puck lines",
-      "note": "The side the board favored on each DraftKings puck line.",
-      "n": 1,
-      "won": 0,
-      "lost": 1,
-      "said": 0.6819,
-      "hit": 0.0,
-      "units": -1.0,
-      "roi": -1.0,
-      "buckets": [
-       {
-        "label": "60\u201370%",
-        "n": 1,
-        "won": 0,
-        "lost": 1,
-        "said": 0.6819,
-        "hit": 0.0,
-        "units": -1.0
-       }
-      ]
-     },
-     {
-      "name": "Totals",
-      "note": "Over or Under, whichever the board favored.",
-      "n": 1,
-      "won": 0,
-      "lost": 1,
-      "said": 0.5244,
-      "hit": 0.0,
-      "units": -1.0,
-      "roi": -1.0,
-      "buckets": [
-       {
-        "label": "50\u201360%",
-        "n": 1,
-        "won": 0,
-        "lost": 1,
-        "said": 0.5244,
-        "hit": 0.0,
-        "units": -1.0
-       }
-      ]
-     },
-     {
-      "name": "Shots on goal",
-      "note": "Over or Under on the main DraftKings line, whichever the board favored.",
-      "n": 18,
-      "won": 11,
-      "lost": 7,
-      "said": 0.5768,
-      "hit": 0.6111,
-      "units": 0.2,
-      "roi": 0.0112,
-      "buckets": [
-       {
-        "label": "50\u201360%",
-        "n": 13,
-        "won": 8,
-        "lost": 5,
-        "said": 0.5507,
-        "hit": 0.6154,
-        "units": 0.75
-       },
-       {
-        "label": "60\u201370%",
-        "n": 5,
-        "won": 3,
-        "lost": 2,
-        "said": 0.6446,
-        "hit": 0.6,
-        "units": -0.55
-       }
-      ]
-     },
-     {
-      "name": "Saves",
-      "note": "Over or Under on the main DraftKings line, whichever the board favored.",
-      "n": 1,
-      "won": 1,
-      "lost": 0,
-      "said": 0.5222,
-      "hit": 1.0,
-      "units": 0.8,
-      "roi": 0.8,
-      "buckets": [
-       {
-        "label": "50\u201360%",
-        "n": 1,
-        "won": 1,
-        "lost": 0,
-        "said": 0.5222,
-        "hit": 1.0,
-        "units": 0.8
-       }
-      ]
-     },
-     {
-      "name": "Alt lines",
-      "note": "Every alt-line rung offered as a parlay leg (overs only, so chances run the full range).",
-      "n": 34,
-      "won": 26,
-      "lost": 8,
-      "said": 0.7251,
-      "hit": 0.7647,
-      "units": -0.44,
-      "roi": -0.013,
-      "buckets": [
-       {
-        "label": "50\u201360%",
-        "n": 7,
-        "won": 4,
-        "lost": 3,
-        "said": 0.5456,
-        "hit": 0.5714,
-        "units": -0.21
-       },
-       {
-        "label": "60\u201370%",
-        "n": 6,
-        "won": 4,
-        "lost": 2,
-        "said": 0.6499,
-        "hit": 0.6667,
-        "units": -0.37
-       },
-       {
-        "label": "70\u201380%",
-        "n": 10,
-        "won": 7,
-        "lost": 3,
-        "said": 0.7429,
-        "hit": 0.7,
-        "units": -0.98
-       },
-       {
-        "label": "80\u201390%",
-        "n": 8,
-        "won": 8,
-        "lost": 0,
-        "said": 0.8446,
-        "hit": 1.0,
-        "units": 0.99
-       },
-       {
-        "label": "90\u2013100%",
-        "n": 3,
-        "won": 3,
-        "lost": 0,
-        "said": 0.9159,
-        "hit": 1.0,
-        "units": 0.13
-       }
-      ]
-     }
-    ],
-    "parlays": {
-     "days": [
-      "2026-11-24"
-     ],
-     "groups": [
-      {
-       "group": "Most likely to hit: \u2605 suggestion",
-       "bets": 1,
-       "won": 0,
-       "lost": 1,
-       "hit": 0.0,
-       "exp_hit": 0.6501,
-       "units": -1.0,
-       "roi": -1.0
-      },
-      {
-       "group": "Most likely to hit: straight (all suggestions)",
-       "bets": 6,
-       "won": 3,
-       "lost": 3,
-       "hit": 0.5,
-       "exp_hit": 0.6019833333333333,
-       "units": -0.94,
-       "roi": -0.15648548981882315
-      },
-      {
-       "group": "Most likely to hit: 2-leg (all suggestions)",
-       "bets": 3,
-       "won": 1,
-       "lost": 2,
-       "hit": 0.3333333333333333,
-       "exp_hit": 0.3635,
-       "units": -0.25,
-       "roi": -0.08225108225108224
-      },
-      {
-       "group": "Most likely to hit: 3-leg (all suggestions)",
-       "bets": 2,
-       "won": 0,
-       "lost": 2,
-       "hit": 0.0,
-       "exp_hit": 0.2195,
-       "units": -2.0,
-       "roi": -1.0
-      }
-     ]
-    }
-   },
    "w:2026-12-28": {
     "days": [
      "2026-12-28",
-     "2026-12-29"
+     "2026-12-29",
+     "2026-12-30"
     ],
     "groups": [
      {
       "group": "Board winner picks",
-      "bets": 17,
-      "won": 11,
+      "bets": 21,
+      "won": 15,
       "lost": 6,
-      "hit": 0.6470588235294118,
-      "exp_hit": 0.5781235294117648,
-      "units": 0.49,
-      "roi": 0.028858086950748377
+      "hit": 0.7142857142857143,
+      "exp_hit": 0.5769047619047619,
+      "units": 3.29,
+      "roi": 0.1566490733506514
      },
      {
       "group": "Value legs",
-      "bets": 15,
-      "won": 8,
-      "lost": 7,
-      "hit": 0.5333333333333333,
-      "exp_hit": 0.5663866666666666,
-      "units": -0.3,
-      "roi": -0.01983697983697983
+      "bets": 22,
+      "won": 13,
+      "lost": 9,
+      "hit": 0.5909090909090909,
+      "exp_hit": 0.5828181818181817,
+      "units": 1.04,
+      "roi": 0.047364654182836
      },
      {
       "group": "Prop leans with an edge (shots + saves)",
-      "bets": 55,
-      "won": 26,
-      "lost": 29,
-      "hit": 0.4727272727272727,
-      "exp_hit": 0.5454199999999999,
-      "units": -5.23,
-      "roi": -0.09514743892290414
+      "bets": 72,
+      "won": 35,
+      "lost": 37,
+      "hit": 0.4861111111111111,
+      "exp_hit": 0.5517805555555556,
+      "units": -6.09,
+      "roi": -0.08454821451558378
      },
      {
       "group": "Shots on goal leans with an edge",
-      "bets": 55,
-      "won": 26,
-      "lost": 29,
-      "hit": 0.4727272727272727,
-      "exp_hit": 0.5454199999999999,
-      "units": -5.23,
-      "roi": -0.09514743892290414
+      "bets": 72,
+      "won": 35,
+      "lost": 37,
+      "hit": 0.4861111111111111,
+      "exp_hit": 0.5517805555555556,
+      "units": -6.09,
+      "roi": -0.08454821451558378
+     },
+     {
+      "group": "Puck line leans with an edge",
+      "bets": 1,
+      "won": 0,
+      "lost": 1,
+      "hit": 0.0,
+      "exp_hit": 0.4203,
+      "units": -1.0,
+      "roi": -1.0
      },
      {
       "group": "Total leans with an edge",
@@ -13443,13 +13610,13 @@
      },
      {
       "group": "Tracked only: away underdog +1.5 (moneyline +100 to +140)",
-      "bets": 10,
-      "won": 6,
+      "bets": 11,
+      "won": 7,
       "lost": 4,
-      "hit": 0.6,
-      "exp_hit": 0.65442,
-      "units": -1.21,
-      "roi": -0.1213418873863332
+      "hit": 0.6363636363636364,
+      "exp_hit": 0.6476272727272727,
+      "units": -0.67,
+      "roi": -0.06117075757479922
      },
      {
       "group": "Tracked only: Under when the home team played yesterday",
@@ -13463,203 +13630,212 @@
      },
      {
       "group": "Tracked: big-underdog shooters, main shots Unders",
-      "bets": 28,
-      "won": 14,
-      "lost": 14,
-      "hit": 0.5,
-      "exp_hit": 0.5315428571428572,
-      "units": -0.08,
-      "roi": -0.0028676688066530836
+      "bets": 41,
+      "won": 19,
+      "lost": 22,
+      "hit": 0.4634146341463415,
+      "exp_hit": 0.5501707317073171,
+      "units": -4.9,
+      "roi": -0.11960701951656977
      },
      {
       "group": "Tracked: big-underdog shooters, shots Overs (kept out of suggestions)",
-      "bets": 80,
-      "won": 47,
-      "lost": 33,
-      "hit": 0.5875,
-      "exp_hit": 0.632165,
-      "units": -11.64,
-      "roi": -0.14553042512311087
+      "bets": 118,
+      "won": 73,
+      "lost": 45,
+      "hit": 0.6186440677966102,
+      "exp_hit": 0.6246805084745762,
+      "units": -10.87,
+      "roi": -0.0921191614236032
      }
     ],
     "latest_day": {
-     "day": "2026-12-29",
-     "props_won": 15,
-     "props_lost": 15,
-     "picks_won": 7,
-     "picks_lost": 4
+     "day": "2026-12-30",
+     "props_won": 9,
+     "props_lost": 8,
+     "picks_won": 4,
+     "picks_lost": 0
     },
     "cal_sections": [
      {
       "name": "Moneyline picks",
       "note": "The team the board gave the better chance to win, every game (overtime and shootouts count).",
-      "n": 17,
-      "won": 11,
+      "n": 21,
+      "won": 15,
       "lost": 6,
-      "said": 0.5781,
-      "hit": 0.6471,
-      "units": 0.49,
-      "roi": 0.0289,
+      "said": 0.5769,
+      "hit": 0.7143,
+      "units": 3.29,
+      "roi": 0.1566,
       "buckets": [
        {
         "label": "50\u201360%",
-        "n": 12,
-        "won": 6,
+        "n": 15,
+        "won": 9,
         "lost": 6,
-        "said": 0.5495,
-        "hit": 0.5,
-        "units": -1.9
+        "said": 0.5489,
+        "hit": 0.6,
+        "units": 0.29
        },
        {
         "label": "60\u201370%",
-        "n": 5,
-        "won": 5,
+        "n": 6,
+        "won": 6,
         "lost": 0,
-        "said": 0.6468,
+        "said": 0.6469,
         "hit": 1.0,
-        "units": 2.39
+        "units": 3.0
        }
       ]
      },
      {
       "name": "Puck lines",
       "note": "The side the board favored on each DraftKings puck line.",
-      "n": 17,
-      "won": 9,
-      "lost": 8,
-      "said": 0.627,
-      "hit": 0.5294,
-      "units": -3.64,
-      "roi": -0.2139,
+      "n": 21,
+      "won": 12,
+      "lost": 9,
+      "said": 0.6297,
+      "hit": 0.5714,
+      "units": -3.1,
+      "roi": -0.1476,
       "buckets": [
        {
         "label": "50\u201360%",
-        "n": 4,
-        "won": 1,
+        "n": 5,
+        "won": 2,
         "lost": 3,
-        "said": 0.5452,
-        "hit": 0.25,
-        "units": -2.26
+        "said": 0.5521,
+        "hit": 0.4,
+        "units": -1.72
        },
        {
         "label": "60\u201370%",
-        "n": 13,
-        "won": 8,
-        "lost": 5,
-        "said": 0.6522,
-        "hit": 0.6154,
-        "units": -1.38
+        "n": 15,
+        "won": 9,
+        "lost": 6,
+        "said": 0.6501,
+        "hit": 0.6,
+        "units": -1.75
+       },
+       {
+        "label": "70\u201380%",
+        "n": 1,
+        "won": 1,
+        "lost": 0,
+        "said": 0.7112,
+        "hit": 1.0,
+        "units": 0.37
        }
       ]
      },
      {
       "name": "Totals",
       "note": "Over or Under, whichever the board favored.",
-      "n": 17,
-      "won": 10,
-      "lost": 7,
-      "said": 0.5282,
-      "hit": 0.5882,
-      "units": 1.18,
-      "roi": 0.0694,
+      "n": 21,
+      "won": 13,
+      "lost": 8,
+      "said": 0.5255,
+      "hit": 0.619,
+      "units": 2.72,
+      "roi": 0.1296,
       "buckets": [
        {
         "label": "50\u201360%",
-        "n": 17,
-        "won": 10,
-        "lost": 7,
-        "said": 0.5282,
-        "hit": 0.5882,
-        "units": 1.18
+        "n": 21,
+        "won": 13,
+        "lost": 8,
+        "said": 0.5255,
+        "hit": 0.619,
+        "units": 2.72
        }
       ]
      },
      {
       "name": "Shots on goal",
       "note": "Over or Under on the main DraftKings line, whichever the board favored.",
-      "n": 250,
-      "won": 153,
-      "lost": 97,
-      "said": 0.5619,
-      "hit": 0.612,
-      "units": 9.96,
-      "roi": 0.0398,
+      "n": 313,
+      "won": 187,
+      "lost": 126,
+      "said": 0.5652,
+      "hit": 0.5974,
+      "units": 3.1,
+      "roi": 0.0099,
       "buckets": [
        {
         "label": "50\u201360%",
-        "n": 198,
-        "won": 124,
-        "lost": 74,
-        "said": 0.547,
-        "hit": 0.6263,
-        "units": 16.52
+        "n": 240,
+        "won": 147,
+        "lost": 93,
+        "said": 0.5475,
+        "hit": 0.6125,
+        "units": 13.37
        },
        {
         "label": "60\u201370%",
-        "n": 52,
-        "won": 29,
-        "lost": 23,
-        "said": 0.6187,
-        "hit": 0.5577,
-        "units": -6.56
+        "n": 73,
+        "won": 40,
+        "lost": 33,
+        "said": 0.6234,
+        "hit": 0.5479,
+        "units": -10.27
        }
       ]
      },
      {
       "name": "Alt lines",
       "note": "Every alt-line rung offered as a parlay leg (overs only, so chances run the full range).",
-      "n": 519,
-      "won": 387,
-      "lost": 132,
-      "said": 0.7293,
-      "hit": 0.7457,
-      "units": -22.18,
-      "roi": -0.0427,
+      "n": 639,
+      "won": 474,
+      "lost": 165,
+      "said": 0.7282,
+      "hit": 0.7418,
+      "units": -29.85,
+      "roi": -0.0467,
       "buckets": [
        {
         "label": "50\u201360%",
-        "n": 104,
-        "won": 60,
-        "lost": 44,
-        "said": 0.5448,
-        "hit": 0.5769,
-        "units": -1.98
+        "n": 131,
+        "won": 75,
+        "lost": 56,
+        "said": 0.5472,
+        "hit": 0.5725,
+        "units": -3.9
        },
        {
         "label": "60\u201370%",
-        "n": 91,
-        "won": 60,
-        "lost": 31,
-        "said": 0.6481,
-        "hit": 0.6593,
-        "units": -5.51
+        "n": 114,
+        "won": 74,
+        "lost": 40,
+        "said": 0.6467,
+        "hit": 0.6491,
+        "units": -8.39
        },
        {
         "label": "70\u201380%",
-        "n": 136,
-        "won": 102,
-        "lost": 34,
-        "said": 0.754,
-        "hit": 0.75,
-        "units": -10.03
+        "n": 163,
+        "won": 125,
+        "lost": 38,
+        "said": 0.7553,
+        "hit": 0.7669,
+        "units": -8.74
        },
        {
         "label": "80\u201390%",
-        "n": 168,
-        "won": 147,
-        "lost": 21,
-        "said": 0.8459,
-        "hit": 0.875,
-        "units": -3.56
+        "n": 207,
+        "won": 178,
+        "lost": 29,
+        "said": 0.8453,
+        "hit": 0.8599,
+        "units": -7.91
        },
        {
         "label": "90\u2013100%",
-        "n": 20,
-        "won": 18,
+        "n": 24,
+        "won": 22,
         "lost": 2,
-        "said": 0.9098,
-        "hit": 0.9,
-        "units": -1.1
+        "said": 0.9105,
+        "hit": 0.9167,
+        "units": -0.91
        }
       ]
      }
@@ -13667,148 +13843,149 @@
     "parlays": {
      "days": [
       "2026-12-28",
-      "2026-12-29"
+      "2026-12-29",
+      "2026-12-30"
      ],
      "groups": [
       {
        "group": "Best value: \u2605 suggestion",
-       "bets": 2,
-       "won": 0,
+       "bets": 3,
+       "won": 1,
        "lost": 2,
-       "hit": 0.0,
-       "exp_hit": 0.29259999999999997,
-       "units": -2.0,
-       "roi": -1.0
+       "hit": 0.3333333333333333,
+       "exp_hit": 0.28873333333333334,
+       "units": 1.19,
+       "roi": 0.39719161310070383
       },
       {
        "group": "Best value: straight (all suggestions)",
-       "bets": 12,
-       "won": 7,
-       "lost": 5,
-       "hit": 0.5833333333333334,
-       "exp_hit": 0.5625,
-       "units": 0.99,
-       "roi": 0.08234663234663235
+       "bets": 18,
+       "won": 12,
+       "lost": 6,
+       "hit": 0.6666666666666666,
+       "exp_hit": 0.5866555555555556,
+       "units": 3.33,
+       "roi": 0.18487425987425987
       },
       {
        "group": "Best value: 2-leg (all suggestions)",
-       "bets": 8,
-       "won": 1,
+       "bets": 11,
+       "won": 4,
        "lost": 7,
-       "hit": 0.125,
-       "exp_hit": 0.328,
-       "units": -4.4,
-       "roi": -0.55
+       "hit": 0.36363636363636365,
+       "exp_hit": 0.3483909090909091,
+       "units": 0.84,
+       "roi": 0.07637681418673155
       },
       {
        "group": "Best value: 3-leg (all suggestions)",
-       "bets": 4,
-       "won": 1,
+       "bets": 6,
+       "won": 3,
        "lost": 3,
-       "hit": 0.25,
-       "exp_hit": 0.177175,
-       "units": 2.17,
-       "roi": 0.5428571428571429
+       "hit": 0.5,
+       "exp_hit": 0.20396666666666666,
+       "units": 9.29,
+       "roi": 1.5485958065503518
       },
       {
        "group": "Most likely to hit: \u2605 suggestion",
-       "bets": 2,
+       "bets": 3,
        "won": 1,
-       "lost": 1,
-       "hit": 0.5,
-       "exp_hit": 0.6778500000000001,
-       "units": -0.46,
-       "roi": -0.22972972972972971
+       "lost": 2,
+       "hit": 0.3333333333333333,
+       "exp_hit": 0.6779333333333334,
+       "units": -1.46,
+       "roi": -0.48648648648648646
       },
       {
        "group": "Most likely to hit: straight (all suggestions)",
-       "bets": 12,
-       "won": 8,
-       "lost": 4,
+       "bets": 18,
+       "won": 12,
+       "lost": 6,
        "hit": 0.6666666666666666,
-       "exp_hit": 0.6432416666666666,
-       "units": 0.37,
-       "roi": 0.030721898368957223
+       "exp_hit": 0.6484055555555556,
+       "units": 0.63,
+       "roi": 0.034779954220098705
       },
       {
        "group": "Most likely to hit: 2-leg (all suggestions)",
-       "bets": 12,
-       "won": 4,
-       "lost": 8,
+       "bets": 18,
+       "won": 6,
+       "lost": 12,
        "hit": 0.3333333333333333,
-       "exp_hit": 0.38106666666666666,
-       "units": -1.6,
-       "roi": -0.13349932977960655
+       "exp_hit": 0.3936,
+       "units": -2.68,
+       "roi": -0.14912382219225231
       },
       {
        "group": "Most likely to hit: 3-leg (all suggestions)",
-       "bets": 12,
-       "won": 3,
-       "lost": 9,
-       "hit": 0.25,
-       "exp_hit": 0.23364166666666666,
-       "units": -0.65,
-       "roi": -0.054509601272126486
+       "bets": 18,
+       "won": 4,
+       "lost": 14,
+       "hit": 0.2222222222222222,
+       "exp_hit": 0.24309999999999998,
+       "units": -2.87,
+       "roi": -0.15935835529560669
       },
       {
        "group": "High hit: \u2605 suggestion",
-       "bets": 2,
-       "won": 2,
+       "bets": 3,
+       "won": 3,
        "lost": 0,
        "hit": 1.0,
-       "exp_hit": 0.7659499999999999,
-       "units": 0.55,
-       "roi": 0.2761904761904761
+       "exp_hit": 0.7728999999999999,
+       "units": 0.8,
+       "roi": 0.2674603174603174
       },
       {
        "group": "High hit: straight (all suggestions)",
-       "bets": 11,
-       "won": 8,
+       "bets": 14,
+       "won": 11,
        "lost": 3,
-       "hit": 0.7272727272727273,
-       "exp_hit": 0.7582727272727272,
-       "units": -0.83,
-       "roi": -0.07504919323101146
+       "hit": 0.7857142857142857,
+       "exp_hit": 0.7603214285714286,
+       "units": -0.06,
+       "roi": -0.0042053184910328155
       },
       {
        "group": "High hit: 2-leg (all suggestions)",
-       "bets": 5,
-       "won": 4,
+       "bets": 6,
+       "won": 5,
        "lost": 1,
-       "hit": 0.8,
-       "exp_hit": 0.57618,
-       "units": 1.47,
-       "roi": 0.294112554112554
+       "hit": 0.8333333333333334,
+       "exp_hit": 0.5792166666666666,
+       "units": 2.03,
+       "roi": 0.33884379509379503
       },
       {
        "group": "High hit: 3-leg (all suggestions)",
-       "bets": 3,
-       "won": 2,
+       "bets": 4,
+       "won": 3,
        "lost": 1,
-       "hit": 0.6666666666666666,
-       "exp_hit": 0.43873333333333336,
-       "units": 1.1,
-       "roi": 0.3665704665704664
+       "hit": 0.75,
+       "exp_hit": 0.44237499999999996,
+       "units": 2.08,
+       "roi": 0.5197195165945164
       },
       {
        "group": "2-leg mix: \u2605 suggestion",
-       "bets": 2,
+       "bets": 3,
        "won": 1,
-       "lost": 1,
-       "hit": 0.5,
-       "exp_hit": 0.42795,
-       "units": 0.31,
-       "roi": 0.15540540540540548
+       "lost": 2,
+       "hit": 0.3333333333333333,
+       "exp_hit": 0.4317333333333333,
+       "units": -0.69,
+       "roi": -0.2297297297297297
       },
       {
        "group": "2-leg mix: 2-leg (all suggestions)",
-       "bets": 12,
-       "won": 4,
-       "lost": 8,
-       "hit": 0.3333333333333333,
-       "exp_hit": 0.35345,
-       "units": -0.8,
-       "roi": -0.0668326631129399
+       "bets": 18,
+       "won": 7,
+       "lost": 11,
+       "hit": 0.3888888888888889,
+       "exp_hit": 0.3717611111111111,
+       "units": 1.3,
+       "roi": 0.0720123515755004
       }
      ]
     }
@@ -17156,48 +17333,49 @@
      "2026-12-26",
      "2026-12-27",
      "2026-12-28",
-     "2026-12-29"
+     "2026-12-29",
+     "2026-12-30"
     ],
     "groups": [
      {
       "group": "Board winner picks",
-      "bets": 179,
-      "won": 110,
+      "bets": 183,
+      "won": 114,
       "lost": 69,
-      "hit": 0.6145251396648045,
-      "exp_hit": 0.588054189944134,
-      "units": -1.01,
-      "roi": -0.005650521868793801
+      "hit": 0.6229508196721312,
+      "exp_hit": 0.5876972677595628,
+      "units": 1.79,
+      "roi": 0.009768304085720589
      },
      {
       "group": "Value legs",
-      "bets": 208,
-      "won": 119,
-      "lost": 89,
-      "hit": 0.5721153846153846,
-      "exp_hit": 0.5790437500000001,
-      "units": 8.98,
-      "roi": 0.043150311368310566
+      "bets": 215,
+      "won": 124,
+      "lost": 91,
+      "hit": 0.5767441860465117,
+      "exp_hit": 0.580313023255814,
+      "units": 10.31,
+      "roi": 0.04797600862411947
      },
      {
       "group": "Prop leans with an edge (shots + saves)",
-      "bets": 711,
-      "won": 367,
-      "lost": 344,
-      "hit": 0.5161744022503516,
-      "exp_hit": 0.5466376933895921,
-      "units": -9.09,
-      "roi": -0.012778517885774146
+      "bets": 728,
+      "won": 376,
+      "lost": 352,
+      "hit": 0.5164835164835165,
+      "exp_hit": 0.5472383241758242,
+      "units": -9.94,
+      "roi": -0.013653693023554573
      },
      {
       "group": "Shots on goal leans with an edge",
-      "bets": 700,
-      "won": 360,
-      "lost": 340,
-      "hit": 0.5142857142857142,
-      "exp_hit": 0.5463687142857143,
-      "units": -10.78,
-      "roi": -0.015395311365433203
+      "bets": 717,
+      "won": 369,
+      "lost": 348,
+      "hit": 0.5146443514644351,
+      "exp_hit": 0.5469849372384938,
+      "units": -11.63,
+      "roi": -0.016221869261039825
      },
      {
       "group": "Saves leans with an edge",
@@ -17211,13 +17389,13 @@
      },
      {
       "group": "Puck line leans with an edge",
-      "bets": 6,
+      "bets": 7,
       "won": 2,
-      "lost": 4,
-      "hit": 0.3333333333333333,
-      "exp_hit": 0.39981666666666665,
-      "units": -1.98,
-      "roi": -0.33055555555555555
+      "lost": 5,
+      "hit": 0.2857142857142857,
+      "exp_hit": 0.4027428571428571,
+      "units": -2.98,
+      "roi": -0.4261904761904762
      },
      {
       "group": "Total leans with an edge",
@@ -17231,13 +17409,13 @@
      },
      {
       "group": "Tracked only: away underdog +1.5 (moneyline +100 to +140)",
-      "bets": 56,
-      "won": 40,
+      "bets": 57,
+      "won": 41,
       "lost": 16,
-      "hit": 0.7142857142857143,
-      "exp_hit": 0.6479964285714287,
-      "units": 2.78,
-      "roi": 0.049612664503665575
+      "hit": 0.7192982456140351,
+      "exp_hit": 0.6467982456140352,
+      "units": 3.32,
+      "roi": 0.058225434258698465
      },
      {
       "group": "Tracked only: Under when the home team played yesterday",
@@ -17251,61 +17429,61 @@
      },
      {
       "group": "Tracked: big-underdog shooters, main shots Unders",
-      "bets": 575,
-      "won": 298,
-      "lost": 277,
-      "hit": 0.5182608695652174,
-      "exp_hit": 0.5390789565217391,
-      "units": -14.28,
-      "roi": -0.02484174181528212
+      "bets": 588,
+      "won": 303,
+      "lost": 285,
+      "hit": 0.5153061224489796,
+      "exp_hit": 0.540211224489796,
+      "units": -19.11,
+      "roi": -0.03249590921323179
      },
      {
       "group": "Tracked: big-underdog shooters, shots Overs (kept out of suggestions)",
-      "bets": 1621,
-      "won": 1039,
-      "lost": 582,
-      "hit": 0.6409623689080814,
-      "exp_hit": 0.6255525601480568,
-      "units": -134.2,
-      "roi": -0.08279081398605194
+      "bets": 1659,
+      "won": 1065,
+      "lost": 594,
+      "hit": 0.6419529837251357,
+      "exp_hit": 0.6251716696805304,
+      "units": -133.43,
+      "roi": -0.08042889482189662
      }
     ],
     "latest_day": {
-     "day": "2026-12-29",
-     "props_won": 15,
-     "props_lost": 15,
-     "picks_won": 7,
-     "picks_lost": 4
+     "day": "2026-12-30",
+     "props_won": 9,
+     "props_lost": 8,
+     "picks_won": 4,
+     "picks_lost": 0
     },
     "cal_sections": [
      {
       "name": "Moneyline picks",
       "note": "The team the board gave the better chance to win, every game (overtime and shootouts count).",
-      "n": 179,
-      "won": 110,
+      "n": 183,
+      "won": 114,
       "lost": 69,
-      "said": 0.5881,
-      "hit": 0.6145,
-      "units": -1.01,
-      "roi": -0.0057,
+      "said": 0.5877,
+      "hit": 0.623,
+      "units": 1.79,
+      "roi": 0.0098,
       "buckets": [
        {
         "label": "50\u201360%",
-        "n": 112,
-        "won": 62,
+        "n": 115,
+        "won": 65,
         "lost": 50,
-        "said": 0.5501,
-        "hit": 0.5536,
-        "units": -3.59
+        "said": 0.55,
+        "hit": 0.5652,
+        "units": -1.4
        },
        {
         "label": "60\u201370%",
-        "n": 57,
-        "won": 40,
+        "n": 58,
+        "won": 41,
         "lost": 17,
-        "said": 0.6377,
-        "hit": 0.7018,
-        "units": 2.28
+        "said": 0.6379,
+        "hit": 0.7069,
+        "units": 2.89
        },
        {
         "label": "70\u201380%",
@@ -17321,93 +17499,93 @@
      {
       "name": "Puck lines",
       "note": "The side the board favored on each DraftKings puck line.",
-      "n": 176,
-      "won": 114,
-      "lost": 62,
-      "said": 0.6223,
-      "hit": 0.6477,
-      "units": -1.64,
-      "roi": -0.0093,
+      "n": 180,
+      "won": 117,
+      "lost": 63,
+      "said": 0.6227,
+      "hit": 0.65,
+      "units": -1.1,
+      "roi": -0.0061,
       "buckets": [
        {
         "label": "50\u201360%",
-        "n": 55,
-        "won": 28,
+        "n": 56,
+        "won": 29,
         "lost": 27,
-        "said": 0.5542,
-        "hit": 0.5091,
-        "units": -6.86
+        "said": 0.5547,
+        "hit": 0.5179,
+        "units": -6.31
        },
        {
         "label": "60\u201370%",
-        "n": 114,
-        "won": 80,
-        "lost": 34,
-        "said": 0.6499,
-        "hit": 0.7018,
-        "units": 4.01
+        "n": 116,
+        "won": 81,
+        "lost": 35,
+        "said": 0.6497,
+        "hit": 0.6983,
+        "units": 3.64
        },
        {
         "label": "70\u201380%",
-        "n": 7,
-        "won": 6,
+        "n": 8,
+        "won": 7,
         "lost": 1,
-        "said": 0.7078,
-        "hit": 0.8571,
-        "units": 1.21
+        "said": 0.7082,
+        "hit": 0.875,
+        "units": 1.58
        }
       ]
      },
      {
       "name": "Totals",
       "note": "Over or Under, whichever the board favored.",
-      "n": 179,
-      "won": 103,
-      "lost": 76,
-      "said": 0.5296,
-      "hit": 0.5754,
-      "units": 6.75,
-      "roi": 0.0377,
+      "n": 183,
+      "won": 106,
+      "lost": 77,
+      "said": 0.5293,
+      "hit": 0.5792,
+      "units": 8.3,
+      "roi": 0.0453,
       "buckets": [
        {
         "label": "50\u201360%",
-        "n": 179,
-        "won": 103,
-        "lost": 76,
-        "said": 0.5296,
-        "hit": 0.5754,
-        "units": 6.75
+        "n": 183,
+        "won": 106,
+        "lost": 77,
+        "said": 0.5293,
+        "hit": 0.5792,
+        "units": 8.3
        }
       ]
      },
      {
       "name": "Shots on goal",
       "note": "Over or Under on the main DraftKings line, whichever the board favored.",
-      "n": 2742,
-      "won": 1530,
-      "lost": 1212,
-      "said": 0.5666,
-      "hit": 0.558,
-      "units": -163.12,
-      "roi": -0.0595,
+      "n": 2805,
+      "won": 1564,
+      "lost": 1241,
+      "said": 0.5669,
+      "hit": 0.5576,
+      "units": -169.98,
+      "roi": -0.0606,
       "buckets": [
        {
         "label": "50\u201360%",
-        "n": 2112,
-        "won": 1162,
-        "lost": 950,
+        "n": 2154,
+        "won": 1185,
+        "lost": 969,
         "said": 0.5489,
-        "hit": 0.5502,
-        "units": -111.12
+        "hit": 0.5501,
+        "units": -114.27
        },
        {
         "label": "60\u201370%",
-        "n": 626,
-        "won": 366,
-        "lost": 260,
-        "said": 0.6254,
-        "hit": 0.5847,
-        "units": -51.03
+        "n": 647,
+        "won": 377,
+        "lost": 270,
+        "said": 0.6257,
+        "hit": 0.5827,
+        "units": -54.74
        },
        {
         "label": "70\u201380%",
@@ -17454,58 +17632,58 @@
      {
       "name": "Alt lines",
       "note": "Every alt-line rung offered as a parlay leg (overs only, so chances run the full range).",
-      "n": 5462,
-      "won": 4093,
-      "lost": 1369,
-      "said": 0.7289,
-      "hit": 0.7494,
-      "units": -228.89,
-      "roi": -0.0419,
+      "n": 5582,
+      "won": 4180,
+      "lost": 1402,
+      "said": 0.7288,
+      "hit": 0.7488,
+      "units": -236.56,
+      "roi": -0.0424,
       "buckets": [
        {
         "label": "50\u201360%",
-        "n": 1133,
-        "won": 648,
-        "lost": 485,
-        "said": 0.5483,
-        "hit": 0.5719,
-        "units": -50.5
+        "n": 1160,
+        "won": 663,
+        "lost": 497,
+        "said": 0.5485,
+        "hit": 0.5716,
+        "units": -52.43
        },
        {
         "label": "60\u201370%",
-        "n": 925,
-        "won": 611,
-        "lost": 314,
-        "said": 0.6495,
-        "hit": 0.6605,
-        "units": -56.87
+        "n": 948,
+        "won": 625,
+        "lost": 323,
+        "said": 0.6493,
+        "hit": 0.6593,
+        "units": -59.75
        },
        {
         "label": "70\u201380%",
-        "n": 1492,
-        "won": 1162,
-        "lost": 330,
-        "said": 0.7542,
-        "hit": 0.7788,
-        "units": -60.33
+        "n": 1519,
+        "won": 1185,
+        "lost": 334,
+        "said": 0.7544,
+        "hit": 0.7801,
+        "units": -59.04
        },
        {
         "label": "80\u201390%",
-        "n": 1691,
-        "won": 1463,
-        "lost": 228,
-        "said": 0.847,
-        "hit": 0.8652,
-        "units": -58.79
+        "n": 1730,
+        "won": 1494,
+        "lost": 236,
+        "said": 0.8469,
+        "hit": 0.8636,
+        "units": -63.14
        },
        {
         "label": "90\u2013100%",
-        "n": 221,
-        "won": 209,
+        "n": 225,
+        "won": 213,
         "lost": 12,
         "said": 0.9127,
-        "hit": 0.9457,
-        "units": -2.41
+        "hit": 0.9467,
+        "units": -2.21
        }
       ]
      }
@@ -17537,148 +17715,149 @@
       "2026-12-26",
       "2026-12-27",
       "2026-12-28",
-      "2026-12-29"
+      "2026-12-29",
+      "2026-12-30"
      ],
      "groups": [
       {
        "group": "Best value: \u2605 suggestion",
-       "bets": 26,
-       "won": 9,
+       "bets": 27,
+       "won": 10,
        "lost": 17,
-       "hit": 0.34615384615384615,
-       "exp_hit": 0.3241346153846154,
-       "units": 6.48,
-       "roi": 0.2491724954954827
+       "hit": 0.37037037037037035,
+       "exp_hit": 0.32253703703703707,
+       "units": 9.67,
+       "roi": 0.35815036008091333
       },
       {
        "group": "Best value: straight (all suggestions)",
-       "bets": 133,
-       "won": 72,
-       "lost": 61,
-       "hit": 0.5413533834586466,
-       "exp_hit": 0.5745781954887218,
-       "units": 0.51,
-       "roi": 0.0038224741874595828
+       "bets": 139,
+       "won": 77,
+       "lost": 62,
+       "hit": 0.5539568345323741,
+       "exp_hit": 0.577184892086331,
+       "units": 2.85,
+       "roi": 0.020488965154742547
       },
       {
        "group": "Best value: 2-leg (all suggestions)",
-       "bets": 92,
-       "won": 31,
+       "bets": 95,
+       "won": 34,
        "lost": 61,
-       "hit": 0.33695652173913043,
-       "exp_hit": 0.33397173913043476,
-       "units": 13.87,
-       "roi": 0.15073303130209517
+       "hit": 0.35789473684210527,
+       "exp_hit": 0.33614421052631577,
+       "units": 19.11,
+       "roi": 0.20113246142996635
       },
       {
        "group": "Best value: 3-leg (all suggestions)",
-       "bets": 55,
-       "won": 12,
+       "bets": 57,
+       "won": 14,
        "lost": 43,
-       "hit": 0.21818181818181817,
-       "exp_hit": 0.19392727272727273,
-       "units": 19.54,
-       "roi": 0.3553121864728063
+       "hit": 0.24561403508771928,
+       "exp_hit": 0.19615964912280703,
+       "units": 26.66,
+       "roi": 0.4677599390154015
       },
       {
        "group": "Most likely to hit: \u2605 suggestion",
-       "bets": 26,
+       "bets": 27,
        "won": 19,
-       "lost": 7,
-       "hit": 0.7307692307692307,
-       "exp_hit": 0.6015846153846154,
-       "units": 10.4,
-       "roi": 0.4000955323342272
+       "lost": 8,
+       "hit": 0.7037037037037037,
+       "exp_hit": 0.6044185185185186,
+       "units": 9.4,
+       "roi": 0.34824014224777433
       },
       {
        "group": "Most likely to hit: straight (all suggestions)",
-       "bets": 154,
-       "won": 100,
-       "lost": 54,
-       "hit": 0.6493506493506493,
-       "exp_hit": 0.6476928571428571,
-       "units": 1.64,
-       "roi": 0.010645378306128467
+       "bets": 160,
+       "won": 104,
+       "lost": 56,
+       "hit": 0.65,
+       "exp_hit": 0.6481068750000001,
+       "units": 1.9,
+       "roi": 0.011854779091737962
       },
       {
        "group": "Most likely to hit: 2-leg (all suggestions)",
-       "bets": 156,
-       "won": 65,
-       "lost": 91,
-       "hit": 0.4166666666666667,
-       "exp_hit": 0.38824294871794873,
-       "units": 7.85,
-       "roi": 0.05032444940581121
+       "bets": 162,
+       "won": 67,
+       "lost": 95,
+       "hit": 0.41358024691358025,
+       "exp_hit": 0.38936975308641975,
+       "units": 6.77,
+       "roi": 0.041780106575316577
       },
       {
        "group": "Most likely to hit: 3-leg (all suggestions)",
-       "bets": 150,
-       "won": 30,
-       "lost": 120,
-       "hit": 0.2,
-       "exp_hit": 0.24167466666666665,
-       "units": -30.13,
-       "roi": -0.2008383279021979
+       "bets": 156,
+       "won": 31,
+       "lost": 125,
+       "hit": 0.1987179487179487,
+       "exp_hit": 0.2424570512820513,
+       "units": -32.34,
+       "roi": -0.20730823311144286
       },
       {
        "group": "High hit: \u2605 suggestion",
-       "bets": 23,
-       "won": 18,
+       "bets": 24,
+       "won": 19,
        "lost": 5,
-       "hit": 0.782608695652174,
-       "exp_hit": 0.7680739130434783,
-       "units": -0.23,
-       "roi": -0.010090123005724061
+       "hit": 0.7916666666666666,
+       "exp_hit": 0.7688541666666667,
+       "units": 0.02,
+       "roi": 0.0007469654528477754
       },
       {
        "group": "High hit: straight (all suggestions)",
-       "bets": 96,
-       "won": 75,
+       "bets": 99,
+       "won": 78,
        "lost": 21,
-       "hit": 0.78125,
-       "exp_hit": 0.761225,
-       "units": -0.93,
-       "roi": -0.009709092323256443
+       "hit": 0.7878787878787878,
+       "exp_hit": 0.7614252525252526,
+       "units": -0.17,
+       "roi": -0.0016707696602621402
       },
       {
        "group": "High hit: 2-leg (all suggestions)",
-       "bets": 46,
-       "won": 31,
+       "bets": 47,
+       "won": 32,
        "lost": 15,
-       "hit": 0.6739130434782609,
-       "exp_hit": 0.5797043478260869,
-       "units": 3.96,
-       "roi": 0.08618881065172618
+       "hit": 0.6808510638297872,
+       "exp_hit": 0.5800170212765957,
+       "units": 4.53,
+       "roi": 0.09632309127615754
       },
       {
        "group": "High hit: 3-leg (all suggestions)",
-       "bets": 26,
-       "won": 14,
+       "bets": 27,
+       "won": 15,
        "lost": 12,
-       "hit": 0.5384615384615384,
-       "exp_hit": 0.44216923076923076,
-       "units": 2.7,
-       "roi": 0.10376257933243219
+       "hit": 0.5555555555555556,
+       "exp_hit": 0.44258148148148146,
+       "units": 3.68,
+       "roi": 0.13618495293740385
       },
       {
        "group": "2-leg mix: \u2605 suggestion",
-       "bets": 26,
+       "bets": 27,
        "won": 16,
-       "lost": 10,
-       "hit": 0.6153846153846154,
-       "exp_hit": 0.4088,
-       "units": 13.99,
-       "roi": 0.5380697976050827
+       "lost": 11,
+       "hit": 0.5925925925925926,
+       "exp_hit": 0.4099296296296296,
+       "units": 12.99,
+       "roi": 0.4811042495456352
       },
       {
        "group": "2-leg mix: 2-leg (all suggestions)",
-       "bets": 155,
-       "won": 67,
-       "lost": 88,
-       "hit": 0.432258064516129,
-       "exp_hit": 0.36714129032258064,
-       "units": 31.2,
-       "roi": 0.2012831606509754
+       "bets": 161,
+       "won": 70,
+       "lost": 91,
+       "hit": 0.43478260869565216,
+       "exp_hit": 0.36867826086956523,
+       "units": 33.3,
+       "roi": 0.20681431171810852
       }
      ]
     }
@@ -22238,6 +22417,62 @@
    "aa": 5,
    "k": [
     "d:2026-12-29",
+    "w:2026-12-28",
+    "m:2026-12"
+   ]
+  },
+  {
+   "d": "2026-12-30",
+   "g": "BUF @ FLA",
+   "ph": 3,
+   "pa": 2,
+   "p": 0.626,
+   "ah": 4,
+   "aa": 3,
+   "k": [
+    "d:2026-12-30",
+    "w:2026-12-28",
+    "m:2026-12"
+   ]
+  },
+  {
+   "d": "2026-12-30",
+   "g": "EDM @ BOS",
+   "ph": 2,
+   "pa": 3,
+   "p": 0.556,
+   "ah": 1,
+   "aa": 4,
+   "k": [
+    "d:2026-12-30",
+    "w:2026-12-28",
+    "m:2026-12"
+   ]
+  },
+  {
+   "d": "2026-12-30",
+   "g": "SEA @ VAN",
+   "ph": 2,
+   "pa": 3,
+   "p": 0.511,
+   "ah": 3,
+   "aa": 1,
+   "k": [
+    "d:2026-12-30",
+    "w:2026-12-28",
+    "m:2026-12"
+   ]
+  },
+  {
+   "d": "2026-12-30",
+   "g": "TOR @ LAK",
+   "ph": 3,
+   "pa": 2,
+   "p": 0.594,
+   "ah": 3,
+   "aa": 2,
+   "k": [
+    "d:2026-12-30",
     "w:2026-12-28",
     "m:2026-12"
    ]
@@ -27208,117 +27443,117 @@
    "2026-12-30|8482659-sog-Under": [
     "Josh Doan Under 2.5 shots",
     "BUF @ FLA",
-    null
+    "win"
    ],
    "2026-12-30|8486067-sog-Under": [
     "Gavin McKenna Under 1.5 shots",
     "TOR @ LAK",
-    null
+    "win"
    ],
    "2026-12-30|8479318-sog-Under": [
     "Auston Matthews Under 3.5 shots",
     "TOR @ LAK",
-    null
+    "win"
    ],
    "2026-12-30|8480801-sog-Under": [
     "Brady Tkachuk Under 3.5 shots",
     "BUF @ FLA",
-    null
+    "win"
    ],
    "2026-12-30|8479420-sog-Under": [
     "Tage Thompson Under 3.5 shots",
     "BUF @ FLA",
-    null
+    "win"
    ],
    "2026-12-30|8480839-sog-Under": [
     "Rasmus Dahlin Under 2.5 shots",
     "BUF @ FLA",
-    null
+    "loss"
    ],
    "2026-12-30|-401893034-ml-LAK": [
     "LAK to win",
     "TOR @ LAK",
-    null
+    "win"
    ],
    "2026-12-30|8484145-sog-Under": [
     "Zach Benson Under 2.5 shots",
     "BUF @ FLA",
-    null
+    "loss"
    ],
    "2026-12-30|8482730-sog-Under": [
     "Brandt Clarke Under 2.5 shots",
     "TOR @ LAK",
-    null
+    "win"
    ],
    "2026-12-30|8477939-sog-Under": [
     "William Nylander Under 2.5 shots",
     "TOR @ LAK",
-    null
+    "loss"
    ],
    "2026-12-30|8477935-sog-alt2": [
     "Sam Bennett 2+ shots",
     "BUF @ FLA",
-    null
+    "win"
    ],
    "2026-12-30|-401893031-pl-BUF": [
     "BUF +1.5",
     "BUF @ FLA",
-    null
+    "win"
    ],
    "2026-12-30|8477493-sog-alt2": [
     "Aleksander Barkov 2+ shots",
     "BUF @ FLA",
-    null
+    "loss"
    ],
    "2026-12-30|8481554-sog-Under": [
     "Kaapo Kakko Under 1.5 shots",
     "SEA @ VAN",
-    null
+    "win"
    ],
    "2026-12-30|8483499-sog-Under": [
     "Liam Ohgren Under 2.5 shots",
     "SEA @ VAN",
-    null
+    "loss"
    ],
    "2026-12-30|8477934-sog-alt3": [
     "Leon Draisaitl 3+ shots",
     "EDM @ BOS",
-    null
+    "win"
    ],
    "2026-12-30|8479987-sog-Under": [
     "Morgan Geekie Under 2.5 shots",
     "EDM @ BOS",
-    null
+    "win"
    ],
    "2026-12-30|8482259-sog-alt2": [
     "Bobby McMann 2+ shots",
     "SEA @ VAN",
-    null
+    "win"
    ],
    "2026-12-30|8478178-sog-Under": [
     "Darren Raddysh Under 2.5 shots",
     "TOR @ LAK",
-    null
+    "win"
    ],
    "2026-12-30|8477956-sog-Under": [
     "David Pastrnak Under 3.5 shots",
     "EDM @ BOS",
-    null
+    "loss"
    ],
    "2026-12-30|8475287-sog-alt1": [
     "Erik Haula 1+ shots",
     "TOR @ LAK",
-    null
+    "win"
    ],
    "2026-12-30|8476469-sog-alt1": [
     "Joel Armia 1+ shots",
     "TOR @ LAK",
-    null
+    "win"
    ],
    "2026-12-30|8477933-sog-alt2": [
     "Sam Reinhart 2+ shots",
     "BUF @ FLA",
-    null
+    "win"
    ]
   },
   "slips": [
@@ -58826,5145 +59061,11 @@
  },
  "pending": {
   "push": false,
-  "g": [
-   [
-    "groups",
-    "Board winner picks"
-   ],
-   [
-    "groups",
-    "Puck line leans with an edge"
-   ],
-   [
-    "groups",
-    "Tracked only: away underdog +1.5 (moneyline +100 to +140)"
-   ],
-   [
-    "groups",
-    "Prop leans with an edge (shots + saves)"
-   ],
-   [
-    "groups",
-    "Shots on goal leans with an edge"
-   ],
-   [
-    "groups",
-    "Tracked: big-underdog shooters, shots Overs (kept out of suggestions)"
-   ],
-   [
-    "groups",
-    "Value legs"
-   ],
-   [
-    "groups",
-    "Tracked: big-underdog shooters, main shots Unders"
-   ],
-   [
-    "parlays.groups",
-    "Best value: straight (all suggestions)"
-   ],
-   [
-    "parlays.groups",
-    "Best value: 2-leg (all suggestions)"
-   ],
-   [
-    "parlays.groups",
-    "Best value: 3-leg (all suggestions)"
-   ],
-   [
-    "parlays.groups",
-    "Best value: \u2605 suggestion"
-   ],
-   [
-    "parlays.groups",
-    "Most likely to hit: straight (all suggestions)"
-   ],
-   [
-    "parlays.groups",
-    "Most likely to hit: \u2605 suggestion"
-   ],
-   [
-    "parlays.groups",
-    "Most likely to hit: 2-leg (all suggestions)"
-   ],
-   [
-    "parlays.groups",
-    "Most likely to hit: 3-leg (all suggestions)"
-   ],
-   [
-    "parlays.groups",
-    "High hit: straight (all suggestions)"
-   ],
-   [
-    "parlays.groups",
-    "High hit: \u2605 suggestion"
-   ],
-   [
-    "parlays.groups",
-    "High hit: 2-leg (all suggestions)"
-   ],
-   [
-    "parlays.groups",
-    "High hit: 3-leg (all suggestions)"
-   ],
-   [
-    "parlays.groups",
-    "2-leg mix: 2-leg (all suggestions)"
-   ],
-   [
-    "parlays.groups",
-    "2-leg mix: \u2605 suggestion"
-   ]
-  ],
-  "c": [
-   [
-    "cal_sections",
-    "Moneyline picks",
-    true,
-    "The team the board gave the better chance to win, every game (overtime and shootouts count)."
-   ],
-   [
-    "cal_sections",
-    "Puck lines",
-    true,
-    "The side the board favored on each DraftKings puck line."
-   ],
-   [
-    "cal_sections",
-    "Totals",
-    true,
-    "Over or Under, whichever the board favored."
-   ],
-   [
-    "cal_sections",
-    "Shots on goal",
-    true,
-    "Over or Under on the main DraftKings line, whichever the board favored."
-   ],
-   [
-    "cal_sections",
-    "Alt lines",
-    false,
-    "Every alt-line rung offered as a parlay leg (overs only, so chances run the full range)."
-   ]
-  ],
-  "per": {
-   "d:2026-12-30": "Wed Dec 30",
-   "w:2026-12-28": "Dec 28 \u2013 Jan 3",
-   "m:2026-12": "December 2026"
-  },
-  "days": {
-   "2026-12-30": [
-    "d:2026-12-30",
-    "w:2026-12-28",
-    "m:2026-12"
-   ]
-  },
-  "legs": [
-   [
-    "2026-12-30|-401893031-ml-FLA",
-    "2026-12-30",
-    [
-     "401893031",
-     "ml",
-     null,
-     "home",
-     null,
-     null,
-     null
-    ],
-    -190,
-    0.5862,
-    [
-     0
-    ],
-    [
-     0
-    ]
-   ],
-   [
-    "2026-12-30|-401893031-pl-BUF",
-    "2026-12-30",
-    [
-     "401893031",
-     "sp",
-     null,
-     "away",
-     1.5,
-     null,
-     null
-    ],
-    -160,
-    0.602,
-    [],
-    [
-     1
-    ]
-   ],
-   [
-    "2026-12-30|-401893031-to-Over",
-    "2026-12-30",
-    [
-     "401893031",
-     "tot",
-     null,
-     "Over",
-     6.5,
-     null,
-     null
-    ],
-    -110,
-    0.5231,
-    [],
-    [
-     2
-    ]
-   ],
-   [
-    "2026-12-30|-401893032-ml-EDM",
-    "2026-12-30",
-    [
-     "401893032",
-     "ml",
-     null,
-     "away",
-     null,
-     null,
-     null
-    ],
-    -140,
-    0.529,
-    [
-     0
-    ],
-    [
-     0
-    ]
-   ],
-   [
-    "2026-12-30|-401893032-pl-BOS",
-    "2026-12-30",
-    [
-     "401893032",
-     "sp",
-     null,
-     "home",
-     1.5,
-     null,
-     null
-    ],
-    -225,
-    0.6701,
-    [],
-    [
-     1
-    ]
-   ],
-   [
-    "2026-12-30|-401893032-to-Under",
-    "2026-12-30",
-    [
-     "401893032",
-     "tot",
-     null,
-     "Under",
-     6.5,
-     null,
-     null
-    ],
-    -125,
-    0.5203,
-    [],
-    [
-     2
-    ]
-   ],
-   [
-    "2026-12-30|-401893033-ml-VAN",
-    "2026-12-30",
-    [
-     "401893033",
-     "ml",
-     null,
-     "home",
-     null,
-     null,
-     null
-    ],
-    -105,
-    0.5239,
-    [
-     0
-    ],
-    [
-     0
-    ]
-   ],
-   [
-    "2026-12-30|-401893033-pl-VAN",
-    "2026-12-30",
-    [
-     "401893033",
-     "sp",
-     null,
-     "home",
-     1.5,
-     null,
-     null
-    ],
-    -270,
-    0.7112,
-    [],
-    [
-     1
-    ]
-   ],
-   [
-    "2026-12-30|-401893033-to-Over",
-    "2026-12-30",
-    [
-     "401893033",
-     "tot",
-     null,
-     "Over",
-     6.5,
-     null,
-     null
-    ],
-    -115,
-    0.5009,
-    [],
-    [
-     2
-    ]
-   ],
-   [
-    "2026-12-30|-401893034-ml-LAK",
-    "2026-12-30",
-    [
-     "401893034",
-     "ml",
-     null,
-     "home",
-     null,
-     null,
-     null
-    ],
-    -165,
-    0.6478,
-    [
-     0
-    ],
-    [
-     0
-    ]
-   ],
-   [
-    "2026-12-30|-401893034-pl-LAK",
-    "2026-12-30",
-    [
-     "401893034",
-     "sp",
-     null,
-     "home",
-     -1.5,
-     null,
-     null
-    ],
-    150,
-    0.4203,
-    [
-     1
-    ],
-    []
-   ],
-   [
-    "2026-12-30|-401893034-pl-TOR",
-    "2026-12-30",
-    [
-     "401893034",
-     "sp",
-     null,
-     "away",
-     1.5,
-     null,
-     null
-    ],
-    -185,
-    0.5797,
-    [
-     2
-    ],
-    [
-     1
-    ]
-   ],
-   [
-    "2026-12-30|-401893034-to-Under",
-    "2026-12-30",
-    [
-     "401893034",
-     "tot",
-     null,
-     "Under",
-     6.5,
-     null,
-     null
-    ],
-    -120,
-    0.5119,
-    [],
-    [
-     2
-    ]
-   ],
-   [
-    "2026-12-30|8477960-sog-Under",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Under",
-     3.5,
-     "Adrian Kempe",
-     "F"
-    ],
-    -170,
-    0.5924,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8477960-sog-alt2",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Adrian Kempe",
-     "F"
-    ],
-    -650,
-    0.8147,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8477960-sog-alt3",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Adrian Kempe",
-     "F"
-    ],
-    -190,
-    0.6148,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8478550-sog-Over",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Artemi Panarin",
-     "F"
-    ],
-    -130,
-    0.5652,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8478550-sog-alt1",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Artemi Panarin",
-     "F"
-    ],
-    -2500,
-    0.9271,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8478550-sog-alt2",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Artemi Panarin",
-     "F"
-    ],
-    -425,
-    0.784,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8478550-sog-alt3",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Artemi Panarin",
-     "F"
-    ],
-    -130,
-    0.5665,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8479675-sog-Over",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Trevor Moore",
-     "F"
-    ],
-    -130,
-    0.5522,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8479675-sog-alt1",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Trevor Moore",
-     "F"
-    ],
-    -600,
-    0.8276,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8479675-sog-alt2",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Trevor Moore",
-     "F"
-    ],
-    -130,
-    0.5535,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8482155-sog-Under",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Under",
-     3.5,
-     "Alex Laferriere",
-     "F"
-    ],
-    -160,
-    0.5809,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8482155-sog-alt2",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Alex Laferriere",
-     "F"
-    ],
-    -700,
-    0.8207,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8482155-sog-alt3",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Alex Laferriere",
-     "F"
-    ],
-    -205,
-    0.6259,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8477942-sog-Over",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Kevin Fiala",
-     "F"
-    ],
-    135,
-    0.4433,
-    [
-     3,
-     4
-    ],
-    []
-   ],
-   [
-    "2026-12-30|8477942-sog-Under",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Kevin Fiala",
-     "F"
-    ],
-    -180,
-    0.5567,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8477942-sog-alt1",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Kevin Fiala",
-     "F"
-    ],
-    -1200,
-    0.8939,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8477942-sog-alt2",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Kevin Fiala",
-     "F"
-    ],
-    -230,
-    0.6909,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8475692-sog-Over",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Mats Zuccarello",
-     "F"
-    ],
-    115,
-    0.4861,
-    [
-     3,
-     4
-    ],
-    []
-   ],
-   [
-    "2026-12-30|8475692-sog-Under",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Mats Zuccarello",
-     "F"
-    ],
-    -150,
-    0.5139,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8475692-sog-alt1",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Mats Zuccarello",
-     "F"
-    ],
-    -425,
-    0.7946,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8476469-sog-Under",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Joel Armia",
-     "F"
-    ],
-    -170,
-    0.5671,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8476469-sog-alt1",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Joel Armia",
-     "F"
-    ],
-    -375,
-    0.7612,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8482124-sog-Over",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Quinton Byfield",
-     "F"
-    ],
-    125,
-    0.4482,
-    [
-     3,
-     4
-    ],
-    []
-   ],
-   [
-    "2026-12-30|8482124-sog-Under",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Quinton Byfield",
-     "F"
-    ],
-    -165,
-    0.5518,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8482124-sog-alt1",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Quinton Byfield",
-     "F"
-    ],
-    -1200,
-    0.8925,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8482124-sog-alt2",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Quinton Byfield",
-     "F"
-    ],
-    -235,
-    0.6898,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8475287-sog-Over",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Erik Haula",
-     "F"
-    ],
-    110,
-    0.485,
-    [
-     3,
-     4
-    ],
-    []
-   ],
-   [
-    "2026-12-30|8475287-sog-Under",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Erik Haula",
-     "F"
-    ],
-    -145,
-    0.515,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8475287-sog-alt1",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Erik Haula",
-     "F"
-    ],
-    -400,
-    0.7868,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8476979-sog-alt1",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Erik Gustafsson",
-     "D"
-    ],
-    -330,
-    0.7375,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8482730-sog-Under",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Brandt Clarke",
-     "D"
-    ],
-    -200,
-    0.6621,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8482730-sog-alt1",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Brandt Clarke",
-     "D"
-    ],
-    -1000,
-    0.8474,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8482730-sog-alt2",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Brandt Clarke",
-     "D"
-    ],
-    -200,
-    0.5927,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8477426-sog-alt1",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Nick Paul",
-     "F"
-    ],
-    -375,
-    0.7126,
-    [
-     5
-    ],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8479318-sog-Over",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     3.5,
-     "Auston Matthews",
-     "F"
-    ],
-    120,
-    0.3521,
-    [
-     5
-    ],
-    []
-   ],
-   [
-    "2026-12-30|8479318-sog-Under",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Under",
-     3.5,
-     "Auston Matthews",
-     "F"
-    ],
-    -160,
-    0.6479,
-    [
-     6,
-     3,
-     4,
-     7
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8479318-sog-alt2",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Auston Matthews",
-     "F"
-    ],
-    -650,
-    0.7705,
-    [
-     5
-    ],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8479318-sog-alt3",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Auston Matthews",
-     "F"
-    ],
-    -200,
-    0.5557,
-    [
-     5
-    ],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8484158-sog-Over",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Easton Cowan",
-     "F"
-    ],
-    100,
-    0.4239,
-    [
-     5
-    ],
-    []
-   ],
-   [
-    "2026-12-30|8484158-sog-Under",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Easton Cowan",
-     "F"
-    ],
-    -130,
-    0.5761,
-    [
-     3,
-     4,
-     7
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8484158-sog-alt1",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Easton Cowan",
-     "F"
-    ],
-    -450,
-    0.7457,
-    [
-     5
-    ],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8480893-sog-Over",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Kirill Marchenko",
-     "F"
-    ],
-    -170,
-    0.5752,
-    [
-     5
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8480893-sog-Under",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Kirill Marchenko",
-     "F"
-    ],
-    130,
-    0.4248,
-    [
-     7
-    ],
-    []
-   ],
-   [
-    "2026-12-30|8480893-sog-alt1",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Kirill Marchenko",
-     "F"
-    ],
-    -800,
-    0.8377,
-    [
-     5
-    ],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8480893-sog-alt2",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Kirill Marchenko",
-     "F"
-    ],
-    -170,
-    0.5764,
-    [
-     5
-    ],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8477939-sog-Over",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "William Nylander",
-     "F"
-    ],
-    150,
-    0.3471,
-    [
-     5
-    ],
-    []
-   ],
-   [
-    "2026-12-30|8477939-sog-Under",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "William Nylander",
-     "F"
-    ],
-    -200,
-    0.6529,
-    [
-     7
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8477939-sog-alt1",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "William Nylander",
-     "F"
-    ],
-    -1000,
-    0.851,
-    [
-     5
-    ],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8477939-sog-alt2",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "William Nylander",
-     "F"
-    ],
-    -205,
-    0.6024,
-    [
-     5
-    ],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8475166-sog-Over",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "John Tavares",
-     "F"
-    ],
-    -145,
-    0.526,
-    [
-     5
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8475166-sog-Under",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "John Tavares",
-     "F"
-    ],
-    110,
-    0.474,
-    [
-     7
-    ],
-    []
-   ],
-   [
-    "2026-12-30|8475166-sog-alt1",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "John Tavares",
-     "F"
-    ],
-    -700,
-    0.8139,
-    [
-     5
-    ],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8475166-sog-alt2",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "John Tavares",
-     "F"
-    ],
-    -140,
-    0.524,
-    [
-     5
-    ],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8486067-sog-Over",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Gavin McKenna",
-     "F"
-    ],
-    120,
-    0.3498,
-    [
-     5
-    ],
-    []
-   ],
-   [
-    "2026-12-30|8486067-sog-Under",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Gavin McKenna",
-     "F"
-    ],
-    -160,
-    0.6502,
-    [
-     6,
-     3,
-     4,
-     7
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8486067-sog-alt1",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Gavin McKenna",
-     "F"
-    ],
-    -400,
-    0.6937,
-    [
-     5
-    ],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8478458-sog-Over",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Jack Roslovic",
-     "F"
-    ],
-    -125,
-    0.4931,
-    [
-     5
-    ],
-    []
-   ],
-   [
-    "2026-12-30|8478458-sog-Under",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Jack Roslovic",
-     "F"
-    ],
-    -105,
-    0.5069,
-    [
-     7
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8478458-sog-alt1",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Jack Roslovic",
-     "F"
-    ],
-    -600,
-    0.7952,
-    [
-     5
-    ],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8478178-sog-Over",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Darren Raddysh",
-     "D"
-    ],
-    125,
-    0.3727,
-    [
-     5
-    ],
-    []
-   ],
-   [
-    "2026-12-30|8478178-sog-Under",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Darren Raddysh",
-     "D"
-    ],
-    -165,
-    0.6273,
-    [
-     3,
-     4,
-     7
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8478178-sog-alt1",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Darren Raddysh",
-     "D"
-    ],
-    -1200,
-    0.861,
-    [
-     5
-    ],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8478178-sog-alt2",
-    "2026-12-30",
-    [
-     "401893034",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Darren Raddysh",
-     "D"
-    ],
-    -235,
-    0.6221,
-    [
-     5
-    ],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8478444-sog-Under",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Brock Boeser",
-     "F"
-    ],
-    -150,
-    0.576,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8478444-sog-alt1",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Brock Boeser",
-     "F"
-    ],
-    -1500,
-    0.8871,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8478444-sog-alt2",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Brock Boeser",
-     "F"
-    ],
-    -260,
-    0.6713,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8482055-sog-Over",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Drew O'Connor",
-     "F"
-    ],
-    -150,
-    0.5566,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8482055-sog-alt1",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Drew O'Connor",
-     "F"
-    ],
-    -750,
-    0.8329,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8482055-sog-alt2",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Drew O'Connor",
-     "F"
-    ],
-    -150,
-    0.5579,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8482079-sog-Over",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Marco Rossi",
-     "F"
-    ],
-    -150,
-    0.5348,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8482079-sog-alt1",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Marco Rossi",
-     "F"
-    ],
-    -750,
-    0.8204,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8482079-sog-alt2",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Marco Rossi",
-     "F"
-    ],
-    -150,
-    0.5362,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8484406-sog-Under",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Ty Mueller",
-     "F"
-    ],
-    -215,
-    0.6753,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8484406-sog-alt1",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Ty Mueller",
-     "F"
-    ],
-    -285,
-    0.6721,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8483476-sog-Over",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Jonathan Lekkerim\u00e4ki",
-     "F"
-    ],
-    -145,
-    0.529,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8483476-sog-alt1",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Jonathan Lekkerim\u00e4ki",
-     "F"
-    ],
-    -650,
-    0.8122,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8483476-sog-alt2",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Jonathan Lekkerim\u00e4ki",
-     "F"
-    ],
-    -145,
-    0.5311,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8483499-sog-Under",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Liam Ohgren",
-     "F"
-    ],
-    -160,
-    0.6275,
-    [
-     3,
-     4
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8483499-sog-alt1",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Liam Ohgren",
-     "F"
-    ],
-    -1200,
-    0.8593,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8483499-sog-alt2",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Liam Ohgren",
-     "F"
-    ],
-    -245,
-    0.6231,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8481024-sog-Over",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Linus Karlsson",
-     "F"
-    ],
-    -165,
-    0.5497,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8481024-sog-Under",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Linus Karlsson",
-     "F"
-    ],
-    125,
-    0.4503,
-    [
-     3,
-     4
-    ],
-    []
-   ],
-   [
-    "2026-12-30|8481024-sog-alt1",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Linus Karlsson",
-     "F"
-    ],
-    -800,
-    0.8263,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8481024-sog-alt2",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Linus Karlsson",
-     "F"
-    ],
-    -165,
-    0.5517,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8479425-sog-Over",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Filip Hronek",
-     "D"
-    ],
-    -130,
-    0.5387,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8479425-sog-alt1",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Filip Hronek",
-     "D"
-    ],
-    -600,
-    0.8202,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8479425-sog-alt2",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Filip Hronek",
-     "D"
-    ],
-    -130,
-    0.54,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8474586-sog-Over",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Jordan Eberle",
-     "F"
-    ],
-    -140,
-    0.5402,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8474586-sog-alt1",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Jordan Eberle",
-     "F"
-    ],
-    -650,
-    0.8216,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8474586-sog-alt2",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Jordan Eberle",
-     "F"
-    ],
-    -140,
-    0.5431,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8482665-sog-Over",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Matty Beniers",
-     "F"
-    ],
-    -165,
-    0.5824,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8482665-sog-alt1",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Matty Beniers",
-     "F"
-    ],
-    -800,
-    0.8445,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8482665-sog-alt2",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Matty Beniers",
-     "F"
-    ],
-    -170,
-    0.5876,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8482713-sog-Over",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Mackie Samoskevich",
-     "F"
-    ],
-    -130,
-    0.5121,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8482713-sog-alt1",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Mackie Samoskevich",
-     "F"
-    ],
-    -650,
-    0.8091,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8482713-sog-alt2",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Mackie Samoskevich",
-     "F"
-    ],
-    -130,
-    0.5134,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8477955-sog-Under",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Jared McCann",
-     "F"
-    ],
-    -170,
-    0.6098,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8477955-sog-alt1",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Jared McCann",
-     "F"
-    ],
-    -1200,
-    0.872,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8477955-sog-alt2",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Jared McCann",
-     "F"
-    ],
-    -230,
-    0.6418,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8484241-sog-Under",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Matthew Wood",
-     "F"
-    ],
-    -165,
-    0.6033,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8484241-sog-alt1",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Matthew Wood",
-     "F"
-    ],
-    -375,
-    0.7326,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8482259-sog-Over",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Bobby McMann",
-     "F"
-    ],
-    -190,
-    0.6249,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8482259-sog-alt1",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Bobby McMann",
-     "F"
-    ],
-    -900,
-    0.8629,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8482259-sog-alt2",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Bobby McMann",
-     "F"
-    ],
-    -190,
-    0.6259,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8481554-sog-Under",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Kaapo Kakko",
-     "F"
-    ],
-    -180,
-    0.6279,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8481554-sog-alt1",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Kaapo Kakko",
-     "F"
-    ],
-    -340,
-    0.7124,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8478407-sog-Over",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Vince Dunn",
-     "D"
-    ],
-    -160,
-    0.5413,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8478407-sog-Under",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Vince Dunn",
-     "D"
-    ],
-    120,
-    0.4587,
-    [
-     3,
-     4
-    ],
-    []
-   ],
-   [
-    "2026-12-30|8478407-sog-alt1",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Vince Dunn",
-     "D"
-    ],
-    -800,
-    0.8238,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8478407-sog-alt2",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Vince Dunn",
-     "D"
-    ],
-    -160,
-    0.544,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8477986-sog-Over",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Brandon Montour",
-     "D"
-    ],
-    -200,
-    0.6021,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8477986-sog-alt1",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Brandon Montour",
-     "D"
-    ],
-    -1000,
-    0.8535,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8477986-sog-alt2",
-    "2026-12-30",
-    [
-     "401893033",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Brandon Montour",
-     "D"
-    ],
-    -200,
-    0.604,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8482175-sog-Under",
-    "2026-12-30",
-    [
-     "401893032",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "JJ Peterka",
-     "F"
-    ],
-    -165,
-    0.6072,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8482175-sog-alt1",
-    "2026-12-30",
-    [
-     "401893032",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "JJ Peterka",
-     "F"
-    ],
-    -1200,
-    0.8713,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8482175-sog-alt2",
-    "2026-12-30",
-    [
-     "401893032",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "JJ Peterka",
-     "F"
-    ],
-    -235,
-    0.6427,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8479999-sog-alt1",
-    "2026-12-30",
-    [
-     "401893032",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Casey Mittelstadt",
-     "F"
-    ],
-    -375,
-    0.7165,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8478401-sog-Over",
-    "2026-12-30",
-    [
-     "401893032",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Pavel Zacha",
-     "F"
-    ],
-    -130,
-    0.5168,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8478401-sog-alt1",
-    "2026-12-30",
-    [
-     "401893032",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Pavel Zacha",
-     "F"
-    ],
-    -600,
-    0.8075,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8478401-sog-alt2",
-    "2026-12-30",
-    [
-     "401893032",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Pavel Zacha",
-     "F"
-    ],
-    -130,
-    0.5181,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8479987-sog-Under",
-    "2026-12-30",
-    [
-     "401893032",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Morgan Geekie",
-     "F"
-    ],
-    -190,
-    0.6264,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8479987-sog-alt1",
-    "2026-12-30",
-    [
-     "401893032",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Morgan Geekie",
-     "F"
-    ],
-    -1000,
-    0.8634,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8479987-sog-alt2",
-    "2026-12-30",
-    [
-     "401893032",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Morgan Geekie",
-     "F"
-    ],
-    -215,
-    0.631,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8485395-sog-alt1",
-    "2026-12-30",
-    [
-     "401893032",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "James Hagens",
-     "F"
-    ],
-    -650,
-    0.7937,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8477956-sog-Under",
-    "2026-12-30",
-    [
-     "401893032",
-     "stat",
-     "sog",
-     "Under",
-     3.5,
-     "David Pastrnak",
-     "F"
-    ],
-    -180,
-    0.6164,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8477956-sog-alt2",
-    "2026-12-30",
-    [
-     "401893032",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "David Pastrnak",
-     "F"
-    ],
-    -575,
-    0.7957,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8477956-sog-alt3",
-    "2026-12-30",
-    [
-     "401893032",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "David Pastrnak",
-     "F"
-    ],
-    -180,
-    0.591,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8483489-sog-Under",
-    "2026-12-30",
-    [
-     "401893032",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Fraser Minten",
-     "F"
-    ],
-    -130,
-    0.5568,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8483489-sog-alt1",
-    "2026-12-30",
-    [
-     "401893032",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Fraser Minten",
-     "F"
-    ],
-    -450,
-    0.7609,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8479325-sog-Under",
-    "2026-12-30",
-    [
-     "401893032",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Charlie McAvoy",
-     "D"
-    ],
-    -115,
-    0.5117,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8479325-sog-alt1",
-    "2026-12-30",
-    [
-     "401893032",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Charlie McAvoy",
-     "D"
-    ],
-    -550,
-    0.7941,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8477934-sog-Under",
-    "2026-12-30",
-    [
-     "401893032",
-     "stat",
-     "sog",
-     "Under",
-     3.5,
-     "Leon Draisaitl",
-     "F"
-    ],
-    -170,
-    0.5785,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8477934-sog-alt2",
-    "2026-12-30",
-    [
-     "401893032",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Leon Draisaitl",
-     "F"
-    ],
-    -600,
-    0.8184,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8477934-sog-alt3",
-    "2026-12-30",
-    [
-     "401893032",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Leon Draisaitl",
-     "F"
-    ],
-    -190,
-    0.6275,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8482703-sog-Under",
-    "2026-12-30",
-    [
-     "401893032",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Colton Dach",
-     "F"
-    ],
-    -150,
-    0.5963,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8482703-sog-alt1",
-    "2026-12-30",
-    [
-     "401893032",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Colton Dach",
-     "F"
-    ],
-    -400,
-    0.7352,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8477953-sog-Under",
-    "2026-12-30",
-    [
-     "401893032",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Kasperi Kapanen",
-     "F"
-    ],
-    -125,
-    0.5398,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8477953-sog-alt1",
-    "2026-12-30",
-    [
-     "401893032",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Kasperi Kapanen",
-     "F"
-    ],
-    -475,
-    0.7729,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8481617-sog-Over",
-    "2026-12-30",
-    [
-     "401893032",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Vasily Podkolzin",
-     "F"
-    ],
-    -165,
-    0.575,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8481617-sog-alt1",
-    "2026-12-30",
-    [
-     "401893032",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Vasily Podkolzin",
-     "F"
-    ],
-    -800,
-    0.8406,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8481617-sog-alt2",
-    "2026-12-30",
-    [
-     "401893032",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Vasily Podkolzin",
-     "F"
-    ],
-    -165,
-    0.577,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8476454-sog-Over",
-    "2026-12-30",
-    [
-     "401893032",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Ryan Nugent-Hopkins",
-     "F"
-    ],
-    -125,
-    0.5336,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8476454-sog-alt1",
-    "2026-12-30",
-    [
-     "401893032",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Ryan Nugent-Hopkins",
-     "F"
-    ],
-    -600,
-    0.8202,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8476454-sog-alt2",
-    "2026-12-30",
-    [
-     "401893032",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Ryan Nugent-Hopkins",
-     "F"
-    ],
-    -125,
-    0.5355,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8478402-sog-Over",
-    "2026-12-30",
-    [
-     "401893032",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Connor McDavid",
-     "F"
-    ],
-    -165,
-    0.5712,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8478402-sog-alt2",
-    "2026-12-30",
-    [
-     "401893032",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Connor McDavid",
-     "F"
-    ],
-    -525,
-    0.7844,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8478402-sog-alt3",
-    "2026-12-30",
-    [
-     "401893032",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Connor McDavid",
-     "F"
-    ],
-    -165,
-    0.5731,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8480803-sog-Under",
-    "2026-12-30",
-    [
-     "401893032",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Evan Bouchard",
-     "D"
-    ],
-    -115,
-    0.5088,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8480803-sog-alt1",
-    "2026-12-30",
-    [
-     "401893032",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Evan Bouchard",
-     "D"
-    ],
-    -1800,
-    0.9044,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8480803-sog-alt2",
-    "2026-12-30",
-    [
-     "401893032",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Evan Bouchard",
-     "D"
-    ],
-    -340,
-    0.7244,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8475218-sog-Under",
-    "2026-12-30",
-    [
-     "401893032",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Mattias Ekholm",
-     "D"
-    ],
-    -125,
-    0.5449,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8475218-sog-alt1",
-    "2026-12-30",
-    [
-     "401893032",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Mattias Ekholm",
-     "D"
-    ],
-    -500,
-    0.7729,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8480801-sog-Under",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Under",
-     3.5,
-     "Brady Tkachuk",
-     "F"
-    ],
-    -130,
-    0.5925,
-    [
-     6,
-     3,
-     4
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8480801-sog-alt2",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Brady Tkachuk",
-     "F"
-    ],
-    -900,
-    0.8103,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8480801-sog-alt3",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Brady Tkachuk",
-     "F"
-    ],
-    -250,
-    0.613,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8477935-sog-Over",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Sam Bennett",
-     "F"
-    ],
-    -185,
-    0.6449,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8477935-sog-alt1",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Sam Bennett",
-     "F"
-    ],
-    -900,
-    0.8737,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8477935-sog-alt2",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Sam Bennett",
-     "F"
-    ],
-    -190,
-    0.6494,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8477933-sog-Over",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Sam Reinhart",
-     "F"
-    ],
-    -125,
-    0.5255,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8477933-sog-alt1",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Sam Reinhart",
-     "F"
-    ],
-    -2200,
-    0.916,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8477933-sog-alt2",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Sam Reinhart",
-     "F"
-    ],
-    -400,
-    0.7555,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8477933-sog-alt3",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Sam Reinhart",
-     "F"
-    ],
-    -125,
-    0.5274,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8482113-sog-Over",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Anton Lundell",
-     "F"
-    ],
-    -160,
-    0.5879,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8482113-sog-alt1",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Anton Lundell",
-     "F"
-    ],
-    -800,
-    0.8495,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8482113-sog-alt2",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Anton Lundell",
-     "F"
-    ],
-    -160,
-    0.5906,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8477493-sog-Over",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Aleksander Barkov",
-     "F"
-    ],
-    -185,
-    0.6367,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8477493-sog-alt1",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Aleksander Barkov",
-     "F"
-    ],
-    -1000,
-    0.8743,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8477493-sog-alt2",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Aleksander Barkov",
-     "F"
-    ],
-    -185,
-    0.6383,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8479314-sog-Under",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Matthew Tkachuk",
-     "F"
-    ],
-    -115,
-    0.5021,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8479314-sog-alt1",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Matthew Tkachuk",
-     "F"
-    ],
-    -1800,
-    0.9065,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8479314-sog-alt2",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Matthew Tkachuk",
-     "F"
-    ],
-    -340,
-    0.7296,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8479314-sog-alt3",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Matthew Tkachuk",
-     "F"
-    ],
-    -115,
-    0.5002,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8477409-sog-Under",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Carter Verhaeghe",
-     "F"
-    ],
-    -165,
-    0.5587,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8477409-sog-alt1",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Carter Verhaeghe",
-     "F"
-    ],
-    -1400,
-    0.8951,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8477409-sog-alt2",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Carter Verhaeghe",
-     "F"
-    ],
-    -245,
-    0.6884,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8473419-sog-Over",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Brad Marchand",
-     "F"
-    ],
-    -125,
-    0.5715,
-    [
-     3,
-     4
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8473419-sog-alt1",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Brad Marchand",
-     "F"
-    ],
-    -600,
-    0.84,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8473419-sog-alt2",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Brad Marchand",
-     "F"
-    ],
-    -125,
-    0.5734,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8477495-sog-Over",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Seth Jones",
-     "D"
-    ],
-    -185,
-    0.5993,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8477495-sog-alt1",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Seth Jones",
-     "D"
-    ],
-    -950,
-    0.8542,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8477495-sog-alt2",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Seth Jones",
-     "D"
-    ],
-    -185,
-    0.601,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8477932-sog-alt1",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Aaron Ekblad",
-     "D"
-    ],
-    -260,
-    0.7083,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8478055-sog-Under",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Gustav Forsling",
-     "D"
-    ],
-    -105,
-    0.5022,
-    [],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8478055-sog-alt1",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Gustav Forsling",
-     "D"
-    ],
-    -575,
-    0.7964,
-    [],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8484145-sog-Over",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Zach Benson",
-     "F"
-    ],
-    150,
-    0.3219,
-    [
-     5
-    ],
-    []
-   ],
-   [
-    "2026-12-30|8484145-sog-Under",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Zach Benson",
-     "F"
-    ],
-    -200,
-    0.6781,
-    [
-     3,
-     4,
-     7
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8484145-sog-alt1",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Zach Benson",
-     "F"
-    ],
-    -1000,
-    0.8374,
-    [
-     5
-    ],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8484145-sog-alt2",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Zach Benson",
-     "F"
-    ],
-    -200,
-    0.5742,
-    [
-     5
-    ],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8483468-sog-Over",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Jiri Kulich",
-     "F"
-    ],
-    -130,
-    0.4836,
-    [
-     5
-    ],
-    []
-   ],
-   [
-    "2026-12-30|8483468-sog-Under",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Under",
-     1.5,
-     "Jiri Kulich",
-     "F"
-    ],
-    100,
-    0.5164,
-    [
-     6,
-     3,
-     4,
-     7
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8483468-sog-alt1",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Jiri Kulich",
-     "F"
-    ],
-    -650,
-    0.7908,
-    [
-     5
-    ],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8479420-sog-Over",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     3.5,
-     "Tage Thompson",
-     "F"
-    ],
-    105,
-    0.3893,
-    [
-     5
-    ],
-    []
-   ],
-   [
-    "2026-12-30|8479420-sog-Under",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Under",
-     3.5,
-     "Tage Thompson",
-     "F"
-    ],
-    -140,
-    0.6107,
-    [
-     6,
-     3,
-     4,
-     7
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8479420-sog-alt2",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Tage Thompson",
-     "F"
-    ],
-    -750,
-    0.7954,
-    [
-     5
-    ],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8479420-sog-alt3",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Tage Thompson",
-     "F"
-    ],
-    -235,
-    0.5959,
-    [
-     5
-    ],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8482659-sog-Over",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Josh Doan",
-     "F"
-    ],
-    125,
-    0.3403,
-    [
-     5
-    ],
-    []
-   ],
-   [
-    "2026-12-30|8482659-sog-Under",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Josh Doan",
-     "F"
-    ],
-    -165,
-    0.6597,
-    [
-     6,
-     3,
-     4,
-     7
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8482659-sog-alt1",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Josh Doan",
-     "F"
-    ],
-    -1200,
-    0.8439,
-    [
-     5
-    ],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8482659-sog-alt2",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Josh Doan",
-     "F"
-    ],
-    -245,
-    0.5939,
-    [
-     5
-    ],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8484797-sog-alt1",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Konsta Helenius",
-     "F"
-    ],
-    -310,
-    0.6731,
-    [
-     5
-    ],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8482803-sog-alt1",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Olen Zellweger",
-     "D"
-    ],
-    -375,
-    0.6882,
-    [
-     5
-    ],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8480839-sog-Over",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     2.5,
-     "Rasmus Dahlin",
-     "D"
-    ],
-    125,
-    0.3512,
-    [
-     5
-    ],
-    []
-   ],
-   [
-    "2026-12-30|8480839-sog-Under",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Under",
-     2.5,
-     "Rasmus Dahlin",
-     "D"
-    ],
-    -165,
-    0.6488,
-    [
-     6,
-     3,
-     4,
-     7
-    ],
-    [
-     3
-    ]
-   ],
-   [
-    "2026-12-30|8480839-sog-alt1",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     0.5,
-     "Rasmus Dahlin",
-     "D"
-    ],
-    -1300,
-    0.853,
-    [
-     5
-    ],
-    [
-     4
-    ]
-   ],
-   [
-    "2026-12-30|8480839-sog-alt2",
-    "2026-12-30",
-    [
-     "401893031",
-     "stat",
-     "sog",
-     "Over",
-     1.5,
-     "Rasmus Dahlin",
-     "D"
-    ],
-    -245,
-    0.6052,
-    [
-     5
-    ],
-    [
-     4
-    ]
-   ]
-  ],
-  "parlays": [
-   [
-    "2026-12-30",
-    [
-     [
-      "2026-12-30|8482659-sog-Under",
-      null,
-      -165
-     ]
-    ],
-    [
-     8
-    ],
-    0.6597
-   ],
-   [
-    "2026-12-30",
-    [
-     [
-      "2026-12-30|8486067-sog-Under",
-      null,
-      -160
-     ]
-    ],
-    [
-     8
-    ],
-    0.6502
-   ],
-   [
-    "2026-12-30",
-    [
-     [
-      "2026-12-30|8479318-sog-Under",
-      null,
-      -160
-     ]
-    ],
-    [
-     8
-    ],
-    0.6479
-   ],
-   [
-    "2026-12-30",
-    [
-     [
-      "2026-12-30|8480801-sog-Under",
-      null,
-      -130
-     ]
-    ],
-    [
-     8
-    ],
-    0.5925
-   ],
-   [
-    "2026-12-30",
-    [
-     [
-      "2026-12-30|8479420-sog-Under",
-      null,
-      -140
-     ]
-    ],
-    [
-     8
-    ],
-    0.6107
-   ],
-   [
-    "2026-12-30",
-    [
-     [
-      "2026-12-30|8480839-sog-Under",
-      null,
-      -165
-     ]
-    ],
-    [
-     8
-    ],
-    0.6488
-   ],
-   [
-    "2026-12-30",
-    [
-     [
-      "2026-12-30|8482659-sog-Under",
-      null,
-      -165
-     ],
-     [
-      "2026-12-30|-401893034-ml-LAK",
-      null,
-      -165
-     ]
-    ],
-    [
-     9
-    ],
-    0.4274
-   ],
-   [
-    "2026-12-30",
-    [
-     [
-      "2026-12-30|8486067-sog-Under",
-      null,
-      -160
-     ],
-     [
-      "2026-12-30|8480801-sog-Under",
-      null,
-      -130
-     ]
-    ],
-    [
-     9
-    ],
-    0.3852
-   ],
-   [
-    "2026-12-30",
-    [
-     [
-      "2026-12-30|8479318-sog-Under",
-      null,
-      -160
-     ],
-     [
-      "2026-12-30|8479420-sog-Under",
-      null,
-      -140
-     ]
-    ],
-    [
-     9
-    ],
-    0.3957
-   ],
-   [
-    "2026-12-30",
-    [
-     [
-      "2026-12-30|8482659-sog-Under",
-      null,
-      -165
-     ],
-     [
-      "2026-12-30|8486067-sog-Under",
-      null,
-      -160
-     ],
-     [
-      "2026-12-30|-401893034-ml-LAK",
-      null,
-      -165
-     ]
-    ],
-    [
-     10,
-     11
-    ],
-    0.281
-   ],
-   [
-    "2026-12-30",
-    [
-     [
-      "2026-12-30|8479318-sog-Under",
-      null,
-      -160
-     ],
-     [
-      "2026-12-30|8480801-sog-Under",
-      null,
-      -130
-     ],
-     [
-      "2026-12-30|8479420-sog-Under",
-      null,
-      -140
-     ]
-    ],
-    [
-     10
-    ],
-    0.2341
-   ],
-   [
-    "2026-12-30",
-    [
-     [
-      "2026-12-30|8484145-sog-Under",
-      null,
-      -200
-     ]
-    ],
-    [
-     12,
-     13
-    ],
-    0.6781
-   ],
-   [
-    "2026-12-30",
-    [
-     [
-      "2026-12-30|8482730-sog-Under",
-      null,
-      -200
-     ]
-    ],
-    [
-     12
-    ],
-    0.6621
-   ],
-   [
-    "2026-12-30",
-    [
-     [
-      "2026-12-30|8482659-sog-Under",
-      null,
-      -165
-     ]
-    ],
-    [
-     12
-    ],
-    0.6597
-   ],
-   [
-    "2026-12-30",
-    [
-     [
-      "2026-12-30|8477939-sog-Under",
-      null,
-      -200
-     ]
-    ],
-    [
-     12
-    ],
-    0.6529
-   ],
-   [
-    "2026-12-30",
-    [
-     [
-      "2026-12-30|8486067-sog-Under",
-      null,
-      -160
-     ]
-    ],
-    [
-     12
-    ],
-    0.6502
-   ],
-   [
-    "2026-12-30",
-    [
-     [
-      "2026-12-30|8477935-sog-alt2",
-      null,
-      -190
-     ]
-    ],
-    [
-     12
-    ],
-    0.6494
-   ],
-   [
-    "2026-12-30",
-    [
-     [
-      "2026-12-30|8484145-sog-Under",
-      null,
-      -200
-     ],
-     [
-      "2026-12-30|-401893034-ml-LAK",
-      null,
-      -165
-     ]
-    ],
-    [
-     14
-    ],
-    0.4393
-   ],
-   [
-    "2026-12-30",
-    [
-     [
-      "2026-12-30|8482730-sog-Under",
-      null,
-      -200
-     ],
-     [
-      "2026-12-30|-401893031-pl-BUF",
-      null,
-      -160
-     ]
-    ],
-    [
-     14
-    ],
-    0.3986
-   ],
-   [
-    "2026-12-30",
-    [
-     [
-      "2026-12-30|8482659-sog-Under",
-      null,
-      -165
-     ],
-     [
-      "2026-12-30|8477939-sog-Under",
-      null,
-      -200
-     ]
-    ],
-    [
-     14
-    ],
-    0.4307
-   ],
-   [
-    "2026-12-30",
-    [
-     [
-      "2026-12-30|8486067-sog-Under",
-      null,
-      -160
-     ],
-     [
-      "2026-12-30|8477935-sog-alt2",
-      null,
-      -190
-     ]
-    ],
-    [
-     14
-    ],
-    0.4222
-   ],
-   [
-    "2026-12-30",
-    [
-     [
-      "2026-12-30|8480839-sog-Under",
-      null,
-      -165
-     ],
-     [
-      "2026-12-30|8479318-sog-Under",
-      null,
-      -160
-     ]
-    ],
-    [
-     14
-    ],
-    0.4204
-   ],
-   [
-    "2026-12-30",
-    [
-     [
-      "2026-12-30|8477493-sog-alt2",
-      null,
-      -185
-     ],
-     [
-      "2026-12-30|8481554-sog-Under",
-      null,
-      -180
-     ]
-    ],
-    [
-     14
-    ],
-    0.4008
-   ],
-   [
-    "2026-12-30",
-    [
-     [
-      "2026-12-30|8484145-sog-Under",
-      null,
-      -200
-     ],
-     [
-      "2026-12-30|8482730-sog-Under",
-      null,
-      -200
-     ],
-     [
-      "2026-12-30|8481554-sog-Under",
-      null,
-      -180
-     ]
-    ],
-    [
-     15
-    ],
-    0.2819
-   ],
-   [
-    "2026-12-30",
-    [
-     [
-      "2026-12-30|8482659-sog-Under",
-      null,
-      -165
-     ],
-     [
-      "2026-12-30|8477939-sog-Under",
-      null,
-      -200
-     ],
-     [
-      "2026-12-30|8483499-sog-Under",
-      null,
-      -160
-     ]
-    ],
-    [
-     15
-    ],
-    0.2703
-   ],
-   [
-    "2026-12-30",
-    [
-     [
-      "2026-12-30|8486067-sog-Under",
-      null,
-      -160
-     ],
-     [
-      "2026-12-30|8477935-sog-alt2",
-      null,
-      -190
-     ],
-     [
-      "2026-12-30|8477934-sog-alt3",
-      null,
-      -190
-     ]
-    ],
-    [
-     15
-    ],
-    0.265
-   ],
-   [
-    "2026-12-30",
-    [
-     [
-      "2026-12-30|8480839-sog-Under",
-      null,
-      -165
-     ],
-     [
-      "2026-12-30|8479318-sog-Under",
-      null,
-      -160
-     ],
-     [
-      "2026-12-30|8479987-sog-Under",
-      null,
-      -190
-     ]
-    ],
-    [
-     15
-    ],
-    0.2633
-   ],
-   [
-    "2026-12-30",
-    [
-     [
-      "2026-12-30|-401893034-ml-LAK",
-      null,
-      -165
-     ],
-     [
-      "2026-12-30|8477493-sog-alt2",
-      null,
-      -185
-     ],
-     [
-      "2026-12-30|8482259-sog-alt2",
-      null,
-      -190
-     ]
-    ],
-    [
-     15
-    ],
-    0.2588
-   ],
-   [
-    "2026-12-30",
-    [
-     [
-      "2026-12-30|8478178-sog-Under",
-      null,
-      -165
-     ],
-     [
-      "2026-12-30|8477956-sog-Under",
-      null,
-      -180
-     ],
-     [
-      "2026-12-30|-401893031-pl-BUF",
-      null,
-      -160
-     ]
-    ],
-    [
-     15
-    ],
-    0.2328
-   ],
-   [
-    "2026-12-30",
-    [
-     [
-      "2026-12-30|8475287-sog-alt1",
-      null,
-      -400
-     ]
-    ],
-    [
-     16,
-     17
-    ],
-    0.7868
-   ],
-   [
-    "2026-12-30",
-    [
-     [
-      "2026-12-30|8476469-sog-alt1",
-      null,
-      -375
-     ]
-    ],
-    [
-     16
-    ],
-    0.7612
-   ],
-   [
-    "2026-12-30",
-    [
-     [
-      "2026-12-30|8477933-sog-alt2",
-      null,
-      -400
-     ]
-    ],
-    [
-     16
-    ],
-    0.7555
-   ],
-   [
-    "2026-12-30",
-    [
-     [
-      "2026-12-30|8475287-sog-alt1",
-      null,
-      -400
-     ],
-     [
-      "2026-12-30|8477933-sog-alt2",
-      null,
-      -400
-     ]
-    ],
-    [
-     18
-    ],
-    0.5944
-   ],
-   [
-    "2026-12-30",
-    [
-     [
-      "2026-12-30|8475287-sog-alt1",
-      null,
-      -400
-     ],
-     [
-      "2026-12-30|8476469-sog-alt1",
-      null,
-      -375
-     ],
-     [
-      "2026-12-30|8477933-sog-alt2",
-      null,
-      -400
-     ]
-    ],
-    [
-     19
-    ],
-    0.4533
-   ],
-   [
-    "2026-12-30",
-    [
-     [
-      "2026-12-30|8484145-sog-Under",
-      null,
-      -200
-     ],
-     [
-      "2026-12-30|-401893034-ml-LAK",
-      null,
-      -165
-     ]
-    ],
-    [
-     20,
-     21
-    ],
-    0.4393
-   ],
-   [
-    "2026-12-30",
-    [
-     [
-      "2026-12-30|8482730-sog-Under",
-      null,
-      -200
-     ],
-     [
-      "2026-12-30|-401893031-pl-BUF",
-      null,
-      -160
-     ]
-    ],
-    [
-     20
-    ],
-    0.3986
-   ],
-   [
-    "2026-12-30",
-    [
-     [
-      "2026-12-30|8486067-sog-Under",
-      null,
-      -160
-     ],
-     [
-      "2026-12-30|8480801-sog-Under",
-      null,
-      -130
-     ]
-    ],
-    [
-     20
-    ],
-    0.3852
-   ],
-   [
-    "2026-12-30",
-    [
-     [
-      "2026-12-30|8482659-sog-Under",
-      null,
-      -165
-     ],
-     [
-      "2026-12-30|8477939-sog-Under",
-      null,
-      -200
-     ]
-    ],
-    [
-     20
-    ],
-    0.4307
-   ],
-   [
-    "2026-12-30",
-    [
-     [
-      "2026-12-30|8479318-sog-Under",
-      null,
-      -160
-     ],
-     [
-      "2026-12-30|8479420-sog-Under",
-      null,
-      -140
-     ]
-    ],
-    [
-     20
-    ],
-    0.3957
-   ],
-   [
-    "2026-12-30",
-    [
-     [
-      "2026-12-30|8477493-sog-alt2",
-      null,
-      -185
-     ],
-     [
-      "2026-12-30|8481554-sog-Under",
-      null,
-      -180
-     ]
-    ],
-    [
-     20
-    ],
-    0.4008
-   ]
-  ]
+  "g": [],
+  "c": [],
+  "per": {},
+  "days": {},
+  "legs": [],
+  "parlays": []
  }
 }
