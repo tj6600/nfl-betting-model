@@ -2101,30 +2101,39 @@
       {
        "n": 2,
        "stake": 14.05,
-       "status": "projected",
-       "picked": "2026-12-31T19:41Z",
-       "book": "Fanatics",
-       "p": 0.6706,
-       "ret": 1.3846,
+       "status": "ready",
+       "picked": "2026-12-31T19:57Z",
+       "book": "FanDuel",
+       "p": 0.7075,
+       "ret": 1.4,
        "legs": [
         {
          "sport": "NBA",
-         "day": null,
-         "id": "proj-4431671-pts-15",
-         "label": "Jaden McDaniels 15+ points",
+         "day": "2026-12-31",
+         "id": "3032976-pts-alt10",
+         "label": "Rudy Gobert 10+ points",
          "kind": "Alt points",
          "game": "DEN @ MIN",
          "start": "2026-12-31T21:00:00Z",
-         "price": -260,
-         "p": 0.6706,
-         "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 17.9 points vs DEN",
+         "price": -250,
+         "p": 0.7075,
+         "book": "FanDuel",
+         "projected": false,
+         "note": null,
          "sid": null,
          "fx": null,
-         "fd": null,
-         "offers": null,
-         "st": null
+         "fd": "42.637800511:7582840",
+         "offers": {
+          "FanDuel": -250,
+          "DraftKings": -272,
+          "Fanatics": -300
+         },
+         "st": {
+          "pk": "NBA|3032976",
+          "col": 3,
+          "line": 9.5,
+          "side": "Over"
+         }
         }
        ]
       }
@@ -3312,7 +3321,7 @@
        "n": 3,
        "stake": 23.1,
        "status": "projected",
-       "picked": "2026-12-31T19:41Z",
+       "picked": "2026-12-31T19:57Z",
        "book": "Fanatics",
        "p": 0.6729,
        "ret": 1.3846,
