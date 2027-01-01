@@ -2143,30 +2143,39 @@
       {
        "n": 3,
        "stake": 19.67,
-       "status": "projected",
-       "picked": "2027-01-01T19:40Z",
-       "book": "Fanatics",
-       "p": 0.6729,
-       "ret": 1.3846,
+       "status": "ready",
+       "picked": "2027-01-01T19:56Z",
+       "book": "DraftKings",
+       "p": 0.7075,
+       "ret": 1.4049,
        "legs": [
         {
          "sport": "NBA",
-         "day": null,
-         "id": "proj-5104157-reb-12",
-         "label": "Victor Wembanyama 12+ rebounds",
-         "kind": "Alt rebounds",
+         "day": "2027-01-01",
+         "id": "5142718-pts-alt15",
+         "label": "AJ Dybantsa 15+ points",
+         "kind": "Alt points",
          "game": "SA @ WSH",
          "start": "2027-01-01T22:00:00Z",
-         "price": -260,
-         "p": 0.6729,
-         "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 13.1 rebounds vs WSH",
-         "sid": null,
+         "price": -247,
+         "p": 0.7075,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA401174477#2422822220_13L42648Q11337895931Q20",
          "fx": null,
          "fd": null,
-         "offers": null,
-         "st": null
+         "offers": {
+          "DraftKings": -247,
+          "FanDuel": -260,
+          "Fanatics": -300
+         },
+         "st": {
+          "pk": "NBA|5142718",
+          "col": 3,
+          "line": 14.5,
+          "side": "Over"
+         }
         }
        ]
       }
@@ -3424,7 +3433,7 @@
        "n": 4,
        "stake": 31.98,
        "status": "projected",
-       "picked": "2027-01-01T19:40Z",
+       "picked": "2027-01-01T19:56Z",
        "book": "Fanatics",
        "p": 0.6734,
        "ret": 1.3846,
