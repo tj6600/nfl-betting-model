@@ -2394,8 +2394,10 @@ const RUSH_UNDER = (l) => l.kind === 'Rush' && !l.alt && l.sl === 'Under';
 const MODE_NAME = { value: 'Best value', likely: 'Most likely to hit', high: 'High hit', mix: '2-leg mix' };
 const byChance = () => PS.mode !== 'value';
 function withMode(m, fn) { const o = PS.mode; PS.mode = m; try { return fn(); } finally { PS.mode = o; } }
+// Parlays tab window slips (Thomas, 2027-01-01): only legs at -140 or shorter (nflmodel/winrec.py WIN_MAX_PRICE); set by liveSug only
+const WIN_MAX_PRICE = -140; let WIN_SHORT = false;
 function sugPool(size = 1) {
-  const ok = (l) => inScope(l) && !l.flag && !RUSH_UNDER(l) && atBook(l) && kindOk(l) && !started(l.game) && GG.ok(l);
+  const ok = (l) => inScope(l) && !l.flag && !RUSH_UNDER(l) && atBook(l) && kindOk(l) && !started(l.game) && GG.ok(l) && (!WIN_SHORT || l.offers[BOOK] <= WIN_MAX_PRICE);
   if (PS.mode === 'high') return LEGS.filter((l) => ok(l) && l.p >= HIGH_P && l.offers[BOOK] >= HIGH_MIN_PRICE).sort((a, b) => b.p - a.p || b.edge - a.edge);
   if (PS.mode === 'likely' && size >= ALT_FIRST_SIZE) {
     const first = LEGS.filter((l) => l.alt && ok(l) && altFirstOk(l)).sort((a, b) => b.p - a.p || b.edge - a.edge);
@@ -3157,7 +3159,8 @@ function liveSug() {
   const slipOut = (ids) => [ids.map((i) => legOut(LEG[i])), Math.round(parlayMath(ids).p * 1e4) / 1e4];
   const put = (m, n, xs) => { if (!xs.length) return; const k = String(n), ys = xs.map(slipOut);
     m.slips[k] = ys[0][0]; m.sp[k] = ys[0][1]; m.opts[k] = ys.map((y) => y[0]); m.osp[k] = ys.map((y) => y[1]); };
-  withMode('likely', () => {
+  WIN_SHORT = true;
+  try { withMode('likely', () => {
     for (const [k, name, f] of SWIN) {
       const gs = SGAMES.filter(f).map((g) => g.game).filter((g) => !started(g));
       if (!gs.length) continue;
@@ -3172,7 +3175,7 @@ function liveSug() {
         if (k !== 'sun') { const t = buildSlips(1, 1, 0)[0]; if (t) tops.push({ k, id: t[0] }); }
       });
     }
-  });
+  }); } finally { WIN_SHORT = false; }
   if (!rep.length) return null;
   // best combo: the likeliest leg of each window (not "all of Sunday"), the mix with the best chance that still pays even money
   let best = null;
@@ -3184,11 +3187,11 @@ function liveSug() {
   }
   if (best) { const ls = best.ids.map((i) => legOut(LEG[i])), n = String(ls.length);
     out.combo = { slips: { [n]: ls }, sp: { [n]: Math.round(ls.reduce((a, l) => a * l.p, 1) * 1e4) / 1e4 }, wins: best.wins }; }
-  // touchdown parlay: the likeliest anytime scorer of each game not started, no flagged roles; option 2 = the next likeliest
-  const seen = new Set(), one = LEGS.filter((l) => l.kind === 'TD' && !l.flag && l.offers[BOOK] != null && !started(l.game)).sort((a, b) => b.p - a.p)
+  // touchdown parlay: the likeliest anytime scorer (-140 or shorter) of each game not started, no flagged roles; option 2 = the next likeliest
+  const seen = new Set(), one = LEGS.filter((l) => l.kind === 'TD' && !l.flag && l.offers[BOOK] != null && l.offers[BOOK] <= WIN_MAX_PRICE && !started(l.game)).sort((a, b) => b.p - a.p)
     .filter((l) => !seen.has(l.game) && seen.add(l.game));
   const td = { slips: {}, sp: {}, opts: {}, osp: {} };
-  for (const n of SUG_N) {
+  for (const n of [2]) {   // 2 legs only (winrec.TD_SIZES): 3- and 4-leg TD parlays went 0-28
     const xs = []; for (let i = 0; i < 3 && one.length >= (i + 1) * n; i++) xs.push(one.slice(i * n, (i + 1) * n));
     if (!xs.length) continue;
     const ys = xs.map((s) => [s.map(legOut), Math.round(s.reduce((a, l) => a * l.p, 1) * 1e4) / 1e4]), k = String(n);
