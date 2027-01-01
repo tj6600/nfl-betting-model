@@ -803,28 +803,42 @@
         "picked": "2026-12-29T20:46Z"
        },
        "refresh": {
-        "at": "2027-01-01T22:11Z",
+        "at": "2027-01-01T22:28Z",
         "was": {
-         "p": 0.7685,
-         "ret": 1.4608,
-         "book": "DraftKings",
+         "p": 0.7932,
+         "ret": 1.3571,
+         "book": "Fanatics",
          "prices": [
-          -217
+          -280
          ]
         },
         "legs": [
          {
           "who": "Michael Pittman",
           "odds": "2 credits",
-          "p0": 0.7685,
+          "p0": 0.7932,
           "p1": 0.7932,
           "ai": "off (no AI key)"
          }
         ],
-        "credits": 2,
+        "credits": 9,
         "ai_cost": "off (no AI key)",
         "game_note": "",
-        "repicked": []
+        "repicked": [],
+        "rivals": {
+         "n": 5,
+         "credits": 7,
+         "held": 0,
+         "switched": false,
+         "best": {
+          "labels": [
+           "Anthony Richardson 150+ pass yds"
+          ],
+          "p": 0.6984,
+          "book": "DraftKings",
+          "ret": 1.4505
+         }
+        }
        }
       }
      ]
