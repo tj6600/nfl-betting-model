@@ -61,7 +61,27 @@ async function budget(env) {
   return { spent, cap: num(env.DAILY_CAP, 200), remaining, floor: num(env.MIN_REMAINING, 1500) };
 }
 
+// Timers (Thomas, 2027-01-01: GitHub ran the NFL props watcher's 2-hour schedule only ~3 times a day, hours late):
+// a Cloudflare Cron Trigger on this Worker (Settings, Triggers, Cron Triggers: 7 1,3,13,15,17,19,21,23 * * *, which is
+// about 8 AM to 10 PM ET every 2 hours) starts the "NFL props watch" GitHub workflow on time. Same GH_TOKEN as the Ladder
+// buttons. Starting it costs no odds credits (the watcher's own 0-credit probe and 200-a-week cap still apply).
+const TIMED = ['nfl-props-watch.yml'];
+
+async function runTimed(env) {
+  if (!env.GH_TOKEN) { console.log('timer: no GH_TOKEN secret'); return; }
+  const repo = env.GH_REPO || 'tj6600/nfl-betting-model';
+  for (const wf of TIMED) {
+    const r = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/${wf}/dispatches`, {
+      method: 'POST', body: JSON.stringify({ ref: 'epa-model' }),
+      headers: { Authorization: 'Bearer ' + env.GH_TOKEN, Accept: 'application/vnd.github+json', 'User-Agent': 'betting-model-timer', 'Content-Type': 'application/json' },
+    });
+    console.log('timer', wf, r.status);
+    if (env.ODDS_KV) await env.ODDS_KV.put('timer:' + wf, JSON.stringify({ at: Date.now(), status: r.status }), { expirationTtl: 7 * 86400 });
+  }
+}
+
 export default {
+  async scheduled(event, env, ctx) { ctx.waitUntil(runTimed(env)); },
   async fetch(req, env) {
     let headers = { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': req.headers.get('Origin') || '*', 'Cache-Control': 'no-store' };
     try { headers = corsHeaders(req, env); const ok = headers.ok; delete headers.ok; return await handle(req, env, headers, ok); }
@@ -110,6 +130,11 @@ async function handle(req, env, headers, ok) {
       if (r.status !== 204) return reply({ error: `GitHub said ${r.status}: ${(await r.text()).slice(0, 200)}` }, 502, headers);
       await env.ODDS_KV.put(lk, String(Date.now()), { expirationTtl: 3600 });
       return reply({ ok: true }, 200, headers);
+    }
+    if (parts[0] === 'timer') {   // when the Worker last started each timed workflow (free, for checking the cron runs)
+      const out = {};
+      for (const wf of TIMED) out[wf] = await env.ODDS_KV.get('timer:' + wf, 'json');
+      return reply(out, 200, headers);
     }
     if (parts[0] === 'status') {   // what a tap would cost right now: shown under the board's button
       const out = { ...(await budget(env)), cacheMinutes: cacheMin };

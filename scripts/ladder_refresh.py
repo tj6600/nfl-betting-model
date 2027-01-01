@@ -13,6 +13,12 @@ Rechecks the open rung of one league's ladder (NFL, NBA or NHL) without re-picki
 The rung is re-picked only when a leg is void: its player is Out/Doubtful, or no book offers that bet any more (line moved or
 pulled). Then the next-likeliest rung is picked from the boards (that player's legs left out) and refreshed the same way.
 
+Rivals (Thomas, 2027-01-01: "the refresh chance should also pull all the legs again so it can truly be the newest info"):
+  5. the RIVALS next-best picks on the board (no leg shared with the rung or each other) are re-priced the same way, one pull
+     per game for the markets they need (about 5-10 credits a tap). The best pick among the rung and those fresh legs wins:
+     the rung switches only if that pick is SWITCH_MIN (1 point) likelier at today's prices, never a rung set by hand
+     (manual) and never inside FREEZE_MIN (2 hours) of the rung's first game, the same rule the page builds use.
+
 Usage: python scripts/ladder_refresh.py NFL|NBA|NHL [--reapply FILE] [--out FILE] [--odds FILE (tests: saved odds, no pull)]
 Exit 0 = ladder changed (commit it), 2 = nothing to refresh.
 """
@@ -26,7 +32,8 @@ import books as BK  # noqa: E402
 SPORT_KEY = {'NFL': 'americanfootball_nfl', 'NBA': 'basketball_nba', 'NHL': 'icehockey_nhl'}
 WORKER_SPORT = {'NFL': 'nfl', 'NHL': 'nhl'}     # the live-odds Worker keeps NFL and NHL games (free reuse)
 BOOKS = {'fanatics': 'Fanatics', 'draftkings': 'DraftKings', 'fanduel': 'FanDuel'}
-DAILY_CAP = int(os.environ.get('LADDER_REFRESH_CAP', 30))   # credits a day, all three ladders
+DAILY_CAP = int(os.environ.get('LADDER_REFRESH_CAP', 75))   # credits a day, all three ladders
+RIVALS = int(os.environ.get('LADDER_REFRESH_RIVALS', 5))    # next-best picks re-priced with the rung
 FLOOR = 1500                                                # never pull below this (the scheduled runs keep theirs)
 FRESH_MIN = 10                                              # a refresh this recent is reused (0 credits)
 VOID = ('Out', 'Doubtful', 'Injured Reserve', 'Suspension')
@@ -243,6 +250,86 @@ def ai_read(R, sport, inj):
 
 
 # ---------------- the refresh
+def new_p(L, of, pb, w):
+    """The leg's chance moved by the books' new price, the way its board blends model and book."""
+    old = [v for v in (L.get('offers') or {L['book']: L['price']}).values() if v is not None] or [L['price']]
+    oi, ni = statistics.median(imp(a) for a in old), statistics.median(imp(a) for a, _ in of.values())
+    pb0 = pb if pb else oi / 1.045
+    pb1 = min(0.995, max(0.005, pb0 * ni / oi))
+    return min(0.99, max(0.01, L['p'] + (1 - w) * (pb1 - pb0)))
+
+
+def lkey(L): return (L['sport'], L['day'], L['id'])
+
+
+def rivals(C, now, R, k=RIVALS):
+    """The k next-best rungs on the board, none sharing a leg with the rung or an earlier rival."""
+    used, out = {lkey(L) for L in R['legs']}, []
+    for _ in range(k):
+        ls = LD.pick([c for c in C if lkey(c) not in used], now)
+        if not ls: break
+        out.append(ls); used |= {lkey(L) for L in ls}
+    return out
+
+
+def recheck_rivals(R, lad, sport, log, now, saved_odds=None):
+    """Re-price the rivals' legs (one pull a game), then switch the rung if the best fresh pick is SWITCH_MIN likelier.
+    Returns the summary shown on the page."""
+    C = [c for c in LD.candidates(now) if c['sport'] == sport and not c.get('projected')]
+    rv = rivals(C, now, R)
+    legs = {lkey(L): L for ls in rv for L in ls}
+    games, fresh, drop, credits, held = {}, {}, set(), 0, 0
+    for L in legs.values(): games.setdefault(L['game'], []).append(L)
+    for g, ls in games.items():
+        mkts = sorted({m for L in ls for m in spec(L)[0]})
+        if not mkts: continue
+        D = board_leg(ls[0])[2]
+        eid = 'test' if saved_odds is not None else event_id(ls[0], D)
+        if not eid: continue
+        odds, used, how = pull(ls[0], eid, mkts, log, saved_odds)
+        credits += used
+        if odds is None: held += len(ls); continue
+        for L in ls:
+            of, listed, up = offers_of(L, odds)
+            if not of:
+                if up: drop.add(lkey(L))
+                continue
+            pb, w, _ = board_leg(L)
+            fresh[lkey(L)] = (of, new_p(L, of, pb, w))
+    for L in R['legs']:   # the rung's legs as refresh_rung just re-priced them
+        fresh[lkey(L)] = ({b: (v, None) for b, v in (L.get('offers') or {L['book']: L['price']}).items() if v is not None}, L['p'])
+    pool = []
+    for c in C:
+        k = lkey(c)
+        if k not in fresh or k in drop: continue
+        of, p = fresh[k]
+        if c['book'] not in of: continue
+        c = dict(c, price=of[c['book']][0], p=round(p, 4), offers={b: v[0] for b, v in of.items()})
+        o = of[c['book']][1]
+        if o is not None:
+            for x in ('fx', 'sid', 'fd'): c[x] = None
+            c.update(ids_of(c['book'], o))
+        pool.append(c)
+    for L in R['legs']:   # the rung itself is always in the pool at its book
+        if not any(lkey(c) == lkey(L) and c['book'] == L['book'] for c in pool): pool.append(dict(L, who=who(L)))
+    best = LD.pick(pool, now)
+    out = dict(n=len(rv), credits=credits, held=held, switched=False)
+    if not best: return out
+    bp = math.prod(L['p'] for L in best)
+    out['best'] = dict(labels=[L['label'] for L in best], p=round(bp, 4), book=best[0]['book'],
+                       ret=round(math.prod(LD.dec(L['price']) for L in best), 4))
+    same = sorted(lkey(L) for L in best) == sorted(lkey(L) for L in R['legs'])
+    soon = min(LD._t(L['start']) for L in R['legs']) - dt.timedelta(minutes=LD.FREEZE_MIN) <= now
+    if same or bp < R['p'] + LD.SWITCH_MIN: return out
+    if R.get('manual'): out['kept'] = 'you set this rung by hand'; return out
+    if soon: out['kept'] = 'its first game starts within 2 hours'; return out
+    N = LD._rung_from(best, R['n'], lad['balance'], now.strftime('%Y-%m-%dT%H:%MZ'))
+    N['was'] = dict(labels=[L['label'] for L in R['legs']], book=R['book'], p=R['p'], picked=R['picked'])
+    lad['rungs'][-1] = N
+    out['switched'] = True
+    return out
+
+
 def refresh_rung(R, sport, log, inj, saved_odds=None):
     """Re-price the rung in place. Returns (void player names, info dict)."""
     info = dict(at=_now().strftime('%Y-%m-%dT%H:%MZ'), was=dict(p=R['p'], ret=R['ret'], book=R['book'],
@@ -269,11 +356,7 @@ def refresh_rung(R, sport, log, inj, saved_odds=None):
             if up:   # the books have this market up but not this bet: the line moved or the player was taken down
                 void.append(who(L)); li['odds'] = ('no book offers this line any more' if listed else 'the books took his bets down'); info['legs'].append(li); per.append(None); continue
             li['odds'] = 'the books have no lines up for this right now; price not rechecked'; info['legs'].append(li); per.append(None); continue
-        old = [v for v in (L.get('offers') or {L['book']: L['price']}).values() if v is not None] or [L['price']]
-        oi, ni = statistics.median(imp(a) for a in old), statistics.median(imp(a) for a, _ in of.values())
-        pb0 = pb if pb else oi / 1.045
-        pb1 = min(0.995, max(0.005, pb0 * ni / oi))
-        newp = min(0.99, max(0.01, L['p'] + (1 - w) * (pb1 - pb0)))
+        newp = new_p(L, of, pb, w)
         li.update(p0=L['p'], p1=round(newp, 4))
         per.append((L, of, newp)); info['legs'].append(li)
     if void: return void, info
@@ -328,11 +411,21 @@ def run(sport, saved_odds=None):
         if not R: break
         info = dict(at=now.strftime('%Y-%m-%dT%H:%MZ'), was=dict(p=R['p'], ret=R['ret'], book=R['book'], prices=[L['price'] for L in R['legs']]),
                     legs=[dict(who=who(L), odds='new pick from the board; tap Refresh again to recheck it') for L in R['legs']], credits=0)
+    rv = None
+    if R and R['status'] == 'ready' and not gone and RIVALS:
+        rv = recheck_rivals(R, lad, sport, log, now, saved_odds)
+        credits += rv['credits']
+        if rv['switched']:
+            old = R
+            lad, R = open_rung(S, sport)
+            info = dict(at=now.strftime('%Y-%m-%dT%H:%MZ'), was=dict(p=old['p'], ret=old['ret'], book=old['book'], prices=[L['price'] for L in old['legs']]),
+                        legs=[dict(who=who(L), odds='re-priced just now with the other picks') for L in R['legs']], credits=0)
     if R:
         notes, gnote, cost = ai_read(R, sport, inj) if R['status'] == 'ready' else ({}, '', 'not for projected picks')
         for li, L in zip(info['legs'], R['legs']):
             li['ai'] = notes.get(L['id']) or cost
         info.update(credits=credits, ai_cost=cost, game_note=gnote, repicked=gone)
+        if rv is not None: info['rivals'] = rv
         R['refresh'] = info
         print(json.dumps(info, indent=1))
     json.dump(log, open(LOGF, 'w'), indent=1)

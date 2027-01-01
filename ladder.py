@@ -429,7 +429,8 @@ def _refresh_html(R, sport):
     cost = 'no odds credits (no lines yet)' if not c else f'about {c} odds credit{"s" if c != 1 else ""}, free if rechecked in the last 10 minutes'
     return (f'<button type="button" class="chkbtn rfbtn" data-lg="{e(sport.lower())}" data-at="{e((R.get("refresh") or {}).get("at", ""))}">'
             f'<span class="ico">⟳</span> Refresh chance</button>'
-            f'<p class="rfmsg muted" aria-live="polite">Rechecks this rung\'s price at all three books, the injury report and the AI read ({cost}). Takes about 3 minutes.</p>')
+            f'<p class="rfmsg muted" aria-live="polite">Rechecks this rung\'s price at all three books, the injury report and the AI read ({cost}), '
+            f'then re-prices the 5 next-best picks (about 5-10 more credits) and switches if one is 1+ point likelier. Takes about 3 minutes.</p>')
 
 
 # Place bet (Thomas, 2026-12-27: "ladder should also have link to place the parlay"): the open rung's legs load in the named
@@ -496,6 +497,14 @@ def _refreshed_html(R):
         if li.get('ai'): bits.append(f'AI read: {e(li["ai"])}')
         rows.append(f'<li><b>{e(li["who"])}</b>: ' + ' · '.join(b for b in bits if b) + '</li>')
     note = f'<div class="rfnote">{e(f["game_note"])}</div>' if f.get('game_note') else ''
+    rv = f.get('rivals')
+    if rv and rv.get('n'):   # the next-best picks re-priced in the same tap (2027-01-01)
+        b = rv.get('best') or {}
+        held = f' ({rv["held"]} legs kept board prices: no credits left today)' if rv.get('held') else ''
+        if rv.get('switched'): res = 'one of them came out at least 1 point likelier, so it is the rung now'
+        elif rv.get('kept'): res = (f'best was {e(" + ".join(b.get("labels", [])))} at {pct(b.get("p"))}, but this rung stays: {e(rv["kept"])}')
+        else: res = 'none beat this rung at today\'s prices' + (f' (next best {e(" + ".join(b["labels"]))}, {pct(b["p"])})' if b.get('labels') and b['labels'] != [L['label'] for L in R['legs']] else '')
+        rows.append(f'<li><b>Other picks</b>: rechecked the {rv["n"]} next best ({rv.get("credits", 0)} credits){held}; {res}</li>')
     return (f'<div class="rfbox"><div>Rechecked {_et(f["at"].replace("Z", ":00Z"), "%a %-I:%M %p")} ET: {moved}</div>'
             f'<ul>{"".join(rows)}</ul>{note}<div class="rfnote">The AI read is shown for context; it does not change the chance (it has not beaten the board yet).</div></div>')
 
