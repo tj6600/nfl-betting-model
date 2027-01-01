@@ -763,9 +763,9 @@
        "stake": 32.58,
        "status": "ready",
        "picked": "2026-12-30T20:14Z",
-       "book": "DraftKings",
-       "p": 0.7685,
-       "ret": 1.4608,
+       "book": "Fanatics",
+       "p": 0.7932,
+       "ret": 1.3571,
        "legs": [
         {
          "sport": "NFL",
@@ -775,16 +775,16 @@
          "kind": "Recs",
          "game": "PIT @ TEN",
          "start": "2027-01-03T18:00:00Z",
-         "price": -217,
-         "p": 0.7685,
-         "book": "DraftKings",
+         "price": -280,
+         "p": 0.7932,
+         "book": "Fanatics",
          "projected": false,
          "note": null,
-         "sid": "0QA400379219#2421156020_13L88808Q11748027846Q20",
-         "fx": null,
+         "sid": null,
+         "fx": "6309364:846333416:2076247545",
          "fd": null,
          "offers": {
-          "DraftKings": -217
+          "Fanatics": -280
          },
          "st": {
           "pk": "NFL|00-0036252",
@@ -801,6 +801,30 @@
         "book": "FanDuel",
         "p": 0.6881,
         "picked": "2026-12-29T20:46Z"
+       },
+       "refresh": {
+        "at": "2027-01-01T22:11Z",
+        "was": {
+         "p": 0.7685,
+         "ret": 1.4608,
+         "book": "DraftKings",
+         "prices": [
+          -217
+         ]
+        },
+        "legs": [
+         {
+          "who": "Michael Pittman",
+          "odds": "2 credits",
+          "p0": 0.7685,
+          "p1": 0.7932,
+          "ai": "off (no AI key)"
+         }
+        ],
+        "credits": 2,
+        "ai_cost": "off (no AI key)",
+        "game_note": "",
+        "repicked": []
        }
       }
      ]
@@ -2143,7 +2167,7 @@
       {
        "n": 3,
        "stake": 19.67,
-       "status": "ready",
+       "status": "placed",
        "picked": "2027-01-01T19:56Z",
        "book": "DraftKings",
        "p": 0.7075,
@@ -2175,7 +2199,8 @@
           "col": 3,
           "line": 14.5,
           "side": "Over"
-         }
+         },
+         "result": null
         }
        ]
       }
