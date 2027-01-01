@@ -2053,7 +2053,7 @@
      "id": 11,
      "started": "2026-12-30T13:17Z",
      "status": "live",
-     "balance": 14.05,
+     "balance": 19.67,
      "cashed": 0.0,
      "rungs": [
       {
@@ -2101,7 +2101,7 @@
       {
        "n": 2,
        "stake": 14.05,
-       "status": "placed",
+       "status": "won",
        "picked": "2026-12-31T19:57Z",
        "book": "FanDuel",
        "p": 0.7075,
@@ -2134,7 +2134,39 @@
           "line": 9.5,
           "side": "Over"
          },
-         "result": null
+         "result": "win"
+        }
+       ],
+       "paid": 1.4,
+       "settled": "2027-01-01T13:16Z"
+      },
+      {
+       "n": 3,
+       "stake": 19.67,
+       "status": "projected",
+       "picked": "2027-01-01T13:17Z",
+       "book": "Fanatics",
+       "p": 0.6729,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": null,
+         "id": "proj-5104157-reb-12",
+         "label": "Victor Wembanyama 12+ rebounds",
+         "kind": "Alt rebounds",
+         "game": "SA @ WSH",
+         "start": "2027-01-01T22:00:00Z",
+         "price": -260,
+         "p": 0.6729,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 13.1 rebounds vs WSH",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
         }
        ]
       }
@@ -3207,7 +3239,7 @@
      "id": 8,
      "started": "2026-12-29T03:24Z",
      "status": "live",
-     "balance": 23.1,
+     "balance": 31.98,
      "cashed": 0.0,
      "rungs": [
       {
@@ -3321,7 +3353,7 @@
       {
        "n": 3,
        "stake": 23.1,
-       "status": "placed",
+       "status": "won",
        "picked": "2026-12-31T21:17Z",
        "book": "DraftKings",
        "p": 0.6978,
@@ -3353,7 +3385,7 @@
           "line": 0.5,
           "side": "Over"
          },
-         "result": null
+         "result": "win"
         },
         {
          "sport": "NHL",
@@ -3382,7 +3414,39 @@
           "line": 0.5,
           "side": "Over"
          },
-         "result": null
+         "result": "win"
+        }
+       ],
+       "paid": 1.3846,
+       "settled": "2027-01-01T13:17Z"
+      },
+      {
+       "n": 4,
+       "stake": 31.98,
+       "status": "projected",
+       "picked": "2027-01-01T13:17Z",
+       "book": "Fanatics",
+       "p": 0.673,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NHL",
+         "day": null,
+         "id": "proj-8478401-sog-1",
+         "label": "Pavel Zacha 1+ shots",
+         "kind": "Alt shots",
+         "game": "BOS @ CHI",
+         "start": "2027-01-01T20:00:00Z",
+         "price": -260,
+         "p": 0.673,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 1.2 shots vs CHI",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
         }
        ]
       }
