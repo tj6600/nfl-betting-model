@@ -4,7 +4,8 @@ Start with $10 and try to win 10 bets in a row, each rung riding the whole balan
 one starts right away at $10. Once a ladder is won through rung 5 (about $60; rung 3 until 2026-12-06), the page says to take $10 out for the next
 ladder (Thomas's pick), and the rest keeps climbing.
 
-Picking a rung: the likeliest bet of 1 or 2 legs paying about 1.4x to 1.6x (NFL: 1 to 3 legs paying 1.45x to 1.85x, RET_BAND)
+Picking a rung: the likeliest bet of 1 or 2 legs paying about 1.4x to 1.6x (NFL: 1 to 3 legs paying 1.45x to 1.85x, RET_BAND;
+NHL: two Fanatics legs paying 1.5x to 1.6x, one leg only on a one-game day)
 from the league's games in the next 7 days
 (same day is fine). The ladder replay of 2026-12-04 found every heavy favorite we log hits about 5 points less often than the
 book's price says, so nothing beats the price; going for the highest real chance is the best a rung can do.
@@ -61,6 +62,15 @@ PRICE_BAND = {'NFL': (-800, -118)}   # a single leg up to -118; three legs of ab
 MAX_LEGS = {'NFL': 3}
 LEG_COST = {'NFL': 0.97}
 TOP_RET_OF = {'NFL': 1.55}
+
+# NHL rungs (Thomas, 2027-01-01, picked "Fanatics 1.5-1.6x, two legs"): two Fanatics legs from different games paying 1.5x to
+# 1.6x; a single leg only on a day with one NHL game. Replay of the saved NHL boards Nov 28-Dec 31 (one rung a day): this rule
+# went 20-9 (69%, board said 62%) with one full 10-rung ladder, vs 21-9 at ~1.41x for the old 1-2 leg 1.38-1.62x rule and
+# 19-10 for one Fanatics leg at 1.5-1.6x. Across ~7,000 graded NHL legs the heavy legs (-350 to -700) a pair is made of hit
+# ~81% vs the board's ~78.5%, so the board undersells pairs a little; the sample is small, re-check it.
+RET_BAND['NHL'] = (1.50, 1.60)
+BOOK_ONLY = {'NHL': 'Fanatics'}
+PAIR_FIRST = {'NHL'}
 
 
 def band(sport): return RET_BAND.get(sport, (RET_LO, RET_HI))
@@ -183,6 +193,7 @@ def pick(cands, now):
     soon = now + dt.timedelta(minutes=LEAD_MIN)
     C = [L for L in cands if _t(L['start']) and _t(L['start']) > soon]
     sport = C[0]['sport'] if C else None
+    if sport in BOOK_ONLY: C = [L for L in C if L['book'] == BOOK_ONLY[sport] or L['projected']]
     lo, hi = band(sport)
     cost, most = LEG_COST.get(sport, 1.0), MAX_LEGS.get(sport, 2)
     days = lambda L: max(0.0, (_t(L['start']) - now).total_seconds() / 86400)
@@ -201,7 +212,15 @@ def pick(cands, now):
 
     def apart(ls):      # no two legs from one game or one player
         return len({L['game'] for L in ls}) == len(ls) and len({L['who'] for L in ls}) == len(ls)
-    for L in C: consider([L])
+    if sport in PAIR_FIRST:   # singles only on a day with a single game (no second game to pair with)
+        from zoneinfo import ZoneInfo
+        eday = lambda L: _t(L['start']).astimezone(ZoneInfo('America/New_York')).date()
+        games = {}
+        for L in C: games.setdefault(eday(L), set()).add(L['game'])
+        for L in C:
+            if len(games[eday(L)]) == 1: consider([L])
+    else:
+        for L in C: consider([L])
     top = sorted([L for L in C if dec(L['price']) <= hi / 1.12], key=lambda L: -score1(L))[:150]
     for a, b in itertools.combinations(top, 2):
         if apart([a, b]) and one_book([a, b]): consider([a, b])
@@ -496,7 +515,7 @@ def page(Sall, now):
     secs = ''.join(f'<section class="league" data-lg="{sp}"{"" if i == 0 else " hidden"}>{page1(Sall["leagues"][sp], now, sp)}</section>' for i, sp in enumerate(SPORTS))
     return (f'<main class="lad"><div class="lgs" role="group" aria-label="League">{sw}</div>{secs}'
             f'<p class="foot muted">Each league climbs its own ladder from its own $10. A rung is the likeliest bet from that league\'s games in the next 7 days, paying about 1.45x to 1.85x for NFL '
-            f'(1, 2 or 3 legs, whichever is likelier) or 1.4x to 1.6x for NBA and NHL (1 or 2 legs), at whichever of Fanatics, DraftKings or FanDuel pays most. "Projected" picks use our own numbers before the books post lines. '
+            f'(1, 2 or 3 legs, whichever is likelier) 1.4x to 1.6x for NBA (1 or 2 legs), at whichever of Fanatics, DraftKings or FanDuel pays most, and 1.5x to 1.6x for NHL (two Fanatics legs from different games; one leg on a one-game day). "Projected" picks use our own numbers before the books post lines. '
             f'Updated {_et(now.strftime("%Y-%m-%dT%H:%M:%SZ"), "%a %b %-d, %-I:%M %p")} ET. <a href="bank_old.html">Old Bank Builder record</a></p></main>'
             + '<script type="application/json" id="lad-players">' + json.dumps(_USED).replace('</', '<\\/') + '</script>')
 
