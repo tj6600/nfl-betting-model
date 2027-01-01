@@ -572,12 +572,18 @@ function liveSug() {
       const re = gs.some((g) => fresh.has(g));
       SCOPE = new Set(gs);
       try {
+        // the 3-leg option 1 skips option 1's 2-leg legs; options 2-3 only avoid the new option 1 (Thomas, 2027-01-01
+        // "stop reusing legs"; same as daywin.build)
+        const used = new Set(), take2 = (ids, u) => ids.forEach((i) => (LEG[i] ? ties(LEG[i]) : [i]).forEach((t) => u.add(t)));
         if (re) {
           const m = { slips: {}, sp: {}, opts: {}, osp: {} };
           for (const n of [2, 3]) {
-            const xs = buildSlips(n, 3, 0); if (!xs.length) continue;
+            let xs = buildSlips(n, 3, 0);
+            if (n === 3 && used.size) { const a = buildSlips(n, 1, 0, new Set(used)); if (a.length) { const u1 = new Set(); take2(a[0], u1); xs = a.concat(buildSlips(n, 2, 0, u1)); } }
+            if (!xs.length) continue;
             const ys = xs.map((ids) => [ids.map((i) => legOut(LEG[i])), pOf(ids)]), key = String(n);
             m.slips[key] = ys[0][0]; m.sp[key] = ys[0][1]; m.opts[key] = ys.map((y) => y[0]); m.osp[key] = ys.map((y) => y[1]);
+            if (n === 2) take2(xs[0], used);
           }
           if (Object.keys(m.slips).length) out[k] = m;
           rep.push(name);

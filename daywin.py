@@ -27,6 +27,9 @@ WINDOWS = [('early', 'Early games', 'Tip before 7 PM ET'), ('main', '7-9 PM game
 NAME = {k: n for k, n, _ in WINDOWS} | {'combo': 'Best combo'}
 SIZES = [2, 3]
 OPTS = 3
+# NHL (Thomas, 2027-01-01): the 3-leg option 1 skips the 2-leg option 1's legs ('opt1'; True: every 3-leg option does, which
+# replayed worse); SPREAD_COMBO: the best combo skips option 1's legs too (replayed worse, off)
+SPREAD_3LEG, SPREAD_COMBO = 'opt1', False
 # the Parlays tabs went live (Thomas, 2026-12-22): slips from logs saved before this were rebuilt from the boards saved in git
 # before each game (scripts/win_backfill.py, scripts/day_backfill.py, multi.tab_backfill) and are shown apart from live ones
 GOLIVE = pd.Timestamp('2026-12-22T15:00:00Z')
@@ -82,11 +85,23 @@ def build(sport, legs, starts, pos=None):
         if not pool: continue
         af = [L for L in first if L['game'] in gs]
         m = _m()
+        # NHL (Thomas, 2027-01-01 "stop reusing legs"): option 1's 2-leg and 3-leg slips used to share the same top legs, so one
+        # miss sank both. Now the 3-leg option 1 skips every leg, player, market and game winner of the 2-leg option 1; options
+        # 2-3 only avoid the new option 1, as before. Replay Dec 1-Jan 1: -8.7u -> +2.3u, option 1 0-for nights 6 -> 3.
+        s3, sc = sport == 'nhl' and SPREAD_3LEG, sport == 'nhl' and SPREAD_COMBO; used = set()
         for n in SIZES:
             p_ = PZ._dedupe(af + pool) if n >= PZ.ALT_FIRST_SIZE and af else pool
-            _put(m, n, [_slip(x, sim) for x in PZ.build(p_, n, OPTS, no_sgp=no_sgp, metric=metric, sim=sim)])
+            if s3 and used and SPREAD_3LEG == 'opt1':   # only option 1 skips; options 2-3 then just avoid the new option 1
+                xs = PZ.build(p_, n, 1, no_sgp=no_sgp, metric=metric, sim=sim, used=used)
+                xs = (xs + PZ.build(p_, n, OPTS - 1, no_sgp=no_sgp, metric=metric, sim=sim, used={t for L in xs[0] for t in PZ.ties(L)}) if xs
+                      else PZ.build(p_, n, OPTS, no_sgp=no_sgp, metric=metric, sim=sim))   # none without them: as before
+            else: xs = PZ.build(p_, n, OPTS, no_sgp=no_sgp, metric=metric, sim=sim, used=used if s3 else None)
+            _put(m, n, [_slip(x, sim) for x in xs])
+            if xs: used |= {t for L in xs[0] for t in PZ.ties(L)}
         if m['slips']: out[k] = m
-        if k != 'all' and pool: tops.append((k, pool[0]))
+        if k != 'all':
+            top = next((L for L in pool if not (sc and any(t in used for t in PZ.ties(L)))), None)
+            if top: tops.append((k, top))
     best = None
     for r in range(2, len(tops) + 1):
         for c in itertools.combinations(tops, r):
