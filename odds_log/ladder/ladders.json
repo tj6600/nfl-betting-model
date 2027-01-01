@@ -3433,40 +3433,49 @@
        "n": 4,
        "stake": 31.98,
        "status": "ready",
-       "picked": "2027-01-01T21:17Z",
-       "book": "DraftKings",
-       "p": 0.6913,
-       "ret": 1.3922,
+       "picked": "2027-01-01T21:48Z",
+       "book": "Fanatics",
+       "p": 0.6292,
+       "ret": 1.5882,
        "legs": [
         {
          "sport": "NHL",
          "day": "2027-01-01",
-         "id": "8480800-sog-alt2",
-         "label": "Quinn Hughes 2+ shots",
-         "kind": "Alt shots",
+         "id": "8485414-sog-Under",
+         "label": "Ben Kindel Under 2.5 shots",
+         "kind": "Shots on goal",
          "game": "MIN @ PIT",
          "start": "2027-01-01T23:00:00Z",
-         "price": -255,
-         "p": 0.6913,
-         "book": "DraftKings",
+         "price": -170,
+         "p": 0.6292,
+         "book": "Fanatics",
          "projected": false,
          "note": null,
-         "sid": "0QA401141038#2422649013_13L42133Q1-2049213758Q20",
-         "fx": null,
+         "sid": null,
+         "fx": "6384862:848702242:2081538869",
          "fd": null,
          "offers": {
-          "DraftKings": -255,
-          "Fanatics": -275,
-          "FanDuel": -310
+          "Fanatics": -170,
+          "DraftKings": -170
          },
          "st": {
-          "pk": "NHL|8480800",
+          "pk": "NHL|8485414",
           "col": 3,
-          "line": 1.5,
-          "side": "Over"
-         }
+          "line": 2.5,
+          "side": "Under"
+         },
+         "result": null
         }
-       ]
+       ],
+       "was": {
+        "labels": [
+         "Quinn Hughes 2+ shots"
+        ],
+        "book": "DraftKings",
+        "p": 0.6913,
+        "picked": "2027-01-01T21:17Z"
+       },
+       "manual": true
       }
      ]
     }
