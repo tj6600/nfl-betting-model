@@ -1,11 +1,11 @@
 # Anytime TD picks: graded
 
 ```
-             bets  won  avg_model   units    hit    roi
-category                                               
-Check role     92    7      0.175 -28.000  0.076 -0.304
-Most likely    90   50      0.520   0.984  0.556  0.011
-TD value       93   22      0.323 -27.860  0.237 -0.300
+             bets  won  avg_model  units    hit    roi
+category                                              
+Check role     93    7      0.175 -29.00  0.075 -0.312
+Most likely    91   51      0.519   1.59  0.560  0.017
+TD value       93   22      0.323 -27.86  0.237 -0.300
 ```
 
 # Yards, receptions and passing picks: graded at each pick's book (Fanatics, else DraftKings; DraftKings through 2026 week 11)
