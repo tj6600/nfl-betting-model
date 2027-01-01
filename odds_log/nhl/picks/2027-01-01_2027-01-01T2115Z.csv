@@ -1,0 +1,67 @@
+id,gid,game,kind,market,side,line,pid,team,label,price,p,pm,pb,edge,ev,cat,ai_p,alt,flagged,pick
+-401893046-ml-PIT,-401893046,MIN @ PIT,Moneyline,moneyline,PIT,,,,PIT to win,190,0.3506,0.3716,0.3296,0.6,1.7,,,False,False,False
+-401893046-ml-MIN,-401893046,MIN @ PIT,Moneyline,moneyline,MIN,,,,MIN to win,-235,0.6494,0.6284,0.6704,-5.2,-7.4,,,False,False,True
+-401893046-pl-PIT,-401893046,MIN @ PIT,Puck line,puckline,PIT,1.5,,,PIT +1.5,-135,0.5491,0.556,0.5468,-2.5,-4.4,,,False,False,False
+-401893046-pl-MIN,-401893046,MIN @ PIT,Puck line,puckline,MIN,-1.5,,,MIN -1.5,110,0.4509,0.444,0.4532,-2.5,-5.3,,,False,False,False
+-401893046-to-Over,-401893046,MIN @ PIT,Total,total,Over,6.5,,,Over 6.5 goals,100,0.4786,0.4797,0.4783,-2.1,-4.3,,,False,False,False
+-401893046-to-Under,-401893046,MIN @ PIT,Total,total,Under,6.5,,,Under 6.5 goals,-120,0.5214,0.5203,0.5217,-2.4,-4.4,,,False,False,False
+8483487-sog-alt1,-401893046,MIN @ PIT,Alt shots,sog,Over,0.5,8483487.0,PIT,Rutger McGroarty 1+ shots,-375,0.687,0.6919,0.7448,-10.2,-13.0,,,True,True,False
+8481582-sog-alt1,-401893046,MIN @ PIT,Alt shots,sog,Over,0.5,8481582.0,PIT,Nick Robertson 1+ shots,-450,0.7183,0.7235,0.7719,-10.0,-12.2,,,True,True,False
+8475810-sog-Over,-401893046,MIN @ PIT,Shots on goal,sog,Over,1.5,8475810.0,PIT,Bryan Rust Over 1.5 shots,-170,0.5639,0.6092,0.5915,-6.6,-10.4,,,False,True,False
+8475810-sog-Under,-401893046,MIN @ PIT,Shots on goal,sog,Under,1.5,8475810.0,PIT,Bryan Rust Under 1.5 shots,130,0.3861,0.3908,0.4085,-4.9,-11.2,,,False,False,False
+8475810-sog-alt1,-401893046,MIN @ PIT,Alt shots,sog,Over,0.5,8475810.0,PIT,Bryan Rust 1+ shots,-800,0.8317,0.8648,0.8386,-5.7,-6.4,,,True,True,False
+8475810-sog-alt2,-401893046,MIN @ PIT,Alt shots,sog,Over,1.5,8475810.0,PIT,Bryan Rust 2+ shots,-170,0.5652,0.6092,0.594,-6.4,-10.2,,,True,True,False
+8478438-sog-alt1,-401893046,MIN @ PIT,Alt shots,sog,Over,0.5,8478438.0,PIT,Tommy Novak 1+ shots,-650,0.7921,0.8138,0.8176,-7.5,-8.6,,,True,True,False
+8485414-sog-Over,-401893046,MIN @ PIT,Shots on goal,sog,Over,2.5,8485414.0,PIT,Ben Kindel Over 2.5 shots,130,0.3208,0.3003,0.4085,-11.4,-26.2,,,False,True,False
+8485414-sog-Under,-401893046,MIN @ PIT,Shots on goal,sog,Under,2.5,8485414.0,PIT,Ben Kindel Under 2.5 shots,-170,0.6292,0.6997,0.5915,-0.0,-0.1,,,False,False,False
+8485414-sog-alt1,-401893046,MIN @ PIT,Alt shots,sog,Over,0.5,8485414.0,PIT,Ben Kindel 1+ shots,-1200,0.8341,0.8369,0.8708,-8.9,-9.6,,,True,True,False
+8485414-sog-alt2,-401893046,MIN @ PIT,Alt shots,sog,Over,1.5,8485414.0,PIT,Ben Kindel 2+ shots,-235,0.5727,0.556,0.6618,-12.9,-18.4,,,True,True,False
+8471675-sog-Over,-401893046,MIN @ PIT,Shots on goal,sog,Over,1.5,8471675.0,PIT,Sidney Crosby Over 1.5 shots,-160,0.5498,0.5981,0.5752,-6.6,-10.7,,,False,True,False
+8471675-sog-Under,-401893046,MIN @ PIT,Shots on goal,sog,Under,1.5,8471675.0,PIT,Sidney Crosby Under 1.5 shots,120,0.4002,0.4019,0.4248,-5.4,-12.0,,,False,False,False
+8471675-sog-alt1,-401893046,MIN @ PIT,Alt shots,sog,Over,0.5,8471675.0,PIT,Sidney Crosby 1+ shots,-800,0.8286,0.8592,0.8386,-6.0,-6.8,,,True,True,False
+8471675-sog-alt2,-401893046,MIN @ PIT,Alt shots,sog,Over,1.5,8471675.0,PIT,Sidney Crosby 2+ shots,-160,0.5526,0.5981,0.5806,-6.3,-10.2,,,True,True,False
+8471724-sog-Over,-401893046,MIN @ PIT,Shots on goal,sog,Over,1.5,8471724.0,PIT,Kris Letang Over 1.5 shots,115,0.389,0.4136,0.4367,-7.6,-16.4,,,False,True,False
+8471724-sog-Under,-401893046,MIN @ PIT,Shots on goal,sog,Under,1.5,8471724.0,PIT,Kris Letang Under 1.5 shots,-150,0.561,0.5864,0.5633,-3.9,-6.5,,,False,False,False
+8471724-sog-alt1,-401893046,MIN @ PIT,Alt shots,sog,Over,0.5,8471724.0,PIT,Kris Letang 1+ shots,-400,0.7221,0.7477,0.7547,-7.8,-9.7,,,True,True,False
+8474578-sog-Over,-401893046,MIN @ PIT,Shots on goal,sog,Over,1.5,8474578.0,PIT,Erik Karlsson Over 1.5 shots,-165,0.5498,0.5896,0.5835,-7.3,-11.7,,,False,True,False
+8474578-sog-Under,-401893046,MIN @ PIT,Shots on goal,sog,Under,1.5,8474578.0,PIT,Erik Karlsson Under 1.5 shots,125,0.4002,0.4104,0.4165,-4.4,-9.9,,,False,False,False
+8474578-sog-alt1,-401893046,MIN @ PIT,Alt shots,sog,Over,0.5,8474578.0,PIT,Erik Karlsson 1+ shots,-750,0.8228,0.8548,0.8324,-6.0,-6.8,,,True,True,False
+8474578-sog-alt2,-401893046,MIN @ PIT,Alt shots,sog,Over,1.5,8474578.0,PIT,Erik Karlsson 2+ shots,-165,0.5518,0.5896,0.5874,-7.1,-11.4,,,True,True,False
+8481553-sog-alt1,-401893046,MIN @ PIT,Alt shots,sog,Over,0.5,8481553.0,MIN,Bobby Brink 1+ shots,-330,0.7458,0.7676,0.724,-2.2,-2.8,,,True,False,False
+8481557-sog-Over,-401893046,MIN @ PIT,Shots on goal,sog,Over,3.5,8481557.0,MIN,Matt Boldy Over 3.5 shots,115,0.4233,0.4099,0.4367,-4.2,-9.0,,,False,False,False
+8481557-sog-Under,-401893046,MIN @ PIT,Shots on goal,sog,Under,3.5,8481557.0,MIN,Matt Boldy Under 3.5 shots,-150,0.5267,0.5901,0.5633,-7.3,-12.2,,,False,False,False
+8481557-sog-alt2,-401893046,MIN @ PIT,Alt shots,sog,Over,1.5,8481557.0,MIN,Matt Boldy 2+ shots,-650,0.8158,0.814,0.8176,-5.1,-5.9,,,True,False,False
+8481557-sog-alt3,-401893046,MIN @ PIT,Alt shots,sog,Over,2.5,8481557.0,MIN,Matt Boldy 3+ shots,-215,0.6292,0.6146,0.6439,-5.3,-7.8,,,True,False,False
+8478493-sog-Over,-401893046,MIN @ PIT,Shots on goal,sog,Over,2.5,8478493.0,MIN,Joel Eriksson Ek Over 2.5 shots,-120,0.4952,0.4803,0.5101,-5.0,-9.2,,,False,False,False
+8478493-sog-Under,-401893046,MIN @ PIT,Shots on goal,sog,Under,2.5,8478493.0,MIN,Joel Eriksson Ek Under 2.5 shots,-110,0.4548,0.5197,0.4899,-6.9,-13.2,,,False,False,False
+8478493-sog-alt1,-401893046,MIN @ PIT,Alt shots,sog,Over,0.5,8478493.0,MIN,Joel Eriksson Ek 1+ shots,-2000,0.9064,0.9144,0.8985,-4.6,-4.8,,,True,False,False
+8478493-sog-alt2,-401893046,MIN @ PIT,Alt shots,sog,Over,1.5,8478493.0,MIN,Joel Eriksson Ek 2+ shots,-350,0.726,0.7182,0.7338,-5.2,-6.7,,,True,False,False
+8476399-sog-Over,-401893046,MIN @ PIT,Shots on goal,sog,Over,2.5,8476399.0,MIN,Blake Coleman Over 2.5 shots,150,0.3462,0.3174,0.375,-5.4,-13.4,,,False,False,False
+8476399-sog-Under,-401893046,MIN @ PIT,Shots on goal,sog,Under,2.5,8476399.0,MIN,Blake Coleman Under 2.5 shots,-200,0.6038,0.6826,0.625,-6.3,-9.4,,,False,False,False
+8476399-sog-alt1,-401893046,MIN @ PIT,Alt shots,sog,Over,0.5,8476399.0,MIN,Blake Coleman 1+ shots,-1000,0.852,0.8464,0.8576,-5.7,-6.3,,,True,False,False
+8476399-sog-alt2,-401893046,MIN @ PIT,Alt shots,sog,Over,1.5,8476399.0,MIN,Blake Coleman 2+ shots,-215,0.6088,0.5736,0.6439,-7.4,-10.8,,,True,False,False
+8483525-sog-Over,-401893046,MIN @ PIT,Shots on goal,sog,Over,1.5,8483525.0,MIN,Danila Yurov Over 1.5 shots,-110,0.466,0.442,0.4899,-5.8,-11.0,,,False,False,False
+8483525-sog-Under,-401893046,MIN @ PIT,Shots on goal,sog,Under,1.5,8483525.0,MIN,Danila Yurov Under 1.5 shots,-120,0.484,0.558,0.5101,-6.1,-11.3,,,False,False,False
+8483525-sog-alt1,-401893046,MIN @ PIT,Alt shots,sog,Over,0.5,8483525.0,MIN,Danila Yurov 1+ shots,-525,0.7799,0.7674,0.7925,-6.0,-7.1,,,True,False,False
+8477451-sog-Over,-401893046,MIN @ PIT,Shots on goal,sog,Over,1.5,8477451.0,MIN,Ryan Hartman Over 1.5 shots,-150,0.5794,0.5955,0.5633,-2.1,-3.4,,,False,False,False
+8477451-sog-Under,-401893046,MIN @ PIT,Shots on goal,sog,Under,1.5,8477451.0,MIN,Ryan Hartman Under 1.5 shots,115,0.3706,0.4045,0.4367,-9.5,-20.3,,,False,False,False
+8477451-sog-alt1,-401893046,MIN @ PIT,Alt shots,sog,Over,0.5,8477451.0,MIN,Ryan Hartman 1+ shots,-900,0.8535,0.8579,0.8491,-4.7,-5.2,,,True,False,False
+8477451-sog-alt2,-401893046,MIN @ PIT,Alt shots,sog,Over,1.5,8477451.0,MIN,Ryan Hartman 2+ shots,-170,0.5948,0.5955,0.594,-3.5,-5.5,,,True,False,False
+8477446-sog-Over,-401893046,MIN @ PIT,Shots on goal,sog,Over,1.5,8477446.0,MIN,Michael McCarron Over 1.5 shots,105,0.4557,0.4561,0.4554,-3.2,-6.6,,,False,False,False
+8477446-sog-Under,-401893046,MIN @ PIT,Shots on goal,sog,Under,1.5,8477446.0,MIN,Michael McCarron Under 1.5 shots,-140,0.4943,0.5439,0.5446,-8.9,-15.3,,,False,False,False
+8477446-sog-alt1,-401893046,MIN @ PIT,Alt shots,sog,Over,0.5,8477446.0,MIN,Michael McCarron 1+ shots,-425,0.7703,0.7768,0.7637,-3.9,-4.9,,,True,False,False
+8485702-sog-alt1,-401893046,MIN @ PIT,Alt shots,sog,Over,0.5,8485702.0,MIN,Maxim Shabanov 1+ shots,-650,0.8056,0.7935,0.8176,-6.1,-7.0,,,True,False,False
+8485702-sog-alt2,-401893046,MIN @ PIT,Alt shots,sog,Over,1.5,8485702.0,MIN,Maxim Shabanov 2+ shots,-140,0.5162,0.4821,0.5503,-6.7,-11.5,,,True,False,False
+8478864-sog-Over,-401893046,MIN @ PIT,Shots on goal,sog,Over,2.5,8478864.0,MIN,Kirill Kaprizov Over 2.5 shots,-120,0.5089,0.5076,0.5101,-3.7,-6.7,,,False,False,False
+8478864-sog-Under,-401893046,MIN @ PIT,Shots on goal,sog,Under,2.5,8478864.0,MIN,Kirill Kaprizov Under 2.5 shots,-110,0.4411,0.4924,0.4899,-8.3,-15.8,,,False,False,False
+8478864-sog-alt1,-401893046,MIN @ PIT,Alt shots,sog,Over,0.5,8478864.0,MIN,Kirill Kaprizov 1+ shots,-2000,0.9107,0.9229,0.8985,-4.2,-4.4,,,True,False,False
+8478864-sog-alt2,-401893046,MIN @ PIT,Alt shots,sog,Over,1.5,8478864.0,MIN,Kirill Kaprizov 2+ shots,-375,0.7419,0.7391,0.7448,-4.8,-6.0,,,True,False,False
+8478864-sog-alt3,-401893046,MIN @ PIT,Alt shots,sog,Over,2.5,8478864.0,MIN,Kirill Kaprizov 3+ shots,-120,0.5111,0.5076,0.5146,-3.4,-6.3,,,True,False,False
+8482122-sog-Over,-401893046,MIN @ PIT,Shots on goal,sog,Over,1.5,8482122.0,MIN,Brock Faber Over 1.5 shots,-180,0.5807,0.5598,0.6017,-6.2,-9.7,,,False,False,False
+8482122-sog-Under,-401893046,MIN @ PIT,Shots on goal,sog,Under,1.5,8482122.0,MIN,Brock Faber Under 1.5 shots,135,0.3693,0.4402,0.3983,-5.6,-13.2,,,False,False,False
+8482122-sog-alt1,-401893046,MIN @ PIT,Alt shots,sog,Over,0.5,8482122.0,MIN,Brock Faber 1+ shots,-900,0.844,0.839,0.8491,-5.6,-6.2,,,True,False,False
+8482122-sog-alt2,-401893046,MIN @ PIT,Alt shots,sog,Over,1.5,8482122.0,MIN,Brock Faber 2+ shots,-180,0.5831,0.5598,0.6065,-6.0,-9.3,,,True,False,False
+8480800-sog-Over,-401893046,MIN @ PIT,Shots on goal,sog,Over,2.5,8480800.0,MIN,Quinn Hughes Over 2.5 shots,110,0.446,0.4461,0.4459,-3.0,-6.3,,,False,False,False
+8480800-sog-Under,-401893046,MIN @ PIT,Shots on goal,sog,Under,2.5,8480800.0,MIN,Quinn Hughes Under 2.5 shots,-145,0.504,0.5539,0.5541,-8.8,-14.8,,,False,False,False
+8480800-sog-alt1,-401893046,MIN @ PIT,Alt shots,sog,Over,0.5,8480800.0,MIN,Quinn Hughes 1+ shots,-1400,0.8917,0.9028,0.8805,-4.2,-4.5,,,True,False,False
+8480800-sog-alt2,-401893046,MIN @ PIT,Alt shots,sog,Over,1.5,8480800.0,MIN,Quinn Hughes 2+ shots,-275,0.6913,0.6907,0.6918,-4.2,-5.7,,,True,False,False
