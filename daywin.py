@@ -82,11 +82,19 @@ def build(sport, legs, starts, pos=None):
         if not pool: continue
         af = [L for L in first if L['game'] in gs]
         m = _m()
+        # NHL (Thomas, 2027-01-01 "stop reusing legs"): option 1's 2-leg, 3-leg and the best combo used to share the same top
+        # legs, so one miss sank about three slips. Now the 3-leg slips skip every leg, player, market and game winner of the
+        # 2-leg option 1, and the combo takes each window's likeliest leg that no option 1 slip of that window uses.
+        spread = sport == 'nhl'; used = set()
         for n in SIZES:
             p_ = PZ._dedupe(af + pool) if n >= PZ.ALT_FIRST_SIZE and af else pool
-            _put(m, n, [_slip(x, sim) for x in PZ.build(p_, n, OPTS, no_sgp=no_sgp, metric=metric, sim=sim)])
+            xs = PZ.build(p_, n, OPTS, no_sgp=no_sgp, metric=metric, sim=sim, used=used if spread else None)
+            _put(m, n, [_slip(x, sim) for x in xs])
+            if spread and xs: used |= {t for L in xs[0] for t in PZ.ties(L)}
         if m['slips']: out[k] = m
-        if k != 'all' and pool: tops.append((k, pool[0]))
+        if k != 'all':
+            top = next((L for L in pool if not (spread and any(t in used for t in PZ.ties(L)))), None)
+            if top: tops.append((k, top))
     best = None
     for r in range(2, len(tops) + 1):
         for c in itertools.combinations(tops, r):

@@ -572,17 +572,21 @@ function liveSug() {
       const re = gs.some((g) => fresh.has(g));
       SCOPE = new Set(gs);
       try {
+        // option 1's 2-leg legs stay out of the 3-leg slips, and the combo takes a leg no option 1 slip uses (Thomas,
+        // 2027-01-01 "stop reusing legs"; same as daywin.build)
+        const used = new Set(), take = (ids) => ids.forEach((i) => (LEG[i] ? ties(LEG[i]) : [i]).forEach((t) => used.add(t)));
         if (re) {
           const m = { slips: {}, sp: {}, opts: {}, osp: {} };
           for (const n of [2, 3]) {
-            const xs = buildSlips(n, 3, 0); if (!xs.length) continue;
+            const xs = buildSlips(n, 3, 0, new Set(used)); if (!xs.length) continue;
             const ys = xs.map((ids) => [ids.map((i) => legOut(LEG[i])), pOf(ids)]), key = String(n);
             m.slips[key] = ys[0][0]; m.sp[key] = ys[0][1]; m.opts[key] = ys.map((y) => y[0]); m.osp[key] = ys.map((y) => y[1]);
+            take(xs[0]);
           }
           if (Object.keys(m.slips).length) out[k] = m;
           rep.push(name);
-        } else if (D.sug[k]) out[k] = D.sug[k];
-        const top = usualPool(1)[0];
+        } else if (D.sug[k]) { out[k] = D.sug[k]; for (const n of ['2', '3']) take((D.sug[k].slips[n] || []).map((L) => L.id)); }
+        const top = usualPool(1).find((L) => !ties(L).some((t) => used.has(t)));
         if (k !== 'all' && top) tops.push({ k, L: top });
       } finally { SCOPE = null; }
     }

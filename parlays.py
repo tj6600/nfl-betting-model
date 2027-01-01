@@ -227,12 +227,12 @@ def ties(L):
     return t
 
 
-def many(pool, size, n, pick):
+def many(pool, size, n, pick, used=None):
     """Up to n slips. Each slip mixes markets (at most half its legs from one market family) when the pool allows it.
     Suggestions never share a leg, a player, a market or a game's winner, so placing several of them doesn't mean they all hit
     or all lose together (Thomas, 2026-11-21; before that a leg could appear in up to 3). Fewer slips when the pool runs out.
     pick(pool, size, allowed(L) -> bool, cap) returns a slip (list of legs) or None."""
-    out, used = [], set()
+    out, used = [], set(used or ())   # used: ties already taken elsewhere (daywin: NHL option 1's 2-leg legs)
     cap = size if size < 2 else math.ceil(size / 2)
     allowed = lambda L: not any(t in used for t in ties(L))
     for _ in range(n):
@@ -246,7 +246,7 @@ def many(pool, size, n, pick):
     return out
 
 
-def build(pool, size, n=6, no_sgp=(), metric=lambda L: L['p'], sim=None):
+def build(pool, size, n=6, no_sgp=(), metric=lambda L: L['p'], sim=None, used=None):
     nG = len({L['game'] for L in pool})
     per = min(3, max(3 if size > 6 else 1, math.ceil(size / max(1, nG))))
 
@@ -262,7 +262,7 @@ def build(pool, size, n=6, no_sgp=(), metric=lambda L: L['p'], sim=None):
             g[L['game']] = g.get(L['game'], 0) + 1; fm[fam(L)] = fm.get(fam(L), 0) + 1
             if L.get('pid'): pl.add(L['pid'])
         return greedy(pool, size, fits, push, metric, sim)
-    return many(pool, size, n, pick)
+    return many(pool, size, n, pick, used)
 
 
 SECURE = 0.60   # an Over main line under 60% gives way to the same player's likeliest fairly priced alt line at 60%+ (as for NFL)
