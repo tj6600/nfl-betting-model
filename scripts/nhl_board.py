@@ -100,6 +100,10 @@ legs = []
 # (about 3-4 pts) against the Over, and the Overs carry a flag that keeps them out of every suggestion, slip and ladder.
 DOG_Q, DOG_SHIFT, DOG_FLAG = 0.42, 0.15, 'Big underdog'
 ML_P = {}   # (game id, team) -> the board's moneyline chance, filled after the games are built
+# Main-line shots Unders (Thomas, 2027-01-01): the Unders that made the Parlays tab hit 56-59% where the board said 63-64%
+# (Dec 2026), and board-wide Unders said 60-65% hit 58.7%. Their chance is lowered 5 pts (Parlays tab replay Dec 1-31:
+# +2.3u -> +29.8u, slip legs 62.5% hit vs 60% said; 3 pts and 7 pts replayed worse, so re-check). Same cut in board/nhl_app.js.
+UNDER_CUT = 0.05
 
 
 def dog_adjust(p, kind, flags, extra):
@@ -118,6 +122,7 @@ def mk_leg(lid, game, kind, label, sub, price, p_model, p_book, flags=(), extra=
     w = W[kind]
     p = p_model if p_book is None else w * p_model + (1 - w) * p_book
     p, flags = dog_adjust(p, kind, flags, extra)
+    if kind == 'Shots on goal' and (extra or {}).get('side') == 'Under': p = max(0.01, p - UNDER_CUT)
     leg = dict(id=lid, game=game, kind=kind, label=label, sub=sub, price=int(price), p=round(float(p), 4),
                pm=round(float(p_model), 4), pb=None if p_book is None else round(float(p_book), 4),
                edge=round((p - imp(price)) * 100, 1), ev=round((p * dec(price) - 1) * 100, 1), flags=list(flags))

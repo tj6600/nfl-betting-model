@@ -46,6 +46,11 @@ def _slip(s, sim):
     return legs, round(sim.p(s), 4) if sim else round(math.prod(L['p'] for L in s), 4)
 
 
+# Window slips (Thomas, 2027-01-01): legs priced longer than -140 hit 46% where the board said 55% (87 slip legs, weeks 12-17,
+# both halves); window slips without one went 22-13 (+15.5u), with one 13-50. Window slips and the combo now use only legs at
+# -140 or shorter at the slip's book (alt lines fill in). The Touchdown parlay went 3-40 (3- and 4-leg 0-28): 2 legs only, each
+# -140 or shorter. Same rules in board/app.js liveSug.
+WIN_MAX_PRICE, TD_SIZES = -140, [2]
 OPTS = 3   # options per window and size (Thomas 2026-12-20: 2-3 bets each, no leg shared between them)
 
 
@@ -68,7 +73,9 @@ def options(m, n):
 def build(legs, starts, pos=None, book=None):
     """legs: the board's legs not yet started; starts: {game: ISO kickoff}. -> {key: {'slips': {n: [leg dicts]}, 'sp': {n: p}}}."""
     book = book or BK.PRIMARY
-    pools = PZ.nfl_pools(legs, book); likely, alt_first = pools['likely'], pools['_alt_first']
+    pools = PZ.nfl_pools(legs, book)
+    short = lambda L: L['price'] <= WIN_MAX_PRICE   # nfl_pools prices every leg at the book
+    likely, alt_first = [L for L in pools['likely'] if short(L)], [L for L in pools['_alt_first'] if short(L)]
     sim = PZ.Sim('nfl', [dict(L, price=L['offers'].get(book, L['price'])) for L in legs], pos)
     metric = lambda L: L['p']
     out, tops = {}, []
@@ -96,13 +103,14 @@ def build(legs, starts, pos=None, book=None):
         legs_, p = _slip(best[1], None)
         out['combo'] = {'slips': {str(len(legs_)): legs_}, 'sp': {str(len(legs_)): p}, 'wins': best[2]}
     # touchdown parlay: likeliest anytime TDs, one per game
-    td = sorted([PZ._at(L, book) for L in legs if L['kind'] == 'TD' and not L.get('flag') and book in L['offers']], key=lambda L: -L['p'])
+    td = sorted([x for x in (PZ._at(L, book) for L in legs if L['kind'] == 'TD' and not L.get('flag') and book in L['offers'])
+                 if x['price'] <= WIN_MAX_PRICE], key=lambda L: -L['p'])
     one, seen = [], set()
     for L in td:
         if L['game'] in seen: continue
         seen.add(L['game']); one.append(L)
     m = _m()
-    for n in SIZES:   # option 1 = the n likeliest scorers, option 2 the next n, ... (no player or game shared inside a size)
+    for n in TD_SIZES:   # option 1 = the n likeliest scorers, option 2 the next n, ... (no player or game shared inside a size)
         _put(m, n, [_slip(one[i * n:(i + 1) * n], None) for i in range(OPTS) if len(one) >= (i + 1) * n])
     if m['slips']: out['td'] = m
     return out

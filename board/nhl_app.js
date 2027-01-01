@@ -121,10 +121,13 @@ function dogQ(l) {
   const m = D.legs.find((x) => x.id === `${l.gid}-ml-${l.team}`);
   return m && m.p != null ? m.p : null;
 }
+// Main-line shots Unders (Thomas, 2027-01-01): chance lowered 5 pts after the big-underdog shift (scripts/nhl_board.py UNDER_CUT).
+const UNDER_CUT = 0.05;
 function dogP(l, p) {
-  const q = dogQ(l); if (q == null || q >= DOG_Q || !(p > 0 && p < 1)) return p;
-  const z = Math.log(p / (1 - p)) + ((l.side || 'Over') === 'Over' ? -DOG_SHIFT : DOG_SHIFT);
-  return 1 / (1 + Math.exp(-z));
+  const q = dogQ(l);
+  if (q != null && q < DOG_Q && p > 0 && p < 1) p = 1 / (1 + Math.exp(-(Math.log(p / (1 - p)) + ((l.side || 'Over') === 'Over' ? -DOG_SHIFT : DOG_SHIFT))));
+  if (l.market === 'sog' && l.side === 'Under' && !l.alt) p = Math.max(0.01, p - UNDER_CUT);
+  return p;
 }
 function dogFlag(l) {
   if (!l.flags || l.market !== 'sog') return;
