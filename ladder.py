@@ -25,7 +25,7 @@ State: odds_log/ladder/ladders.json {"leagues": {"NFL": {"ladders": [...]}, "NBA
 rung, with the time each pick was made). The single mixed ladder before the split moved to the league of its open rung.
 No Odds API credits.
 """
-import os, json, math, itertools, html, urllib.parse
+import os, re, json, math, itertools, html, urllib.parse
 import datetime as dt
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -366,7 +366,7 @@ def _leg_html(L):
         note += ('<div class="lnote">Best price at <b>' + e(L['book']) + '</b> · '
                  + 'others: ' + ' · '.join(f'{e(b)} {fmt(a)}' for b, a in sorted(of.items(), key=lambda x: -dec(x[1])) if b != L['book']) + '</div>')
     name = (f'<button type="button" class="pname" data-pk="{e(st["pk"])}" data-st="{e(json.dumps(st))}" data-sport="{e(L["sport"])}" '
-            f'data-label="{e(L["label"])}" title="See his games">{e(L["label"])}</button>') if st else f'<b>{e(L["label"])}</b>'
+            f'data-label="{e(show(L["label"]))}" title="See his games">{e(show(L["label"]))}</button>') if st else f'<b>{e(show(L["label"]))}</b>'
     return (f'<div class="leg" data-key="{e(str(L.get("day")) + "|" + L["id"])}"><div>{name} <span class="lres">{mark}</span><div class="lmeta">{e(L["sport"])} · <span data-tm="{e(str(L["sport"]).lower())}|{e(L["game"])}">{e(L["game"])}</span> · {_et(L["start"])}'
             f'</div>{note}</div><span class="lprice">{price}</span></div>')
 
@@ -414,6 +414,12 @@ def _check_leg(L):
 # leg ... for all three ladders"): the button asks the gooner-odds Worker (/ladder-refresh/<league>), which starts the Ladder
 # refresh workflow: scripts/ladder_refresh.py re-prices this rung from the books' current odds (only its markets), checks
 # ESPN's injury report and has the AI read its player(s), then rebuilds this page. The rung is re-picked only if a leg is void.
+def show(label):
+    """Label as the books show it: an Over 0.5 / 1.5 receptions line is the "1+ / 2+ receptions" alt bet at Fanatics
+    (Thomas, 2027-01-01: "pittman over 0.5 receptions ... isn't a line")."""
+    return re.sub(r'\bOver (\d+)\.5 receptions\b', lambda m: f'{int(m.group(1)) + 1}+ receptions', label)
+
+
 def _refresh_cost(R):
     """Odds API credits a refresh of this rung costs: one per market (main + alt ladder), per game."""
     if R['status'] == 'projected': return 0
@@ -474,8 +480,8 @@ def _was_html(R):
     e = html.escape
     when = _et(R["picked"].replace("Z", ":00Z"), "%a %-I:%M %p")
     if R.get('manual'):
-        return f'<div class="rfnote">Your pick: switched {when} ET from {e(" + ".join(w["labels"]))} ({e(w["book"])}, {w["p"] * 100:.0f}%). Newer prices won\'t change it.</div>' + _late_html(R)
-    return (f'<div class="rfnote">Changed {when} ET from {e(" + ".join(w["labels"]))} '
+        return f'<div class="rfnote">Your pick: switched {when} ET from {e(" + ".join(map(show, w["labels"])))} ({e(w["book"])}, {w["p"] * 100:.0f}%). Newer prices won\'t change it.</div>' + _late_html(R)
+    return (f'<div class="rfnote">Changed {when} ET from {e(" + ".join(map(show, w["labels"])))} '
             f'({e(w["book"])}, {w["p"] * 100:.0f}%) after newer prices. If you already bet that one, tell Claude so the ladder grades your bet.</div>')
 
 
@@ -502,8 +508,8 @@ def _refreshed_html(R):
         b = rv.get('best') or {}
         held = f' ({rv["held"]} legs kept board prices: no credits left today)' if rv.get('held') else ''
         if rv.get('switched'): res = 'one of them came out at least 1 point likelier, so it is the rung now'
-        elif rv.get('kept'): res = (f'best was {e(" + ".join(b.get("labels", [])))} at {pct(b.get("p"))}, but this rung stays: {e(rv["kept"])}')
-        else: res = 'none beat this rung at today\'s prices' + (f' (next best {e(" + ".join(b["labels"]))}, {pct(b["p"])})' if b.get('labels') and b['labels'] != [L['label'] for L in R['legs']] else '')
+        elif rv.get('kept'): res = (f'best was {e(" + ".join(map(show, b.get("labels", []))))} at {pct(b.get("p"))}, but this rung stays: {e(rv["kept"])}')
+        else: res = 'none beat this rung at today\'s prices' + (f' (next best {e(" + ".join(map(show, b["labels"])))}, {pct(b["p"])})' if b.get('labels') and b['labels'] != [L['label'] for L in R['legs']] else '')
         rows.append(f'<li><b>Other picks</b>: rechecked the {rv["n"]} next best ({rv.get("credits", 0)} credits){held}; {res}</li>')
     return (f'<div class="rfbox"><div>Rechecked {_et(f["at"].replace("Z", ":00Z"), "%a %-I:%M %p")} ET: {moved}</div>'
             f'<ul>{"".join(rows)}</ul>{note}<div class="rfnote">The AI read is shown for context; it does not change the chance (it has not beaten the board yet).</div></div>')
