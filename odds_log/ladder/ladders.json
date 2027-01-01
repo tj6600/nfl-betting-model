@@ -3432,30 +3432,39 @@
       {
        "n": 4,
        "stake": 31.98,
-       "status": "projected",
-       "picked": "2027-01-01T20:14Z",
-       "book": "Fanatics",
-       "p": 0.6734,
-       "ret": 1.3846,
+       "status": "ready",
+       "picked": "2027-01-01T21:17Z",
+       "book": "DraftKings",
+       "p": 0.6913,
+       "ret": 1.3922,
        "legs": [
         {
          "sport": "NHL",
-         "day": null,
-         "id": "proj-8481542-sog-2",
-         "label": "Moritz Seider 2+ shots",
+         "day": "2027-01-01",
+         "id": "8480800-sog-alt2",
+         "label": "Quinn Hughes 2+ shots",
          "kind": "Alt shots",
-         "game": "EDM @ DET",
-         "start": "2027-01-02T20:30:00Z",
-         "price": -260,
-         "p": 0.6734,
-         "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 2.5 shots vs EDM",
-         "sid": null,
+         "game": "MIN @ PIT",
+         "start": "2027-01-01T23:00:00Z",
+         "price": -255,
+         "p": 0.6913,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA401141038#2422649013_13L42133Q1-2049213758Q20",
          "fx": null,
          "fd": null,
-         "offers": null,
-         "st": null
+         "offers": {
+          "DraftKings": -255,
+          "Fanatics": -275,
+          "FanDuel": -310
+         },
+         "st": {
+          "pk": "NHL|8480800",
+          "col": 3,
+          "line": 1.5,
+          "side": "Over"
+         }
         }
        ]
       }
