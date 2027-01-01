@@ -4,7 +4,8 @@
 # by hand with the league. scripts/ladder_refresh.py re-prices that league's open rung from the books' current odds (only its
 # own markets: about 1-2 Odds API credits a game, free if pulled in the last 10 minutes, at most LADDER_REFRESH_CAP a day for
 # all three ladders), checks ESPN's injury report, asks the AI read about its player(s), and rebuilds the Ladder page.
-# The rung is re-picked only if a leg is void (player out, or no book offers that bet any more).
+# The rung is re-picked if a leg is void (player out, or no book offers that bet any more). It also re-prices the 5 next-best
+# picks (about 5-10 credits more) and switches to one only if it is 1+ point likelier (not a hand-set rung, not inside 2 hours).
 name: Ladder refresh
 on:
   workflow_dispatch:
@@ -37,7 +38,7 @@ jobs:
           LEAGUE: ${{ inputs.league }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           GOONER_AI_KEY: ${{ secrets.GOONER_AI_KEY }}   # optional: the AI read (skipped without it)
-          LADDER_REFRESH_CAP: '30'
+          LADDER_REFRESH_CAP: '75'
           GG_PUSH: ${{ secrets.GG_PUSH }}
           PUSH_KEY: ${{ secrets.PUSH_KEY }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
