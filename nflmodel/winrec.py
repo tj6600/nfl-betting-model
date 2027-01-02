@@ -28,7 +28,8 @@ ET = 'America/New_York'
 SIZES = [2, 3, 4]
 WINDOWS = [('thu', 'Thursday night'), ('fri', 'Friday'), ('sat', 'Saturday'), ('early', 'Sunday early'), ('late', 'Sunday afternoon'),
            ('snf', 'Sunday night'), ('sun', 'All of Sunday'), ('mnf', 'Monday night')]
-EXTRA = [('combo', 'Best combo'), ('td', 'Touchdown parlay')]
+EXTRA = [('combo', 'Best combo'), ('td', 'Touchdown parlay'), ('game', 'Game parlays')]
+GAME_SIZES = [2, 3]   # one card per game (key 'gm:<game>'), parlays.game_slips; graded together as 'Game parlays'
 NAME = dict(WINDOWS + EXTRA)
 
 
@@ -102,6 +103,15 @@ def build(legs, starts, pos=None, book=None):
     if best:
         legs_, p = _slip(best[1], None)
         out['combo'] = {'slips': {str(len(legs_)): legs_}, 'sp': {str(len(legs_)): p}, 'wins': best[2]}
+    # game parlays (Thomas, 2027-01-02: "parlays for each day/game"): every game not started gets its own 2- and 3-leg slips
+    gleg = [x for x in (PZ._at(L, book) for L in legs if book in L['offers'])
+            if not x.get('flag') and not PZ.rush_under(x) and x['p'] >= PZ.GAME_P and -400 <= x['price'] <= WIN_MAX_PRICE]
+    for g in sorted({L['game'] for L in gleg}, key=lambda g: starts.get(g) or ''):
+        if not starts.get(g): continue
+        m = _m()
+        for n in GAME_SIZES:
+            _put(m, n, [_slip(x, sim) for x in PZ.game_slips([L for L in gleg if L['game'] == g], n, OPTS, sim)])
+        if m['slips']: out['gm:' + g] = m
     # touchdown parlay: likeliest anytime TDs, one per game
     td = sorted([x for x in (PZ._at(L, book) for L in legs if L['kind'] == 'TD' and not L.get('flag') and book in L['offers'])
                  if x['price'] <= WIN_MAX_PRICE], key=lambda L: -L['p'])
@@ -185,7 +195,7 @@ def report(part=None):
         slips.append(dict(week=int(day.split('_wk')[1]), key=k, n=n, opt=i, p=p, price=round(pay, 3), result=out, units=round(u, 3), at=t, k=pkeys(day, s),
                           legs=[dict(label=L['label'], game=L['game'], price=L['price'], p=L['p'], r=r or '', k='%d_wk%02d|%s' % (REC._week(day) + (L['id'],)))
                                 for L, r in zip(s, rr)]))   # k: the leg's key in record.pending, for Refresh results
-        if out in ('won', 'lost'): rows.append(dict(key=k, n=n, opt=i, won=out == 'won', p=p, units=u))
+        if out in ('won', 'lost'): rows.append(dict(key='game' if k.startswith('gm:') else k, n=n, opt=i, won=out == 'won', p=p, units=u))
     groups = []
     for k in [w for w, _ in WINDOWS] + [e for e, _ in EXTRA]:
         for n in SIZES:
@@ -204,4 +214,5 @@ def report(part=None):
         x = [r for r in rows if r['key'] != 'sun' and r['opt'] == i]
         if x: byopt[str(i)] = dict(bets=len(x), won=sum(r['won'] for r in x), units=round(sum(r['units'] for r in x), 2),
                                   said=sum(r['p'] for r in x) / len(x))
-    return dict(groups=groups, slips=slips[::-1], total=tot, byopt=byopt, names=NAME)
+    names = dict(NAME, **{x['key']: x['key'][3:] for x in slips if x['key'].startswith('gm:')})
+    return dict(groups=groups, slips=slips[::-1], total=tot, byopt=byopt, names=names)
