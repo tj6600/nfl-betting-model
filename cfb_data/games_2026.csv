@@ -892,8 +892,8 @@ espn_id,season,season_type,week,start,status,home_id,away_id,home,away,home_name
 401864547,2026,2,13,2026-11-29T04:00Z,STATUS_FINAL,62,16,HAW,SAC,Hawai'i,Sacramento St,17,15,,,False,False,16.0,13.0,
 401869535,2026,2,14,2026-12-04T23:00Z,STATUS_FINAL,2335,55,LIB,JXST,Liberty,Jax State,12,12,,,False,False,17.0,20.0,Conference USA Championship
 401869546,2026,2,14,2026-12-05T00:00Z,STATUS_FINAL,290,2348,GASO,LT,GA Southern,Louisiana Tech,37,37,,,False,False,41.0,17.0,Sun Belt Championship
-401869533,2026,2,14,2026-12-05T01:00Z,STATUS_FINAL,254,2641,UTAH,TTU,Utah,Texas Tech,4,4,2.0,9.0,True,False,34.0,33.0,Edward Jones Big 12 Championship
 401869542,2026,2,14,2026-12-05T01:00Z,STATUS_FINAL,68,21,BOIS,SDSU,Boise St,San Diego St,9,9,,,False,False,28.0,17.0,Pac-12 Championship
+401869533,2026,2,14,2026-12-05T01:00Z,STATUS_FINAL,254,2641,UTAH,TTU,Utah,Texas Tech,4,4,2.0,9.0,True,False,34.0,33.0,Edward Jones Big 12 Championship
 401874049,2026,2,14,2026-12-05T02:00Z,STATUS_FINAL,167,2449,UNM,NDSU,New Mexico,N Dakota St,17,17,,,False,False,30.0,27.0,Mountain West Championship
 401858318,2026,2,14,2026-12-05T17:00Z,STATUS_FINAL,2390,154,MIA,WAKE,Miami,Wake Forest,1,1,6.0,7.0,True,False,31.0,34.0,ACC Championship
 401869536,2026,2,14,2026-12-05T17:00Z,STATUS_FINAL,2084,2649,BUFF,TOL,Buffalo,Toledo,15,15,,,True,False,16.0,17.0,MAC Championship
@@ -939,12 +939,12 @@ espn_id,season,season_type,week,start,status,home_id,away_id,home,away,home_name
 401874430,2026,3,1,2026-12-31T20:45Z,STATUS_FINAL,145,30,MISS,USC,Ole Miss,USC,8,5,21.0,12.0,True,False,35.0,24.0,Las Vegas Bowl Presented by AWM
 401874431,2026,3,1,2027-01-01T00:30Z,STATUS_FINAL,142,239,MIZ,BAY,Missouri,Baylor,8,4,,,True,False,31.0,28.0,Kinder's Texas Bowl
 401874320,2026,3,1,2027-01-01T17:00Z,STATUS_FINAL,87,2294,ND,IOWA,Notre Dame,Iowa,18,5,3.0,11.0,True,False,34.0,21.0,College Football Playoff Quarterfinal at the Goodyear Cotton Bowl Classic
-401874342,2026,3,1,2027-01-01T21:00Z,STATUS_IN_PROGRESS,61,252,UGA,BYU,Georgia,BYU,8,4,1.0,8.0,True,False,,,College Football Playoff Quarterfinal at the Chick-fil-A Peach Bowl
+401874342,2026,3,1,2027-01-01T21:00Z,STATUS_FINAL,61,252,UGA,BYU,Georgia,BYU,8,4,1.0,8.0,True,False,31.0,15.0,College Football Playoff Quarterfinal at the Chick-fil-A Peach Bowl
 401874432,2026,3,1,2027-01-02T17:00Z,STATUS_SCHEDULED,275,201,WIS,OU,Wisconsin,Oklahoma,5,8,25.0,14.0,True,False,,,Ethos Citrus Bowl
-401874321,2026,3,1,2027-01-02T21:00Z,STATUS_SCHEDULED,154,251,WAKE,TEX,Wake Forest,Texas,1,8,4.0,5.0,True,False,,,College Football Playoff Quarterfinal at the Rose Bowl Game Pres. by Prudential
 401874433,2026,3,1,2027-01-02T21:00Z,STATUS_SCHEDULED,2348,235,LT,MEM,Louisiana Tech,Memphis,37,151,,,True,False,,,SERVPRO First Responder Bowl
+401874321,2026,3,1,2027-01-02T21:00Z,STATUS_SCHEDULED,154,251,WAKE,TEX,Wake Forest,Texas,1,8,4.0,5.0,True,False,,,College Football Playoff Quarterfinal at the Rose Bowl Game Pres. by Prudential
 401923399,2026,3,1,2027-01-02T21:30Z,STATUS_SCHEDULED,2449,195,NDSU,OHIO,N Dakota St,Ohio,17,15,,,True,False,,,Snoop Dogg Arizona Bowl
-401874395,2026,3,1,2027-01-03T00:30Z,STATUS_SCHEDULED,99,66,LSU,ISU,LSU,Iowa State,8,4,,,True,False,,,AutoZone Liberty Bowl
-401874300,2026,3,1,2027-01-15T00:30Z,STATUS_SCHEDULED,-1,-2,TBD,TBD,TBD,TBD,,,,,True,False,,,College Football Playoff Semifinal at the Capital One Orange Bowl
+401874395,2026,3,1,2027-01-03T00:50Z,STATUS_SCHEDULED,99,66,LSU,ISU,LSU,Iowa State,8,4,,,True,False,,,AutoZone Liberty Bowl
+401874300,2026,3,1,2027-01-15T00:30Z,STATUS_SCHEDULED,61,-2,UGA,TBD,Georgia,TBD,8,,1.0,,True,False,,,College Football Playoff Semifinal at the Capital One Orange Bowl
 401874301,2026,3,1,2027-01-16T00:30Z,STATUS_SCHEDULED,254,87,UTAH,ND,Utah,Notre Dame,4,18,2.0,3.0,True,False,,,College Football Playoff Semifinal at the Allstate Sugar Bowl
 401874322,2026,3,1,2027-01-26T00:30Z,STATUS_SCHEDULED,-1,-2,TBD,TBD,TBD,TBD,,,,,True,False,,,College Football Playoff National Championship Presented by AT&T

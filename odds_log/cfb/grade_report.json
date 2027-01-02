@@ -29,56 +29,56 @@
  "groups": [
   {
    "group": "Board winner picks",
-   "bets": 186,
-   "won": 138,
+   "bets": 187,
+   "won": 139,
    "lost": 48,
-   "hit": 0.7419354838709677,
-   "exp_hit": 0.6901075268817204,
-   "units": 4.1,
-   "roi": 0.02202164505211219
+   "hit": 0.7433155080213903,
+   "exp_hit": 0.6909561497326203,
+   "units": 4.21,
+   "roi": 0.02249805930911218
   },
   {
    "group": "Board spread picks",
-   "bets": 184,
-   "won": 85,
+   "bets": 185,
+   "won": 86,
    "lost": 99,
-   "hit": 0.46195652173913043,
-   "exp_hit": 0.5309809782608695,
-   "units": -21.85,
-   "roi": -0.11876145555143387
+   "hit": 0.4648648648648649,
+   "exp_hit": 0.5311432432432432,
+   "units": -21.0,
+   "roi": -0.11353864969916316
   },
   {
    "group": "Board total picks",
-   "bets": 189,
-   "won": 93,
+   "bets": 190,
+   "won": 94,
    "lost": 96,
-   "hit": 0.49206349206349204,
-   "exp_hit": 0.5009380952380953,
-   "units": -11.14,
-   "roi": -0.058915694001522315
+   "hit": 0.49473684210526314,
+   "exp_hit": 0.5009331578947368,
+   "units": -10.23,
+   "roi": -0.05382092240629899
   },
   {
    "group": "Value spreads (model 3+ points off the line)",
-   "bets": 51,
-   "won": 24,
+   "bets": 52,
+   "won": 25,
    "lost": 27,
-   "hit": 0.47058823529411764,
-   "exp_hit": 0.5640823529411765,
-   "units": -5.22,
-   "roi": -0.10226480085827874
+   "hit": 0.4807692307692308,
+   "exp_hit": 0.564023076923077,
+   "units": -4.37,
+   "roi": -0.0840009080125687
   }
  ],
  "cal_sections": [
   {
    "name": "Moneyline picks",
    "note": "The team the board gave the better chance to win, every game.",
-   "n": 186,
-   "won": 138,
+   "n": 187,
+   "won": 139,
    "lost": 48,
-   "said": 0.6901,
-   "hit": 0.7419,
-   "units": 4.1,
-   "roi": 0.022,
+   "said": 0.691,
+   "hit": 0.7433,
+   "units": 4.21,
+   "roi": 0.0225,
    "buckets": [
     {
      "label": "50\u201360%",
@@ -109,12 +109,12 @@
     },
     {
      "label": "80\u201390%",
-     "n": 30,
-     "won": 24,
+     "n": 31,
+     "won": 25,
      "lost": 6,
-     "said": 0.842,
-     "hit": 0.8,
-     "units": -2.71
+     "said": 0.8422,
+     "hit": 0.8065,
+     "units": -2.6
     },
     {
      "label": "90\u2013100%",
@@ -130,22 +130,22 @@
   {
    "name": "Spreads",
    "note": "The side the board favored on each DraftKings spread (half model, half DraftKings).",
-   "n": 184,
-   "won": 85,
+   "n": 185,
+   "won": 86,
    "lost": 99,
-   "said": 0.531,
-   "hit": 0.462,
-   "units": -21.85,
-   "roi": -0.1188,
+   "said": 0.5311,
+   "hit": 0.4649,
+   "units": -21.0,
+   "roi": -0.1135,
    "buckets": [
     {
      "label": "50\u201360%",
-     "n": 178,
-     "won": 83,
+     "n": 179,
+     "won": 84,
      "lost": 95,
-     "said": 0.528,
-     "hit": 0.4663,
-     "units": -19.64
+     "said": 0.5282,
+     "hit": 0.4693,
+     "units": -18.79
     },
     {
      "label": "60\u201370%",
@@ -161,22 +161,22 @@
   {
    "name": "Totals",
    "note": "Over or Under, whichever DraftKings' no-vig price favored (the board uses DraftKings' chances for totals).",
-   "n": 189,
+   "n": 190,
    "won": 83,
-   "lost": 106,
+   "lost": 107,
    "said": 0.506,
-   "hit": 0.4392,
-   "units": -32.1,
-   "roi": -0.1698,
+   "hit": 0.4368,
+   "units": -33.1,
+   "roi": -0.1742,
    "buckets": [
     {
      "label": "50\u201360%",
-     "n": 189,
+     "n": 190,
      "won": 83,
-     "lost": 106,
+     "lost": 107,
      "said": 0.506,
-     "hit": 0.4392,
-     "units": -32.1
+     "hit": 0.4368,
+     "units": -33.1
     }
    ]
   }
@@ -224,13 +224,13 @@
    },
    {
     "group": "Best value: 3-leg (all suggestions)",
-    "bets": 24,
-    "won": 1,
+    "bets": 25,
+    "won": 2,
     "lost": 23,
-    "hit": 0.041666666666666664,
-    "exp_hit": 0.17335716607658336,
-    "units": -16.88,
-    "roi": -0.7035123966942148
+    "hit": 0.08,
+    "exp_hit": 0.17260687943352,
+    "units": -10.96,
+    "roi": -0.43835675578537897
    },
    {
     "group": "Most likely to hit: \u2605 suggestion",
@@ -431,46 +431,56 @@
     "groups": [
      {
       "group": "Board winner picks",
-      "bets": 1,
-      "won": 1,
+      "bets": 2,
+      "won": 2,
       "lost": 0,
       "hit": 1.0,
-      "exp_hit": 0.7654,
-      "units": 0.25,
-      "roi": 0.25316455696202533
+      "exp_hit": 0.8070999999999999,
+      "units": 0.36,
+      "roi": 0.18213783403656825
      },
      {
       "group": "Board spread picks",
-      "bets": 1,
-      "won": 1,
+      "bets": 2,
+      "won": 2,
       "lost": 0,
       "hit": 1.0,
-      "exp_hit": 0.5146,
-      "units": 0.91,
-      "roi": 0.9090909090909092
+      "exp_hit": 0.5378000000000001,
+      "units": 1.76,
+      "roi": 0.8782742681047766
      },
      {
       "group": "Board total picks",
+      "bets": 2,
+      "won": 2,
+      "lost": 0,
+      "hit": 1.0,
+      "exp_hit": 0.49785,
+      "units": 1.84,
+      "roi": 0.9175084175084176
+     },
+     {
+      "group": "Value spreads (model 3+ points off the line)",
       "bets": 1,
       "won": 1,
       "lost": 0,
       "hit": 1.0,
-      "exp_hit": 0.4957,
-      "units": 0.93,
-      "roi": 0.925925925925926
+      "exp_hit": 0.561,
+      "units": 0.85,
+      "roi": 0.847457627118644
      }
     ],
     "cal_sections": [
      {
       "name": "Moneyline picks",
       "note": "The team the board gave the better chance to win, every game.",
-      "n": 1,
-      "won": 1,
+      "n": 2,
+      "won": 2,
       "lost": 0,
-      "said": 0.7654,
+      "said": 0.8071,
       "hit": 1.0,
-      "units": 0.25,
-      "roi": 0.2532,
+      "units": 0.36,
+      "roi": 0.1821,
       "buckets": [
        {
         "label": "70\u201380%",
@@ -480,50 +490,59 @@
         "said": 0.7654,
         "hit": 1.0,
         "units": 0.25
+       },
+       {
+        "label": "80\u201390%",
+        "n": 1,
+        "won": 1,
+        "lost": 0,
+        "said": 0.8488,
+        "hit": 1.0,
+        "units": 0.11
        }
       ]
      },
      {
       "name": "Spreads",
       "note": "The side the board favored on each DraftKings spread (half model, half DraftKings).",
-      "n": 1,
-      "won": 1,
+      "n": 2,
+      "won": 2,
       "lost": 0,
-      "said": 0.5146,
+      "said": 0.5378,
       "hit": 1.0,
-      "units": 0.91,
-      "roi": 0.9091,
+      "units": 1.76,
+      "roi": 0.8783,
       "buckets": [
        {
         "label": "50\u201360%",
-        "n": 1,
-        "won": 1,
+        "n": 2,
+        "won": 2,
         "lost": 0,
-        "said": 0.5146,
+        "said": 0.5378,
         "hit": 1.0,
-        "units": 0.91
+        "units": 1.76
        }
       ]
      },
      {
       "name": "Totals",
       "note": "Over or Under, whichever DraftKings' no-vig price favored (the board uses DraftKings' chances for totals).",
-      "n": 1,
+      "n": 2,
       "won": 0,
-      "lost": 1,
-      "said": 0.5043,
+      "lost": 2,
+      "said": 0.5021,
       "hit": 0.0,
-      "units": -1.0,
+      "units": -2.0,
       "roi": -1.0,
       "buckets": [
        {
         "label": "50\u201360%",
-        "n": 1,
+        "n": 2,
         "won": 0,
-        "lost": 1,
-        "said": 0.5043,
+        "lost": 2,
+        "said": 0.5021,
         "hit": 0.0,
-        "units": -1.0
+        "units": -2.0
        }
       ]
      }
@@ -542,6 +561,16 @@
        "exp_hit": 0.305,
        "units": -1.0,
        "roi": -1.0
+      },
+      {
+       "group": "Best value: 3-leg (all suggestions)",
+       "bets": 1,
+       "won": 1,
+       "lost": 0,
+       "hit": 1.0,
+       "exp_hit": 0.1546,
+       "units": 5.93,
+       "roi": 5.925378626026682
       },
       {
        "group": "Most likely to hit: 2-leg (all suggestions)",
@@ -4554,56 +4583,56 @@
     "groups": [
      {
       "group": "Board winner picks",
-      "bets": 15,
-      "won": 9,
+      "bets": 16,
+      "won": 10,
       "lost": 6,
-      "hit": 0.6,
-      "exp_hit": 0.6163066666666667,
-      "units": -2.3,
-      "roi": -0.15300607472858144
+      "hit": 0.625,
+      "exp_hit": 0.6308374999999999,
+      "units": -2.18,
+      "roi": -0.13649875061360064
      },
      {
       "group": "Board spread picks",
-      "bets": 14,
-      "won": 7,
+      "bets": 15,
+      "won": 8,
       "lost": 7,
-      "hit": 0.5,
-      "exp_hit": 0.5469,
-      "units": -0.72,
-      "roi": -0.05138687367644525
+      "hit": 0.5333333333333333,
+      "exp_hit": 0.54784,
+      "units": 0.13,
+      "roi": 0.00853609304322737
      },
      {
       "group": "Board total picks",
-      "bets": 15,
-      "won": 11,
+      "bets": 16,
+      "won": 12,
       "lost": 4,
-      "hit": 0.7333333333333333,
-      "exp_hit": 0.49567333333333335,
-      "units": 6.17,
-      "roi": 0.4115872919960657
+      "hit": 0.75,
+      "exp_hit": 0.49594375,
+      "units": 7.08,
+      "roi": 0.4426812680644934
      },
      {
       "group": "Value spreads (model 3+ points off the line)",
-      "bets": 7,
-      "won": 3,
+      "bets": 8,
+      "won": 4,
       "lost": 4,
-      "hit": 0.42857142857142855,
-      "exp_hit": 0.5794857142857143,
-      "units": -1.32,
-      "roi": -0.18877551020408165
+      "hit": 0.5,
+      "exp_hit": 0.577175,
+      "units": -0.47,
+      "roi": -0.05924636803874095
      }
     ],
     "cal_sections": [
      {
       "name": "Moneyline picks",
       "note": "The team the board gave the better chance to win, every game.",
-      "n": 15,
-      "won": 9,
+      "n": 16,
+      "won": 10,
       "lost": 6,
-      "said": 0.6163,
-      "hit": 0.6,
-      "units": -2.3,
-      "roi": -0.153,
+      "said": 0.6308,
+      "hit": 0.625,
+      "units": -2.18,
+      "roi": -0.1365,
       "buckets": [
        {
         "label": "50\u201360%",
@@ -4634,34 +4663,34 @@
        },
        {
         "label": "80\u201390%",
-        "n": 1,
-        "won": 1,
+        "n": 2,
+        "won": 2,
         "lost": 0,
-        "said": 0.8387,
+        "said": 0.8438,
         "hit": 1.0,
-        "units": 0.15
+        "units": 0.26
        }
       ]
      },
      {
       "name": "Spreads",
       "note": "The side the board favored on each DraftKings spread (half model, half DraftKings).",
-      "n": 14,
-      "won": 7,
+      "n": 15,
+      "won": 8,
       "lost": 7,
-      "said": 0.5469,
-      "hit": 0.5,
-      "units": -0.72,
-      "roi": -0.0514,
+      "said": 0.5478,
+      "hit": 0.5333,
+      "units": 0.13,
+      "roi": 0.0085,
       "buckets": [
        {
         "label": "50\u201360%",
-        "n": 12,
-        "won": 6,
+        "n": 13,
+        "won": 7,
         "lost": 6,
-        "said": 0.5357,
-        "hit": 0.5,
-        "units": -0.61
+        "said": 0.5376,
+        "hit": 0.5385,
+        "units": 0.24
        },
        {
         "label": "60\u201370%",
@@ -4677,22 +4706,22 @@
      {
       "name": "Totals",
       "note": "Over or Under, whichever DraftKings' no-vig price favored (the board uses DraftKings' chances for totals).",
-      "n": 15,
+      "n": 16,
       "won": 6,
-      "lost": 9,
-      "said": 0.5078,
-      "hit": 0.4,
-      "units": -3.72,
-      "roi": -0.2483,
+      "lost": 10,
+      "said": 0.5073,
+      "hit": 0.375,
+      "units": -4.72,
+      "roi": -0.2953,
       "buckets": [
        {
         "label": "50\u201360%",
-        "n": 15,
+        "n": 16,
         "won": 6,
-        "lost": 9,
-        "said": 0.5078,
-        "hit": 0.4,
-        "units": -3.72
+        "lost": 10,
+        "said": 0.5073,
+        "hit": 0.375,
+        "units": -4.72
        }
       ]
      }
@@ -4735,13 +4764,13 @@
       },
       {
        "group": "Best value: 3-leg (all suggestions)",
-       "bets": 1,
-       "won": 0,
+       "bets": 2,
+       "won": 1,
        "lost": 1,
-       "hit": 0.0,
-       "exp_hit": 0.1706,
-       "units": -1.0,
-       "roi": -1.0
+       "hit": 0.5,
+       "exp_hit": 0.1626,
+       "units": 4.93,
+       "roi": 2.462689313013341
       },
       {
        "group": "Most likely to hit: \u2605 suggestion",
@@ -6088,46 +6117,56 @@
     "groups": [
      {
       "group": "Board winner picks",
-      "bets": 1,
-      "won": 1,
+      "bets": 2,
+      "won": 2,
       "lost": 0,
       "hit": 1.0,
-      "exp_hit": 0.7654,
-      "units": 0.25,
-      "roi": 0.25316455696202533
+      "exp_hit": 0.8070999999999999,
+      "units": 0.36,
+      "roi": 0.18213783403656825
      },
      {
       "group": "Board spread picks",
-      "bets": 1,
-      "won": 1,
+      "bets": 2,
+      "won": 2,
       "lost": 0,
       "hit": 1.0,
-      "exp_hit": 0.5146,
-      "units": 0.91,
-      "roi": 0.9090909090909092
+      "exp_hit": 0.5378000000000001,
+      "units": 1.76,
+      "roi": 0.8782742681047766
      },
      {
       "group": "Board total picks",
+      "bets": 2,
+      "won": 2,
+      "lost": 0,
+      "hit": 1.0,
+      "exp_hit": 0.49785,
+      "units": 1.84,
+      "roi": 0.9175084175084176
+     },
+     {
+      "group": "Value spreads (model 3+ points off the line)",
       "bets": 1,
       "won": 1,
       "lost": 0,
       "hit": 1.0,
-      "exp_hit": 0.4957,
-      "units": 0.93,
-      "roi": 0.925925925925926
+      "exp_hit": 0.561,
+      "units": 0.85,
+      "roi": 0.847457627118644
      }
     ],
     "cal_sections": [
      {
       "name": "Moneyline picks",
       "note": "The team the board gave the better chance to win, every game.",
-      "n": 1,
-      "won": 1,
+      "n": 2,
+      "won": 2,
       "lost": 0,
-      "said": 0.7654,
+      "said": 0.8071,
       "hit": 1.0,
-      "units": 0.25,
-      "roi": 0.2532,
+      "units": 0.36,
+      "roi": 0.1821,
       "buckets": [
        {
         "label": "70\u201380%",
@@ -6137,50 +6176,59 @@
         "said": 0.7654,
         "hit": 1.0,
         "units": 0.25
+       },
+       {
+        "label": "80\u201390%",
+        "n": 1,
+        "won": 1,
+        "lost": 0,
+        "said": 0.8488,
+        "hit": 1.0,
+        "units": 0.11
        }
       ]
      },
      {
       "name": "Spreads",
       "note": "The side the board favored on each DraftKings spread (half model, half DraftKings).",
-      "n": 1,
-      "won": 1,
+      "n": 2,
+      "won": 2,
       "lost": 0,
-      "said": 0.5146,
+      "said": 0.5378,
       "hit": 1.0,
-      "units": 0.91,
-      "roi": 0.9091,
+      "units": 1.76,
+      "roi": 0.8783,
       "buckets": [
        {
         "label": "50\u201360%",
-        "n": 1,
-        "won": 1,
+        "n": 2,
+        "won": 2,
         "lost": 0,
-        "said": 0.5146,
+        "said": 0.5378,
         "hit": 1.0,
-        "units": 0.91
+        "units": 1.76
        }
       ]
      },
      {
       "name": "Totals",
       "note": "Over or Under, whichever DraftKings' no-vig price favored (the board uses DraftKings' chances for totals).",
-      "n": 1,
+      "n": 2,
       "won": 0,
-      "lost": 1,
-      "said": 0.5043,
+      "lost": 2,
+      "said": 0.5021,
       "hit": 0.0,
-      "units": -1.0,
+      "units": -2.0,
       "roi": -1.0,
       "buckets": [
        {
         "label": "50\u201360%",
-        "n": 1,
+        "n": 2,
         "won": 0,
-        "lost": 1,
-        "said": 0.5043,
+        "lost": 2,
+        "said": 0.5021,
         "hit": 0.0,
-        "units": -1.0
+        "units": -2.0
        }
       ]
      }
@@ -6199,6 +6247,16 @@
        "exp_hit": 0.305,
        "units": -1.0,
        "roi": -1.0
+      },
+      {
+       "group": "Best value: 3-leg (all suggestions)",
+       "bets": 1,
+       "won": 1,
+       "lost": 0,
+       "hit": 1.0,
+       "exp_hit": 0.1546,
+       "units": 5.93,
+       "roi": 5.925378626026682
       },
       {
        "group": "Most likely to hit: 2-leg (all suggestions)",
@@ -6786,7 +6844,7 @@
    "2026_post_0102|401874342-sp-away": [
     "BYU +17.5",
     "BYU @ UGA",
-    null
+    "win"
    ],
    "2026_post_0102|401874430-sp-home": [
     "Ole Miss +1.5",
@@ -10891,15 +10949,15 @@
    ],
    [
     "groups",
-    "Value spreads (model 3+ points off the line)"
-   ],
-   [
-    "groups",
     "Board winner picks"
    ],
    [
     "groups",
     "Board total picks"
+   ],
+   [
+    "groups",
+    "Value spreads (model 3+ points off the line)"
    ],
    [
     "parlays.groups",
@@ -10908,10 +10966,6 @@
    [
     "parlays.groups",
     "Best value: 2-leg (all suggestions)"
-   ],
-   [
-    "parlays.groups",
-    "Best value: 3-leg (all suggestions)"
    ],
    [
     "parlays.groups",
@@ -10966,87 +11020,6 @@
   },
   "legs": [
    [
-    "2026_post_0102|401874342-sp-away",
-    "2027-01-01",
-    [
-     "401874342",
-     "sp",
-     null,
-     "away",
-     17.5,
-     null,
-     null
-    ],
-    -118,
-    0.561,
-    [
-     0,
-     1
-    ],
-    [
-     0
-    ]
-   ],
-   [
-    "2026_post_0102|401874342-ml-home",
-    "2027-01-01",
-    [
-     "401874342",
-     "ml",
-     null,
-     "home",
-     null,
-     null,
-     null
-    ],
-    -900,
-    0.8488,
-    [
-     2
-    ],
-    [
-     1
-    ]
-   ],
-   [
-    "2026_post_0102|401874342-to-Over",
-    "2027-01-01",
-    [
-     "401874342",
-     "tot",
-     null,
-     "Over",
-     49.5,
-     null,
-     null
-    ],
-    -110,
-    0.5,
-    [],
-    [
-     2
-    ]
-   ],
-   [
-    "2026_post_0102|401874342-to-Under",
-    "2027-01-01",
-    [
-     "401874342",
-     "tot",
-     null,
-     "Under",
-     49.5,
-     null,
-     null
-    ],
-    -110,
-    0.5,
-    [
-     3
-    ],
-    []
-   ],
-   [
     "2026_post_0102|401874321-sp-away",
     "2027-01-01",
     [
@@ -11082,7 +11055,7 @@
     -166,
     0.6023,
     [
-     2
+     1
     ],
     [
      1
@@ -11103,7 +11076,7 @@
     -115,
     0.5108,
     [
-     3
+     2
     ],
     [
      2
@@ -11145,7 +11118,7 @@
     -148,
     0.5798,
     [
-     2
+     1
     ],
     [
      1
@@ -11185,7 +11158,7 @@
     -110,
     0.5,
     [
-     3
+     2
     ],
     []
    ],
@@ -11205,7 +11178,7 @@
     0.6019,
     [
      0,
-     1
+     3
     ],
     [
      0
@@ -11226,7 +11199,7 @@
     -340,
     0.6896,
     [
-     2
+     1
     ],
     [
      1
@@ -11247,7 +11220,7 @@
     -112,
     0.5043,
     [
-     3
+     2
     ],
     [
      2
@@ -11289,7 +11262,7 @@
     -395,
     0.7594,
     [
-     2
+     1
     ],
     [
      1
@@ -11310,7 +11283,7 @@
     -105,
     0.4892,
     [
-     3
+     2
     ],
     []
    ],
@@ -11349,7 +11322,7 @@
     0.5946,
     [
      0,
-     1
+     3
     ],
     [
      0
@@ -11370,7 +11343,7 @@
     -278,
     0.7357,
     [
-     2
+     1
     ],
     [
      1
@@ -11391,7 +11364,7 @@
     -112,
     0.5043,
     [
-     3
+     2
     ],
     [
      2
@@ -11450,37 +11423,13 @@
     "2027-01-01",
     [
      [
-      "2026_post_0102|401874342-sp-away",
-      null,
-      -118
-     ],
-     [
-      "2026_post_0102|401874430-sp-home",
-      "win",
-      -112
-     ],
-     [
-      "2026_post_0102|401874429-sp-home",
-      "win",
-      -102
-     ]
-    ],
-    [
-     6
-    ],
-    0.1546
-   ],
-   [
-    "2027-01-01",
-    [
-     [
       "2026_post_0102|401874321-ml-away",
       null,
       -166
      ]
     ],
     [
-     7
+     6
     ],
     0.6023
    ],
@@ -11494,7 +11443,7 @@
      ]
     ],
     [
-     7
+     6
     ],
     0.6019
    ],
@@ -11508,7 +11457,7 @@
      ]
     ],
     [
-     7
+     6
     ],
     0.5946
    ],
@@ -11527,7 +11476,7 @@
      ]
     ],
     [
-     8
+     7
     ],
     0.3626
    ],
@@ -11546,7 +11495,7 @@
      ]
     ],
     [
-     8
+     7
     ],
     0.349
    ],
@@ -11565,7 +11514,7 @@
      ]
     ],
     [
-     8
+     7
     ],
     0.343
    ],
@@ -11589,7 +11538,7 @@
      ]
     ],
     [
-     9
+     8
     ],
     0.2101
    ],
@@ -11613,7 +11562,7 @@
      ]
     ],
     [
-     9
+     8
     ],
     0.2011
    ]
