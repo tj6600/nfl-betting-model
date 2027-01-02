@@ -2091,7 +2091,7 @@
      "id": 11,
      "started": "2026-12-30T13:17Z",
      "status": "live",
-     "balance": 19.67,
+     "balance": 27.63,
      "cashed": 0.0,
      "rungs": [
       {
@@ -2181,7 +2181,7 @@
       {
        "n": 3,
        "stake": 19.67,
-       "status": "placed",
+       "status": "won",
        "picked": "2027-01-01T19:56Z",
        "book": "DraftKings",
        "p": 0.7075,
@@ -2214,7 +2214,39 @@
           "line": 14.5,
           "side": "Over"
          },
-         "result": null
+         "result": "win"
+        }
+       ],
+       "paid": 1.4049,
+       "settled": "2027-01-02T13:16Z"
+      },
+      {
+       "n": 4,
+       "stake": 27.63,
+       "status": "projected",
+       "picked": "2027-01-02T13:17Z",
+       "book": "Fanatics",
+       "p": 0.6731,
+       "ret": 1.3846,
+       "legs": [
+        {
+         "sport": "NBA",
+         "day": null,
+         "id": "proj-4278049-ast-2",
+         "label": "Daniel Gafford 2+ assists",
+         "kind": "Alt assists",
+         "game": "DAL @ ATL",
+         "start": "2027-01-03T00:30:00Z",
+         "price": -260,
+         "p": 0.6731,
+         "book": "Fanatics",
+         "projected": true,
+         "note": "we expect 2.3 assists vs ATL",
+         "sid": null,
+         "fx": null,
+         "fd": null,
+         "offers": null,
+         "st": null
         }
        ]
       }
@@ -3286,8 +3318,8 @@
     {
      "id": 8,
      "started": "2026-12-29T03:24Z",
-     "status": "live",
-     "balance": 31.98,
+     "status": "busted",
+     "balance": 0.0,
      "cashed": 0.0,
      "rungs": [
       {
@@ -3471,7 +3503,7 @@
       {
        "n": 4,
        "stake": 31.98,
-       "status": "placed",
+       "status": "lost",
        "picked": "2027-01-01T21:48Z",
        "book": "Fanatics",
        "p": 0.6292,
@@ -3503,7 +3535,7 @@
           "line": 2.5,
           "side": "Under"
          },
-         "result": null
+         "result": "loss"
         }
        ],
        "was": {
@@ -3514,9 +3546,20 @@
         "p": 0.6913,
         "picked": "2027-01-01T21:17Z"
        },
-       "manual": true
+       "manual": true,
+       "settled": "2027-01-02T13:17Z"
       }
-     ]
+     ],
+     "ended": "2027-01-02T13:17Z",
+     "lost": 31.98
+    },
+    {
+     "id": 9,
+     "started": "2027-01-02T13:17Z",
+     "status": "live",
+     "balance": 10.0,
+     "cashed": 0.0,
+     "rungs": []
     }
    ]
   }
