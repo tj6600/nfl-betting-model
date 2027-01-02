@@ -2223,30 +2223,39 @@
       {
        "n": 4,
        "stake": 27.63,
-       "status": "projected",
-       "picked": "2027-01-02T19:56Z",
-       "book": "Fanatics",
-       "p": 0.6731,
-       "ret": 1.3846,
+       "status": "ready",
+       "picked": "2027-01-02T19:59Z",
+       "book": "DraftKings",
+       "p": 0.7188,
+       "ret": 1.3968,
        "legs": [
         {
          "sport": "NBA",
-         "day": null,
-         "id": "proj-4278049-ast-2",
-         "label": "Daniel Gafford 2+ assists",
-         "kind": "Alt assists",
-         "game": "DAL @ ATL",
-         "start": "2027-01-03T00:30:00Z",
-         "price": -260,
-         "p": 0.6731,
-         "book": "Fanatics",
-         "projected": true,
-         "note": "we expect 2.3 assists vs ATL",
-         "sid": null,
+         "day": "2027-01-02",
+         "id": "4066457-pts-alt20",
+         "label": "Austin Reaves 20+ points",
+         "kind": "Alt points",
+         "game": "LAL @ CHI",
+         "start": "2027-01-03T01:00:00Z",
+         "price": -252,
+         "p": 0.7188,
+         "book": "DraftKings",
+         "projected": false,
+         "note": null,
+         "sid": "0QA401293722#2423407948_13L42648Q1-1697847620Q20",
          "fx": null,
          "fd": null,
-         "offers": null,
-         "st": null
+         "offers": {
+          "DraftKings": -252,
+          "FanDuel": -310,
+          "Fanatics": -320
+         },
+         "st": {
+          "pk": "NBA|4066457",
+          "col": 3,
+          "line": 19.5,
+          "side": "Over"
+         }
         }
        ]
       }
