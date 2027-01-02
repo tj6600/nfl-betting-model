@@ -2003,6 +2003,7 @@ function liveSug() {
     }
   }); } finally { WIN_SHORT = false; }
   if (!rep.length) return null;
+  for (const k of Object.keys(D.sug)) if (k.startsWith('gm:') && !(k in out)) out[k] = D.sug[k];   // game parlays stay as built
   // best combo: the likeliest leg of each window (not "all of Sunday"), the mix with the best chance that still pays even money
   let best = null;
   for (let mask = 1; mask < 1 << tops.length; mask++) {
@@ -2044,6 +2045,16 @@ function renderSuggest() {
       active: { slips: RW.slips, pending: D.record.pending, started, names: Object.assign({ td: 'Touchdown parlay', combo: 'Best combo across windows' }, WN, RW.names || {}) } }) : null;
     const c = opts(S.combo); if (c) box.append(sugCard('Best combo across windows', (S.combo.wins || []).map((k) => WN[k] || k).join(' + '), c, 'combo', true));
     const td = opts(S.td); if (td) box.append(sugCard('Touchdown parlay', 'Whole week · likeliest scorer from each game', td, 'td', true));
+    // Game parlays (Thomas, 2027-01-02: "parlays for each day/game"): every game not started gets its own 2- and 3-leg slips,
+    // the legs with the best joint chance that still pay about -110 (2 legs) or +160 (3 legs) (nflmodel/winrec.py, parlays.game_slips)
+    const gk = SGAMES.filter((g) => !started(g.game) && opts(S['gm:' + g.game])).sort((a, b) => (Date.parse(D.starts[a.game]) || 0) - (Date.parse(D.starts[b.game]) || 0));
+    if (gk.length) {
+      box.append(el('h3', 'sgsec', 'Each game'));
+      const gg = el('div', 'sggrid');
+      for (const g of gk) gg.append(sugCard(g.game, whenOf([g.game]), opts(S['gm:' + g.game]), 'gm:' + g.game));
+      box.append(gg);
+      box.append(el('h3', 'sgsec', 'Time windows'));
+    }
     for (const [k, name, f] of SWIN) {
       const gs = SGAMES.filter(f).map((g) => g.game);
       if (!gs.length) continue;

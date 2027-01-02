@@ -15,7 +15,7 @@ Grading: a parlay loses if any leg loses; otherwise it wins at the product of it
 slip was built at: NFL Fanatics from 2026-11-23, DraftKings before; NHL/tennis legs carry their own book)
 (push and void legs drop out, as books do). Units are per 1 unit staked.
 """
-import os, re, json, glob, math
+import os, re, json, glob, math, itertools
 import books as BK
 
 SIZES = [1, 2, 3, 4, 5, 6, 11]
@@ -423,6 +423,35 @@ def nfl_build(pool, size, n=6, metric=lambda L: L['p'], sim=None):
             g[L['game']] = g.get(L['game'], 0) + 1; fm[fam(L)] = fm.get(fam(L), 0) + 1
         return greedy(pool, size, fits, push, metric, sim)
     return many(pool, size, n, pick)
+
+
+# ---- Game parlays (Thomas, 2027-01-02: "parlays for each day/game") ----
+# One game's slip = the 2 or 3 of its legs with the best JOINT chance (game simulation links in), searched over every mix of
+# its likeliest legs, that still pays at least GAME_MIN_DEC (2 legs about -110, 3 legs about +160). Legs: 60%+, no flags,
+# priced -400 to -140 (the -140 rule from window slips). NHL replay Dec 1-Jan 1 (boards saved in git, same rule): 2-leg
+# 55-62% hit vs 47% said, positive both halves; the greedy "Most likely" build per game lost in both halves.
+GAME_P, GAME_MIN_DEC, GAME_TOP = 0.60, {2: 1.9, 3: 2.6}, 18
+
+
+def game_slips(cand, n, opts, sim, min_dec=None, top=GAME_TOP):
+    """cand: one game's eligible legs (priced at the slip's book). Up to `opts` slips of n legs, best joint chance first,
+    paying >= min_dec; later options share no leg, market, player or game winner with earlier ones."""
+    min_dec = min_dec or GAME_MIN_DEC.get(n, 1.9)
+    c = sorted(cand, key=lambda L: (-L['p'], -L.get('edge', 0)))[:top]
+    who = lambda L: L.get('pid') or (L.get('who') if L.get('kind') != 'Game' else None)
+    scored = []
+    for x in itertools.combinations(c, n):
+        t = [ties(L) for L in x]; ks = [a[1] for a in t]; ps = [w for w in map(who, x) if w]; ws = [z for a in t for z in a if z.startswith('w:')]
+        if len(set(ks)) < n or len(set(ps)) < len(ps) or len(set(ws)) < len(ws): continue
+        if math.prod(dec(L['price']) for L in x) < min_dec: continue
+        scored.append((sim.p(list(x)) if sim else math.prod(L['p'] for L in x), x))
+    scored.sort(key=lambda z: -z[0])
+    out, used = [], set()
+    for p, x in scored:
+        if len(out) >= opts: break
+        if any(z in used for L in x for z in ties(L)): continue
+        out.append(list(x)); used.update(z for L in x for z in ties(L))
+    return out
 
 
 def nfl_suggest(legs, pos=None, book=None):

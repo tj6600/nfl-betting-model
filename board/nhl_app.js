@@ -597,6 +597,7 @@ function liveSug() {
     }
   });
   if (!rep.length) return null;
+  for (const k of Object.keys(D.sug)) if (k.startsWith('gm:') && !(k in out)) out[k] = D.sug[k];   // game parlays stay as built
   // best combo: the likeliest leg of each window (not the whole slate), the mix with the best chance that still pays even money
   let best = null;
   for (let mask = 1; mask < 1 << tops.length; mask++) {
