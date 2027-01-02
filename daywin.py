@@ -24,12 +24,16 @@ import parlays as PZ
 ET = 'America/New_York'
 WINDOWS = [('early', 'Early games', 'Tip before 7 PM ET'), ('main', '7-9 PM games', 'Tip 7:00-8:59 PM ET'),
            ('late', 'Late games', 'Tip 9 PM ET or later'), ('all', 'Whole slate', 'Every game tonight')]
-NAME = {k: n for k, n, _ in WINDOWS} | {'combo': 'Best combo'}
+NAME = {k: n for k, n, _ in WINDOWS} | {'combo': 'Best combo', 'game': 'Game parlays'}
 SIZES = [2, 3]
 OPTS = 3
 # NHL (Thomas, 2027-01-01): the 3-leg option 1 skips the 2-leg option 1's legs ('opt1'; True: every 3-leg option does, which
 # replayed worse); SPREAD_COMBO: the best combo skips option 1's legs too (replayed worse, off)
 SPREAD_3LEG, SPREAD_COMBO = 'opt1', False
+# Game parlays (Thomas, 2027-01-02: "parlays for each day/game"): a card per game, parlays.game_slips (legs 60%+, -400 or longer,
+# no flags, no main-line shots/saves Overs, no saves). Replay Dec 1-Jan 1 from boards in git: NHL 2-leg hit 55%/62% vs 47% said,
+# +7.8u/+16.9u by half, 3-leg +12.8u/+1.6u. NBA: no version of it made money, so NBA keeps the windows only.
+GAME_SPORTS = {'nhl'}
 # the Parlays tabs went live (Thomas, 2026-12-22): slips from logs saved before this were rebuilt from the boards saved in git
 # before each game (scripts/win_backfill.py, scripts/day_backfill.py, multi.tab_backfill) and are shown apart from live ones
 GOLIVE = pd.Timestamp('2026-12-22T15:00:00Z')
@@ -102,6 +106,13 @@ def build(sport, legs, starts, pos=None):
         if k != 'all':
             top = next((L for L in pool if not (sc and any(t in used for t in PZ.ties(L)))), None)
             if top: tops.append((k, top))
+    if sport in GAME_SPORTS:   # game parlays (Thomas, 2027-01-02): each game's 2 and 3 legs with the best joint chance
+        gl = [L for L in legs if L['p'] >= PZ.GAME_P and L['price'] >= -400 and not L['flags'] and not PZ.nhl_main_over(L)
+              and L['kind'] not in no_sgp]
+        for g in sorted({L['game'] for L in gl}, key=lambda g: starts.get(g) or ''):
+            m = _m()
+            for n in SIZES: _put(m, n, [_slip(x, sim) for x in PZ.game_slips([L for L in gl if L['game'] == g], n, OPTS, sim)])
+            if m['slips']: out['gm:' + g] = m
     best = None
     for r in range(2, len(tops) + 1):
         for c in itertools.combinations(tops, r):
@@ -188,9 +199,9 @@ def report(sport, part=None):
         slips.append(dict(day=day, key=k, n=n, opt=i, p=p, price=round(math.prod(PZ.dec(L['price']) for L in s), 3), result=out,
                           units=round(u, 3), at=t, legs=[dict(label=L['label'], game=L['game'], price=L['price'], p=L['p'], r=r or '', k=f"{day}|{L['id']}")
                                 for L, r in zip(s, rr)]))   # k: the leg's key in the record's pending list, for Refresh results
-        if out in ('won', 'lost'): rows.append(dict(key=k, n=n, opt=i, won=out == 'won', p=p, units=u))
+        if out in ('won', 'lost'): rows.append(dict(key='game' if k.startswith('gm:') else k, n=n, opt=i, won=out == 'won', p=p, units=u))
     groups = []
-    for k in [w for w, _, _ in WINDOWS] + ['combo']:
+    for k in [w for w, _, _ in WINDOWS] + ['combo', 'game']:
         for n in sorted({r['n'] for r in rows}):
             x = [r for r in rows if r['key'] == k and r['n'] == n]
             if not x: continue
@@ -200,7 +211,8 @@ def report(sport, part=None):
     agg = lambda x: dict(bets=len(x), won=sum(r['won'] for r in x), units=round(sum(r['units'] for r in x), 2), said=sum(r['p'] for r in x) / len(x))
     tot = {str(n): agg(x) for n in SIZES + [0] if (x := [r for r in rows if r['key'] != 'all' and (n == 0 or r['n'] == n)])}
     byopt = {str(i): agg(x) for i in range(1, OPTS + 1) if (x := [r for r in rows if r['key'] != 'all' and r['opt'] == i])}
-    return dict(groups=groups, slips=slips[::-1], total=tot, byopt=byopt, names=NAME)
+    names = dict(NAME, **{x['key']: x['key'][3:] for x in slips if x['key'].startswith('gm:')})
+    return dict(groups=groups, slips=slips[::-1], total=tot, byopt=byopt, names=names)
 
 
 def page_data(sport, legs, games, players, day, log_it=True):

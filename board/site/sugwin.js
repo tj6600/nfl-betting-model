@@ -44,6 +44,14 @@
     const act = active(cfg); if (act) wrap.append(act);
     const c = opts(S.combo);
     if (c) wrap.append(card(cfg, 'Best combo across windows', (S.combo.wins || []).map((k) => (WIN.find((w) => w[0] === k) || [k, k])[1]).join(' + '), c, 'combo', true));
+    // Game parlays (Thomas, 2027-01-02: "parlays for each day/game"): every game not started has its own card (daywin.py 'gm:<game>')
+    const gk = (cfg.games || []).filter((g) => g.start && !started(g.game) && opts(S['gm:' + g.game])).sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
+    if (gk.length) {
+      wrap.append(el('h3', 'sgsec', 'Each game'));
+      const gg = el('div', 'sggrid');
+      for (const g of gk) gg.append(card(cfg, g.game, when([g.game]), opts(S['gm:' + g.game]), 'gm:' + g.game));
+      wrap.append(gg, el('h3', 'sgsec', 'Time windows'));
+    }
     for (const [k, name] of WIN) {
       const gs = cfg.games.filter((g) => g.start && inWin(k, g.start)).map((g) => g.game);
       if (!gs.length) continue;
